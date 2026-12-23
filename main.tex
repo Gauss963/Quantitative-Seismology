@@ -1,0 +1,230 @@
+% Keiiti Aki & Paul G. Richards
+% QUANTITATIVE SEISMOLOGY (Second edition)
+% LaTeX transcription, re-set on A4. Compile with: tectonic main.tex
+\documentclass[11pt,a4paper,twoside,openany]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry} % the printed page is 7 x 10 in (178 x 254 mm); this one is A4
+\usepackage{amsmath}
+\usepackage{newtxtext}              % Times text and Helvetica (TeX Gyre Heros) headings, as in the book
+\renewcommand{\sfdefault}{qhv}
+\usepackage[varvw]{newtxmath}       % varvw: a v that cannot be mistaken for a Greek nu
+\usepackage{bm}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings,shadings,fadings,intersections}
+\usepackage[most]{tcolorbox}
+\usepackage{caption}
+\usepackage{array,booktabs}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,hypertexnames=false]{hyperref} % unique anchors for \tag-ged equations
+\urlstyle{same}
+
+% Styles shared by the figures.
+\definecolor{Body}{gray}{.62}       % shaded bodies and surfaces
+\definecolor{Guide}{gray}{.62}      % the hatched fault plane
+\tikzset{
+  every picture/.style={line cap=round,line join=round},
+  axis/.style={line width=.6pt,-{Latex[length=2.2mm,width=1.5mm]}},
+  heavy/.style={line width=1.4pt,-{Latex[length=3mm,width=2mm]}},
+  force/.style={line width=1.8pt,-{Latex[length=2.6mm,width=2.2mm]}},
+  dot/.style={circle,fill,inner sep=0pt,minimum size=1.5mm},
+}
+
+% ---------- Layout ----------
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{2em}
+\let\cleardoublepage\clearpage
+\raggedbottom
+\setlength{\headheight}{14pt}
+\allowdisplaybreaks[1]
+
+% Running heads as in the book: "Chapter 2 / BASIC THEOREMS ..." on the left-hand
+% page, "2.1 Formulation" on the right-hand page.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\sffamily\large\thepage}
+\fancyhead[RE]{\sffamily\footnotesize\leftmark}
+\fancyhead[LO]{\sffamily\footnotesize\rightmark}
+\fancyhead[RO]{\sffamily\large\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{Chapter \thechapter\ /\ \MakeUppercase{#1}}{#1}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\sffamily\large\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Headings ----------
+% \spaced{Title}: letterspaced capitals, for subsection headings and reading lists.
+\ExplSyntaxOn
+\NewDocumentCommand\spaced{m}{\str_map_inline:en{\text_uppercase:n{#1}}
+  {\str_if_eq:nnTF{##1}{~}{\hskip.5em~plus.1em\relax}{##1\kern.09em}}}
+\cs_generate_variant:Nn\str_map_inline:nn{en}
+\ExplSyntaxOff
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily\raggedleft}
+  {\Large\spaced{Chapter}\enspace\fontsize{64}{64}\selectfont\thechapter}
+  {4pt}
+  {{\titlerule[1.6pt]}\vspace{4ex}\fontsize{26}{32}\selectfont\bfseries}
+\titlespacing*{\chapter}{0pt}{10pt}{75pt}
+\titleformat{\section}{\normalfont\sffamily\bfseries\large\raggedright}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{4ex plus 1ex minus .2ex}{1.6ex plus .2ex}
+\titleformat{\subsection}{\normalfont\raggedright}{{\sffamily\thesubsection}}{.6em}{\spaced}
+\titlespacing*{\subsection}{0pt}{3.4ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{2.6em}}
+\renewcommand*\l@subsection[2]{\@dottedtocline{2}{4.1em}{3.6em}{\itshape #1}{#2}}
+\makeatother
+% Unnumbered run-in heading such as PROOF.
+\newcommand{\minorhead}[1]{\par\addvspace{2.6ex}\noindent\spaced{#1}\par\nobreak\vspace{1.2ex}\noindent\ignorespaces}
+
+% ---------- Numbers and references ----------
+% Every number is given exactly as printed. \eqn{2.5} tags and labels an equation and
+% \er{2.5} refers to it. References turn into links; one to a chapter that is not yet
+% transcribed is set as plain text until that chapter exists.
+\newcommand{\eqn}[1]{\tag{#1}\label{eq:#1}}
+\newcommand{\reflink}[2]{\ifcsname r@#1\endcsname\hyperref[#1]{#2}\else#2\fi}
+\newcommand{\er}[1]{\reflink{eq:#1}{(#1)}}
+\newcommand{\fr}[1]{\reflink{fig:#1}{#1}}
+\newcommand{\sr}[1]{\reflink{sec:#1}{#1}}
+\newcommand{\br}[1]{\reflink{box:#1}{#1}}
+\newcommand{\pr}[1]{\reflink{prob:#1}{#1}}
+\newcommand{\chr}[1]{\reflink{ch:#1}{#1}}
+% Equations (1), (2), ... inside a box: \beqn{2.6}{1} and \ber{2.6}{1}.
+\newcommand{\beqn}[2]{\tag{#2}\label{eq:box#1-#2}}
+\newcommand{\ber}[2]{\reflink{eq:box#1-#2}{(#2)}}
+
+% ---------- Figures ----------
+\DeclareCaptionLabelFormat{seis}{\textsf{FIGURE \textbf{#2}}}
+\captionsetup{labelformat=seis,labelsep=newline,font=small,justification=justified,singlelinecheck=false}
+\newcommand{\figcaption}[2]{\renewcommand{\thefigure}{#1}\caption{#2}\label{fig:#1}}
+
+% ---------- Boxes ----------
+% \begin{seisbox}{2.1}{Title} ... \end{seisbox}: heavy rules above and below, thin
+% rules at the sides; a box that crosses a page is headed "(continued)".
+\newtcolorbox{seisbox}[2]{enhanced,breakable,sharp corners,colback=white,colframe=black,
+  boxrule=.6pt,toprule=2.2pt,bottomrule=2.2pt,toprule at break=2.2pt,bottomrule at break=.6pt,
+  left=6mm,right=6mm,top=5mm,bottom=5mm,before skip=5ex plus 1ex,after skip=5ex plus 1ex,
+  before upper={\setlength{\parindent}{1.5em}\phantomsection\label{box:#1}%
+    \addcontentsline{toc}{subsection}{\protect\numberline{\normalfont\scriptsize\sffamily BOX #1}#2}%
+    \noindent\textsf{BOX \textbf{#1}}\\{\large\itshape #2}\par\vspace{2ex}\small\noindent\ignorespaces},
+  overlay first={\node[anchor=north east,font=\sffamily\itshape\footnotesize,inner sep=2pt] at (frame.south east) {(continued)};},
+  extras middle and last={top=11mm,overlay={\node[anchor=north west,inner sep=0pt,font=\sffamily]
+    at ([xshift=6.6mm,yshift=-6mm]frame.north west) {BOX \textbf{#1} \textit{(continued)}};}}}
+
+% ---------- Further reading and problems ----------
+\newcommand{\shorthead}[2]{\par\Needspace{8\baselineskip}\addvspace{5ex}\noindent\rule{#1}{1.6pt}\par\nobreak\vspace{.6ex}%
+  \phantomsection\addcontentsline{toc}{section}{\protect\numberline{}#2}\markright{#2}%
+  \noindent{\sffamily\bfseries\large #2}\par\nobreak\vspace{1.4ex}}
+\newcommand{\furtherreading}{\shorthead{.45\linewidth}{Suggestions for Further Reading}}
+\newcommand{\problems}{\shorthead{.14\linewidth}{Problems}}
+\newcommand{\readinggroup}[1]{\par\Needspace{4\baselineskip}\addvspace{3.2ex}\noindent{\raggedright\spaced{#1}\par}\nobreak\vspace{.8ex}}
+\newenvironment{reading}{\begin{list}{}{\leftmargin=1.5em\itemindent=-1.5em\labelwidth=0pt\labelsep=0pt
+  \itemsep=.35ex\parsep=0pt\topsep=.6ex}}{\end{list}}
+\newcommand{\book}[1]{\item[]\hspace*{0pt}#1}
+% An address that does not fit on the line goes to the next one, unbroken.
+\newcommand{\webaddress}[2]{\item[]\raggedright\textit{#1}, \begingroup\let\nolinkurlorig\nolinkurl
+  \renewcommand{\nolinkurl}[1]{\mbox{\nolinkurlorig{##1}}}#2\par\endgroup}
+\newenvironment{problemlist}{\begin{list}{}{\leftmargin=3em\labelwidth=2.5em\labelsep=.5em\itemsep=1ex
+  \parsep=0pt\listparindent=1.5em\topsep=.5ex\renewcommand{\makelabel}[1]{\hfil##1}}}{\end{list}}
+\newcommand{\problem}[1]{\item[#1]\phantomsection\label{prob:#1}\ignorespaces}
+\newlist{parts}{enumerate}{1}
+\setlist[parts]{label=\alph*),leftmargin=1.8em,itemsep=.6ex,topsep=.8ex,parsep=0pt,listparindent=1.5em}
+
+% ---------- Notation ----------
+\newcommand{\vect}[1]{\mathbf{#1}}     % u, x, T, G, ... and tensors M, m
+\newcommand{\bg}[1]{\bm{#1}}           % bold Greek: \bg{\xi}, \bg{\nu}, \bg{\tau}
+\newcommand{\uv}[1]{\hat{\mathbf{#1}}} % unit vectors \uv{x}
+\newcommand{\scr}[1]{\mathcal{#1}}     % thermodynamic quantities U, Q, T, S, W, F
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pop}[1]{\frac{\partial}{\partial #1}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\intt}{\int_{-\infty}^{\infty}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\note}[1]{\text{(#1)}}
+
+\newcommand{\fn}[1]{\footnote{#1}}
+% Editorial notes, distinct from the book's own footnotes. Inside a display use
+% \ednotemark there and \ednotetext{...} just after it.
+\newcommand{\ednotemark}{{}^{\dagger}}
+\newcommand{\ednotetext}[1]{\begingroup\renewcommand{\thefootnote}{\ensuremath{\dagger}}%
+  \footnotetext[0]{\emph{Transcription note.} #1}\endgroup}
+% Anchors at the folios of the printed edition.
+\newcommand{\origpage}[1]{\hypertarget{original.#1}{}}
+
+\hypersetup{pdftitle={Quantitative Seismology},pdfauthor={Keiiti Aki and Paul G. Richards}}
+
+\begin{document}
+
+% ================= Front matter =================
+\frontmatter
+% The cover and its verso have no folios or PDF page anchors. It is drawn as an
+% overlay on the current page, so no page break is forced.
+\hypersetup{pageanchor=false}
+\newcommand{\coverpage}[1]{%
+  \thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[inner sep=0pt] at (current page.center)
+      {\includegraphics[width=\paperwidth,height=\paperheight]{#1}};
+  \end{tikzpicture}%
+  \null\clearpage}
+\coverpage{cover/quantitative-seismology-cover.pdf}
+\thispagestyle{empty}\null\clearpage
+\hypersetup{pageanchor=true}
+\begin{titlepage}
+  \sffamily\centering
+  \vspace*{1cm}
+  \rule{\linewidth}{1.6pt}\par
+  \vspace{1.6cm}
+  {\fontsize{38}{46}\selectfont QUANTITATIVE\\ SEISMOLOGY\par}
+  \vspace{2.5ex}
+  {\Large\spaced{Second Edition}\par}
+  \vspace{3cm}
+  {\LARGE Keiiti Aki\par}
+  \vspace{1ex}
+  {\small Formerly with Observatoire Volcanologique du Piton de la Fournaise\par}
+  \vspace{1.2cm}
+  {\LARGE Paul G. Richards\par}
+  \vspace{1ex}
+  {\small Lamont-Doherty Earth Observatory of Columbia University\par}
+  \vfill
+  {University Science Books\par}
+  {\small Mill Valley, California\par}
+  \vspace{1cm}
+  {\footnotesize\rmfamily This \LaTeX{} transcription was re-set on A4 for readability; the text follows the second edition.\par}
+\end{titlepage}
+
+\setcounter{page}{5}
+\tableofcontents
+% \input{preface}
+
+% ================= Main matter =================
+\mainmatter
+\input{chapter1}
+\input{chapter2}
+\input{chapter3}
+% \input{chapter4}  % Elastic Waves from a Point Dislocation Source
+% \input{chapter5}  % Plane Waves in Homogeneous Media and Their Reflection and Transmission at a Plane Boundary
+% \input{chapter6}  % Reflection and Refraction of Spherical Waves; Lamb's Problem
+% \input{chapter7}  % Surface Waves in a Vertically Heterogeneous Medium
+% \input{chapter8}  % Free Oscillations of the Earth
+% \input{chapter9}  % Body Waves in Media with Depth-Dependent Properties
+% \input{chapter10} % The Seismic Source: Kinematics
+% \input{chapter11} % The Seismic Source: Dynamics
+% \input{chapter12} % Principles of Seismometry
+% \appendix
+% \input{appendix1} % Glossary of Waves
+% \input{appendix2} % Definition of Magnitudes
+\backmatter
+% \input{bibliography}
+% \input{index}
+
+\end{document}

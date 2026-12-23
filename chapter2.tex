@@ -1,0 +1,727 @@
+% Quantitative Seismology, 2nd ed. -- Chapter 2 (book pages 11--36, source PDF 25--50)
+% Source PDF 25
+\chapter{Basic Theorems in Dynamic Elasticity}\label{ch:2}
+\origpage{11}%
+An analytical framework for studying seismic motions in the Earth must incorporate, at the very least, the following three components: a description of seismic sources, equations for the motions that can propagate once motion has somewhere been initiated, and a theory coupling the source description into the particular solution sought for the equations of motion. It will be useful if the theory can be simplified by taking full advantage of our conjectures about seismic motion (though such a theory may mislead the user if the conjectures are invalid). For example, there is the conjecture that two sets of small motions may be superimposed without interfering with each other. Another conjecture is that the seismic motions set up by some physical source should be uniquely determined by the combined properties of that source and the medium in which the waves propagate. These conjectures, and many others that are generally assumed by seismologists to be true, are properties of infinitesimal motion in classical continuum mechanics for an elastic medium with a linear stress--strain relation; such a theory will provide the mathematical framework for almost all of this text.
+
+Seismology is largely an observational science, so the ability to interpret seismograms is fundamental to progress. For this reason, there is a need to know what information about the motion in one part of a medium is enough to determine uniquely the motion that may be observed in another part. As a practical example, we often need to know how to characterize a seismic source (an explosion or a spontaneous fault motion) and how to allow for boundary conditions at the Earth's free surface in order to determine the resulting motion at a network of receivers. Fortunately, for a linear elastic medium, this problem has a definite solution, in that prescribed source conditions (in terms of body forces) and boundary conditions can readily be stated in forms that do enforce uniqueness for the resulting motions. After giving a formulation of the problem (i.e., establishing notation; defining displacement, strain, traction, body force, and stress; and stating constraints on the motion), we prove the two fundamental theorems of uniqueness and reciprocity. Reciprocity is used together with a Green function to obtain a representation of motion at a general point in the medium in terms of body forces and information on boundaries. This method of representation in elastodynamics is due to Knopoff (1956) and de Hoop (1958). It has many familiar parallels in complex number theory, in potential theory, and in the theory of the scalar wave equation for a homogeneous medium.
+
+% Source PDF 26
+\origpage{12}%
+\begin{seisbox}{2.1}{Examples of representation theorems}
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em,parsep=0pt,listparindent=1.5em]
+\item If $f(z)$ is an analytic function of the complex variable $z$, then
+\[
+f(z)=\frac{1}{2\pi i}\oint\frac{f(\zeta)d\zeta}{\zeta-z},
+\]
+where the contour integral is taken counterclockwise on any path $C$ around the point $z$. (No singularities of $f$ are allowed inside $C$.) This formula is then a \emph{representation} of the function $f$, which allows $f$ to be evaluated everywhere inside $C$ provided the values of $f$ are known on $C$ itself.
+\item If $\phi(x,y,z)$ satisfies the Poisson equation $\nabla^2\phi=-4\pi\rho$, then
+\[
+\phi(\vect x)=\iiint_V\frac{\rho(\bg\xi)\,dV(\bg\xi)}{|\vect x-\bg\xi|},
+\]
+where $V$ is a volume including all of the density distribution $\rho$ that contributes to $\phi$. This too is a \emph{representation} of $\phi$, but one that does not involve values of $\phi$ itself.
+
+The elastodynamic representation theorem involves both the above types of representation, and also incorporates time dependence.
+\end{enumerate}
+\end{seisbox}
+
+It is often useful to have the equations of elastic motion referred to general orthogonal curvilinear coordinate systems, since, in many instances, the (curved) coordinate surfaces are just those on which it is natural to apply a boundary condition. We derive the displacement--stress equations and the strain--displacement equations, using the physical components of displacement, stress, and strain in a general orthogonal system.
+
+This chapter may seem at first sight to consist mainly of formal results---of proofs that must be established once, by one person, to legitimize the specific problem-solving methods expounded in later chapters. However, the reader who wishes to develop the ability to solve problems in theoretical or applied seismology on his or her own will soon face the question of how a problem is ``set up.'' That is, how does one translate the physical description of a seismic source---and the general problem of calculating the ensuing motions at nearby and/or distant receivers---into a specific mathematical problem? In large part, the ability to set up such problems will stem from mastery of the representation theorem, given in various forms by equations \er{2.41}--\er{2.43} and \er{3.1}--\er{3.3}. We shall frequently refer to these equations in later chapters.
+
+\section{Formulation}\label{sec:2.1}
+
+Two different methods are widely used to describe the motions and the mechanics of motion in a continuum. These are the Lagrangian description, which emphasizes the study of a particular particle that is specified by its original position at some reference time, and the Eulerian description, which emphasizes the study of whatever particle happens to occupy a particular spatial location. For most applications in seismology, the linear theory of
+% Source PDF 27
+\origpage{13}%
+elasticity is conceptually simpler to develop with the Lagrangian description, and this is the framework we shall almost always adopt. Note that a seismogram is the record of motion of a particular part of the Earth (namely, the particles to which the seismometer was attached during installation), so it is directly a record of Lagrangian motion.
+
+We shall work in this chapter with a Cartesian coordinate system $(x_1,x_2,x_3)$, and all tensors here are Cartesian tensors. We use the term \emph{displacement}, regarded as a function of space and time, and written as $\vect u=\vect u(\vect x,t)$, to denote the vector distance of a particle at time $t$ from the position $\vect x$ that it occupies at some reference time $t_0$, often taken as $t=0$. Since $\vect x$ does not change with time, it follows that the \emph{particle velocity} is $\partial\vect u/\partial t$ and that the \emph{particle acceleration} is $\partial^2\vect u/\partial t^2$.
+
+To analyze the distortion of a medium, whether it be solid or fluid, elastic or inelastic, we use the \emph{strain tensor}. If a particle initially at position $\vect x$ is moved to position $\vect x+\vect u$, then the relation $\vect u=\vect u(\vect x)$ is used to describe the displacement field. To examine the distortion of the part of the medium that was initially in the vicinity of $\vect x$, we need to know the new position of the particle that was initially at $\vect x+\delta\vect x$. This new position is $\vect x+\delta\vect x+\vect u(\vect x+\delta\vect x)$. Any distortion is liable to change the relative position of the ends of the line-element $\delta\vect x$. If this change is $\delta\vect u$, then $\delta\vect x+\delta\vect u$ is the new vector line-element, and by writing down the difference between its end points we obtain
+\[
+\delta\vect x+\delta\vect u=\vect x+\delta\vect x+\vect u(\vect x+\delta\vect x)-(\vect x+\vect u(\vect x)).
+\]
+
+Since $|\delta\vect x|$ is arbitrarily small, we can expand $\vect u(\vect x+\delta\vect x)$ as $\vect u+(\delta\vect x\cdot\nabla)\vect u$ plus negligible terms of order $|\delta\vect x|^2$. It follows that $\delta\vect u$ is related to gradients of $\vect u$ and to the original line-element $\delta\vect x$ via
+\begin{equation}
+\delta\vect u=(\delta\vect x\cdot\nabla)\vect u,\qquad\text{or}\qquad \delta u_i=\pd{u_i}{x_j}\,\delta x_j. \eqn{2.1}
+\end{equation}
+However, we do not need all of the nine independent components of the tensor $u_{i,j}$ to specify true distortion in the vicinity of $\vect x$, since part of the motion is due merely to an infinitesimal rigid-body rotation of the neighborhood of $\vect x$. This can be seen from the identity $(u_{i,j}-u_{j,i})\delta x_j=\eps_{ijk}\eps_{jlm}u_{m,l}\delta x_k$ (see Box~\br{2.2} and Problem~\pr{2.2}), so that equation \er{2.1} can be rewritten as
+\begin{equation}
+\delta u_i=\half(u_{i,j}+u_{j,i})\delta x_j+\half(\curl\vect u\times\delta\vect x)_i, \eqn{2.2}
+\end{equation}
+and the rigid-body rotation is of amount $\half\curl\vect u$. The interpretation of the last term in \er{2.2} as a rigid-body rotation is valid if $|u_{i,j}|\ll1$. If displacement gradients were not ``infinitesimal'' in the sense of this inequality, then we should instead have to analyze the contribution to $\delta\vect u$ from a \emph{finite} rotation---a much more difficult matter, since finite rotations do not commute and cannot be expressed as vectors.
+
+In terms of the infinitesimal strain tensor, defined to have components
+\begin{equation}
+e_{ij}\equiv\half(u_{i,j}+u_{j,i}), \eqn{2.3}
+\end{equation}
+% Source PDF 28
+\origpage{14}%
+the effect of true distortion on any line-element $\delta x_i$ is to change the relative position of its end points by $e_{ij}\delta x_j$. Rotation does not affect the length of the element, and the new length is
+\begin{alignat*}{2}
+|\delta\vect x+\delta\vect u| &=\sqrt{\delta\vect x\cdot\delta\vect x+2\delta\vect u\cdot\delta\vect x} &\qquad& \note{neglecting $\delta\vect u\cdot\delta\vect u$}\\
+&=\sqrt{\delta x_i\delta x_i+2e_{ij}\delta x_i\delta x_j} && \note{from \er{2.2}, and using $(\curl\vect u\times\delta\vect x)\cdot\delta\vect x=0$}\\
+&=|\delta\vect x|\,(1+e_{ij}\nu_i\nu_j) && \note{to first order, if $|e_{ij}|\ll1$},
+\end{alignat*}
+where $\bg\nu$ is the unit vector $\delta\vect x/|\delta\vect x|$. It follows that the extensional strain of a line-element originally in the $\bg\nu$ direction is $e_{ij}\nu_i\nu_j$.
+
+\begin{seisbox}{2.2}{Notation}
+We shall use boldface symbols (e.g., $\vect u$, $\bg\tau$) for vector and tensor fields, and subscripts (e.g., $u_i$, $\tau_{kl}$) to designate vector and tensor components in a Cartesian coordinate system. Useful references for the properties of Cartesian tensors are Jeffreys (1965) and Chapter 3 of Jeffreys and Jeffreys (1972).
+
+For unit vectors (other than $\bg\nu$, $\vect l$, $\vect n$, $\vect b$), the circumflex is used (e.g., $\uv x$). Scalar products are written as $\vect a\cdot\vect b$, and vector products are written as $\vect a\times\vect b$.
+
+Overdots are used to indicate time derivatives (e.g., $\dot{\vect u}=\partial\vect u/\partial t$, $\ddot{\vect u}=\partial^2\vect u/\partial t^2$), and a comma between subscripts is used for spatial derivatives (e.g., $u_{i,j}=\partial u_i/\partial x_j$).
+
+The summation convention for repeated subscripts is followed throughout (e.g., $a_ib_i=a_1b_1+a_2b_2+a_3b_3=\vect a\cdot\vect b$), and frequent use is made of the Kronecker symbol $\delta_{ij}$ and the alternating tensor with components $\eps_{ijk}$:
+\begin{gather*}
+\delta_{ij}=0\quad\text{for}\quad i\neq j,\quad\text{and}\quad\delta_{ij}=1\quad\text{for}\quad i=j;\\
+\eps_{ijk}=0\quad\text{if any of $i,j,k$ are equal},
+\end{gather*}
+otherwise
+\[
+\eps_{123}=\eps_{312}=\eps_{231}=-\eps_{213}=-\eps_{321}=-\eps_{132}=1.
+\]
+The most important properties of these symbols are then
+\[
+a_i=\delta_{ij}a_j,\qquad \eps_{ijk}a_jb_k=(\vect a\times\vect b)_i;
+\]
+and they are linked by the properties
+\[
+\eps_{ijk}\eps_{ilm}=\delta_{jl}\delta_{km}-\delta_{jm}\delta_{kl}\quad\text{and}\quad
+\eps_{ijk}\eps_{lmn}=\begin{vmatrix}\delta_{il}&\delta_{jl}&\delta_{kl}\\ \delta_{im}&\delta_{jm}&\delta_{km}\\ \delta_{in}&\delta_{jn}&\delta_{kn}\end{vmatrix}.
+\]
+
+The second-order tensor $\vect t$ is symmetric if and only if $\eps_{ijk}t_{jk}=0$.
+\end{seisbox}
+
+To analyze the internal forces acting mutually between adjacent particles within a continuum, we use the concepts of \emph{traction} and \emph{stress tensor}. Traction is a vector, being the
+% Source PDF 29
+\origpage{15}%
+force acting per unit area across an internal surface within the continuum, and quantifies the contact force (per unit area) with which particles on one side of the surface act upon particles on the other side. For a given point of the internal surface, traction is defined (see Fig.~\fr{2.1}) by considering the infinitesimal force $\delta\vect F$ acting across an infinitesimal area $\delta S$ of the surface, and taking the limit of $\delta\vect F/\delta S$ as $\delta S\to0$. With a unit normal $\vect n$ to the surface $S$, the convention is adopted that $\delta\vect F$ has the direction of force due to material on the side to which $\vect n$ points and acting upon material on the side from which $\vect n$ is pointing; the resulting traction is denoted as $\vect T(\vect n)$. If $\delta\vect F$ acts in the direction shown in Fig.~\fr{2.1}, traction is a pulling force, opposite to a pushing force such as pressure. Thus, in a fluid, the (scalar) pressure is $-\vect n\cdot\vect T(\vect n)$. For a solid, shearing forces can act across internal surfaces, and so $\vect T$ need not be parallel to $\vect n$. Furthermore, the magnitude and direction of traction depend on the orientation of the surface element $\delta S$ across which contact forces are taken (whereas pressure at a point in a fluid is the same in all directions). To appreciate this orientation-dependence of traction at a point, consider a point $P$, as shown in Figure~\fr{2.2}, on the exterior surface of a house. For an element of area on the surface of the wall at $P$, the traction $\vect T(\vect n_1)$ is zero (neglecting atmospheric pressure and winds); but for a horizontal element of area within the wall at $P$, the traction $\vect T(\vect n_2)$ may be large (and negative).
+
+\begin{figure}[tbp]
+  \centering\input{figures/fig2-01}
+  \figcaption{2.1}{The definition of traction $\vect T$ acting at a point across the internal surface $S$ with normal $\vect n$. The choice of sign is such that traction is a pulling force. Pushing is in the opposite direction, so for a fluid medium, the pressure would be $-\vect n\cdot\vect T$.}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering\input{figures/fig2-02}
+  \figcaption{2.2}{$\vect T(\vect n_1)\neq\vect T(\vect n_2)$.}
+\end{figure}
+
+The forces acting upon particles in a solid or fluid medium consist not only of the contact forces between adjacent particles, but also of (i)~forces between particles that are
+% Source PDF 30
+\origpage{16}%
+not adjacent, and (ii)~forces due to the application of physical processes external to the medium itself. An example of type (i) would be the mutual gravitational forces acting between particles of the Earth. Type (ii) is illustrated by the forces on buried particles of iron when a magnet is moved around outside the medium in which the iron is contained. To these noncontact forces, we give the name \emph{body forces}, and use the notation $\vect f(\vect x,t)$ to denote the body force acting per unit volume on the particle originally at position $\vect x$ at some reference time. It will often be useful to consider the special case of a force applied impulsively to one particular particle at $\vect x=\bg\xi$ and time $t=\tau$. If this force is in the direction of the $x_n$-axis, it follows that $f_i(\vect x,t)$ is proportional to the three-dimensional Dirac delta function $\delta(\vect x-\bg\xi)$, specifying the spatial location; to the one-dimensional Dirac delta function $\delta(t-\tau)$, specifying the timing of the impulse; and to the Kronecker delta function $\delta_{in}$, signifying the directional property that $f_i=0$ for $i\neq n$. Thus the body-force distribution in this case is given by
+\begin{equation}
+f_i(\vect x,t)=A\,\delta(\vect x-\bg\xi)\,\delta(t-\tau)\,\delta_{in}, \eqn{2.4}
+\end{equation}
+where $A$ is a constant giving the strength of the impulse. Note that the dimensions of $f_i$, $\delta(\vect x-\bg\xi)$, and $\delta(t-\tau)$ are, respectively, force per unit volume, 1/unit volume, and 1/unit time. The Kronecker delta is dimensionless, so $A$ does have the correct physical dimension for an impulse (force $\times$ time).
+
+\begin{figure}[tbp]
+  \centering\input{figures/fig2-03}
+  \figcaption{2.3}{A material volume $V$ of the continuum, with surface $S$.}
+\end{figure}
+
+We are now in a position to place a constraint on the accelerations, body forces, and tractions acting throughout a volume $V$ with surface $S$ (see Fig.~\fr{2.3}). By equating the rate of change of momentum of particles constituting $V$ to the forces acting on these particles, we find
+\begin{equation}
+\pop t\iiint_V\rho\pd{\vect u}{t}\,dV=\iiint_V\vect f\,dV+\iint_S\vect T(\vect n)\,dS. \eqn{2.5}
+\end{equation}
+This relation is based on a Lagrangian description, and $V$ and $S$ move with the particles. The left-hand side can thus be written as $\iiint_V\rho(\partial^2\vect u/\partial t^2)\,dV$, since the particle mass $\rho\,dV$ is constant in time.
+
+Our first use of \er{2.5} is to obtain an explicit form for the functional relationship $\vect T=\vect T(\vect n)$ and to introduce the stress tensor. Consider a particle $P$ within the medium for which the acceleration, the body force, and the tractions are all nonsingular. Surround this particle by a small volume $\Delta V$, and consider the relative magnitude of the three terms in
+% Source PDF 31
+\origpage{17}%
+\er{2.5} as $\Delta V$ shrinks down onto $P$. The volume integrals will be of order $\Delta V$, but the surface integral is of order $\iint_S dS$ taken over the surface of $\Delta V$. In general such integrals are of order $(\Delta V)^{2/3}$, tending to zero more slowly than $\Delta V$. After dividing \er{2.5} through by $\iint_S dS$, it follows that
+\begin{equation}
+\frac{\left|\iint\vect T\,dS\right|}{\iint dS}=O(\Delta V^{1/3})\to0\quad\text{as}\quad\Delta V\to0. \eqn{2.6}
+\end{equation}
+Now suppose that $\Delta V$ is a disc, with opposite faces having outward normals $\vect n$ and $-\vect n$ (see Fig.~\fr{2.4}) and the edge having insignificant area. Equation \er{2.6} then implies the result
+\begin{equation}
+\vect T(-\vect n)=-\vect T(\vect n). \eqn{2.7}
+\end{equation}
+
+\begin{figure}[tbp]
+  \centering\input{figures/fig2-04}
+  \figcaption{2.4}{A small disc within a stressed medium.}
+\end{figure}
+
+\noindent Next, take $\Delta V$ to be a small tetrahedron, with three of its faces in the coordinate planes (see Fig.~\fr{2.5}) and the fourth having $\vect n$ as its outward normal. Equation \er{2.6} then implies
+\begin{equation}
+\frac{\vect T(\vect n)ABC+\vect T(-\uv x_1)OBC+\vect T(-\uv x_2)OCA+\vect T(-\uv x_3)OAB}{ABC+OBC+OCA+OAB}\to\vect 0 \eqn{2.8}
+\end{equation}
+as $\Delta V\to0$. Here, the symbols $ABC$ etc.\ denote areas of triangles, and one can show geometrically that the components of $\vect n$ are given by $(n_1,n_2,n_3)=(OBC,OCA,OAB)/ABC$. Then \er{2.8} and \er{2.7} yield
+\begin{equation}
+\vect T(\vect n)=\vect T(\uv x_j)n_j, \eqn{2.9}
+\end{equation}
+which is a specific and important relationship between traction $\vect T(\vect n)$ and $\vect n$ in terms of three tractions acting across coordinate planes. The properties \er{2.7} and \er{2.9} are trivial for a static medium, but we have shown them to be true even during acceleration.
+
+The stress tensor is introduced by defining the nine quantities
+\[
+\tau_{kl}=T_l(\uv x_k),
+\]
+so that $\tau_{kl}$ is the $l$th component of the traction acting across the plane normal to the $k$th axis due to material with greater $x_k$ acting upon material with lesser $x_k$. Thus
+\begin{equation}
+T_i=\tau_{ji}n_j. \eqn{2.10}
+\end{equation}
+
+\begin{figure}[tbp]
+  \centering\input{figures/fig2-05}
+  \figcaption{2.5}{The small tetrahedron $OABC$ has three of its faces in the coordinate planes, with outward normals $-\uv x_j$ $(j=1,2,3)$, and the fourth face has normal $\vect n$.}
+\end{figure}
+
+% Source PDF 32
+\origpage{18}%
+Our second use of \er{2.5} is to obtain the equation of motion of a general particle. Applying \er{2.10} and Gauss's divergence theorem to give
+\begin{equation}
+\iint_S T_i\,dS=\iint_S\tau_{ji}n_j\,dS=\iiint_V\tau_{ji,j}\,dV, \eqn{2.11}
+\end{equation}
+we find for a general volume $V$ that
+\begin{equation}
+\iiint_V(\rho\ddot u_i-f_i-\tau_{ji,j})\,dV=0. \eqn{2.12}
+\end{equation}
+This integrand must be zero wherever it is continuous, otherwise a volume $V$ could be found that violates \er{2.12}, hence
+\begin{equation}
+\rho\ddot u_i=f_i+\tau_{ji,j}, \eqn{2.13}
+\end{equation}
+which is our first form for the equation of motion.
+
+Another constraint upon the mechanics of motion is given by equating the rate of change of angular momentum about the origin of coordinates to the moment of forces acting on the particles in $V$. Thus
+\begin{equation}
+\pop t\iiint_V\vect X\times\rho\dot{\vect u}\,dV=\iiint_V\vect X\times\vect f\,dV+\iint_S\vect X\times\vect T\,dS, \eqn{2.14}
+\end{equation}
+where $\vect X=\vect x+\vect u$. Since $\partial\vect x/\partial t$, $\dot{\vect u}\times\dot{\vect u}$, and $\partial(\rho\;dV)/\partial t$ are all zero, the left-hand side here is $\iiint_V\vect X\times\rho\ddot{\vect u}\,dV$. Using the strict interpretation of \er{2.13} developed in Box~\br{2.3},
+% Source PDF 34
+\origpage{20}%
+it follows that
+\begin{alignat*}{2}
+\iiint_V\eps_{ijk}X_j\pop{X_l}\tau_{lk}\,dV&=\iiint_V\eps_{ijk}X_j(\rho\ddot u_k-f_k)\,dV\\
+&=\iint_S\eps_{ijk}X_jT_k\,dS&\qquad&\note{from \er{2.14}}\\
+&=\iint_S\eps_{ijk}X_j\tau_{lk}n_l\,dS&&\note{from \er{2.10}}.
+\end{alignat*}
+Applying the divergence theorem to this surface integral and using $\partial X_j/\partial X_l=\delta_{jl}$, one obtains
+\[
+\iiint_V\eps_{ijk}\tau_{jk}\,dV=0\qquad\text{for any volume $V$},
+\]
+implying $\eps_{ijk}\tau_{jk}=0$ everywhere, and hence that the stress tensor is symmetric:
+\begin{equation}
+\tau_{kj}=\tau_{jk}. \eqn{2.15}
+\end{equation}
+
+% Source PDF 33
+\origpage{19}%
+\begin{seisbox}{2.3}{Euler or Lagrange?}
+A closer look at the application of Gauss's theorem in \er{2.11} shows that our Lagrangian approach is inappropriate for the spatial differentiations in \er{2.11}--\er{2.13}. The particles constituting $S$ at time $t$ have, in general, moved from their position at the reference time $t_0$, so that
+\[
+\iint_S\tau_{ji}n_j\,dS=\iiint_V\pop{X_j}\tau_{ji}\,dV,
+\]
+where $\vect X=\vect x+\vect u$, and the spatial differentiation that must be conducted on points throughout $V$ at time $t$ is $\partial/\partial X_j$. For finite motions, the exact equation for motion in the continuum is therefore, in our notation,
+\begin{equation}
+\rho\pdd{u_i}{t}=f_i+\pd{\tau_{ji}}{X_j}. \tag{\ref{eq:2.13}, strict form}
+\end{equation}
+The Eulerian approach instead discusses field variables directly as a function of $\vect X$ and $t$ (taking $\vect u$ to be the displacement of the particle at $\vect X$ and time $t$ from its position $\vect x$ at time $t_0$), and $\tau_{ji}$ would be a stress component at $(\vect X,t)$. This offers the advantage of allowing one to work with independent variables that are natural for interpreting the right-hand side of the equation of motion, but has the disadvantage of cumbersome expressions for the rate of change of properties carried by the particles. For example, particle velocity $\vect v$ at $(\vect X,t)$ is difficult to express in terms of the displacement field $\vect u=\vect u(\vect X,t)$. The equation for $\vect v$ is given by seeing that the particle at $\vect X$ at time $t$ has moved to $\vect X+\delta\vect X$ at time $t+\delta t$, so
+\[
+\vect v\,\delta t=\vect u(\vect X+\delta\vect X,t+\delta t)-\vect u(\vect X,t).
+\]
+Since $\vect v={}$limit of $\delta\vect X/\delta t$ for a fixed particle,
+\[
+v_i=\left(\pd{u_i}{t}\right)_{\text{fixed position}}+v_j\left(\pd{u_i}{X_j}\right)_{\text{fixed time}}
+\]
+is the implicit equation to be solved for $\vect v$ in terms of $\vect u$ (implicit, because components of $\vect v$ appear on both sides of the equation). Once the particle velocity is found, the acceleration of the particle at $(\vect X,t)$ is easily given by the material derivative $\partial\vect v/\partial t+(\vect v\cdot\nabla)\vect v$, where $\nabla$ is the Eulerian spatial derivative, i.e., in $\vect X$ coordinates.
+
+In seismology, the distinction between Lagrangian and Eulerian approaches rarely needs to be made, since spatial fluctuations in the displacements, strains, accelerations, and stresses have wavelengths much greater than the amplitude of particle displacements. In this case, it makes no practical difference whether a spatial gradient is evaluated at a fixed position (Euler) or for a particular particle (Lagrange). In this book we emphasize the Lagrangian approach because there is then a simple exact relationship between particle velocity and particle displacement, $\vect v=\partial\vect u(\vect x,t)/\partial t$, and because a seismometer measures the motion of the fixed particles to which it was originally attached. In fluid mechanics, where particle displacements may not be small, there is little interest in particle displacement as a field variable and the Eulerian approach is more useful.
+
+A final acknowledgment: the ``Eulerian'' and ``Lagrangian'' approaches were both developed by Leonhard Euler.
+\end{seisbox}
+
+With this fundamental result, we can finally state the formula for traction components as
+\begin{equation}
+T_i=\tau_{ij}n_j \eqn{2.16}
+\end{equation}
+and the equation of motion as
+\begin{equation}
+\rho\ddot u_i=f_i+\tau_{ij,j}. \eqn{2.17}
+\end{equation}
+The spatial derivative here should be carried out with respect to $X_j$, but (as discussed in Box~\br{2.3}) differentiation with respect to $x_j$ is usually adequate in seismology, and will henceforth be assumed.
+
+\section{Stress--Strain Relations and the Strain--Energy Function}\label{sec:2.2}
+
+A medium is said to be \emph{elastic} if it possesses a natural state (in which strains and stresses are zero) to which it will revert when applied forces are removed. Under the influence of applied loads, stress and strain will change together, and the relation between them, called the constitutive relation, is an important characteristic of the medium. That there is such a relation we prove below by thermodynamic arguments. The relation itself is a proper subject for experimental determination, and Robert Hooke's measurements of ``springy bodies'' led him, over 300 years ago, to the conclusion that stress is proportional to strain. His statements on this matter were somewhat enigmatic, as today's concepts of traction and tensor were then unavailable. Augustin Cauchy, in the early nineteenth century, was the first to develop many of our modern ideas of traction, and it is clear that he understood many results that today are more easily communicated in terms of tensors, which did not come into general use until the twentieth century. The modern generalization of Hooke's law is that each component
+% Source PDF 35
+\origpage{21}%
+of the stress tensor is a linear combination of all components of the strain tensor, i.e., that there exist constants $c_{ijkl}$ such that
+\begin{equation}
+\tau_{ij}=c_{ijpq}e_{pq}. \eqn{2.18}
+\end{equation}
+
+A body that obeys the constitutive relation \er{2.18} is said to be \emph{linearly elastic}. The quantities $c_{ijkl}$ are components of a fourth-order tensor, and have the symmetries
+\begin{equation}
+c_{jipq}=c_{ijpq}\qquad\note{due to $\tau_{ji}=\tau_{ij}$} \eqn{2.19}
+\end{equation}
+and
+\begin{equation}
+c_{ijqp}=c_{ijpq}\qquad\note{due to $e_{qp}=e_{pq}$}. \eqn{2.20}
+\end{equation}
+It is also true from a thermodynamic argument that $c_{pqij}=c_{ijpq}$, as we now shall show.
+
+Suppose that an elastic body occupies the volume $V$ with surface $S$. The first law of thermodynamics states that the body possesses an internal (or, intrinsic) energy, which may change with deformations of the body, and the energy balance for work done on the body is:
+\begin{align}
+&\text{Rate of doing mechanical work}+\text{Rate of heating}\notag\\
+&\qquad\qquad={}\text{Rate of increase of (kinetic + internal energies)}. \eqn{2.21}
+\end{align}
+Let us analyze each of these terms separately.
+
+(1) The rate of mechanical work is given by
+\begin{equation}
+\begin{alignedat}{2}
+&\iiint_V\vect f\cdot\dot{\vect u}\,dV+\iint_S\vect T\cdot\dot{\vect u}\,dS\\
+&\quad=\iiint_V\left[f_i\dot u_i+(\tau_{ij}\dot u_i)_{,j}\right]dV&\qquad&\note{from \er{2.16} and Gauss's divergence theorem}\\
+&\quad=\iiint_V(\rho\dot u_i\ddot u_i+\tau_{ij}\dot u_{i,j})\,dV&&\note{from \er{2.17}}\\
+&\quad=\pop t\iiint_V\frac12\rho\dot u_i\dot u_i\,dV+\iiint_V\tau_{ij}\dot e_{ij}\,dV&&\note{symmetry of $\tau_{ij}$ and definition of $e_{ij}$}.
+\end{alignedat} \eqn{2.22}
+\end{equation}
+
+(2) Let $\vect h(\vect x,t)$ be the heat flux, such that $\vect h\cdot\vect n$ is the rate at which heat is transmitted (per unit area) in the $\vect n$ direction across area elements normal to $\vect n$. Let $\scr Q(\vect x,t)$ be the heat per unit volume due to input through the boundary, so that the rate of heating is given by
+\begin{equation}
+\pop t\iiint_V\scr Q\,dV=-\iint_S\vect h\cdot\vect n\,dS. \eqn{2.23}
+\end{equation}
+Then clearly $\dot{\scr Q}=-\nabla\cdot\vect h$.
+
+(3) The rate of increase of kinetic energy is given by
+\begin{equation}
+\pop t\iiint_V\frac12\rho\dot u_i\dot u_i\,dV. \eqn{2.24}
+\end{equation}
+
+% Source PDF 36
+\origpage{22}%
+(4) Let $\scr U$ be the internal energy per unit volume. Then from \er{2.21}--\er{2.24} we conclude that
+\begin{equation}
+\dot{\scr U}=-h_{i,i}+\tau_{ij}\dot e_{ij},\qquad\text{or}\qquad\dot{\scr U}=\dot{\scr Q}+\tau_{ij}\dot e_{ij}. \eqn{2.25}
+\end{equation}
+
+If $\scr U$, $\scr Q$, and $e_{ij}$ are measured as small perturbations away from a state of thermodynamic equilibrium, then \er{2.25} is equivalent to
+\begin{align}
+d\scr U&=d\scr Q+\tau_{ij}\,de_{ij}\notag\\
+&=\scr T\,d\scr S+\tau_{ij}\,de_{ij}\qquad\note{for reversible processes}, \eqn{2.26}
+\end{align}
+in which $\scr S$ is the entropy per unit volume and $\scr T$ is the absolute temperature. Equation \er{2.26} implies that entropy and strain components are the state variables in terms of which internal energy is completely and uniquely specified. In particular, internal energy does not depend on the time history of strain.
+
+It is often useful to work with a function $\scr W$ of the strain components that allows the stresses to be generated via
+\begin{equation}
+\tau_{ij}=\pd{\scr W}{e_{ij}}. \eqn{2.27}
+\end{equation}
+A function with this property is called a \emph{strain--energy function}.
+
+Note from \er{2.26} the formal result
+\begin{equation}
+\tau_{ij}=\left(\pd{\scr U}{e_{ij}}\right)_{\!\scr S}. \eqn{2.28}
+\end{equation}
+If the processes of deformation are adiabatic, so that $\vect h=\vect 0$ and $\dot{\scr Q}=0$, then the actual changes in $\scr U$ associated with changes in strain do occur at constant entropy, and we can choose $\scr W=\scr U$ and use \er{2.28}. This is the situation in seismology, since the time constant of thermal diffusion in rock ((distance)$^2$/diffusivity) is very much longer than the period of seismic waves (wavelength/velocity).
+
+It is also true that $\tau_{ij}=(\partial\scr F/\partial e_{ij})_{\scr T}$, where $\scr F=\scr U-\scr T\scr S$ is the \emph{free energy} per unit volume (for which $d\scr F=-\scr S\,d\scr T+\tau_{ij}\,de_{ij}$). For deformation processes that take place so slowly as to be isothermal, as in some tectonic processes, it is then natural to form $\tau_{ij}$ from changes in the free energy, and one would choose $\scr W=\scr F$.
+
+For all deformations such that the strain--energy function exists, we may combine its properties with Hooke's law and find
+\begin{equation}
+\pd{\scr W}{e_{ij}}=\tau_{ij}=c_{ijpq}e_{pq}, \eqn{2.29}
+\end{equation}
+which implies
+\begin{equation}
+c_{pqij}=c_{ijpq}\qquad\left(\text{from}\qquad\frac{\partial^2\scr W}{\partial e_{ij}\partial e_{pq}}=\frac{\partial^2\scr W}{\partial e_{pq}\partial e_{ij}}\right). \eqn{2.30}
+\end{equation}
+
+% Source PDF 37
+\origpage{23}%
+Since all the first derivatives of $\scr W$ are homogeneous (of order one) in strain components, and $\scr W$ can be taken as zero in the natural state, $\scr W$ itself must be homogeneous (of order two) in the form
+\begin{equation}
+\scr W=d_{ijpq}e_{ij}e_{pq}. \eqn{2.31}
+\end{equation}
+This quadratic is the same as $\half(d_{ijpq}+d_{pqij})e_{ij}e_{pq}$, but differentiation of \er{2.31} to give $\tau_{ij}$ shows that $(d_{ijpq}+d_{pqij})=c_{ijpq}$, hence the strain--energy function is, explicitly,
+\begin{equation}
+\scr W=\half c_{ijkl}e_{ij}e_{kl}=\half\tau_{ij}e_{ij}. \eqn{2.32}
+\end{equation}
+Under adiabatic or isothermal conditions, the strain--energy function is positive except for the natural state (where $\scr W=0$), so that $\half c_{ijkl}e_{ij}e_{kl}$ is a positive definite quadratic form. ($\scr W\geq0$, because we assume the natural state is stable.)
+
+The $c_{ijkl}$ are independent of strain, which is why they are sometimes called ``elastic constants,'' although they are varying functions of position in the Earth. The elasticity theory used in seismology is to a large extent characterized by a preoccupation with inhomogeneous media, particularly with a spherically symmetric medium that is everywhere isotropic. In general, the symmetries \er{2.19}, \er{2.20}, and \er{2.30} reduce the number of independent components in $c_{ijkl}$ from 81 to 21. There is considerable simplification in the case of an isotropic medium, since $\vect c$ must be isotropic. It can be shown (Jeffreys and Jeffreys, 1972) that the most general isotropic fourth-order tensor, having the symmetries of $\vect c$, has the form
+\begin{equation}
+c_{ijkl}=\lambda\delta_{ij}\delta_{kl}+\mu(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}). \eqn{2.33}
+\end{equation}
+This involves only two independent constants, $\lambda$ and $\mu$, known as the Lam\'e moduli.
+
+Note that the results we have obtained in the present section are specialized to the case of small perturbations away from a reference state in which strain and stress are both zero. In the Earth's interior, self-gravitation is responsible for pressures of up to around 1 megabar. Even if one postulates a state of zero stress and strain for Earth materials, it is clear that the results of this section cannot directly be applied in seismology, since strains due to such pressures are not small. Using such a reference state, one must work with a theory of finite strain, in which the stress--strain relation is nonlinear. Alternatively, one can choose the static equilibrium configuration of the Earth, prior to an earthquake, as a reference state. This is the usual procedure in seismology. By definition, the reference state is one of zero strain, but now the initial stress is nonzero, and seismic motions are studied in terms of a linear relationship between strains and \emph{incremental stresses}. Thus the stress is $\bg\sigma^0$ at zero strain, and is $\bg\sigma^0+\bg\tau$ at nonzero strain, where $\tau_{ij}=c_{ijkl}e_{kl}$, and components $\sigma_{ij}^0$ can be of the same order as components $c_{ijkl}$ ($\sim$ 1 megabar).
+
+For the present, we shall continue to neglect the effects of initial stress $\bg\sigma^0$. This simplification is justified in Chapter~\chr{8}, where initial stresses are correctly taken into account and where a brief review is given of those aspects of the theory that need revision (Box~\br{8.5}). To quantify the effects of self-gravitation, we shall in Chapter~\chr{8} adopt an Eulerian approach.
+
+% Source PDF 38
+\origpage{24}%
+\section{Theorems of Uniqueness and Reciprocity}\label{sec:2.3}
+
+It is natural to introduce the discussion of uniqueness (for the displacement field $\vect u$ throughout a body with volume $V$ and surface $S$) with some general remarks concerning the ways in which motion can be set up. Because the displacement is constrained to satisfy \er{2.17} throughout $V$, the application of body forces will generate a displacement field, as will the application of tractions on the surface $S$. We shall show that specification of the body forces throughout $V$, and tractions over all of $S$, is enough to determine uniquely the displacement field that will develop throughout $V$ from given initial conditions. An alternative way to specify the influence of $S$ on the displacement field is to give a boundary condition (on $S$) for the displacement itself, instead of for the traction. For example, $S$ might be rigid. It might seem at first that the traction on $S$ and the displacement on $S$ are independent properties of the displacement field throughout $V$. This is not so, however, and it is important for an intuitive understanding of Sections \sr{2.3}--\sr{2.5} to appreciate that traction over $S$ determines the displacement over $S$, and vice versa.
+
+\subsection{Uniqueness theorem}\label{sec:2.3.1}
+
+The displacement $\vect u=\vect u(\vect x,t)$ throughout the volume $V$ with surface $S$ is uniquely determined after time $t_0$ by the initial values of displacement and particle velocity at $t_0$ throughout $V$; and by values at all times $t\geq t_0$ of (i) the body forces $\vect f$ and the heat $\scr Q$ supplied throughout $V$; (ii) the tractions $\vect T$ over any part $S_1$ of $S$; and (iii) the displacement over the remainder $S_2$ of $S$, with $S_1+S_2=S$. (Either of $S_1$ or $S_2$ can be the whole of $S$.)
+
+\minorhead{Proof}
+Suppose $\vect u_1$ and $\vect u_2$ are any solutions for $\vect u$ that satisfy the same initial conditions and are set up by the same values for (i)--(iii). Then, using linearity, the difference $\vect U\equiv\vect u_1-\vect u_2$ is a displacement field having zero initial conditions, and is set up by zero body forces, zero heating, zero traction on $S_1$, and $\vect U=\vect 0$ on $S_2$. It remains to prove that $\vect U=\vect 0$ throughout $V$ for $t>t_0$.
+
+From \er{2.22}, the rate of doing mechanical work in the displacement field $\vect U$ is clearly zero throughout $V$ and $S_1$ and $S_2$ for $t\geq t_0$. The last equality in \er{2.22} can be integrated from $t_0$ to $t$, and, together with the zero initial conditions and the use of a strain--energy function ($\vect U$ involves adiabatic changes), it follows that
+\[
+\iiint_V\frac12\rho\dot U_i\dot U_i\,dV+\iiint_V\frac12c_{ijkl}U_{i,j}U_{k,l}\,dV=0.
+\]
+Both the kinetic and strain energies are positive definite, so that $\dot U_i=0$ for $t\geq t_0$. But $U_i=0$ at $t=t_0$, and hence $\vect U=\vect 0$ throughout $V$ for $t\geq t_0$.
+
+\subsection{Reciprocity theorems}\label{sec:2.3.2}
+
+We shall state and prove several general relationships between a pair of solutions for the displacement throughout an elastic body $V$.
+
+% Source PDF 39
+\origpage{25}%
+\begin{seisbox}{2.4}{Use of the term ``homogeneous'' as applied to equations and boundary conditions}
+The equation for elastic displacement is $\vect L(\vect u)=\vect f$, where $\vect L$ is the vector differential operator defined on the components of $\vect u$ by
+\[
+(\vect L(\vect u))_i\equiv\rho\ddot u_i-(c_{ijkl}u_{k,l})_{,j}.
+\]
+
+If body forces are absent, then the equation $\vect L(\vect u)=\vect 0$ for $\vect u$ is said to be \emph{homogeneous}. A \emph{homogeneous boundary condition} on the surface $S$ is one for which \emph{either} the displacement \emph{or} the traction vanishes at every point of the surface. If a solution to the homogeneous equation is multiplied by a constant, the result is still a solution (unlike the outcome of multiplying a solution to the inhomogeneous equation, $\vect L(\vect u)=\vect f$ with $\vect f\neq\vect 0$, by a constant).
+
+This terminology is reminiscent of linear algebra, for which a system of $n$ equations in $n$ unknowns, in the form $\vect{Ax}=\vect 0$, is also said to be homogeneous. Here, $\vect x$ is a column vector and $\vect A$ is some $n\times n$ matrix. It is well known that nontrivial solutions ($\vect x\neq\vect 0$) can exist, but only if $\vect A$ has a special property (namely, a zero determinant). The corresponding result in dynamic elasticity is that motions can occur throughout a finite elastic volume $V$ without any body forces and with a homogeneous boundary condition over the surface of $V$. These are the \emph{free oscillations} or \emph{normal modes} of the body, which can occur only at certain frequencies. See Chapter~\chr{8}.
+\end{seisbox}
+
+Suppose that $\vect u=\vect u(\vect x,t)$ is one of these displacement fields, and that $\vect u$ is due to body forces $\vect f$ and boundary conditions on $S$ and initial conditions at time $t=0$. Let $\vect v=\vect v(\vect x,t)$ be another displacement field due to body forces $\vect g$ and to boundary conditions and initial conditions (at $t=0$) which in general are different from the conditions for $\vect u$. To distinguish the tractions on surfaces normal to $\vect n$ in these two cases, we shall use the notation $\vect T(\vect u,\vect n)$ for the traction due to the displacement $\vect u$ and, similarly, $\vect T(\vect v,\vect n)$ for the traction due to $\vect v$.
+
+The first reciprocal relation to note between $\vect u$ and $\vect v$ is
+\begin{equation}
+\begin{aligned}
+&\iiint_V(\vect f-\rho\ddot{\vect u})\cdot\vect v\,dV+\iint_S\vect T(\vect u,\vect n)\cdot\vect v\,dS\\
+&\qquad=\iiint_V(\vect g-\rho\ddot{\vect v})\cdot\vect u\,dV+\iint_S\vect T(\vect v,\vect n)\cdot\vect u\,dS.
+\end{aligned} \eqn{2.34}
+\end{equation}
+This result is due to Betti. It can easily be proved by substitution from \er{2.17} and \er{2.16} and then applying the divergence theorem to reduce the left side to $\iiint_Vc_{ijkl}v_{i,j}u_{k,l}\,dV$. Similarly, the right-hand side reduces to $\iiint_Vc_{ijkl}u_{i,j}v_{k,l}\,dV$, and \er{2.34} follows from the symmetry $c_{ijkl}=c_{klij}$.
+
+Note that Betti's theorem does not involve initial conditions for $\vect u$ or $\vect v$. Furthermore, it remains true even if the quantities $\vect u$, $\ddot{\vect u}$, $\vect T(\vect u,\vect n)$, and $\vect f$ are evaluated at time $t_1$ but $\vect v$, $\ddot{\vect v}$, $\vect T(\vect v,\vect n)$, and $\vect g$ are evaluated at a different time $t_2$. If we choose $t_1=t$ and $t_2=\tau-t$
+% Source PDF 40
+\origpage{26}%
+and integrate \er{2.34} over the temporal range 0 to $\tau$, then the acceleration terms reduce to terms that depend only on the initial and final values, since
+\begin{align*}
+&\int_0^\tau\rho\{\ddot{\vect u}(t)\cdot\vect v(\tau-t)-\vect u(t)\cdot\ddot{\vect v}(\tau-t)\}\,dt\\
+&\qquad=\rho\int_0^\tau\pop t\{\dot{\vect u}(t)\cdot\vect v(\tau-t)+\vect u(t)\cdot\dot{\vect v}(\tau-t)\}\,dt\\
+&\qquad=\rho\,\{\dot{\vect u}(\tau)\cdot\vect v(0)-\dot{\vect u}(0)\cdot\vect v(\tau)+\vect u(\tau)\cdot\dot{\vect v}(0)-\vect u(0)\cdot\dot{\vect v}(\tau)\}\,.
+\end{align*}
+
+\begin{seisbox}{2.5}{Parallels}
+A rearrangement of Betti's relation \er{2.34} gives
+\[
+\iiint_V\{v_i(c_{ijkl}u_{k,l})_{,j}-u_i(c_{ijkl}v_{k,l})_{,j}\}\,dV=\iint_S\{v_iT_i(\vect u,\vect n)-u_iT_i(\vect v,\vect n)\}\,dS.
+\]
+This is a vector theorem for the second-order spatial derivatives occurring in the wave equation of elasticity, which is analogous to Green's theorem
+\[
+\iiint_V(\psi\nabla^2\phi-\phi\nabla^2\psi)\,dV=\iint_S\left(\psi\pd\phi n-\phi\pd\psi n\right)dS
+\]
+for scalars and the Laplacian operator. Green's theorem is a working tool for studying inhomogeneous equations, such as $\nabla^2\phi=-4\pi\rho$, and we shall use Betti's theorem for the elastic wave equation, in which the inhomogeneity is the body-force term.
+
+There are many further analogies between Dirichlet problems (for potentials that are zero on $S$) and elasticity problems with rigid boundaries; and between Neumann problems ($\partial\phi/\partial n=0$ on $S$) and traction-free boundaries.
+\end{seisbox}
+
+If there is some time $\tau_0$ before which $\vect u$ and $\vect v$ are everywhere zero throughout $V$ (and hence $\dot{\vect u}=\dot{\vect v}=0$ for $\tau\leq\tau_0$), then it follows that the convolution
+\[
+\intt\rho\{\ddot{\vect u}(t)\cdot\vect v(\tau-t)-\vect u(t)\cdot\ddot{\vect v}(\tau-t)\}\,dt
+\]
+is zero. We deduce from Betti's theorem the important result, for displacement fields with a quiescent past, that
+\begin{equation}
+\begin{aligned}
+&\intt dt\iiint_V\{\vect u(\vect x,t)\cdot\vect g(\vect x,\tau-t)-\vect v(\vect x,\tau-t)\cdot\vect f(\vect x,t)\}\,dV\\
+&\qquad=\intt dt\iint_S\{\vect v(\vect x,\tau-t)\cdot\vect T(\vect u(\vect x,t),\vect n)-\vect u(\vect x,t)\cdot\vect T(\vect v(\vect x,\tau-t),\vect n)\}\,dS.
+\end{aligned} \eqn{2.35}
+\end{equation}
+
+% Source PDF 41
+\origpage{27}%
+\section{Introducing Green's Function for Elastodynamics}\label{sec:2.4}
+
+A major aim of this chapter and the next is the development of a representation for the displacements that typically occur in seismology. The representation will be a formula for the displacement (at a general point in space and time) in terms of the quantities that originated the motion, and we have seen (in the uniqueness theorem) that these are body forces and applied tractions or displacements over the surface of the elastic body under discussion. For earthquake faulting, the seismic source is complicated in that it extends over a finite fault plane (or a finite volume) and over a finite amount of time, and in general involves motions (at the source) that have varying direction and magnitude. We shall find that the representation theorem is really nothing but a bookkeeping device by which the displacement from realistic source models is synthesized from the displacement produced by the simplest of sources---namely, the unidirectional unit impulse, which is localized precisely in both space and time.
+
+The displacement field from such a simple source is the elastodynamic Green function. If the unit impulse is applied at $\vect x=\bg\xi$ and $t=\tau$ and in the $n$-direction (see \er{2.4}, taking $A={}$unit constant with dimensions of impulse), then we denote the $i$th component of displacement at general $(\vect x,t)$ by $G_{in}(\vect x,t;\bg\xi,\tau)$. Clearly, this Green function is a tensor (we shall work throughout with Cartesian tensors, and therefore do not distinguish between tensors and dyadics). It depends on both receiver and source coordinates, and satisfies the equation
+\begin{equation}
+\rho\pdd{}{t}G_{in}=\delta_{in}\,\delta(\vect x-\bg\xi)\,\delta(t-\tau)+\pop{x_j}\left(c_{ijkl}\pop{x_l}G_{kn}\right) \eqn{2.36}
+\end{equation}
+throughout $V$. We shall invariably use the initial conditions that $\vect G(\vect x,t;\bg\xi,\tau)$ and $\partial\{\vect G(\vect x,t;\bg\xi,\tau)\}/\partial t$ are zero for $t\leq\tau$ and $\vect x\neq\bg\xi$. To specify $\vect G$ uniquely it remains to state the boundary conditions on $S$, and we shall use a variety of different boundary conditions in different applications.
+
+If the boundary conditions are independent of time (e.g., $S$ always rigid), then the time origin can be shifted at will, and we see from \er{2.36} that $\vect G$ depends on $t$ and $\tau$ only via the combination $t-\tau$. Hence
+\begin{equation}
+\vect G(\vect x,t;\bg\xi,\tau)=\vect G(\vect x,t-\tau;\bg\xi,0)=\vect G(\vect x,-\tau;\bg\xi,-t), \eqn{2.37}
+\end{equation}
+which is a reciprocal relation for source and receiver times.
+
+If $\vect G$ satisfies homogeneous boundary conditions on $S$, then \er{2.35} can be used to obtain an important reciprocal relation for source and receiver positions. One takes $\vect f$ to be a unit impulse applied in the $m$-direction at $\vect x=\bg\xi_1$ and time $t=\tau_1$, and $\vect g$ to be a unit impulse applied in the $n$-direction at $\vect x=\bg\xi_2$ and time $t=-\tau_2$. Then $u_i=G_{im}(\vect x,t;\bg\xi_1,\tau_1)$ and $v_i=G_{in}(\vect x,t;\bg\xi_2,-\tau_2)$, so that \er{2.35} directly yields
+\begin{equation}
+G_{nm}(\bg\xi_2,\tau+\tau_2;\bg\xi_1,\tau_1)=G_{mn}(\bg\xi_1,\tau-\tau_1;\bg\xi_2,-\tau_2). \eqn{2.38}
+\end{equation}
+% Source PDF 42
+\origpage{28}%
+Choosing $\tau_1=\tau_2=0$, this becomes
+\begin{equation}
+G_{nm}(\bg\xi_2,\tau;\bg\xi_1,0)=G_{mn}(\bg\xi_1,\tau;\bg\xi_2,0), \eqn{2.39}
+\end{equation}
+which specifies a purely spatial reciprocity. Choosing $\tau=0$ in \er{2.38} gives
+\begin{equation}
+G_{nm}(\bg\xi_2,\tau_2;\bg\xi_1,\tau_1)=G_{mn}(\bg\xi_1,-\tau_1;\bg\xi_2,-\tau_2), \eqn{2.40}
+\end{equation}
+which specifies a space--time reciprocity.
+
+The actual computation of an elastodynamic Green function can itself be a complicated problem. We shall take up this subject in later chapters, beginning in Chapter~\chr{4} with the simplest of elastic solids (homogeneous, isotropic, infinite) and moving on to the case of large separation between source and receiver in inhomogeneous media.
+
+\section{Representation Theorems}\label{sec:2.5}
+
+If the integrated form of Betti's theorem, our equation \er{2.35}, is used with a Green function for one of the displacement fields, then a representation for the other displacement field becomes available.
+
+Specifically, suppose we are interested in finding an expression for the displacement $\vect u$ due both to body forces $\vect f$ throughout $V$ and to boundary conditions on $S$. We substitute into \er{2.35} the body force $g_i(\vect x,t)=\delta_{in}\,\delta(\vect x-\bg\xi)\,\delta(t)$, for which the corresponding solution is $v_i(\vect x,t)=G_{in}(\vect x,t;\bg\xi,0)$, and find
+\begin{align*}
+u_n(\bg\xi,\tau)={}&\intt dt\iiint_Vf_i(\vect x,t)G_{in}(\vect x,\tau-t;\bg\xi,0)\,dV\\
+&+\intt dt\iint_S\{G_{in}(\vect x,\tau-t;\bg\xi,0)T_i(\vect u(\vect x,t),\vect n)\\
+&\hspace{6.5em}-u_i(\vect x,t)c_{ijkl}n_jG_{kn,l}(\vect x,\tau-t;\bg\xi,0)\}\,dS.
+\end{align*}
+
+Before giving a physical interpretation of this equation, it is helpful to interchange the symbols $\vect x$ and $\bg\xi$ and the symbols $t$ and $\tau$. This permits $(\vect x,t)$ to be the general position and time at which a displacement is to be evaluated, regarded as an integral over volume and surface elements at varying $\bg\xi$ with a temporal convolution. The result is
+\begin{equation}
+\begin{aligned}
+u_n(\vect x,t)={}&\intt d\tau\iiint_Vf_i(\bg\xi,\tau)G_{in}(\bg\xi,t-\tau;\vect x,0)\,dV(\bg\xi)\\
+&+\intt d\tau\iint_S\{G_{in}(\bg\xi,t-\tau;\vect x,0)T_i(\vect u(\bg\xi,\tau),\vect n)\\
+&\hspace{6.5em}-u_i(\bg\xi,\tau)c_{ijkl}n_jG_{kn,l}(\bg\xi,t-\tau;\vect x,0)\}\,dS(\bg\xi).
+\end{aligned} \eqn{2.41}
+\end{equation}
+
+This is our first representation theorem. It states a way in which the displacement $\vect u$ at a certain point is made up from contributions due to the force $\vect f$ throughout $V$, plus
+% Source PDF 43
+\origpage{29}%
+contributions due to the traction $\vect T(\vect u,\vect n)$ and to the displacement $\vect u$ itself on $S$. However, the way in which each of these three contributions is weighted is unsatisfactory, since each involves a Green function with source at $\vect x$ and observation point at $\bg\xi$. (Note that the last term in \er{2.41} involves differentiation with respect to $\xi_l$.) We want $\vect x$ to be the observation point, so that the total displacement obtained there can be regarded as the sum (integral) of contributing displacements at $\vect x$ due to each volume element and surface element. The reciprocal theorem for $\vect G$ must be invoked, but this will require extra conditions on Green's function itself, since the equation $G_{in}(\bg\xi,t-\tau;\vect x,0)=G_{ni}(\vect x,t-\tau;\bg\xi,0)$ (see \er{2.39}) was proved only if $\vect G$ satisfies homogeneous boundary conditions on $S$, whereas \er{2.41} is valid for \emph{any} Green function set up by an impulsive force in the $n$-direction at $\bg\xi=\vect x$ and $\tau=t$.
+
+We shall examine two different cases. Suppose, first, that Green's function is determined with $S$ as a rigid boundary. We write $\vect G^{\text{rigid}}$ for this function and $G_{in}^{\text{rigid}}(\bg\xi,t-\tau;\vect x,0)=0$ for $\bg\xi$ in $S$. Then \er{2.41} becomes
+\begin{equation}
+\begin{aligned}
+u_n(\vect x,t)={}&\intt d\tau\iiint_Vf_i(\bg\xi,\tau)G_{ni}^{\text{rigid}}(\vect x,t-\tau;\bg\xi,0)\,dV\\
+&-\intt d\tau\iint_Su_i(\bg\xi,\tau)c_{ijkl}n_j\pop{\xi_l}G_{nk}^{\text{rigid}}(\vect x,t-\tau;\bg\xi,0)\,dS.
+\end{aligned} \eqn{2.42}
+\end{equation}
+
+Alternatively, we can use $\vect G^{\text{free}}$ as Green's function, so that the traction $c_{ijkl}n_j(\partial/\partial\xi_l)G_{kn}^{\text{free}}(\bg\xi,t-\tau;\vect x,0)$ is zero for $\bg\xi$ in $S$, finding
+\begin{equation}
+\begin{aligned}
+u_n(\vect x,t)={}&\intt d\tau\iiint_Vf_i(\bg\xi,\tau)G_{in}^{\text{free}}(\vect x,t-\tau;\bg\xi,0)\,dV\ednotemark\\
+&+\intt d\tau\iint_SG_{ni}^{\text{free}}(\vect x,t-\tau;\bg\xi,0)T_i(\vect u(\bg\xi,\tau),\vect n)\,dS.
+\end{aligned} \eqn{2.43}
+\end{equation}
+\ednotetext{The first Green function is printed with subscripts $in$; as in \er{2.42} and in the second term here, they should be $ni$.}%
+
+Equations \er{2.41}--\er{2.43} are all different forms of the representation theorem and each has its special uses. Taken together, they seem to imply a contradiction to the question of whether $\vect u(\vect x,t)$ depends upon displacement on $S$ (see \er{2.42}) or traction (see \er{2.43}) or both (see \er{2.41}). But since traction and displacement cannot be specified independently on the surface of an elastic medium, there is no contradiction. In \er{2.41}, the Green function is not completely defined.
+
+The surface on which values of traction (or displacement) are explicitly required has been taken, in this chapter, as external to the volume $V$. It is often useful instead to take this surface to include two adjacent internal surfaces, being the opposite faces of a buried fault. Specialized forms of the representation theorem can then be developed, which enable one to analyze the earthquakes set up by activity on a buried fault. This subject is central to earthquake source theory, taken up in Chapter~\chr{3} and developed much further in Chapters \chr{10} and \chr{11}.
+
+So far, we have considered only Cartesian coordinate systems. In practice, the seismologist is often required to use non-Cartesian coordinates that allow the physical relationship between components of displacement, stress, and strain to be simplified for the geometry of
+% Source PDF 44
+\origpage{30}%
+a particular problem. We do this because it is often found that a boundary condition must be applied on a surface on which a general curvilinear coordinate is constant. Many texts derive formulas in general orthogonal coordinates for vector operations such as grad, div, curl, and $\nabla^2$, but rather more is needed to analyze the vector operations required in elasticity, as we next discuss.
+
+\section[Strain--Displacement Relations and Displacement--Stress Relations in General Orthogonal Curvilinear Coordinates]{Strain--Displacement Relations and Displacement--Stress Relations in General Orthogonal Curvilinear Coordinates\sectionmark{Strain--Displacement Relations and Displacement--Stress Relations}}\label{sec:2.6}
+\sectionmark{Strain--Displacement Relations and Displacement--Stress Relations}
+
+Continuing with the notation developed in Box~\br{2.6}, we shall first obtain relations between strain components $e^{pq}$ and displacement components $u^r$ that generalize the usual Cartesian result $e_{ij}=\half(\partial u_i/\partial x_j+\partial u_j/\partial x_i)$. By $e^{pq}$, we merely mean the components of the Cartesian second-order tensor $\vect e$, referred to rotated Cartesian axes, which are defined (at the point of interest) to lie along the directions $\vect n^1$, $\vect n^2$, $\vect n^3$. Thus we emphasize the physical components of strain, rather than the general tensor components (which may not even have the dimensions of strain). Our problem is to express $e^{pq}$ in terms of derivatives (with respect to $c^1$, $c^2$, $c^3$) of the physical components of displacement also resolved along $\vect n^1$, $\vect n^2$, $\vect n^3$: the difficulties that arise are due (a) to spatial changes in the scaling functions $h^1$, $h^2$, $h^3$, and (b) to spatial changes in the directions $\vect n^1$, $\vect n^2$, $\vect n^3$.
+
+Direction cosines of the rotated Cartesian axis along $\vect n^p$ are $(n_1^p,n_2^p,n_3^p)$, referred to the Cartesian axes $\uv x_1$, $\uv x_2$, $\uv x_3$ (which are in the same fixed direction at every point). Therefore, from the fundamental transformation property of Cartesian vector and tensor components,
+\begin{align}
+u^p&=n_i^pu_i\qquad\note{the summation convention is retained for repeated subscripts} \eqn{2.44}\\
+e^{pq}&=n_i^pn_j^qe_{ij}\notag\\
+&=\frac{1}{h^ph^q}\pd{x_i}{c^p}\pd{x_j}{c^q}\frac12\left(\pd{u_i}{x_j}+\pd{u_j}{x_i}\right)\qquad\note{from \ber{2.6}{3} in Box~\br{2.6}; no summation over superscripts}\notag\\
+&=\frac{1}{2h^ph^q}\left(\pd{x_i}{c^p}\pd{u_i}{c^q}+\pd{x_i}{c^q}\pd{u_i}{c^p}\right)\qquad\note{reversing the chain rule in the previous line}\notag\\
+&=\frac{1}{2h^q}\left[\pop{c^q}\left(\frac{u_i}{h^p}\pd{x_i}{c^p}\right)-u_i\pop{c^q}\left(\frac{1}{h^p}\pd{x_i}{c^p}\right)\right]\notag\\
+&\qquad+\frac{1}{2h^p}\left[\pop{c^p}\left(\frac{u_i}{h^q}\pd{x_i}{c^q}\right)-u_i\pop{c^p}\left(\frac{1}{h^q}\pd{x_i}{c^q}\right)\right]\notag\\
+&=\frac{1}{2h^q}\pd{u^p}{c^q}+\frac{1}{2h^p}\pd{u^q}{c^p}-\frac12u_i\left[\frac{1}{h^q}\pop{c^q}n_i^p+\frac{1}{h^p}\pop{c^p}n_i^q\right]\qquad\note{from \ber{2.6}{3} in Box~\br{2.6}, and \er{2.44}}\notag\\
+&=\frac{1}{2h^q}\pd{u^p}{c^q}+\frac{1}{2h^p}\pd{u^q}{c^p}-\frac12\vect u\cdot\left[\frac{1}{h^q}\pd{\vect n^p}{c^q}+\frac{1}{h^p}\pd{\vect n^q}{c^p}\right].\notag
+\end{align}
+
+% Source PDF 45
+\origpage{31}%
+\begin{seisbox}{2.6}{General properties of orthogonal curvilinear coordinates}
+Consider a point at the vector position $\vect x$ to be specified by three parameters, $c^1$, $c^2$, $c^3$. That is, each of the three components of $\vect x$ (in some Cartesian coordinate system) is a scalar function of the $c^p$:
+\[
+x_i=x_i(c^1,c^2,c^3)\qquad(i=1,2,3).
+\]
+We suppose that these functions $x_i$ have continuous derivatives and that there are inverse functions
+\[
+c^p=c^p(x_1,x_2,x_3)\qquad(p=1,2,3)\qquad\text{or}\qquad c^p=c^p(\vect x),
+\]
+so that the equation $c^p={}$constant can be thought of as a coordinate surface for each $p$, and these three surfaces intersect in pairs on lines along which only one of the $c^1$, $c^2$, $c^3$ is varying. We use superscripts for quantities identified with the general curvilinear system.
+
+Let $\vect n^p$ be the unit normal to the coordinate surface $c^p={}$constant, and suppose $\vect x$ and $\vect x+d\vect x$ both lie in this surface. Then $c^p(\vect x)=c^p(\vect x+d\vect x)$, and hence $d\vect x\cdot\nabla c^p=0$, using the Taylor expansion of $c^p(\vect x+d\vect x)$. Since $d\vect x$ is \emph{any} line element within the surface, it follows that $\nabla c^p$ is normal to $c^p={}$constant, and $\nabla c^p$ must be parallel to $\vect n^p$.
+
+Let the length of vector $\nabla c^p$ be $1/h^p$ (a scaling factor). Then
+\begin{equation}
+\vect n^p=h^p\nabla c^p. \beqn{2.6}{1}
+\end{equation}
+(We drop the summation convention for superscripts, but retain it for subscripts, these being related to the original Cartesian system.)
+
+We shall assume that $c^1$, $c^2$, $c^3$ form a \emph{right-handed orthogonal system}, i.e., that
+\begin{equation}
+\vect n^p\cdot\vect n^q=\delta^{pq}\qquad\note{the Kronecker delta}, \beqn{2.6}{2}
+\end{equation}
+and that $\vect n^3=\vect n^1\times\vect n^2$.
+
+Using $n_i^p$ for the $i$th Cartesian component of $\vect n^p$, we can now obtain an important relation between $\vect n^p$ and $\partial\vect x/\partial c^p$, as follows:
+\begin{alignat*}{2}
+\vect n^p=n_i^p\uv x_i&=n_i^p\pd{\vect x}{x_i}=\sum_qn_i^p\pd{\vect x}{c^q}\pd{c^q}{x_i}&\qquad&\note{the chain rule}\\
+&=\sum_qn_i^p\frac{n_i^q}{h^q}\pd{\vect x}{c^q}&&\note{from \ber{2.6}{1}}\\
+&=\sum_q\frac{\delta^{pq}}{h^q}\pd{\vect x}{c^q}&&\note{from \ber{2.6}{2}}
+\end{alignat*}
+and hence
+\begin{equation}
+\vect n^p=\frac{1}{h^p}\pd{\vect x}{c^p}. \beqn{2.6}{3}
+\end{equation}
+
+A small change $d\vect x$ in position is associated with a small change in each of coordinates $c^1$, $c^2$, $c^3$ by $d\vect x=\sum_p(\partial\vect x/\partial c^p)dc^p$, and the magnitude of this change is given by
+\begin{align}
+(ds)^2=d\vect x\cdot d\vect x&=\sum_p\pd{\vect x}{c^p}dc^p\cdot\sum_q\pd{\vect x}{c^q}dc^q\notag\\
+&=(h^1\,dc^1)^2+(h^2\,dc^2)^2+(h^3\,dc^3)^2\qquad\note{from \ber{2.6}{3} and \ber{2.6}{2}}. \beqn{2.6}{4}
+\end{align}
+
+% Source PDF 46
+\origpage{32}%
+This result leads to one of the quickest ways of actually finding the scaling functions: the Euclidean distance associated with increment $dc^1$ along $\vect n^1$ is $h^1dc^1$; and similarly for $h^2$ and $h^3$.
+
+In Section~\sr{2.6}, we need formulas for derivatives of the type $\partial\vect n^p/\partial c^q$ in terms of the undifferentiated normals. From \ber{2.6}{2} and \ber{2.6}{3}, the equations to be satisfied are
+\begin{equation}
+\begin{alignedat}{2}
+\vect n^p\cdot\pd{\vect n^q}{c^r}+\vect n^q\cdot\pd{\vect n^p}{c^r}&=0&\qquad&\note{18 different scalar equations}\\
+\pop{c^q}(h^p\vect n^p)&=\pop{c^p}(h^q\vect n^q)&&\note{3 nontrivial vector equations}.
+\end{alignedat} \beqn{2.6}{5}
+\end{equation}
+The above are 27 different scalar equations for the 27 scalar unknowns in $\partial\vect n^p/\partial c^q$, and hence are exactly enough to determine the solution. In vector form, this solution is
+\begin{equation}
+\pd{\vect n^p}{c^q}=\frac{\vect n^q}{h^p}\pd{h^q}{c^p}-\delta^{pq}\left[\frac{\vect n^1}{h^1}\pd{h^p}{c^1}+\frac{\vect n^2}{h^2}\pd{h^p}{c^2}+\frac{\vect n^3}{h^3}\pd{h^p}{c^3}\right], \beqn{2.6}{6}
+\end{equation}
+as may be verified by direct substitution back into \ber{2.6}{5}.
+\end{seisbox}
+
+\noindent In this form, we can use the final equation of Box~\br{2.6} to obtain
+\begin{equation}
+e^{pq}=\frac12\left[\frac{h^p}{h^q}\pop{c^q}\left(\frac{u^p}{h^p}\right)+\frac{h^q}{h^p}\pop{c^p}\left(\frac{u^q}{h^q}\right)\right]+\frac{\delta^{pq}}{h^q}\left[\frac{u^1}{h^1}\pd{h^p}{c^1}+\frac{u^2}{h^2}\pd{h^p}{c^2}+\frac{u^3}{h^3}\pd{h^p}{c^3}\right], \eqn{2.45}
+\end{equation}
+in which all reference to the Cartesian system $(x_1,x_2,x_3)$ has at last been eliminated. Only the first square bracket is required for the off-diagonal components ($p\neq q$), but for a typical diagonal component \er{2.45} reduces to, e.g.,
+\begin{equation}
+e^{11}=\frac{1}{h^1}\pd{u^1}{c^1}+\frac{u^2}{h^1h^2}\pd{h^1}{c^2}+\frac{u^3}{h^3h^1}\pd{h^1}{c^3}. \eqn{2.46}
+\end{equation}
+
+To obtain the displacement--stress relations for general orthogonal components of $\vect u$ and $\bg\tau$, we follow steps similar to the derivation of $\rho\ddot u_i=\tau_{ij,j}$ given in Section~\sr{2.1} for fixed Cartesian directions. The principal difficulty lies in interpreting $\iint_S\vect T\,dS$, the integral of traction acting across the surface $S$ with volume $V$. With $\bg\nu$ as the outward normal on $dS$,
+\begin{alignat*}{2}
+T_i(\bg\nu)\,dS&=\tau_{ij}\nu_j\,dS\\
+&=\sum_{p,q}\tau^{pq}n_i^pn_j^q\nu_jdS&\qquad&\note{transformation to components in rotated Cartesians}\\
+&=\sum_{p,q}\tau^{pq}n_i^p\nu^q\,dS,
+\end{alignat*}
+where $\nu^q$ is the component of the normal to $dS$, resolved along $\vect n^q$.
+
+\begin{figure}[tbp]
+  \centering\input{figures/fig2-06}
+  \figcaption{2.6}{The projection of $dS$ onto the surface $c^q={}$constant. The resulting area on the coordinate surface is $\nu^q\,dS$. \textbf{(a)} Shown here is $dS$ as part of the surface of $V$. \textbf{(b)} The projection of $dS$, in broken outline, onto the coordinate surface $c^q={}$constant.}
+\end{figure}
+
+% Source PDF 47
+\origpage{33}%
+Now $\nu^q\,dS$ is the projection of $dS$ onto the surface $c^q={}$constant (see Fig.~\fr{2.6}), so that $\nu^1\,dS=h^2h^3\,dc^2\,dc^3$; similarly for $\nu^2\,dS$ and $\nu^3\,dS$. It follows that
+\begin{align*}
+\iint_ST_i\,dS&=\sum_p\iint_S[\tau^{p1}n_i^ph^2h^3\,dc^2\,dc^3+\tau^{p2}n_i^ph^3h^1\,dc^3\,dc^1\\
+&\hspace{6em}+\tau^{p3}n_i^ph^1h^2\,dc^1\,dc^2]\\
+&=\sum_p\iiint_V\left[\pop{c^1}(\tau^{p1}n_i^ph^2h^3)+\pop{c^2}(\tau^{p2}n_i^ph^3h^1)\right.\\
+&\hspace{6em}\left.+\pop{c^3}(\tau^{p3}n_i^ph^1h^2)\right]dc^1\,dc^2\,dc^3.
+\end{align*}
+But the physical volume element $dV$ is $h^1h^2h^3\,dc^1\,dc^2\,dc^3$, so from steps parallel to the derivation of the equation of motion given in Section~\sr{2.1}, we find here that
+\begin{equation}
+\rho\pdd{\vect u}{t}=\vect f+\frac{1}{h^1h^2h^3}\sum_{p,q}\pop{c^q}\left(\tau^{pq}\,\vect n^p\,\frac{h^1h^2h^3}{h^q}\right). \eqn{2.47}
+\end{equation}
+% Source PDF 48
+\origpage{34}%
+Again, the derivative $\partial\vect n^p/\partial c^q$ is needed (see \ber{2.6}{6} in Box~\br{2.6}), and by resolving \er{2.47} along direction $\vect n^1$ we find
+\begin{equation}
+\begin{aligned}
+\rho\pdd{u^1}{t}=f^1&+\frac{1}{h^1h^2h^3}\left[\pop{c^1}(\tau^{11}h^2h^3)+\pop{c^2}(\tau^{12}h^3h^1)+\pop{c^3}(\tau^{31}h^1h^2)\right]\\
+&+\frac{\tau^{12}}{h^1h^2}\pd{h^1}{c^2}+\frac{\tau^{31}}{h^3h^1}\pd{h^1}{c^3}-\frac{\tau^{22}}{h^1h^2}\pd{h^2}{c^1}-\frac{\tau^{33}}{h^3h^1}\pd{h^3}{c^1}.
+\end{aligned} \eqn{2.48}
+\end{equation}
+Similar results for $\rho\ddot u^2$ and $\rho\ddot u^3$ can be found from a permutation of superscripts in \er{2.48}.
+
+The stress--strain relation, $\tau_{ij}=c_{ijkl}e_{kl}$, becomes
+\begin{equation}
+\tau_{ij}=\lambda\delta_{ij}e_{kk}+2\mu e_{ij} \eqn{2.49}
+\end{equation}
+in isotropic media. We have used \er{2.33} here: $\lambda$ and $\mu$ are (in general) functions of position, and $e_{kk}=e_{11}+e_{22}+e_{33}$ is the volumetric strain. Equation \er{2.49} is expressed in terms of components in the fixed-direction Cartesian system, but the corresponding result for physical components in the general orthogonal system has the same form. It is
+\begin{equation}
+\tau^{pq}=\lambda\delta^{pq}\sum_re^{rr}+2\mu e^{pq}, \eqn{2.50}
+\end{equation}
+since isotropy of the medium implies $c^{pqrs}=c_{pqrs}$, and we can again use \er{2.33}. The only difference in the form of \er{2.49} and \er{2.50} is due to our using a summation convention for subscripts but not for superscripts.
+
+Applications of \er{2.46}, \er{2.48}, and \er{2.50} are common in spherical polars $(r,\theta,\phi)$, for which the scaling functions $h^1$, $h^2$, $h^3$ become, respectively, $1$, $r$, $r\sin\theta$; and, in cylindrical polars, $(r,\phi,z)$ with scaling functions $1$, $r$, $1$. In Chapter~\chr{4} we shall use orthogonal curvilinear coordinates associated with the wavefronts and rays that emanate from a point source in an inhomogeneous isotropic medium. Our convention of superscripts is convenient for the derivation of \er{2.45}--\er{2.50}, but in applications the superscripts are usually replaced by subscripts that directly indicate the coordinate of interest. Thus, if $(c^1,c^2,c^3)$ are the spherical polars $(r,\theta,\phi)$, one refers to $e^{12}$ as $e_{r\theta}$, to $u^3$ as $u_\phi$, and to $\vect n^2$ as $\hat{\bg\theta}$.
+
+\furtherreading
+\begin{reading}
+\book{Achenbach, J. D. \emph{Wave Propagation in Elastic Solids.} Amsterdam: North-Holland, 1973.}
+\book{Fung, Y. C. \emph{Foundations of Solid Mechanics.} Englewood Cliffs, New Jersey: Prentice-Hall, 1965.}
+\book{Jeffreys, H. \emph{Cartesian Tensors.} Cambridge University Press, 1965.}
+\book{Love, A. E. H. \emph{A Treatise on the Mathematical Theory of Elasticity.} New York: Dover Publications, 1944.}
+\book{Malvern, L. E. \emph{Introduction to the Mechanics of a Continuous Medium.} Englewood Cliffs, New Jersey: Prentice-Hall, 1969.}
+\end{reading}
+
+% Source PDF 49
+\origpage{35}%
+\problems
+\begin{problemlist}
+\problem{2.1} Show that the displacement equation for infinitesimal motion in an elastic anisotropic medium is
+\[
+\rho\ddot u_i=f_i+(c_{ijkl}u_{k,l})_{,j}.
+\]
+If the medium is homogeneous and isotropic, show that this displacement equation becomes
+\[
+\rho\ddot u_i=f_i+(\lambda+\mu)u_{j,ji}+\mu u_{i,jj}.
+\]
+The above two equations are the $i$th Cartesian component of a vector equation. Show that this vector equation, for the homogeneous isotropic medium, is
+\[
+\rho\ddot{\vect u}=\vect f+(\lambda+2\mu)\nabla(\nabla\cdot\vect u)-\mu\nabla\times(\nabla\times\vect u).
+\]
+\problem{2.2} From the expression for $\eps_{ijk}\eps_{lmn}$ in Box~\br{2.2}, show that
+\[
+\eps_{ijk}\eps_{ilm}=\delta_{jl}\delta_{km}-\delta_{jm}\delta_{kl}\quad\text{and}\quad\eps_{ijk}\eps_{jlm}=\delta_{im}\delta_{kl}-\delta_{il}\delta_{km}.
+\]
+\problem{2.3} For an isotropic elastic solid in which the stress--strain relation is $\tau_{ij}=\lambda e_{kk}\delta_{ij}+2\mu e_{ij}$, show that the strain--stress relation is
+\[
+2\mu e_{ij}=-\frac{\lambda}{3\lambda+2\mu}\tau_{kk}\delta_{ij}+\tau_{ij}.
+\]
+\problem{2.4} What happens to the stress in a body if temperature is raised at fixed strain? Does the stress obey Hooke's law \er{2.18} or must this be modified in some way? (Recall that seismological applications of \er{2.18} are usually for adiabatic loading.)
+\problem{2.5} We have shown how the displacement field $\vect u(\vect x,t)$ for an elastic body is given uniquely (e.g., by applied body forces and tractions). Show that body forces and tractions are given uniquely once $\vect u(\vect x,t)$ is known everywhere. (A proof ``by construction'' is very quick and simple.)
+\problem{2.6} Do the relations \er{2.21}--\er{2.25} change if stress depends on strain rate (e.g., for a viscous medium)?
+\problem{2.7} Obtain the traction due to displacement field $\vect u$ acting on area elements normal to $\vect n$, in the form
+\[
+\vect T(\vect u,\vect n)=\lambda(\nabla\cdot\vect u)\vect n+\mu\left(2\pd{\vect u}{n}+\vect n\times(\nabla\times\vect u)\right).
+\]
+Here
+\[
+\pd{\vect u}{n}=(\vect n\cdot\nabla)\vect u.
+\]
+% Source PDF 50
+\origpage{36}%
+\problem{2.8} The traction $\vect T$ in the previous question is a function of position $\vect x$, in the sense that $\vect T=\vect T(\vect u(\vect x),\vect n)$.
+\begin{parts}
+\item Modify our derivation of \er{2.7} to show that traction is a continuous function of position, in the sense that
+\[
+\vect T(\vect x+\delta\vect x)-\vect T(\vect x)\to\vect 0\quad\text{as}\quad\delta\vect x\to\vect 0,
+\]
+provided $\delta\vect x$ is taken parallel to the direction $\vect n$ that defines the orientation of area elements on which traction is evaluated.
+\item Consider a book resting on a flat table. Is it true that traction is a continuous function of position on the surface of the table?
+\item Check that your answers to a) and b) are not in conflict.
+\item Show that $\tau_{yz}$, $\tau_{zx}$, $\tau_{zz}$ are continuous functions of $z$ in any medium, but that $\tau_{zz}$ need not be continuous in the $x$- or $y$-directions; and that $\tau_{xx}$, $\tau_{yy}$, and $\tau_{xy}$ need not be continuous in the $z$-direction.
+\end{parts}
+\problem{2.9} For a point at pressure $P$ in a fluid, the stress tensor is isotropic and has components $\tau_{ij}=-P\delta_{ij}$. To emphasize the differences between stresses that are possible in a solid and those that are present in a fluid, it is convenient to define \emph{deviatoric stresses} $\tau_{ij}'$ by $\tau_{ij}=\frac13\tau_{kk}\delta_{ij}+\tau_{ij}'$ and \emph{deviatoric strains} by $e_{ij}=\frac13e_{kk}\delta_{ij}+e_{ij}'$. Show then that the strain energy $\scr U$ in an isotropic elastic medium is given by
+\[
+\scr U=\half[(\lambda+\tfrac23\mu)e_{ii}e_{kk}+2\mu e_{ij}'e_{ij}'].
+\]
+
+Show that $e_{ii}$ is the change in volume per unit volume (i.e., the volumetric strain). Hence $\scr U$ can be regarded as a sum of dilatational energy, $\half(\lambda+\frac23\mu)e_{ii}e_{kk}$, and shear strain energy $\mu e_{ij}'e_{ij}'$. Why must $\lambda+\frac23\mu$ (often called the \emph{bulk modulus}, denoted by $\kappa$) and $\mu$ be positive? Is it natural to call $\kappa$ the \emph{compressibility} or the \emph{incompressibility}?
+\problem{2.10} Consider two points, $\vect x$ and $\bg\xi$, in an elastic medium, and let the unit vectors $\vect n$ and $\bg\nu$ specify particular directions at $\vect x$ and $\bg\xi$, respectively. Show first that a unit impulse in the $\bg\nu$ direction at $\bg\xi$ leads to a displacement at $\vect x$ whose component in the $\vect n$ direction is given by $n_iG_{ip}(\vect x,t;\bg\xi,0)\nu_p$. Then show that this displacement component equals the displacement component in the $\bg\nu$ direction at $\bg\xi$ caused by a unit impulse in the $\vect n$ direction at $\vect x$. (This result generalizes the reciprocity result given in \er{2.39}, which was for an impulse taken along one of the coordinate axes and a displacement component also along a coordinate axis. The reciprocity is true for arbitrary directions $\vect n$ and $\bg\nu$.)
+\end{problemlist}

@@ -26,6 +26,7 @@
 \usepackage{titlesec}
 \usepackage{fancyhdr}
 \usepackage[hidelinks,hypertexnames=false]{hyperref} % unique anchors for \tag-ged equations
+\usepackage{bookmark}              % PDF bookmarks may skip a level (Box 2.1 comes before Section 2.1)
 \urlstyle{same}
 
 % Styles shared by the figures.
@@ -136,6 +137,9 @@
 \newcommand{\longsection}[2]{\let\fullsectionmark\sectionmark
   \renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}%
   \section{#2}\let\sectionmark\fullsectionmark}
+% \looseline{4pt}: ends a line before a long formula that cannot be broken; the line may stay
+% short by about that much, so that the spaces between its words do not get too wide.
+\newcommand{\looseline}[1]{\unskip\hspace{0pt plus #1}\linebreak}
 % Unnumbered run-in heading such as PROOF.
 \newcommand{\minorhead}[1]{\par\addvspace{2.6ex}\noindent\spaced{#1}\par\nobreak\vspace{1.2ex}\noindent\ignorespaces}
 
@@ -245,7 +249,7 @@
 % Anchors at the folios of the printed edition.
 \newcommand{\origpage}[1]{\hypertarget{original.#1}{}}
 
-\pdfstringdefDisableCommands{\def\wave#1{#1}\def\titlemath#1{#1}\def\vect#1{#1}}
+\pdfstringdefDisableCommands{\def\er#1{(#1)}\def\wave#1{#1}\def\titlemath#1{#1}\def\vect#1{#1}}
 \hypersetup{pdftitle={Quantitative Seismology},pdfauthor={Keiiti Aki and Paul G. Richards}}
 
 \begin{document}

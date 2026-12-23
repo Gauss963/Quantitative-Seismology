@@ -1,0 +1,74 @@
+% Fig. 5.8: the four problems of P-SV scattering at a solid-solid interface. The particle motion is along the ray for P
+% and at right angles to it for SV; the four drawings share one geometry.
+% scan: 153 78 74 430 408
+\begin{tikzpicture}[scan,ray/.style={line width=1pt},
+  motion/.style={line width=2pt,line cap=butt,-{Stealth[length=10pt,width=7.4pt,inset=1.5pt]}}]
+  \draw[ray] (26.2,67) -- (128,67);
+  \draw[ray] (77.9,67) -- (108.90,11.50);
+  \draw[motion] (108.90,11.50) -- (125.05,20.52);
+  \draw[ray] (77.9,67) -- (118.30,116.80);
+  \draw[motion] (118.30,116.80) -- (132.12,105.59);
+  \draw[ray] (77.9,67) -- (118.95,43.07);
+  \draw[motion] (118.95,43.07) -- (134.50,34.00);
+  \draw[ray] (77.9,67) -- (122.15,83.66);
+  \draw[motion] (122.15,83.66) -- (139.00,90.00);
+  \draw[motion] (21.20,35.20) -- (35.33,43.12);
+  \draw[ray] (33.41,42.05) -- (77.9,67);
+  \node at (135,13.5) {$\Pd\Su$};
+  \node at (146,34) {$\Pd\Pu$};
+  \node at (149,89) {$\Pd\Pd$};
+  \node at (139.5,112.5) {$\Pd\Sd$};
+  \node at (24,24) {Incident $P$};
+  \node at (6.3,130) {\textbf{(a)}};
+  \draw[ray] (219,67.4) -- (320.6,67.4);
+  \draw[ray] (269.9,67.4) -- (300.70,12.40);
+  \draw[motion] (300.70,12.40) -- (316.84,21.44);
+  \draw[ray] (269.9,67.4) -- (311.60,117.30);
+  \draw[motion] (311.60,117.30) -- (325.26,105.89);
+  \draw[ray] (269.9,67.4) -- (310.11,43.57);
+  \draw[motion] (310.11,43.57) -- (325.60,34.40);
+  \draw[ray] (269.9,67.4) -- (314.89,83.83);
+  \draw[motion] (314.89,83.83) -- (331.80,90.00);
+  \draw[ray] (238.60,12.20) -- (269.9,67.4);
+  \draw[motion] (238.60,12.20) -- (253.65,3.67);
+  \node at (326.5,16) {$\Sd\Su$};
+  \node at (337,32.5) {$\Sd\Pu$};
+  \node at (342.5,89) {$\Sd\Pd$};
+  \node at (331.5,115) {$\Sd\Sd$};
+  \node at (214.5,22.5) {Incident $SV$};
+  \node at (202.3,131) {\textbf{(b)}};
+  \draw[ray] (21.5,248) -- (130.5,248);
+  \draw[ray] (77.4,248) -- (108.90,192.60);
+  \draw[motion] (108.90,192.60) -- (124.98,201.74);
+  \draw[ray] (77.4,248) -- (117.80,297.60);
+  \draw[motion] (117.80,297.60) -- (131.60,286.36);
+  \draw[ray] (77.4,248) -- (117.82,224.61);
+  \draw[motion] (117.82,224.61) -- (133.40,215.60);
+  \draw[ray] (77.4,248) -- (122.14,264.70);
+  \draw[motion] (122.14,264.70) -- (139.00,271.00);
+  \draw[motion] (16.50,270.20) -- (31.72,264.65);
+  \draw[ray] (29.65,265.41) -- (77.4,248);
+  \node at (134,193.8) {$\Pu\Su$};
+  \node at (144,213.5) {$\Pu\Pu$};
+  \node at (148.5,270) {$\Pu\Pd$};
+  \node at (139,292.5) {$\Pu\Sd$};
+  \node at (22.5,280) {Incident $P$};
+  \node at (5.6,326) {\textbf{(c)}};
+  \draw[ray] (216.7,248.5) -- (321.6,248.5);
+  \draw[ray] (270.1,248.5) -- (301.30,192.50);
+  \draw[motion] (301.30,192.50) -- (317.46,201.50);
+  \draw[ray] (270.1,248.5) -- (310.90,297.80);
+  \draw[motion] (310.90,297.80) -- (324.61,286.45);
+  \draw[ray] (270.1,248.5) -- (311.25,224.47);
+  \draw[motion] (311.25,224.47) -- (326.80,215.40);
+  \draw[ray] (270.1,248.5) -- (314.68,264.66);
+  \draw[motion] (314.68,264.66) -- (331.60,270.80);
+  \draw[ray] (228.60,298.70) -- (270.1,248.5);
+  \draw[motion] (228.60,298.70) -- (241.93,309.72);
+  \node at (326.5,193) {$\Su\Su$};
+  \node at (337.5,214.5) {$\Su\Pu$};
+  \node at (341.5,271.5) {$\Su\Pd$};
+  \node at (332.5,293.5) {$\Su\Sd$};
+  \node at (243.5,317.5) {Incident $SV$};
+  \node at (202.5,326) {\textbf{(d)}};
+\end{tikzpicture}%

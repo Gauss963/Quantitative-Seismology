@@ -1,0 +1,21 @@
+% Fig. 7.13: a point source at Q in a fluid layer over a fluid half-space.
+% scan: 325 70 72 235 207
+\begin{tikzpicture}[scan,pt/.style={circle,fill,inner sep=0pt,minimum size=1.25mm},ray/.style={line width=1pt,-{Latex[length=2.2mm,width=1.5mm]}}]
+  \draw[axis,line width=1pt] (6,10.6) -- (152,10.6) node[right] {$r$};
+  \draw[axis,line width=1pt] (13.1,10.6) -- (13.1,123) node[below] {$z$};
+  \draw[line width=1pt] (5.8,49.8) -- (153,49.8);
+  \draw[axis] (8.8,24.5) -- (8.8,11);
+  \draw[axis] (8.8,35.5) -- (8.8,49.4);
+  \node at (7.4,30) {$H$};
+  \node[pt] (Q) at (13.1,36.7) {};
+  \node[pt] (P) at (126.5,19.6) {};
+  \node[inner sep=1.6pt] (R) at ($(Q)!.498!(P)$) {$R$};
+  \draw[ray] (R) -- (Q);
+  \draw[ray] (R) -- (P);
+  \node[anchor=west] at (127.5,19.4) {$P(r,z)$};
+  \node at (27.6,42.6) {$Q(0,h)$};
+  \node at (91.8,43.6) {$\alpha_1$};
+  \node at (112.3,43.6) {$\rho_1$};
+  \node at (91.8,56) {$\alpha_2$};
+  \node at (112.3,56) {$\rho_2$};
+\end{tikzpicture}%

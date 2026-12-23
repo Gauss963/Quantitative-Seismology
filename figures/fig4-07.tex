@@ -1,0 +1,33 @@
+% Fig. 4.7: ramp, step and spike at time tau, with their high-frequency spectra.
+% scan: 97 70 75 480 185
+\begin{tikzpicture}[scan,curve/.style={line width=1.7pt,line cap=butt,line join=miter}]
+  % (a) ramp
+  \draw[axis] (14.9,85.4) -- (14.9,14.5);
+  \draw[axis] (14.9,85.4) -- (118.5,85.4);
+  \draw[curve] (14.5,85.4) -- (57,85.4) -- (113,30);
+  \node at (14.5,8.5) {$R(t-\tau)$};
+  \node at (83.5,29.5) {$\dfrac{e^{i\omega\tau}}{(-i\omega)^2}$};
+  \node at (57,92.5) {$\tau$};
+  \node at (116.5,92) {$t$};
+  \node at (7.5,103.5) {\textbf{(a)}};
+  % (b) step
+  \draw[axis] (146.2,85.2) -- (146.2,14.5);
+  \draw[axis] (146.2,85.2) -- (249.8,85.2);
+  \draw[line width=.7pt] (146.2,43.7) -- (150.2,43.7);
+  \draw[curve] (145.8,85.2) -- (188.1,85.2) -- (188.1,43.7) -- (244.2,43.7);
+  \node at (146.5,8.5) {$H(t-\tau)$};
+  \node at (140.8,43.9) {1};
+  \node at (216.2,29.5) {$\dfrac{e^{i\omega\tau}}{-i\omega}$};
+  \node at (188.1,92.5) {$\tau$};
+  \node at (247.5,92) {$t$};
+  \node at (139,103.5) {\textbf{(b)}};
+  % (c) spike
+  \draw[axis] (276.9,84.9) -- (276.9,14.5);
+  \draw[axis] (276.9,84.9) -- (397,84.9);
+  \draw[curve] (276.5,84.9) -- (403.4,84.9) (319.1,84.9) -- (319.1,25.6);
+  \node at (277,8.5) {$\delta(t-\tau)$};
+  \node at (358.8,34) {$e^{i\omega\tau}$};
+  \node at (319.1,92.5) {$\tau$};
+  \node at (393.7,92) {$t$};
+  \node at (270,103.5) {\textbf{(c)}};
+\end{tikzpicture}%

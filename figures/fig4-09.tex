@@ -1,0 +1,31 @@
+% Fig. 4.9: rays in a medium with c(z) (a) and with c(r) (b). Rays traced from the scan;
+% they touch the tangents and cross the verticals exactly at the marked points.
+% scan: 103 70 72 305 315
+\begin{tikzpicture}[scan,ray/.style={line width=2pt,line cap=butt,-{Latex[length=3.4mm,width=2.4mm]}},thin line/.style={line width=.8pt},
+  angle/.style={line width=.7pt,-{Latex[length=1.9mm,width=1.4mm]}}]
+  % (a)
+  \draw[axis,line width=1pt] (13.8,8.9) -- (231.2,8.9);
+  \draw[axis,line width=1pt] (13.8,8.9) -- (13.8,48.8);
+  \draw[ray] plot[smooth,tension=.55] coordinates {(54.6,29.8) (59.1,38.8) (64.5,47.0) (70.7,54.5) (77.0,60.7) (84.1,66.0) (91.9,70.2) (100.1,73.2) (108.7,74.7) (117.4,74.8) (126.0,73.4) (134.3,70.6) (141.8,66.7) (148.8,61.9) (155.1,56.2)
+    (160.7,49.8) (165.7,43.0) (170.1,35.8) (173.9,28.2) (177.2,20.4) (180.0,12.4)};
+  \node[dot,minimum size=1.3mm] at (54.6,29.8) {};
+  \draw[thin line] (57.2,40.5) -- (98.8,84.1);
+  \draw[thin line] (70.7,36.4) -- (70.7,94) (134.3,60.8) -- (134.3,84.6);
+  \draw[angle] (70.7,71.05) arc[start angle=90,end angle=46.3,radius=16.5];
+  \node at (53.5,22.5) {Point source};
+  \node at (173.5,54.5) {Ray};
+  \node at (78.3,76.8) {$i$};
+  \node at (227.5,16.8) {$x$};
+  \node at (6,45) {$z$};
+  \node at (6.7,91.5) {\textbf{(a)}};
+  % (b)
+  \draw[thin line,line width=1.1pt,-{Latex[length=2.5mm,width=1.6mm]}] (10.31,152.13) arc[start angle=240.13,end angle=303.4,radius=205.42];
+  \draw[ray] plot[smooth,tension=.55] coordinates {(53.8,160.9) (58.2,169.8) (63.1,178.4) (68.6,186.7) (74.5,194.7) (80.8,202.3) (87.1,208.4) (96.4,214.5) (105.7,217.8) (115.6,218.8) (125.4,217.3) (134.6,213.7) (143.0,208.4) (150.7,202.0) (157.9,195.2)
+    (164.7,188.0) (171.0,180.3) (176.9,172.4) (182.7,164.3) (187.9,155.9) (192.4,147.0)};
+  \node[dot,minimum size=1.3mm] at (53.8,160.9) {};
+  \draw[thin line] (64.9,189.6) -- (109.6,227.5);
+  \draw[thin line] (78.9,176.6) -- (93.3,235.5) (155.8,176.6) -- (143.7,235.6);
+  \draw[angle] (90.46,223.84) arc[start angle=76.3,end angle=40.3,radius=16.3];
+  \node at (98.2,228.6) {$i$};
+  \node at (6.9,236.3) {\textbf{(b)}};
+\end{tikzpicture}%

@@ -1,0 +1,29 @@
+% Fig. 4.10: ray coordinates (T,p,phi) in a spherically symmetric medium.
+% scan: 107 150 75 350 280
+\begin{tikzpicture}[scan,font=\footnotesize,thin line/.style={line width=.75pt},hid/.style={line width=.8pt,line cap=butt,dash pattern=on 7pt off 3.4pt},
+  every node/.append style={execute at begin node={\thickmuskip=3mu\relax}},
+  unit/.style={line width=1.7pt,line cap=butt,-{Latex[length=2.9mm,width=2.2mm]}},angle/.style={line width=.7pt,-{Latex[length=1.6mm,width=1.1mm]}}]
+  \coordinate (C) at (101.5,104.45); \coordinate (S) at (101.5,19.8); \coordinate (N) at (117.1,12.8);
+  \coordinate (F) at (117.1,97.6);   \coordinate (X) at (153.9,72.6); \coordinate (B) at (153.9,142.6);
+  \draw[thin line] (C) circle[x radius=95.3,y radius=94.7];
+  \draw[thin line] (C) -- (S) -- (N) (C) -- (F) (C) -- (X);
+  \draw[hid] (N) -- (F);
+  \draw[hid] (X) -- (B);
+  \draw[hid] (C) -- (B);
+  \draw[thin line] plot[smooth,tension=.55] coordinates {(S) (103.6,26.6) (105.9,32.5) (109.7,40) (113.3,45.4) (117.2,50.3) (122.8,56.2) (131.9,63.1) (141.6,68.4) (147.1,70.6) (X)};
+  \draw[unit] (X) -- (152.3,54.2);
+  \draw[unit] (X) -- (171.9,75.7);
+  \draw[unit] (X) -- (140.4,84.8);
+  \foreach \p in {S,N,F,X} \node[dot,minimum size=1.2mm] at (\p) {};
+  \draw[angle] (102,88.1) .. controls (107,88.4) and (110,92) .. (109.7,99);
+  \draw[angle] (114,100.1) .. controls (117.6,104.5) and (116.6,109.6) .. (111.2,111.3);
+  \node[anchor=base west,inner sep=0pt] at (119.5,8.9) {North Pole};
+  \node at (95.5,20) {$\xi$};
+  \node at (107.7,48.5) {$i_{\!\xi}$};
+  \node at (110,86.2) {$\Delta$};
+  \node at (120.6,105.3) {$\phi$};
+  \node[inner sep=0pt] at (152,47.3) {$\mathbf n^2=\hat{\mathbf p}$};
+  \node[inner sep=0pt] at (175.6,67) {$\mathbf n^1=\mathbf l$};
+  \node[inner sep=0pt] at (140.4,93.2) {$\mathbf n^3=\hat{\bm\phi}$};
+  \node[anchor=west,inner sep=0pt] at (156,94) {$(T{,}\mkern1mu p{,}\mkern1mu\phi)=\mathbf x$};
+\end{tikzpicture}%

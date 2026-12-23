@@ -1,0 +1,26 @@
+% Fig. 5.11: particle motion in a Rayleigh wave at five depths, and the rolling ball. The arrowheads of the
+% ellipses are chords of them.
+% scan: 169 284 72 438 277
+\begin{tikzpicture}[scan,head/.style={-{Latex[length=7.6pt,width=4.8pt]}},guide/.style={black!50},motion/.style={line width=1.35pt},font=\footnotesize]
+  \draw[guide,line width=.8pt,head] (4,15) -- (148.5,15);
+  \draw[guide,line width=.9pt] (59.2,33.3) circle[radius=13];
+  \draw[line width=1.1pt,head] (4,46.3) -- (147.5,46.3);
+  \draw[line width=1.1pt,head] (43.3,46.3) -- (43.3,191.5);
+  \fill[guide] (72.04,35.33) -- (69.55,29.69) -- (73.74,29.40) -- cycle;
+  \draw[motion] (112.1,46.3) ellipse[x radius=9.68pt,y radius=14.96pt];
+  \fill (118.74,37.38) -- (123.15,43.16) -- (118.37,44.64) -- cycle;
+  \fill (105.26,54.86) -- (100.99,49.00) -- (105.80,47.63) -- cycle;
+  \draw[motion] (112.1,91.9) ellipse[x radius=6.27pt,y radius=9.79pt];
+  \fill (117.46,88.86) -- (119.93,94.85) -- (115.03,94.87) -- cycle;
+  \fill (106.74,94.94) -- (104.27,88.95) -- (109.17,88.93) -- cycle;
+  \draw[line width=1.4pt,line cap=butt] (112.1,123.3) -- (112.1,135.6);
+  \draw[motion] (112.1,162.4) ellipse[x radius=4.18pt,y radius=6.60pt];
+  \fill (115.49,165.12) -- (113.61,160.06) -- (117.61,160.17) -- cycle;
+  \draw[motion] (112.1,194.2) ellipse[x radius=2.64pt,y radius=4.07pt];
+  \fill (114.07,196.32) -- (112.59,192.45) -- (115.89,192.60) -- cycle;
+  \node at (76,8) {Direction of propagation};
+  \node at (21.5,32) {Rolling ball};
+  \node at (143,38.5) {$x$};
+  \node at (43.3,196) {$z$};
+  \node[rotate=90] at (96.5,123) {Rayleigh wave particle motions};
+\end{tikzpicture}%

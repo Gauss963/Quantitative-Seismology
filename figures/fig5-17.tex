@@ -1,0 +1,15 @@
+% Fig. 5.17: ray and slowness direction at a plane wavefront; s is normal to the wavefront.
+% scan: 192 65 500 210 645
+\begin{tikzpicture}[scan]
+  \coordinate (Q) at (73.5,42.87);
+  \draw[line width=2pt,line cap=butt] (35,8.5) -- (114.2,79.2);
+  \draw[line width=1pt] (13.1,131.9) -- (Q);
+  \path[line width=1pt,draw,-{Latex[length=2.8mm,width=1.8mm]}] (13.1,131.9) -- ($(13.1,131.9)!.77!(Q)$);
+  \draw[line width=1pt,-{Latex[length=2.8mm,width=1.8mm]}] (Q) -- ++(26.27,-29.42);
+  \node at (63.8,42.8) {$Q$};
+  \node at (10.5,137.5) {$O$};
+  \node at (105.5,12) {$\mathbf s$};
+  \node[rotate=55.8] at (39.5,80.5) {Ray};
+  \node at (116,86) {Plane};
+  \node at (116,95.5) {wavefront};
+\end{tikzpicture}%

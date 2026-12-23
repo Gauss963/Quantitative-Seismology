@@ -1,0 +1,29 @@
+% Fig. 7.20: group velocity against phase velocity for the normal and the leaky mode. Curves traced from the scan.
+% scan: 336 105 78 400 260
+\begin{tikzpicture}[scan,curve/.style={line width=1.7pt},lead/.style={line width=.7pt}]
+  \draw[line width=1pt,line join=miter] (43.5,9.8) rectangle (283.5,152.4);
+  \foreach \x/\l in {43.5/0,103/1.0,163/2.0,223/3.0,283.5/4.0} \node at (\x,160.5) {\l};
+  \foreach \x in {103,163,223} \draw[line width=.8pt] (\x,152.4) -- (\x,145.2);
+  \foreach \y/\l in {122.8/0.2,94.5/0.4,65.9/0.6,37.6/0.8} {
+    \draw[line width=.8pt] (43.5,\y) -- (50.5,\y);
+    \node[anchor=east] at (42.5,\y) {\l};}
+  \node[anchor=east] at (42.5,9.8) {1.0};
+  \node[anchor=east] at (42.5,152.4) {0};
+  \draw[curve,line cap=butt,dash pattern=on 7.8pt off 1.7pt,dash phase=3.2pt] (43.5,152.4) -- (102.9,9.8);
+  \coordinate (airy) at (80,102.9);
+  \draw[curve] plot[smooth,tension=.55] coordinates {(102.9,9.8) (99.8,19.5) (97.1,29.1) (93.8,41.5) (90.6,53.6) (86,73.5) (82.4,87.5) (80.9,94) (80,102.9)};
+  \draw[curve] plot[smooth,tension=.55] coordinates {(80,102.9) (81.4,107.4) (83.6,110.9) (86.3,113.2) (89.6,114.5) (94.9,115.1) (116.9,115.2)} -- (283.5,116.8);
+  \draw[curve] plot[smooth,tension=.55] coordinates {(80,102.9) (72.1,115.1) (67.9,121.3) (63.6,127.6) (59.1,133.7) (53.5,140.6) (43.5,152.4)};
+  \draw[lead] (airy) -- (106,102.9) node[anchor=west,inner sep=2pt] {(Airy phase)};
+  \draw[lead] (86,73.5) -- (136.3,63.6);
+  \draw[lead] (181.7,115.7) -- (160.7,67.6);
+  \draw[lead] (63.6,127.6) -- (91.5,133.8) node[anchor=west,inner sep=2pt] {Leaky mode};
+  \node[anchor=west,inner sep=2pt] at (136.3,62.8) {Normal mode};
+  \node at (168.5,15.8) {$\alpha_2/\alpha_1=4$, $\rho_2/\rho_1=2.7$};
+  \node at (168.5,25) {Fundamental mode};
+  \node[font=\footnotesize,rotate=67.4] at (71.7,64.5) {Normal mode\, for rigid bottom};
+  \draw[axis] (14.9,82.5) -- (14.9,52);
+  \node at (14.5,90) {$\alpha_1/c$};
+  \node at (148,171.9) {$r/\alpha_1t$};
+  \draw[axis] (161,171.9) -- (193,171.9);
+\end{tikzpicture}%

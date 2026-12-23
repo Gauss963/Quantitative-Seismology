@@ -1,0 +1,22 @@
+% Fig. 7.15: definition of r_1, r_2, theta_1, theta_2.
+% scan: 329 70 72 225 200
+\begin{tikzpicture}[scan,pt/.style={circle,fill,inner sep=0pt,minimum size=1.2mm},ang/.style={line width=.8pt,-{Latex[length=1.7mm,width=1.2mm]}},gap/.style={fill=white,inner sep=.8pt}]
+  \draw[axis,line width=1pt] (68.1,122.3) -- (68.1,5.3);
+  \draw[axis,line width=1pt] (5,69.8) -- (145.5,69.8);
+  \coordinate (m) at (20.3,69.8);
+  \coordinate (p) at (113.6,69.8);
+  \coordinate (w) at (138,33);
+  \draw[line width=.8pt] (m) -- (w) -- (p);
+  \foreach \c in {m,p,w} \node[pt] at (\c) {};
+  \node[gap] at ($(m)!.55!(w)$) {$r_2$};
+  \node[gap] at ($(p)!.57!(w)$) {$r_1$};
+  \draw[ang] (48.2,69.8) arc[start angle=0,end angle=-17.36,radius=27.9];
+  \draw[ang] (126.8,69.8) arc[start angle=0,end angle=-56.45,radius=13.2];
+  \node at (52.6,10.8) {$\operatorname{Im}\,\omega$};
+  \node at (145.3,33) {$\omega$};
+  \node at (19.5,77.8) {$-\alpha_2k$};
+  \node at (110.5,77.8) {$\alpha_2k$};
+  \node at (140.5,77.8) {$\operatorname{Re}\,\omega$};
+  \node at (55.5,64) {$\theta_2$};
+  \node[font=\scriptsize] at (121,65.3) {$\theta_1$};
+\end{tikzpicture}%

@@ -1,0 +1,25 @@
+% Fig. 5.5: sign convention for P (a) and SV (b) incident on a free surface. Straight rays; S-motion is normal to its ray.
+% scan: 147 82 72 424 172
+\begin{tikzpicture}[scan,ray/.style={line width=.9pt},surface/.style={line width=1.2pt,line cap=butt},
+    motion/.style={line width=2.6pt,line cap=butt,-{Stealth[length=11pt,width=7pt,inset=2.5pt]}}]
+  \draw[surface] (14.9,5.5) -- (141.5,5.5);
+  \draw[surface] (207.3,5.5) -- (334.8,5.5);
+  \draw[ray] (38.61,28.92) -- (78.20,5.50) -- (121.33,30.80);
+  \draw[ray] (78.20,5.50) -- (103.91,63.24);
+  \draw[motion] (23.80,37.67) -- (40.76,27.64);
+  \draw[motion] (119.00,29.44) -- (135.73,39.25);
+  \draw[motion] (103.36,63.48) -- (121.26,55.51);
+  \draw[ray] (244.43,64.51) -- (271.20,5.50) -- (299.27,63.57);
+  \draw[ray] (271.20,5.50) -- (314.46,30.58);
+  \draw[motion] (312.12,29.22) -- (328.91,38.95);
+  \draw[motion] (298.73,63.83) -- (315.30,55.82);
+  \draw[motion] (243.88,64.26) -- (262.64,72.77);
+  \node at (19.5,47.5) {Incident $P$};
+  \node at (140,46.6) {$\acute P\grave P$};
+  \node at (122.5,67) {$\acute P\grave S$};
+  \node at (333.6,45) {$\acute S\grave P$};
+  \node at (319,66.8) {$\acute S\grave S$};
+  \node at (257.5,80.5) {Incident $SV$};
+  \node at (7.2,94.5) {(\textbf{a})};
+  \node at (195.6,94.3) {(\textbf{b})};
+\end{tikzpicture}%

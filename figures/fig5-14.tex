@@ -1,0 +1,24 @@
+% Fig. 5.14: standard linear solid. The curves are the functions of the text with w = omega sqrt(tau_eps tau_sigma)
+% and M_U/M_R = tau_eps/tau_sigma = 2, the ratio of the two levels in the book's figure:
+% 1/Q = peak * 2/(w+1/w),  c^2 = (M_R/rho) * (1+w^2/(1+w^2)).
+% scan: 186 60 70 280 225
+\begin{tikzpicture}[scan,curve/.style={line width=1.7pt},tick/.style={line width=.85pt,line cap=butt}]
+  \draw[line width=1.1pt] (27.1,9.6) rectangle (172.7,117.3);
+  \foreach \x in {63.5,99.9,136.3} {\draw[tick] (\x,9.6) -- (\x,17); \draw[tick] (\x,117.3) -- (\x,110);}
+  \foreach \y in {27.4,45,62.6,80.8,98.6} {\draw[tick] (27.1,\y) -- (34.2,\y); \draw[tick] (172.7,\y) -- (165,\y);}
+  \begin{scope}
+    \clip (27.1,9.6) rectangle (172.7,117.3);
+    \draw[curve] plot[domain=-2:2,samples=121] ({99.9+36.4*\x},{117.3-89.9*2/(10^(\x)+10^(-\x))});
+    \draw[curve] plot[domain=-2:2,samples=81] ({99.9+36.4*\x},{80.8-36.05/(1+10^(-2*\x))});
+  \end{scope}
+  \draw[line width=.85pt,line cap=butt,dash pattern=on 5pt off 1.8pt] (81,27.4) -- (119,27.4);
+  \draw[line width=.7pt] (64.5,60.1) -- (83.7,60.1);
+  \draw[line width=.7pt] (83,77.05) -- (94,87.2);
+  \node at (62.5,27.8) {$\dfrac{\tau_\varepsilon-\tau_\sigma}{2\sqrt{\tau_\varepsilon\tau_\sigma}}$};
+  \node at (53,60.2) {$\dfrac{1}{Q(\omega)}$};
+  \node[anchor=west,inner sep=0pt,font=\footnotesize] at (95.5,88.5) {$[c(\omega)]^2$};
+  \node at (15,80.8) {$\dfrac{M_{\mathrm R}}{\rho}$};
+  \node at (185,45) {$\dfrac{M_{\mathrm U}}{\rho}$};
+  \foreach \x/\t in {27.1/0.01,63.5/0.1,99.9/1,136.3/10,172.7/100} \node at (\x,126.3) {\t};
+  \node at (99.9,141) {$\omega\sqrt{\tau_\varepsilon\tau_\sigma}$};
+\end{tikzpicture}%

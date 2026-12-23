@@ -1,0 +1,25 @@
+% Fig. 7.5: a continuous model (curve traced from the scan), its layered approximation, and the numbering of the layers.
+% scan: 283 115 80 395 440
+\begin{tikzpicture}[scan,font=\footnotesize,curve/.style={line width=1.7pt}]
+  \draw[axis] (16.2,7.7) -- (131.5,7.7);
+  \draw[axis] (16.2,7.7) -- (16.2,163.5);
+  \draw[curve,line cap=butt] plot[smooth,tension=.55] coordinates {(26.7,9.2) (27.9,13.6) (31.1,17) (37.9,19.5) (48.6,20.8) (59.9,21.5) (67.1,22.6) (74.9,25.4) (80.5,29.5) (83.8,34.6) (84.9,41) (82.7,51.1)
+    (76.2,65.9) (74.1,76) (75,83.1) (77.8,89.6) (84.9,99.9) (93.8,110.5) (112.7,130.7)};
+  \node at (16.6,168.6) {$z$};
+  \node at (7.7,180) {\textbf{(a)}};
+  \draw[axis] (159.2,7.4) -- (272.5,7.4);
+  \draw[axis] (159.2,7.4) -- (159.2,164.5);
+  \draw[curve,line cap=butt,line join=miter] (172.4,7.4) |- (174.5,11) |- (184.6,15.6) |- (214.1,19.6) |- (223.4,23.9) |- (228.7,28.8) |- (226.1,40.7) |- (221.5,54.8) |- (218.5,67)
+    |- (222.2,76.9) |- (229.5,90.1) |- (238.6,101.1) |- (249.8,113.4) |- (258,123.1) -- (258,132.9);
+  \node at (154,179.7) {\textbf{(b)}};
+  \begin{scope}[shift={(0,200)}]
+  \draw[line width=1.2pt,line cap=butt] (33.8,11.1) -- (251.6,11.1) (33.8,27.8) -- (251.6,27.8) (33.8,44) -- (251.6,44) (33.8,77.3) -- (251.6,77.3) (33.8,89.4) -- (251.6,89.4) (33.8,136.1) -- (251.6,136.1);
+  \draw[line width=.8pt,line cap=butt,dash pattern=on 5.2pt off 2.4pt] (33.8,57.4) -- (251.6,57.4) (33.8,109.4) -- (251.6,109.4);
+  \path[every node/.style={anchor=base,inner sep=0pt}] (59.5,22.9) node {$\lambda_{1}$} (84.5,22.9) node {$\mu_{1}$} (112,22.9) node {$\rho_{1}$} (153,22.9) node {$\grave P_{1}$} (180,22.9) node {$\grave S_{1}$} (207,22.9) node {$\acute P_{1}$} (231,22.9) node {$\acute S_{1}$};
+  \path[every node/.style={anchor=base,inner sep=0pt}] (59.5,39.4) node {$\lambda_{2}$} (84.5,39.4) node {$\mu_{2}$} (112,39.4) node {$\rho_{2}$} (153,39.4) node {$\grave P_{2}$} (180,39.4) node {$\grave S_{2}$} (207,39.4) node {$\acute P_{2}$} (231,39.4) node {$\acute S_{2}$};
+  \path[every node/.style={anchor=base,inner sep=0pt}] (59.5,86) node {$\lambda_{l}$} (84.5,86) node {$\mu_{l}$} (112,86) node {$\rho_{l}$} (153,86) node {$\grave P_{l}$} (180,86) node {$\grave S_{l}$} (207,86) node {$\acute P_{l}$} (231,86) node {$\acute S_{l}$};
+  \path[every node/.style={anchor=base,inner sep=0pt}] (59.5,145.8) node {$\lambda_{n+1}$} (84.5,145.8) node {$\mu_{n+1}$} (112,145.8) node {$\rho_{n+1}$} (153,145.8) node {$\grave P_{n+1}$} (180,145.8) node {$\grave S_{n+1}$} (207,145.8) node {$\acute P_{n+1}$} (231,145.8) node {$\acute S_{n+1}$};
+  \path[every node/.style={anchor=base west,inner sep=0pt}] (16.3,13.5) node {$z_{0}$} (16.3,29.4) node {$z_{1}$} (16.3,46.2) node {$z_{2}$} (16.3,79.6) node {$z_{l-1}$} (16.3,92) node {$z_{l}$} (16.3,138.4) node {$z_{n}$};
+  \node at (8,152.5) {\textbf{(c)}};
+  \end{scope}
+\end{tikzpicture}%

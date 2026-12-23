@@ -1,0 +1,13 @@
+% Fig. 7.17: initial position of the poles and their "acceleration".
+% scan: 331 68 72 233 190
+\begin{tikzpicture}[scan,pt/.style={circle,fill,inner sep=0pt,minimum size=1.35mm},acc/.style={line width=.9pt,-{Latex[length=1.6mm,width=1.05mm]}}]
+  \draw[axis,line width=1pt] (36.2,112) -- (36.2,15.2);
+  \draw[axis,line width=1pt] (5,55) -- (141.2,55);
+  \foreach \x/\a/\b [count=\n] in {50.8/57.1/68.6,70.2/74.6/70.3,89/91.7/71.3,107.8/110.3/71.8,127/128.6/71.8} {
+    \node[pt] at (\x,78.8) {};
+    \draw[acc] (\x,78.8) -- (\a,\b);
+    \ifnum\n>1 \node at (\x+.2,87.3) {$\n$};\fi}
+  \node at (48.8,87.3) {$n=1$};
+  \node at (35.6,8.8) {$\operatorname{Im}\,\omega$};
+  \node[anchor=west] at (141,55) {$\operatorname{Re}\,\omega$};
+\end{tikzpicture}%

@@ -1,0 +1,19 @@
+% Fig. 7.16: poles on the lower Riemann sheet; paths BC and BC' in gray.
+% scan: 330 295 510 440 645
+\begin{tikzpicture}[scan,path/.style={draw=black!50,line width=1.6pt,line cap=butt,line join=miter},pole/.style={circle,fill,inner sep=0pt,minimum size=.95mm},
+  tip/.style={-{Latex[length=2.4mm,width=1.7mm,black!50]}}]
+  \draw[path,tip] (84.3,64) -- (84.3,59.5) -- (128.2,59.5);
+  \draw[path,dash pattern=on 6.4pt off 1.4pt,dash phase=-2.4pt] (84.4,64) -- (84.4,115.4);
+  \draw[path,-{Latex[length=3mm,width=2.1mm,black!50]}] (84.4,114.8) -- (84.4,123.8);
+  \draw[axis,line width=1pt] (48.3,129) -- (48.3,16.2);
+  \draw[line width=.9pt] (7,63.9) -- (84.2,63.9);
+  \draw[axis,line width=1.1pt] (84.2,63.9) -- (127.8,63.9);
+  \draw[line width=.5pt] (84.2,63.9) \foreach \i in {0,...,17} { -- ({85.2+2*\i},63) -- ({86.2+2*\i},64.3)};
+  \node[pole,minimum size=1.1mm] at (84.2,63.9) {};
+  \foreach \p in {(65.2,81.1),(89.9,86.4),(111.8,87),(132.9,86.4)} \node[pole] at \p {};
+  \node at (47.7,10.4) {$\operatorname{Im}\,\omega$};
+  \node at (84.4,53.5) {$B$};
+  \node at (125.5,52.8) {$C$};
+  \node at (123,72) {$\operatorname{Re}\,\omega$};
+  \node at (84.9,129) {$C'$};
+\end{tikzpicture}%

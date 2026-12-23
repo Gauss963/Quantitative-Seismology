@@ -1,0 +1,37 @@
+% Fig. 4.17: the zenithal equal-area projection. OP'' is the distance R sin(i/2) of O from AP.
+% scan: 119 100 75 400 215
+\begin{tikzpicture}[scan,line width=.9pt,thickline/.style={line width=1.7pt},arc/.style={line width=.7pt,-{Latex[length=2mm,width=1.4mm]}}]
+  \def\R{52.8}\def\q{59}
+  \coordinate (O) at (90.9,70.8); \coordinate (A) at ($(O)+(0,-\R)$); \coordinate (P) at ($(O)+({\R*sin(\q)},{\R*cos(\q)})$);
+  \coordinate (M) at ($(A)!.5!(P)$); \coordinate (Q) at ($(O)+({\R*sin(\q/2)},0)$);
+  \draw (O) circle [radius=\R*1.1pt];
+  \draw ($(O)-(\R,0)$) -- ($(O)+(\R,0)$) (O) -- ($(O)+(0,\R)$);
+  \draw[thickline] (O) -- (A) -- (P) -- cycle;
+  \draw[line width=1.2pt] (O) -- (M) arc [start angle=\q/2,end angle=0,radius={\R*sin(\q/2)*1.1pt}];
+  \draw[line width=.7pt] ($(M)!4.84pt!(O)$) -- ($(M)!4.84pt!(O)+({-4.4*sin(\q/2)},{-4.4*cos(\q/2)})$) -- ($(M)!4.84pt!(A)$);
+  \node[dot] at (O) {}; \node[dot] at (Q) {};
+  \draw[arc] ($(A)+(0,18.4)$) arc [start angle=-90,end angle=-90+\q/2,radius=18.4*1.1pt];
+  \draw[arc] ($(O)+(0,20)$) arc [start angle=-90,end angle=-90+\q,radius=20*1.1pt];
+  \draw[line width=.6pt] (31.5,58) -- (45.2,70.8) (129.5,19) -- (120.9,27.4);
+  \node at (91.4,11.2) {$A$}; \node at (91.2,131) {$B$};
+  \node at (85.4,78) {$O$};
+  \node at (116.5,78.3) {$P''$};
+  \node[anchor=west,inner sep=0pt] at (104,35.3) {$i_{\!\xi}/2$};
+  \node at (100.7,95.3) {$i_{\!\xi}$};
+  \node at (142,99.5) {$P$};
+  \node[align=left,anchor=west,inner sep=0pt] at (131,14.3) {Focal\\sphere};
+  \node[align=left,anchor=west,inner sep=0pt] at (-4,58.5) {Horizontal\\plane};
+  \node at (21,132) {\textbf{(a)}};
+  \coordinate (O) at (244.3,70.2);
+  \draw (O) circle [radius=\R*1.1pt];
+  \draw ($(O)-(\R,0)$) -- ($(O)+(\R,0)$) ($(O)-(0,\R)$) -- ($(O)+(0,\R)$);
+  \draw[thickline] (O) -- (258.3,39);
+  \node[dot] at (O) {}; \node[dot] at (258.3,39) {};
+  \draw[arc] ($(O)-(0,18.6)$) arc [start angle=90,end angle=66,radius=18.6*1.1pt];
+  \node at (244.3,9.3) {North};
+  \node at (238.7,76.5) {$O$};
+  \node at (262,31.5) {$P''$};
+  \node at (249.8,43.8) {$\phi$};
+  \node[anchor=west,inner sep=0pt] at (254.8,55.3) {$\sin(i_{\!\xi}/2)$};
+  \node at (187,130.7) {\textbf{(b)}};
+\end{tikzpicture}%

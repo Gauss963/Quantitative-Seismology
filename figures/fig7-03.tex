@@ -1,0 +1,23 @@
+% Fig. 7.3: phase velocities of the fundamental and three higher Love modes (schematic; traced).
+% scan: 265 70 290 245 395
+\begin{tikzpicture}[scan,broken/.style={line width=.8pt,line cap=butt,dash pattern=on 5pt off 2.2pt}]
+  \draw[line width=1pt,-{Latex[length=2.8mm,width=1.7mm]}] (16.8,90.8) -- (16.8,12.5);
+  \draw[line width=1pt,-{Latex[length=2.8mm,width=1.7mm]}] (16.8,90.8) -- (158,90.8);
+  \draw[line width=.8pt] (16.8,30.2) -- (153.9,30.2);
+  \draw[broken] (16.8,48.2) -- (153.9,48.2);
+  \foreach \x in {46.6,77.3,107.7,138.7} \draw[broken] (\x,30.2) -- (\x,90.8);
+  \begin{scope}[line width=1.3pt,line cap=butt]
+    \draw plot[smooth,tension=.55] coordinates {(16.8,30.2) (21.4,32) (34.2,38.8) (43.1,42.4) (52.9,44.6) (62,45.9) (74,46.8) (86,47.3) (101.4,47.6)};
+    \draw plot[smooth,tension=.55] coordinates {(46.6,30.2) (50.6,31.6) (58.9,35.2) (72.9,41.1) (80,43) (88.1,44.7) (97.4,45.9) (107.6,46.6) (119.2,46.9)};
+    \draw plot[smooth,tension=.55] coordinates {(77.3,30.2) (81,31.5) (94.9,38.4) (101.1,41.1) (107.9,43.3) (118.9,45.5) (130.9,46.7) (151,47.6)};
+    \draw plot[smooth,tension=.55] coordinates {(107.7,30.2) (111.8,31.4) (117.5,33.5) (123.8,36.5) (133.7,41.7) (138.7,43.8) (144.5,45.3) (151,46.6)};
+  \end{scope}
+  \node[anchor=south] at (16.8,12) {$c$};
+  \node[anchor=east] at (15.5,30.2) {$\beta_2$};
+  \node[anchor=east] at (15.5,48.2) {$\beta_1$};
+  \node[anchor=west] at (158,90.8) {$\omega$};
+  \node[font=\footnotesize] at (22.6,38.6) {$n=$};
+  \foreach \x/\t in {39.7/0,72/1,102.2/2,134/3} \node[font=\footnotesize] at (\x,36.4) {\t};
+  \node[anchor=north] at (16.8,92.5) {$0$};
+  \foreach \x/\t in {48.4/1,78.6/2,109/3} \node[anchor=north] at (\x,92.5) {$\omega_{\mathrm c\t}$};
+\end{tikzpicture}%

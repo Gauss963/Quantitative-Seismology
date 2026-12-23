@@ -1,0 +1,37 @@
+% Fig. 7.2: graphic solution of the dispersion equation (7.6) for Love waves. The branches of the tangent
+% are drawn from X = 12.75 arctan(y/28) (above the axis; 13.4 below it), which are the book's proportions;
+% the broken line is traced and runs exactly through the five roots.
+% scan: 265 70 85 285 260
+\begin{tikzpicture}[scan,declare function={
+    up(\y)=12.75*rad(atan((101.5-\y)/28)); down(\y)=13.4*rad(atan((101.5-\y)/28));}]
+  \draw[line width=.9pt] (13.2,13.5) -- (13.2,167.5) (151.5,13.5) -- (151.5,167.5);
+  \draw[line width=.9pt,-{Latex[length=2.8mm,width=1.7mm]}] (13.2,101.5) -- (164,101.5);
+  \begin{scope}[line width=1.8pt,line cap=butt]
+    \draw plot[domain=20.5:101.5,samples=28,smooth,variable=\y] ({13.2+up(\y)},\y);
+    \foreach \x in {43.7,74.2,104.9,135.2}
+      \draw plot[domain=20.5:101.5,samples=28,smooth,variable=\y] ({\x+up(\y)},\y)
+         -- plot[domain=101.5:155,samples=20,smooth,variable=\y] ({\x+down(\y)},\y);
+  \end{scope}
+  % the roots of (7.6)
+  \foreach \x/\y [count=\i] in {13.2/38.6,43.7/57,74.2/67.1,104.9/76.6,135.2/88.6}
+    \coordinate (r\i) at ({\x+up(\y)},\y);
+  \draw[line width=.8pt,dash pattern=on 4.2pt off 2.4pt,line cap=butt] plot[smooth,tension=.55] coordinates {(16.4,13.5) (17.5,20) (20,27.3) (23.5,33.4)
+    (r1) (35.9,45.6) (44.2,50.7) (r2) (71,62.6) (r3) (100,71.8) (r4) (130,82.6) (r5) (147,92.8) (150,96.8) (151.5,101.5)};
+  \foreach \i in {1,...,5} \fill (r\i) circle[radius=2.1pt];
+  \draw[line width=.7pt] (119.2,75.7) -- (130.6,73.5) -- (139.2,85.2);
+  % brace
+  \draw[line width=.8pt] (26,20.3) to[out=-90,in=180,looseness=1] (29.5,17.1) -- (86.8,17.1) to[out=0,in=90,looseness=1] (89.8,13.3)
+    to[out=90,in=180,looseness=1] (92.8,17.1) -- (148,17.1) to[out=0,in=-90,looseness=1] (151.5,20.3);
+  \node at (15.5,7) {$c=\beta_1$};
+  \node at (151.5,7) {$c=\beta_2$};
+  \node at (90.5,7) {Left hand of (7.6)};
+  \node[rotate=-20] at (43,59.6) {Right};
+  \node[rotate=-17] at (69,70.2) {hand};
+  \node[rotate=-17] at (97,82) {of (7.6)};
+  \node[font=\footnotesize] at (131.8,61) {Roots of};
+  \node[font=\footnotesize] at (131.8,68.3) {(7.6)};
+  \foreach \x/\t in {48/,79.2/2,110.6/3,140.8/4} \node at (\x,113.2) {$\dfrac{\t\pi}{\omega}$};
+  \node at (22.5,140) {$n=$};
+  \foreach \x/\t in {36.3/1,67.2/2,97.5/3,129/4} \node at (\x,140) {\t};
+  \node[anchor=west] at (164,101.5) {$\dfrac{H}{\beta_1}\sqrt{1-\beta_1^2/c^2}$};
+\end{tikzpicture}%

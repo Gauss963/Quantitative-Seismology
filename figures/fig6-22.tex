@@ -1,0 +1,101 @@
+% Fig. 6.22: branch cuts and integration paths in the p-plane. Curves traced from the scan.
+% The panels (one below the other in the book) are arranged in two columns, at the scale of the book.
+% With the shifts (0,0), (0,120), (0,225), (0,318), (0,425) they have their places on the scan:
+% scan: 258 135 80 375 612
+\begin{tikzpicture}[scan,x=1pt,y=-1pt,font=\footnotesize,
+  thin line/.style={line width=.5pt},cut/.style={line width=.55pt},heavy cut/.style={line width=1.5pt},
+  gamma/.style={black!50,line width=1.5pt,line cap=butt},gamma tip/.style={black!50,-{Stealth[length=3mm,width=2.2mm,inset=.7mm]}}]
+  % \cut{style}{x0}{y0}{x1}{y1}{n}: a branch cut as a zigzag of n strokes
+  \def\cut#1#2#3#4#5#6{\draw[#1] plot[domain=0:#6,samples=#6+1,variable=\k]
+    ({#2+(#4-#2)*\k/#6+.5*(#5-#3)/veclen(#4-#2,#5-#3)*cos(180*\k)},{#3+(#5-#3)*\k/#6-.5*(#4-#2)/veclen(#4-#2,#5-#3)*cos(180*\k)});}
+  \def\tick#1#2{\draw[thin line] (#1,{#2-3.3}) -- (#1,{#2+3.3});}
+  % (a)
+  \begin{scope}[shift={(0,0)}]
+    \draw[line width=1pt] (22,47.4) -- (195,47.4);
+    \draw[gamma tip] (174,47.4) -- (180.5,47.4);
+    \draw[thin line] (108.1,7) -- (108.1,87.3);
+    \cut{cut}{109.9}{6.5}{110.2}{45.2}{39} \cut{cut}{110.2}{45.2}{138.3}{47}{28}
+    \cut{cut}{112.1}{5.8}{112.2}{43.2}{37} \cut{cut}{112.2}{43.2}{138.3}{44.6}{26} \cut{cut}{138.3}{44.6}{152}{45.7}{14} \cut{cut}{152}{45.7}{155.9}{47.4}{4}
+    \cut{cut}{81}{47.4}{82}{49.1}{2} \cut{cut}{82}{49.1}{106.4}{49.9}{24} \cut{cut}{106.4}{49.9}{106.5}{87.5}{38}
+    \cut{cut}{61}{47.4}{62}{49.2}{2} \cut{cut}{62}{49.2}{81}{51}{19} \cut{cut}{81}{51}{104.4}{52.2}{23} \cut{cut}{104.4}{52.2}{104.4}{88.2}{36}
+    \tick{61}{47.4} \tick{81}{47.4} \tick{138.3}{47.4} \tick{155.9}{47.4}
+    \node at (96,8) {$\operatorname{Im}p$};
+    \node at (195.5,55) {$\operatorname{Re}p$};
+    \node at (138.3,31) {$\dfrac{1}{\alpha_2}$};
+    \node at (156.3,31) {$\dfrac{1}{\alpha_1}$};
+    \node at (57.5,65.5) {$-\dfrac{1}{\alpha_1}$};
+    \node at (79.5,65.5) {$-\dfrac{1}{\alpha_2}$};
+    \node at (146,56) {$\Gamma$};
+    \node[font=\small] at (29,90.5) {(\textbf{a})};
+  \end{scope}
+  % (b)
+  \begin{scope}[shift={(239,9)}]
+    \draw[gamma] (22.3,35.9) -- (105.5,35.9) .. controls (108.2,35.9) and (108.2,40.8) .. (111,40.8) -- (219.5,40.8);
+    \draw[gamma tip] (88,35.9) -- (95,35.9);
+    \draw[thin line] (108.6,4.5) -- (108.6,72.3);
+    \draw[thin line] (80.5,38.3) -- (137.7,38.3);
+    \cut{heavy cut}{22.3}{38.3}{62.5}{38.3}{40} \cut{cut}{62.5}{38.3}{80.5}{38.3}{18}
+    \cut{cut}{137.7}{38.3}{155.8}{38.3}{18} \cut{heavy cut}{155.8}{38.3}{219.5}{38.3}{64}
+    \tick{62.5}{38.3} \tick{80.5}{38.3} \tick{137.7}{38.3} \tick{155.8}{38.3}
+    \node at (81,25.5) {$\Gamma$};
+    \node at (192,49) {$\Gamma$};
+    \node at (137.7,55.5) {$\dfrac{1}{\alpha_2}$};
+    \node at (155.8,55.5) {$\dfrac{1}{\alpha_1}$};
+    \node[font=\small] at (29,81.5) {(\textbf{b})};
+  \end{scope}
+  % (c)
+  \begin{scope}[shift={(0,126)}]
+    \draw[gamma] plot[smooth,tension=.55] coordinates {(24,7.2) (41.6,14.7) (55,19.7) (69.4,24) (83.3,27) (93.6,28.5) (108.8,30.7) (127.1,33.3) (138.9,35) (143.6,36.3) (147.4,38.2) (151,40.6)}
+      -- (138.6,39.6) .. controls (135.3,39.6) and (135.3,44.9) .. (138.6,44.9) -- (152.1,44.8)
+      plot[smooth,tension=.55] coordinates {(152.1,44.8) (156.7,48.4) (161.4,51) (167.1,53) (173.1,53.6) (180.4,51.8) (185.2,49.3) (189.9,46.7) (194.6,45.5) (199,45.4)} -- (223.5,45.4);
+    \draw[gamma tip] (92.3,28.3) -- (99,29.3);
+    \draw[thin line] (108.8,8) -- (108.8,68);
+    \draw[thin line,dash pattern=on 8pt off 2.2pt] (108.8,42.3) -- (23.5,9);
+    \draw[thin line,dash pattern=on 8pt off 2.2pt] (108.8,42.3) -- (203,5.9);
+    \draw[thin line] (81,42.3) -- (136.8,42.3);
+    \cut{heavy cut}{23}{42.3}{62.3}{42.3}{40} \cut{cut}{62.3}{42.3}{81}{42.3}{18}
+    \cut{cut}{136.8}{42.3}{156.3}{42.3}{20} \cut{heavy cut}{156.3}{42.3}{223.5}{42.3}{68}
+    \tick{62.3}{42.3} \tick{81}{42.3} \tick{136.8}{42.3} \tick{156.3}{42.3}
+    \node at (75.5,15.5) {$\Gamma$};
+    \node at (198,53.5) {$\Gamma$};
+    \node[font=\scriptsize] at (86,37.6) {$i_{\mathrm s}$};
+    \node at (136.8,60) {$\dfrac{1}{\alpha_2}$};
+    \node at (154.8,60) {$\dfrac{1}{\alpha_1}$};
+    \node[font=\small] at (30,71.5) {(\textbf{c})};
+  \end{scope}
+  % (d)
+  \begin{scope}[shift={(239,108)}]
+    \draw[gamma] plot[smooth,tension=.55] coordinates {(41.1,31.9) (54,37.9) (73.1,44.1) (84.4,46.7) (96.9,49.1) (109.4,50.9) (123.5,52.5) (135.5,53.3) (141.5,54.7) (145,56.7) (147,58.2)}
+      -- (140.2,57.4) .. controls (136.8,57.4) and (136.8,62.1) .. (140.2,62.1) -- (148.9,61.9)
+      plot[smooth,tension=.55] coordinates {(148.9,61.9) (153.6,65.9) (162.3,70.3) (170.5,72) (179.1,70.3) (186.9,65.7) (193.5,59.8) (204,49.1) (211.9,41.1) (219.6,34.8) (227,30.2)};
+    \draw[gamma tip] (225,31.5) -- (232,27);
+    \draw[thin line,-{Latex[length=2mm,width=1.5mm]}] (109.4,76.5) -- (109.4,9.5);
+    \draw[thin line] (82,60.2) -- (109.4,60.2) (149.9,60.2) -- (224,60.2);
+    \draw[line width=1.1pt,line cap=butt] (109.4,50.9) -- (109.4,60.2);
+    \draw[line width=1.1pt,line cap=butt,dash pattern=on 5.8pt off 1.5pt] (109.4,60.2) -- (137.6,60.2);
+    \cut{heavy cut}{14.3}{60.2}{64.2}{60.2}{50} \cut{cut}{64.2}{60.2}{82.3}{60.2}{18}
+    \cut{cut}{137.6}{60.2}{149.9}{60.2}{12} \cut{cut}{149.9}{60.2}{166}{7}{56} \cut{cut}{157.5}{60.2}{173}{7}{56}
+    \draw[thin line] (157.5,60.2) -- (168.3,53.6);
+    \tick{64.2}{60.2} \tick{82.3}{60.2}
+    \node at (92.5,40.5) {$\Gamma$};
+    \node at (175.5,46.5) {$\dfrac{1}{\alpha_1}$};
+    \node at (139.4,74.5) {$\dfrac{1}{\alpha_2}$};
+    \node[font=\small] at (21,89.5) {(\textbf{d})};
+  \end{scope}
+  % (e)
+  \begin{scope}[shift={(126,210)}]
+    \draw[gamma] (56.2,24.3) -- (130.5,63) -- (160.05,63) arc[start angle=180,end angle=0,x radius=8.1,y radius=8.1] -- (214.4,12);
+    \draw[gamma tip] (194.7,38.4) -- (199.8,31.5);
+    \draw[thin line] (109.8,7) -- (109.8,93.2);
+    \draw[thin line,-{Latex[length=2mm,width=1.5mm]}] (80.9,63) -- (227,63);
+    \cut{heavy cut}{15}{63}{63.5}{63}{48} \cut{cut}{63.5}{63}{80.9}{63}{18}
+    \cut{cut}{138.1}{63}{151}{6.5}{58} \cut{cut}{155.9}{63}{169.3}{6}{58}
+    \tick{63.5}{63} \tick{80.9}{63}
+    \fill (168.15,63) circle[x radius=1.6pt,y radius=1.6pt];
+    \node at (88,34.5) {$\Gamma$};
+    \node at (138.3,76.5) {$\dfrac1\alpha$};
+    \node at (155.2,76.5) {$\dfrac1\beta$};
+    \node at (169.5,84.5) {$\dfrac{1}{c_{\mathrm R}}$};
+    \node[font=\small] at (22,95) {(\textbf{e})};
+  \end{scope}
+\end{tikzpicture}%

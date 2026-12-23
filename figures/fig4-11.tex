@@ -1,0 +1,45 @@
+% Fig. 4.11: a pencil of four rays on two wavefronts. The wavefronts are ellipses fitted to the
+% scan; \net{angle}{offset of the first line}{spacing} draws their white lines.
+% scan: 109 100 70 400 265
+\begin{tikzpicture}[scan,ray/.style={line width=.85pt},side/.style={line width=1.6pt}]
+  \newcommand{\net}[3]{\draw[white,line width=.8pt] foreach \k in {-13,...,13}
+    {({\cx-(#2+#3*\k)*sin(#1)-90*cos(#1)},{\cy+(#2+#3*\k)*cos(#1)-90*sin(#1)}) -- ++({180*cos(#1)},{180*sin(#1)})};}
+  \foreach \cx/\cy/\a/\b/\t/\Aa/\Ab/\Ac/\Ba/\Bb/\Bc in {133/129.36/63.25/22.4/-79.16/80/-1.4/6.65/-40.5/-.1/6.65, 246.2/84.74/78/27.35/-59.85/58.5/-1.9/6.67/121/-1.7/6.73} {
+    \begin{scope}
+      \clip[rotate around={\t:(\cx,\cy)}] (\cx,\cy) ellipse[x radius=\a,y radius=\b];
+      \fill[black!34] (\cx-90,\cy-90) rectangle (\cx+90,\cy+90);
+      \net{\Aa}{\Ab}{\Ac} \net{\Ba}{\Bb}{\Bc}
+    \end{scope}}
+  \coordinate (O) at (15.4,118.1);
+  \coordinate (S1) at (136.2,117.8); \coordinate (R1) at (126.5,126.3); \coordinate (Q1) at (130,143.4); \coordinate (P1) at (139.7,136);
+  \coordinate (S2) at (244.4,60);    \coordinate (R2) at (230.8,80.8);  \coordinate (Q2) at (248.9,111.2); \coordinate (P2) at (262.4,88.9);
+  % the solid angle
+  \fill[black!75] (O) -- (20,119.6) -- (26,121.9) -- (31.5,123.5) -- (30.2,126.8) -- (26,124.6) -- (20,121.3) -- cycle;
+  \draw[ray] plot[smooth,tension=.55] coordinates {(O) (30.0,123.1) (45.0,126.4) (60.3,128.0) (75.7,128.2) (91.0,127.2) (106.3,125.0) (121.4,121.9) (S1) (150.8,112.9) (165.1,107.2) (179.1,100.7) (192.8,93.6) (206.1,85.9) (219.2,77.7)
+    (231.9,69.1) (S2) (257.7,49.7) (270.8,39.0) (283.5,27.9)};
+  \draw[ray] plot[smooth,tension=.55] coordinates {(O) (28.5,123.6) (42.1,127.3) (56.0,129.7) (70.1,131.0) (84.3,131.3) (98.5,130.6) (112.6,128.9) (R1) (140.3,122.7) (153.9,118.3) (167.2,113.3) (180.4,107.6) (193.3,101.5) (206.1,95.0)
+    (218.6,88.1) (R2) (243.4,72.5) (255.6,63.6) (267.6,54.3) (279.5,45.0)};
+  \draw[ray,line cap=butt,dash pattern=on 4.6pt off 1.7pt] plot[smooth,tension=.55] coordinates {(O) (28.0,124.8) (41.2,130.2) (54.8,134.4) (68.7,137.2) (82.8,138.8) (97.1,139.4) (111.3,139.0) (125.6,137.9) (P1) (154.1,133.3) (168.4,129.9) (182.5,125.8) (196.3,121.0) (209.9,115.5)
+    (223.4,109.4) (236.6,102.9) (249.6,96.0) (P2) (273.5,82.6) (284.4,76.1) (295.4,69.2)};
+  \draw[ray] plot[smooth,tension=.55] coordinates {(O) (28.2,125.7) (41.8,132.2) (55.9,137.1) (70.4,140.6) (85.2,142.8) (100.1,143.9) (115.0,144.0) (Q1) (145.4,142.0) (160.8,139.8) (176.0,136.8) (191.0,133.1) (205.8,128.5) (220.3,123.3)
+    (234.7,117.5) (Q2) (260.8,105.7) (272.5,100.0) (284.2,94.1) (295.8,88.0)};
+  \draw[line width=.6pt] (31.6,122.2) -- (46.8,106);
+  \foreach \k in {1,2} {
+    \draw[side] (S\k) -- (R\k) -- (Q\k) -- (P\k) -- cycle;
+    \foreach \p in {S,R,Q,P} \node[dot,minimum size=1.35mm] at (\p\k) {};}
+  \node[dot,minimum size=1.35mm] at (O) {};
+  \node at (50,89) {Solid angle};
+  \node at (49.5,100) {$d\Omega$};
+  \node at (9,111) {$O$};
+  \node at (14.5,129) {$\bm\xi$};
+  \node at (123.5,61.5) {$t=T_1$};
+  \node at (209.5,9.5) {$t=T_2$};
+  \node[inner sep=0pt] at (135.8,110) {$S_1$};
+  \node[inner sep=0pt] at (120.6,132.4) {$R_1$};
+  \node[inner sep=0pt] at (147.2,129.2) {$P_1$};
+  \node[inner sep=0pt] at (130.6,150.5) {$Q_1$};
+  \node[inner sep=0pt] at (242.7,51.7) {$S_2$};
+  \node[inner sep=0pt] at (229.2,88.3) {$R_2$};
+  \node[inner sep=0pt] at (269.2,92.2) {$P_2$};
+  \node[inner sep=0pt] at (250.3,118.6) {$Q_2$};
+\end{tikzpicture}%

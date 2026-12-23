@@ -1,0 +1,34 @@
+% Fig. 4.16: the stereographic projection. P' is the intersection of AP with the horizontal plane.
+% scan: 118 100 75 400 215
+\begin{tikzpicture}[scan,line width=.9pt,thickline/.style={line width=1.7pt},arc/.style={line width=.7pt,-{Latex[length=2mm,width=1.4mm]}}]
+  \def\R{53}\def\q{41.3}
+  \coordinate (O) at (91.6,68.4); \coordinate (A) at ($(O)+(0,-\R)$); \coordinate (P) at ($(O)+({\R*sin(\q)},{\R*cos(\q)})$); \coordinate (Q) at ($(O)+({\R*tan(\q/2)},0)$);
+  \draw (O) circle [radius=\R*1.1pt];
+  \draw ($(O)-(\R,0)$) -- ($(O)+(\R,0)$) (O) -- ($(O)+(0,\R)$);
+  \draw[thickline,line join=round] (O) -- (A) -- (P) -- cycle;
+  \node[dot] at (O) {}; \node[dot] at (Q) {};
+  \draw[arc] ($(A)+(0,20.6)$) arc [start angle=-90,end angle=-90+\q/2,radius=20.6*1.1pt];
+  \draw[arc] ($(O)+(0,21)$) arc [start angle=-90,end angle=-90+\q,radius=21*1.1pt];
+  \draw[line width=.6pt] (33.5,56) -- (47,68.4) (129,17.5) -- (120.2,23.8);
+  \node at (91.4,8) {$A$}; \node at (91.4,128.8) {$B$};
+  \node at (86.6,75) {$O$};
+  \node at (117.5,60.8) {$P'$};
+  \node[anchor=west,inner sep=0pt] at (102,34.8) {$i_{\!\xi}/2$};
+  \node at (100.3,95.8) {$i_{\!\xi}$};
+  \node[anchor=west,inner sep=0pt] at (129,116) {$P(i_{\!\xi},\phi)$};
+  \node[align=left,anchor=west,inner sep=0pt] at (130.5,12) {Focal\\sphere};
+  \node[align=left,anchor=west,inner sep=0pt] at (-2.5,55.5) {Horizontal\\plane};
+  \node at (23.7,130) {\textbf{(a)}};
+  \coordinate (O) at (244.9,68.7);
+  \draw (O) circle [radius=\R*1.1pt];
+  \draw ($(O)-(\R,0)$) -- ($(O)+(\R,0)$) ($(O)-(0,\R)$) -- ($(O)+(0,\R)$);
+  \draw[thickline] (O) -- (263,36.8);
+  \node[dot] at (O) {}; \node[dot] at (263,36.8) {};
+  \draw[arc] ($(O)-(0,19.4)$) arc [start angle=90,end angle=60.5,radius=19.4*1.1pt];
+  \node at (246.5,8.6) {North};
+  \node at (239.5,75) {$O$};
+  \node at (266,28) {$P'$};
+  \node at (251,42.5) {$\phi$};
+  \node[anchor=west,inner sep=0pt] at (257.5,56.2) {$\tan(i_{\!\xi}/2)$};
+  \node at (187.5,130.3) {\textbf{(b)}};
+\end{tikzpicture}%

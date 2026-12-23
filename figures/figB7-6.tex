@@ -1,0 +1,11 @@
+% Box 7.6: a fluid layer between solid layers.
+% scan: 290 140 140 375 282
+\begin{tikzpicture}[scan,font=\footnotesize]
+  \draw[line width=1.2pt,line cap=butt] (28.5,7.5) -- (181.5,7.5) (28.5,28.6) -- (181.5,28.6) (28.5,70) -- (181.5,70) (28.5,86) -- (181.5,86) (28.5,126.3) -- (181.5,126.3);
+  \draw[line width=.8pt,line cap=butt,dash pattern=on 5.2pt off 2.4pt] (28.5,45.9) -- (181.5,45.9) (28.5,100.6) -- (181.5,100.6);
+  \path[every node/.style={anchor=base,inner sep=0pt}] (73,22.8) node {$\grave P_{1}$} (101,22.8) node {$\grave S_{1}$} (126.5,22.8) node {$\acute P_{1}$} (154,22.8) node {$\acute S_{1}$};
+  \path[every node/.style={anchor=base,inner sep=0pt}] (73,81.2) node {$\grave P_{f}$} (126.5,81.2) node {$\acute P_{f}$};
+  \path[every node/.style={anchor=base,inner sep=0pt}] (74,136) node {$\grave P_{n+1}$} (103.5,136) node {$\grave S_{n+1}$};
+  \path[every node/.style={anchor=base west,inner sep=0pt}] (12.3,9.8) node {$z_{0}$} (12.3,30.8) node {$z_{1}$} (9,72) node {$z_{f-1}$} (12.3,88) node {$z_{f}$} (12.3,128.2) node {$z_{n}$};
+  \node at (204,78.2) {Fluid layer};
+\end{tikzpicture}%

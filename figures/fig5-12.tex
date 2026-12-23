@@ -1,0 +1,21 @@
+% Fig. 5.12: the symmetric pulse of (5.73) and its rise time. The wings of the drawn curve are higher
+% than those of the formula, so the curve is traced from the scan.
+% scan: 177 210 525 440 665
+\begin{tikzpicture}[scan,thin line/.style={line width=.75pt}]
+  \draw[axis] (15.7,118.9) -- (15.7,9);
+  \draw[axis] (15.7,118.9) -- (222.5,118.9);
+  \draw[line width=1.6pt] plot[smooth,tension=.55] coordinates {(7.5,117.2) (15.9,116.8) (40,115.8) (65.1,114.6) (75.9,113.2) (83.9,111.1) (90.6,107.7) (95.9,102.3) (99.8,94.5) (103.2,83)
+    (105.5,69.4) (107,55.5) (107.7,48) (108.7,39.5) (110.8,35.6) (112.9,39.5) (114.7,49.1) (117.1,67.9) (119.3,81.4) (120.8,88.2) (122.9,94.9) (125.1,99.6) (128.1,104.1) (131,107.2) (135.2,110.1) (140.9,112.3)
+    (147.5,113.7) (156.4,114.9) (167.9,115.9) (190,116.8) (213,117.7)};
+  \draw[thin line] (101.4,118.9) -- (111.1,8.9);          % tangent at the point of maximum gradient
+  \draw[thin line] (108.8,20) -- (108.8,118.9);
+  \draw[thin line] (101.4,109.5) -- (101.4,118.9);
+  \draw[thin line] (96.5,35.4) -- (125.9,35.4);
+  \draw[thin line] (110.8,115) -- (110.8,122.7);
+  \draw[thin line,-{Latex[length=1.9mm,width=1.2mm]}] (89,113.1) -- (101.4,113.1);
+  \draw[thin line,-{Latex[length=1.9mm,width=1.2mm]}] (121,113.1) -- (108.8,113.1);
+  \node at (105.2,113) {$\tau$};
+  \node at (31.5,13.5) {$p(x,t)$};
+  \node at (110.8,129) {$x/c$};
+  \node at (216,127.5) {$t$};
+\end{tikzpicture}%

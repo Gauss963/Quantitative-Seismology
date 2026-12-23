@@ -1,0 +1,16 @@
+% Fig. 7.18: a pole and a branch point in the k-plane.
+% scan: 332 260 74 440 232
+\begin{tikzpicture}[scan,contour/.style={line width=1.7pt,line join=miter,{Latex[length=2.8mm,width=1.9mm]}-{Latex[length=2.8mm,width=1.9mm]}}]
+  \draw[axis,line width=.9pt] (44.5,151.5) -- (44.5,15.2);
+  \draw[line width=.5pt] (44.5,38.5) \foreach \i in {0,...,55} { -- (43.6,{39.5+2*\i}) -- (45.4,{40.5+2*\i})};
+  \draw[line width=.8pt] (42.6,36.1) -- (46.4,39.9) (46.4,36.1) -- (42.6,39.9);
+  \draw[axis,line width=.9pt] (5.5,64.2) -- (153.5,64.2);
+  \draw[contour] (153.2,68.6) -- (48.8,68.6) -- (48.8,150.6);
+  \node[circle,fill,inner sep=0pt,minimum size=1.7mm] at (44.5,88) {};
+  \node at (45.3,9.4) {$\operatorname{Im}\,k$};
+  \node[anchor=west] at (153.3,64.2) {$\operatorname{Re}\,k$};
+  \node at (31.5,39.2) {$\dfrac{iq}{2\alpha_2}$};
+  \node at (19.5,101) {$-\dfrac{i(\sigma-q)}{\alpha_2}$};
+  \node at (94,95) {$\operatorname{Re}\,\gamma_2<0$};
+  \node at (94,113.8) {$\operatorname{Im}\,\gamma_2<0$};
+\end{tikzpicture}%

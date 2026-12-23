@@ -1,0 +1,25 @@
+% Fig. 5.1: wavefronts from a distant (a) and from a near source (b): circles about the source.
+% scan: 133 140 74 364 292
+\begin{tikzpicture}[scan,front/.style={line width=.9pt,line cap=butt},boundary/.style={line width=1.9pt,line cap=butt}]
+  \draw[front] (26.5,118.3) ++(-57.17:27.9) arc[start angle=-57.17,end angle=-11.15,radius=27.9];
+  \draw[front] (26.5,118.3) ++(-57.70:65.4) arc[start angle=-57.70,end angle=-10.90,radius=65.4];
+  \draw[front] (26.5,118.3) ++(-57.80:102.4) arc[start angle=-57.80,end angle=-10.61,radius=102.4];
+  \draw[front] (26.5,118.3) ++(-47.02:141.2) arc[start angle=-47.02,end angle=-10.56,radius=141.2];
+  \draw[front] (26.5,118.3) ++(-34.91:180.5) arc[start angle=-34.91,end angle=-10.51,radius=180.5];
+  \draw[boundary] (67.5,15) -- (220,15);
+  \node[dot] at (174.52,15) {};
+  \node at (172.5,5.6) {$P$};
+  \draw[line width=.9pt] (24,118.3) -- (29,118.3) (26.5,115.6) -- (26.5,121);
+  \node at (8.2,132.7) {(\textbf{a})};
+  \draw[front] (55.2,200.8) ++(-59.25:10) arc[start angle=-59.25,end angle=25.47,radius=10];
+  \draw[front] (55.2,200.8) ++(-63.60:16.5) arc[start angle=-63.60,end angle=15.11,radius=16.5];
+  \draw[front] (55.2,200.8) ++(-65.90:22.8) arc[start angle=-65.90,end angle=10.87,radius=22.8];
+  \draw[front] (55.2,200.8) ++(-58.16:29.9) arc[start angle=-58.16,end angle=8.27,radius=29.9];
+  \draw[front] (55.2,200.8) ++(-45.03:35.9) arc[start angle=-45.03,end angle=6.88,radius=35.9];
+  \draw[front] (55.2,200.8) ++(-37.21:42) arc[start angle=-37.21,end angle=5.88,radius=42];
+  \draw[boundary] (33.5,175.4) -- (191,175.4);
+  \node[dot] at (88.65,175.4) {};
+  \node at (87.8,164.3) {$Q$};
+  \draw[line width=.9pt] (52.7,200.8) -- (57.7,200.8) (55.2,198.1) -- (55.2,203.5);
+  \node at (9,211.6) {(\textbf{b})};
+\end{tikzpicture}%

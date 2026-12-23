@@ -1,0 +1,23 @@
+% Fig. 4.14: the focal sphere and the ray coordinates of a ray.
+% scan: 117 170 70 330 232
+\begin{tikzpicture}[scan,line width=.8pt,dsh/.style={dash pattern=on 4.5pt off 2.4pt},arc/.style={line width=.7pt,-{Latex[length=2mm,width=1.4mm]}}]
+  \coordinate (O) at (56.1,52.4); \coordinate (P) at (73,82.6);
+  \draw (56,52.4) ellipse [x radius=42.6,y radius=42.9];
+  \draw (14.2,47.2) arc [start angle=-167.5,end angle=-372.5,x radius=42.6,y radius=17.9];
+  \draw[dsh] (14.2,47.2) arc [start angle=-167.5,end angle=-12.5,x radius=42.6,y radius=17.9];
+  \draw[dsh] (O) -- (127.5,28);
+  \draw[dsh] (O) -- (86.3,63.7);
+  \draw[dsh] (73,58.7) -- (P);
+  \draw (O) -- (56.1,155);
+  \draw (O) -- (100,147.6);
+  \draw[line width=2pt,dash pattern=on 5.5pt off 2.6pt] (O) .. controls (61,63.1) and (66.7,73.2) .. (P);
+  \draw[line width=2pt,line cap=butt,-{Latex[length=4mm,width=2.6mm]}] plot[smooth,tension=.55] coordinates {(P) (80.1,94) (86.1,102.2) (92.5,110.2) (99.2,118) (107,126) (115.6,133.9) (125.1,141.8) (136.1,149.8) (148.6,157)};
+  \node[dot] at (O) {}; \node[dot] at (P) {};
+  \draw[arc] (74.6,46) .. controls (79.6,48.2) and (79.8,54.4) .. (74.9,58.8);
+  \draw[arc] (56.1,114) .. controls (65,119.4) and (75,119.8) .. (86,117.4);
+  \node at (49.5,52.5) {$\bm\xi$};
+  \node at (84.5,53.2) {$\phi$};
+  \node[right,inner sep=1pt] at (128.5,27.5) {North};
+  \node at (71,124.8) {$i_{\!\xi}$};
+  \node at (144.5,144) {Ray};
+\end{tikzpicture}%

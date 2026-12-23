@@ -1,0 +1,32 @@
+% Diagram in Problem 7.1: a supercritically reflected body wave in the layer.
+% scan: 337 168 355 375 425
+\begin{tikzpicture}[scan,ray/.style={line width=1.3pt,line join=miter},head/.style={ray,-{Latex[length=2.6mm,width=1.9mm]}},pt/.style={circle,fill,inner sep=0pt,minimum size=1.2mm}]
+  \draw[line width=.9pt] (4.5,16.8) -- (199.3,16.8) (4.5,54) -- (199.3,54);
+  % ray with dx/dy = 1.11: reflections at (81,16.8), (122.3,54), (163.6,16.8)
+  \coordinate (r1) at (81,16.8);
+  \coordinate (r2) at (122.3,54);
+  \coordinate (r3) at (163.6,16.8);
+  \coordinate (s) at ({81-25*1.11},41.8);
+  \coordinate (A) at (88.3,{16.8+7.3/1.11});
+  \coordinate (B) at (170.9,{16.8+7.3/1.11});
+  \draw[ray] (s) -- (r1) -- (r2) -- (r3);
+  \draw[head] (r3) -- (186,{16.8+22.4/1.11});
+  \draw[head] (s) -- ($(s)!.5!(r1)$);
+  \draw[head] (r1) -- ($(r1)!.63!(r2)$);
+  \draw[head] (r2) -- ($(r2)!.61!(r3)$);
+  \draw[line width=.8pt] (r1) -- (81,41.2);
+  \draw[line width=.7pt] (88.3,4.2) -- (A) (170.9,4.2) -- (B);
+  \node[pt] at (A) {};
+  \node[pt] at (B) {};
+  \node[inner sep=2pt] (X) at (129.6,8.8) {$X$};
+  \draw[axis] (X) -- (88.3,8.8);
+  \draw[axis] (X) -- (170.9,8.8);
+  \node[inner sep=2pt] (H) at (10,35.4) {$H$};
+  \draw[axis] (H) -- (10,16.8);
+  \draw[axis] (H) -- (10,54);
+  \node[font=\footnotesize] at (76.6,26.8) {$j_1$};
+  \node at (86,31.5) {$A$};
+  \node at (169,31.2) {$B$};
+  \node at (42.7,47.6) {$\mu_1$, $\beta_1$};
+  \node at (43,60.4) {$\mu_2$, $\beta_2$};
+\end{tikzpicture}%

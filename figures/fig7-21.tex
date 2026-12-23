@@ -1,0 +1,19 @@
+% Fig. 7.21: the attenuation factor of a leaky mode. Curve traced from the scan.
+% scan: 336 220 350 440 485
+\begin{tikzpicture}[scan]
+  \draw[line width=1pt,line join=miter] (37.1,8.6) rectangle (209.2,106.6);
+  \foreach \n in {1,...,6} \draw[line width=.8pt] ({37.1+26.1*\n},8.6) -- +(0,7.2);
+  \foreach \n in {1,...,5} \draw[line width=.8pt] ({37.1+26.1*\n},106.6) -- +(0,-7.2);
+  \foreach \n/\l in {0/0,1/0.1,2/0.2,3/0.3,4/0.4,5/0.5,6/0.6} \node at ({37.1+26.1*\n},114.2) {\l};
+  \foreach \n/\l in {0/0,1/0.02,2/0.04,3/0.06,4/0.08,5/0.10} \node[anchor=east] at (36,{106.6-19.6*\n}) {\l};
+  \foreach \n in {1,...,4} \draw[line width=.8pt] (37.1,{106.6-19.6*\n}) -- +(6.5,0) (209.2,{106.6-19.6*\n}) -- +(-7.5,0);
+  \draw[line width=1.7pt] plot[smooth,tension=.55] coordinates {(37.1,14.1) (44.6,14.6) (54.1,16.4) (63.1,18.9) (75.3,23.7) (85.3,28.7) (96.2,35.1) (106.4,41.9) (117.6,50.6) (130.9,61.9) (141.8,71.5) (156.7,84.3) (170.8,95.7) (176.1,99.5) (182,102.9) (187.5,105.3) (193.7,106.6)};
+  \draw[axis] (193.7,95.8) -- (193.7,105.8);
+  \node at (189,82) {Airy};
+  \node at (189,90.5) {phase};
+  \node at (137,21.8) {$\alpha_2/\alpha_1=4$, $\rho_2/\rho_1=2.7$};
+  \node at (137,31.6) {Fundamental mode};
+  \node[rotate=90] at (9.2,63.5) {$L/(\alpha_1/H)$};
+  \draw[axis] (9.2,43.5) -- (9.2,31.5);
+  \node at (120,126) {$r/\alpha_1t$};
+\end{tikzpicture}%

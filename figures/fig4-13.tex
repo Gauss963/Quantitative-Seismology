@@ -1,0 +1,26 @@
+% Fig. 4.13: strike, dip and rake on the foot wall of a fault.
+% scan: 115 130 440 375 580
+\begin{tikzpicture}[scan,line width=.8pt,arc/.style={line width=.7pt,-{Latex[length=1.9mm,width=1.4mm]}}]
+  \coordinate (A) at (60,75); \coordinate (B) at (120,31.4); \coordinate (C) at (190.7,31.4); \coordinate (D) at (161,75);
+  \coordinate (E) at (144.3,136.7); \coordinate (F) at (29.8,136.7); \coordinate (S) at (53.5,117); \coordinate (T) at (133.7,88.3);
+  \draw (A) -- (B) -- (C) -- (191,58) -- (E) -- (F) -- (A);
+  \draw (C) -- (D) -- (E);
+  \draw (A) -- ($(A)!-.9!(B)$);
+  \draw[axis] (A) -- ($(A)!1.267!(C)$);
+  \draw[axis] (A) -- (235.5,75);
+  \draw[arc] (89.3,65.25) .. controls (91.5,68) and (92.7,71.5) .. (92.8,75);
+  \draw[arc] ($(A)!-.363!(B)$) .. controls (39.7,95.2) and (42.8,99.4) .. ($(A)!.425!(F)$);
+  \draw[line width=2pt,line cap=butt,-{Latex[length=3.8mm,width=2.4mm]}] (S) -- (T);
+  \draw (S) -- (133.5,117);
+  \draw[dash pattern=on 4.5pt off 2.2pt] (S) -- (75.3,114.6) (84,113.7) -- (133.7,108.3) -- (T);
+  \draw[arc] (72.1,117) .. controls (72.4,115) and (72.3,113) .. (71.7,110.7);
+  \draw (85.3,105.6) .. controls (86,108.2) and (86.5,110.8) .. (86.8,113.4) (87.3,104.9) .. controls (88,107.6) and (88.4,110.4) .. (88.7,113.2);
+  \node[font=\footnotesize,inner sep=0pt] at (79.8,112.3) {$\lambda$};
+  \node at (225,13.5) {North};
+  \node[anchor=west,inner sep=0pt] at (190.5,66) {Strike direction};
+  \node at (99.5,69.3) {$\phi_{\mathrm s}$};
+  \node at (38.6,101.3) {$\delta$};
+  \node[rotate=36,inner sep=1pt] at (26.3,91) {Dip direction};
+  \node[rotate=19.7,inner sep=1pt] at (90.7,93.5) {Slip direction};
+  \node at (134,82) {$\overline{\mathbf u}$};
+\end{tikzpicture}%

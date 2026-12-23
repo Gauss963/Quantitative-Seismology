@@ -1,0 +1,20 @@
+% Fig. 5.13: nondispersive pulse and Azimi's pulse at x = 5 m. Curves traced from the scan.
+% scan: 179 270 475 440 675
+\begin{tikzpicture}[scan,curve/.style={line width=1.7pt,line cap=butt}]
+  \draw[line width=1pt] (30.4,7) -- (30.4,163.5) -- (159.6,163.5);
+  \draw[line width=.75pt] (30.4,81.4) -- (37.3,81.4);
+  \foreach \x in {51.6,84.7,118.2} \draw[line width=.75pt] (\x,163.5) -- (\x,156.5);
+  \draw[curve] plot[smooth,tension=.55] coordinates {(30.4,161.4) (40.6,160.7) (51.9,159) (58.5,156.9) (65,153.3) (69.5,148.5) (73.6,140.5) (76.2,131.6) (78.2,121.6) (79.8,111.5) (80.9,102.5) (81.8,92.8)
+    (82.8,85.4) (84.7,82.5) (86.7,85.4) (87.9,90.8) (89.1,99) (90.2,108.3) (91.2,117.6) (93.1,126.9) (95.3,135.4) (97.4,141.4) (99.8,146.4) (102.4,150.4) (105.9,153.9) (109.7,156.4) (114.9,158.5) (123.4,160.4) (133.9,161.7) (150,162.5)};
+  \draw[curve] plot[smooth,tension=.55] coordinates {(87.1,163.5) (89.1,144.5) (91.1,126.6) (92,115) (93.2,100.5) (94.3,90.2) (95.2,84.8) (96.9,82.4) (98.7,85) (100.5,91.1) (103.3,103.7) (108.1,121.9) (111.9,132.6)
+    (116.1,142) (120.7,148.4) (126.7,153.6) (133.4,157.2) (142.1,159.9) (150,160.8)};
+  \node[font=\footnotesize,rotate=90] at (10.5,85.2) {Displacement, normalized to peak amplitude};
+  \node[rotate=90,anchor=west,inner sep=0pt] at (83.5,76) {Nondispersive};
+  \node[rotate=90,anchor=west,inner sep=0pt] at (97.3,76) {Azimi et al.};
+  \node at (24.5,81.4) {1};
+  \node at (24.5,163) {0};
+  \node at (51.6,172.3) {0.95};
+  \node at (84.7,172.3) {1.00};
+  \node at (118.2,172.3) {1.05};
+  \node at (94.5,186) {Time (milliseconds)};
+\end{tikzpicture}%

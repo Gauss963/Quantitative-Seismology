@@ -1,0 +1,43 @@
+% Fig. 4.20: Cartesian coordinates at the epicenter and the departing ray.
+% scan: 123 140 70 360 302
+\begin{tikzpicture}[scan,line width=.8pt,dsh/.style={line width=.7pt,dash pattern=on 4.5pt off 2.2pt},thin arrow/.style={line width=.9pt,-{Latex[length=2.6mm,width=1.8mm]}},
+  main/.style={line width=1.8pt,line cap=butt,-{Latex[length=3.9mm,width=2.5mm]}},arc/.style={line width=.7pt,-{Latex[length=1.8mm,width=1.3mm]}}]
+  \coordinate (A) at (39,74.4); \coordinate (B) at (139.5,74.1); \coordinate (C) at (124.3,135.2); \coordinate (D) at (10,135.5); \coordinate (E) at (168.9,29.6);
+  \coordinate (O) at (61.1,87.8); \coordinate (S) at (61.1,115.2); \coordinate (G) at (100.5,196); \coordinate (Q) at (62.5,173.8); \coordinate (N) at (187.2,206.6);
+  \draw[black!55,line width=1.7pt,line cap=butt] plot[smooth,tension=.55] coordinates {(S) (66,126) (74,137.6) (82,147) (90,154.7) (98,161.1) (106,166.9) (118,174.8) (130,181.7) (154,193.1) (178,203.5) (N)};
+  \draw (A) -- (98,30) -- (E) -- (169.1,58) -- (C) -- (D) -- cycle (A) -- (B) -- (C) (B) -- (E);
+  \draw[dsh] (A) -- (9,97.8);
+  \draw[main] (O) -- (206,18);
+  \draw[main] (O) -- (167.7,177.4);
+  \draw[main] (O) -- (61.1,217);
+  \draw[dsh] (O) -- (123,87.8) (S) -- (117,115.2);
+  \draw[thin arrow] (S) -- (99.3,78);
+  \draw[thin arrow] (S) -- (42.3,95.8);
+  \draw[dsh,-{Latex[length=2.6mm,width=1.8mm]}] (S) -- (G);
+  \draw[dsh] (174,119.6) -- (Q) -- ($(S)!.817!(G)$);
+  \draw[arc] ($(A)!.46!(9,97.8)$) .. controls (27.4,87) and (29.6,89) .. ($(A)!.28!(D)$);
+  \draw[arc] ($(O)!.12!(206,18)$) .. controls (79.6,82) and (80.3,85) .. (80.3,87.8);
+  \draw[arc] (78.7,115.2) .. controls (78.6,110) and (77.4,105.6) .. ($(S)!.36!(99.3,78)$);
+  \draw[arc] (61.1,133.7) .. controls (64,133.9) and (66.5,133.2) .. ($(S)!.205!(G)$);
+  \draw[arc] (78.3,166.1) .. controls (79.4,169.8) and (79.8,173.8) .. (79.3,177.8);
+  \draw[thin arrow] (N) -- (193.4,188.8);
+  \draw[thin arrow] (N) -- (204.9,213);
+  \draw[thin arrow] (N) -- (175.7,217.5);
+  \node at (204.5,11.5) {North}; \node at (200.7,29.5) {$x$};
+  \node at (172.5,165) {East}; \node at (172.5,179.5) {$y$};
+  \node at (61.1,221.5) {$z$};
+  \node at (54.5,86) {$O$};
+  \node at (105,78) {$\overline{\mathbf u}$};
+  \node[font=\footnotesize] at (86.4,82.7) {$\phi_{\mathrm s}$};
+  \node at (22.5,92.5) {$\delta$};
+  \node at (39,103.5) {$\bm\nu$};
+  \node[font=\footnotesize] at (82.4,110.5) {$\lambda$};
+  \node at (66.7,141) {$i_{\!\xi}$};
+  \node[font=\footnotesize] at (84.2,171.2) {$\phi$};
+  \node at (188,116.5) {North};
+  \node at (105.7,190) {$\bm\gamma$};
+  \node at (199.5,191) {$\hat{\mathbf p}$};
+  \node at (209.5,214) {$\mathbf l$};
+  \node at (175.7,224.5) {$\hat{\bm\phi}$};
+  \node at (150.5,208) {Departing ray};
+\end{tikzpicture}%

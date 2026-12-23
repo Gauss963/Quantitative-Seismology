@@ -1,0 +1,25 @@
+% Fig. 4.8: far-field (a) and near-field (b) displacement pulse for X_0(t) proportional to H(t).
+% The curve in (b) is the integral itself, (t^2-(r/alpha)^2)/2, measured from the origin of the axes.
+% scan: 98 70 75 440 190
+\begin{tikzpicture}[scan,curve/.style={line width=1.7pt,line cap=butt,line join=miter},tick/.style={line width=.7pt}]
+  \draw[axis] (17.9,77.4) -- (17.9,23.5);
+  \draw[axis] (17.9,77.4) -- (173.5,77.4);
+  \draw[tick] (69.5,77.4) -- (69.5,81.2);
+  \draw[curve] (17.5,77.4) -- (69.5,77.4) -- (69.5,34.7) -- (174,34.7);
+  \node at (20,15.5) {$X_0(t-T)$};
+  \node at (17.9,87.5) {0};
+  \node at (69.5,87.5) {$T$};
+  \node at (171.3,88) {$t$};
+  \node at (10.5,109.5) {\textbf{(a)}};
+  \draw[axis] (203.4,77.6) -- (203.4,23.5);
+  \draw[axis] (203.4,77.6) -- (359.7,77.6);
+  \draw[tick] (255.7,73.6) -- (255.7,81.4) (293.4,73.6) -- (293.4,81.4);
+  \draw[curve] (203,77.6) -- (255.7,77.6)
+    -- plot[domain=255.7:293.4,samples=30] (\x,{77.6-63.57*(((\x-203.4)/90)^2-.3377)}) -- (360,35.5);
+  \node at (201.5,14.5) {$\displaystyle\int_{r/\alpha}^{r/\beta}\!\!\tau X_0(t-\tau)\,d\tau$};
+  \node at (203.4,87.5) {0};
+  \node at (255.7,93.5) {$\dfrac{r}{\alpha}$};
+  \node at (293.4,93.5) {$\dfrac{r}{\beta}$};
+  \node at (357.2,88) {$t$};
+  \node at (196.5,109.5) {\textbf{(b)}};
+\end{tikzpicture}%

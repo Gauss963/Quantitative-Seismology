@@ -67,6 +67,11 @@ the effect of true distortion on any line-element $\delta x_i$ is to change the 
 \end{alignat*}
 where $\bg\nu$ is the unit vector $\delta\vect x/|\delta\vect x|$. It follows that the extensional strain of a line-element originally in the $\bg\nu$ direction is $e_{ij}\nu_i\nu_j$.
 
+To analyze the internal forces acting mutually between adjacent particles within a continuum, we use the concepts of \emph{traction} and \emph{stress tensor}. Traction is a vector, being the
+% Source PDF 29
+\origpage{15}%
+force acting per unit area across an internal surface within the continuum, and quantifies the contact force (per unit area) with which particles on one side of the surface act upon particles on the other side. For a given point of the internal surface, traction is defined (see Fig.~\fr{2.1}) by considering the infinitesimal force $\delta\vect F$ acting across an infinitesimal area $\delta S$ of the surface, and taking the limit of $\delta\vect F/\delta S$ as $\delta S\to0$. With a unit normal $\vect n$ to the surface $S$, the convention is adopted that $\delta\vect F$ has the direction of force due to material on the side to which $\vect n$ points and acting upon material on the side from which $\vect n$ is pointing; the resulting traction is denoted as $\vect T(\vect n)$. If $\delta\vect F$ acts in the direction shown in Fig.~\fr{2.1}, traction is a pulling force, opposite to a pushing force such as pressure. Thus, in a fluid, the (scalar) pressure is $-\vect n\cdot\vect T(\vect n)$. For a solid, shearing forces can act across internal surfaces, and so $\vect T$ need not be parallel to $\vect n$. Furthermore, the magnitude and direction of traction depend on the orientation of the surface element $\delta S$ across which contact forces are taken (whereas pressure at a point in a fluid is the same in all directions). To appreciate this orientation-dependence of traction at a point, consider a point $P$, as shown in Figure~\fr{2.2}, on the exterior surface of a house. For an element of area on the surface of the wall at $P$, the traction $\vect T(\vect n_1)$ is zero (neglecting atmospheric pressure and winds); but for a horizontal element of area within the wall at $P$, the traction $\vect T(\vect n_2)$ may be large (and negative).
+
 \begin{seisbox}{2.2}{Notation}
 We shall use boldface symbols (e.g., $\vect u$, $\bg\tau$) for vector and tensor fields, and subscripts (e.g., $u_i$, $\tau_{kl}$) to designate vector and tensor components in a Cartesian coordinate system. Useful references for the properties of Cartesian tensors are Jeffreys (1965) and Chapter 3 of Jeffreys and Jeffreys (1972).
 
@@ -96,17 +101,12 @@ and they are linked by the properties
 The second-order tensor $\vect t$ is symmetric if and only if $\eps_{ijk}t_{jk}=0$.
 \end{seisbox}
 
-To analyze the internal forces acting mutually between adjacent particles within a continuum, we use the concepts of \emph{traction} and \emph{stress tensor}. Traction is a vector, being the
-% Source PDF 29
-\origpage{15}%
-force acting per unit area across an internal surface within the continuum, and quantifies the contact force (per unit area) with which particles on one side of the surface act upon particles on the other side. For a given point of the internal surface, traction is defined (see Fig.~\fr{2.1}) by considering the infinitesimal force $\delta\vect F$ acting across an infinitesimal area $\delta S$ of the surface, and taking the limit of $\delta\vect F/\delta S$ as $\delta S\to0$. With a unit normal $\vect n$ to the surface $S$, the convention is adopted that $\delta\vect F$ has the direction of force due to material on the side to which $\vect n$ points and acting upon material on the side from which $\vect n$ is pointing; the resulting traction is denoted as $\vect T(\vect n)$. If $\delta\vect F$ acts in the direction shown in Fig.~\fr{2.1}, traction is a pulling force, opposite to a pushing force such as pressure. Thus, in a fluid, the (scalar) pressure is $-\vect n\cdot\vect T(\vect n)$. For a solid, shearing forces can act across internal surfaces, and so $\vect T$ need not be parallel to $\vect n$. Furthermore, the magnitude and direction of traction depend on the orientation of the surface element $\delta S$ across which contact forces are taken (whereas pressure at a point in a fluid is the same in all directions). To appreciate this orientation-dependence of traction at a point, consider a point $P$, as shown in Figure~\fr{2.2}, on the exterior surface of a house. For an element of area on the surface of the wall at $P$, the traction $\vect T(\vect n_1)$ is zero (neglecting atmospheric pressure and winds); but for a horizontal element of area within the wall at $P$, the traction $\vect T(\vect n_2)$ may be large (and negative).
-
-\begin{figure}[tbp]
+\begin{figure}[htbp]
   \centering\input{figures/fig2-01}
   \figcaption{2.1}{The definition of traction $\vect T$ acting at a point across the internal surface $S$ with normal $\vect n$. The choice of sign is such that traction is a pulling force. Pushing is in the opposite direction, so for a fluid medium, the pressure would be $-\vect n\cdot\vect T$.}
 \end{figure}
 
-\begin{figure}[tbp]
+\begin{figure}[htbp]
   \centering\input{figures/fig2-02}
   \figcaption{2.2}{$\vect T(\vect n_1)\neq\vect T(\vect n_2)$.}
 \end{figure}
@@ -120,7 +120,7 @@ f_i(\vect x,t)=A\,\delta(\vect x-\bg\xi)\,\delta(t-\tau)\,\delta_{in}, \eqn{2.4}
 \end{equation}
 where $A$ is a constant giving the strength of the impulse. Note that the dimensions of $f_i$, $\delta(\vect x-\bg\xi)$, and $\delta(t-\tau)$ are, respectively, force per unit volume, 1/unit volume, and 1/unit time. The Kronecker delta is dimensionless, so $A$ does have the correct physical dimension for an impulse (force $\times$ time).
 
-\begin{figure}[tbp]
+\begin{figure}[htbp]
   \centering\input{figures/fig2-03}
   \figcaption{2.3}{A material volume $V$ of the continuum, with surface $S$.}
 \end{figure}
@@ -143,7 +143,7 @@ Now suppose that $\Delta V$ is a disc, with opposite faces having outward normal
 \vect T(-\vect n)=-\vect T(\vect n). \eqn{2.7}
 \end{equation}
 
-\begin{figure}[tbp]
+\begin{figure}[htbp]
   \centering\input{figures/fig2-04}
   \figcaption{2.4}{A small disc within a stressed medium.}
 \end{figure}
@@ -167,7 +167,7 @@ so that $\tau_{kl}$ is the $l$th component of the traction acting across the pla
 T_i=\tau_{ji}n_j. \eqn{2.10}
 \end{equation}
 
-\begin{figure}[tbp]
+\begin{figure}[htbp]
   \centering\input{figures/fig2-05}
   \figcaption{2.5}{The small tetrahedron $OABC$ has three of its faces in the coordinate planes, with outward normals $-\uv x_j$ $(j=1,2,3)$, and the fourth face has normal $\vect n$.}
 \end{figure}
@@ -618,7 +618,7 @@ T_i(\bg\nu)\,dS&=\tau_{ij}\nu_j\,dS\\
 \end{alignat*}
 where $\nu^q$ is the component of the normal to $dS$, resolved along $\vect n^q$.
 
-\begin{figure}[tbp]
+\begin{figure}[htbp]
   \centering\input{figures/fig2-06}
   \figcaption{2.6}{The projection of $dS$ onto the surface $c^q={}$constant. The resulting area on the coordinate surface is $\nu^q\,dS$. \textbf{(a)} Shown here is $dS$ as part of the surface of $V$. \textbf{(b)} The projection of $dS$, in broken outline, onto the coordinate surface $c^q={}$constant.}
 \end{figure}

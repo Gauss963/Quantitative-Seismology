@@ -19,7 +19,7 @@ The representation theorems obtained in Chapter~\chr{2} can be a powerful aid in
 
 For applications of \er{2.41}--\er{2.43}, we shall take the surface of $V$ to consist of an external surface labeled $S$ (see Fig.~\fr{3.1}) and two adjacent internal surfaces, labeled $\Sigma^+$ and $\Sigma^-$, which are opposite faces of the fault. If slip occurs across $\Sigma$, then the displacement field is discontinuous there and the equation of motion is no longer satisfied throughout the interior of $S$. However, it \emph{is} satisfied throughout the ``interior'' of the surface $S+\Sigma^++\Sigma^-$, and to this we can apply our previous representation results.
 
-\begin{figure}[tbp]
+\begin{figure}[htbp]
   \centering\input{figures/fig3-01}
   \figcaption{3.1}{A finite elastic body, with volume $V$ and external surface $S$, and an internal surface $\Sigma$ (modeling a buried fault) across which discontinuities may arise. That is, displacements on the $\Sigma^-$ side of $\Sigma$ may differ from displacements on the $\Sigma^+$ side of $\Sigma$. The normal to $\Sigma$ is $\bg\nu$ (pointing from $\Sigma^-$ to $\Sigma^+$), and the displacement discontinuity is denoted by $[\vect u(\bg\xi,\tau)]$ for $\bg\xi$ on $\Sigma$, with square brackets referring to the difference $\vect u(\bg\xi,\tau)|_{\Sigma^+}-\vect u(\bg\xi,\tau)|_{\Sigma^-}$. In general, a similar difference may be formed for the tractions (due to external applied forces on $\Sigma$), but for spontaneous rupture the tractions must be continuous, and then $\bigl[\vect T(\vect u,\bg\nu)\bigr]=\vect 0$.}
 \end{figure}
@@ -132,7 +132,7 @@ The seismic waves set up by fault slip are the same as those set up by a distrib
 \origpage{43}%
 support from increasing amounts of data obtained very close to the source region, as well as support from the radiation patterns observed at great distances.
 
-\begin{figure}[tbp]
+\begin{figure}[htbp]
   \centering\input{figures/fig3-02}
   \figcaption{3.2}{A fault surface $\Sigma$ within an isotropic medium is shown lying in the $\xi_3=0$ plane. Slip is presumed to take place in the $\xi_1$-direction across $\Sigma$, as shown by the heavy arrows. Motion on the side $\Sigma^+$ (i.e., $\xi_3=0^+$) is along the direction of $\xi_1$ increasing, and on the side $\Sigma^-$ is along $\xi_1$ decreasing.}
 \end{figure}
@@ -158,7 +158,7 @@ As shown in Figure~\fr{3.3}, this component may be thought of as point forces di
 
 % Source PDF 58
 \origpage{44}%
-\begin{figure}[tbp]
+\begin{figure}[htbp]
   \centering\input{figures/fig3-03}
   \figcaption{3.3}{Interpretive diagrams for the first component, $f_1$, of the body-force equivalent to fault slip of the type shown in Figure~\fr{3.2}. \textbf{(a)} The spike $\bigl(-\delta(\eta_3),0,0\bigr)$ is plotted against $\eta_3$. (That is, a spike in the $-\eta_1$-direction, acting at $\eta_3=0$.) \textbf{(b)} The derivative $\bigl((-\partial/\partial\eta_3)\delta(\eta_3),0,0\bigr)$ is plotted against $\eta_3$. The body force $(f_1,0,0)$ is proportional to this quantity (see equation \er{3.11}). \textbf{(c)} Heavy arrows show the distribution of $f_1$ over the $\Sigma^+$ side of $\Sigma$ and over the $\Sigma^-$ side (broken arrows). This is the body-force component that would intuitively be expected in any body-force model of the motions shown in Figure~\fr{3.2}.}
 \end{figure}
@@ -175,7 +175,7 @@ where $A=\iint_\Sigma d\Sigma$ is the fault area, and if the fault region is hom
 
 % Source PDF 59
 \origpage{45}%
-\begin{figure}[tbp]
+\begin{figure}[htbp]
   \centering\input{figures/fig3-04}
   \figcaption{3.4}{Interpretive diagrams for the third component, $f_3$, of the body-force equivalent to fault slip $\bigl[u_1\bigr]$. \textbf{(a)} An assumed variation of slip $\bigl[u_1\bigr]$ with $\eta_1$, at fixed $\eta_2$ and $\tau$. \textbf{(b)} The corresponding derivative $\partial\bigl[u_1\bigr]/\partial\eta_1$. \textbf{(c)} The distribution of single forces $f_3$ with varying $\eta_1$ (see equation \er{3.12}). This distribution will clearly yield a net couple, with moment in the $-\eta_2$-direction.}
 \end{figure}
@@ -210,14 +210,14 @@ and this single-couple distribution is shown in Figure~\fr{3.5}b. These two syst
 u_n(\vect x,t)=\intt d\tau\iint_\Sigma\mu\left(\bigl[u_1\bigr]\pd{G_{n1}}{\xi_3}-\left[\pd{u_1}{\xi_1}\right]G_{n3}\right)d\Sigma. \eqn{3.14}
 \end{equation}
 
-\begin{figure}[tbp]
+\begin{figure}[htbp]
   \centering\input{figures/fig3-05}
   \figcaption{3.5}{The radiation from these two distributions is the same as the radiation from slip on a fault. In this sense, these two single-couple distributions, taken together, are equivalent to fault slip. Note that there is no net couple, and no net force, acting on any element of area in the fault plane ($\xi_3=0$).}
 \end{figure}
 
 This force system is illustrated in Figure~\fr{3.6}; clearly it is the same as the system we found first of all, shown in Figures \fr{3.3} and \fr{3.4}. There is always a single couple ($f_1$, Figs.~\fr{3.3}, \fr{3.5}a, and \fr{3.6}a) made up of forces in the same direction as fault-surface displacements (Fig.~\fr{3.2}). But a complete equivalent to fault slip has another part, which may be regarded as a distribution of single forces ($f_3$, Figs.~\fr{3.4} and \fr{3.6}b), a distribution of single couples (Fig.~\fr{3.5}b), or an appropriate linear combination of these alternative extremes. For a given element of area $d\Sigma$ on the fault, these force systems are physically quite different: from the integrand in representation \er{3.13}, there appears to be no force or moment acting on $d\Sigma$; but from \er{3.14}, there does appear to be both force and moment acting on $d\Sigma$, although we showed earlier that $f_1$ and $f_3$ integrate to give zero net force and zero net moment on the whole of $\Sigma$.
 
-\begin{figure}[tbp]
+\begin{figure}[htbp]
   \centering\input{figures/fig3-06}
   \figcaption{3.6}{Another force system that is equivalent to fault slip (compare with Fig.~\fr{3.5}). \textbf{(a)} and \textbf{(b)} here constitute a single-couple plus single-force system, which has zero total couple and zero total force for the whole fault surface. But individual elements of area are acted on by a couple and a force.}
 \end{figure}
@@ -274,7 +274,7 @@ Note that $f*g=\int_0^tf(\tau)g(t-\tau)\,d\tau=\int_0^tf(t-\tau)g(\tau)\,d\tau=\
 \origpage{50}%
 applied at $\bg\xi$ is $\vect F(\bg\xi,\tau)$, then we can sum over $p$ and write $F_p*G_{np}$ for the $n$-component of displacement at $(\vect x,t)$. For displacement discontinuities as in \er{3.18}, there are instead derivatives of $G_{np}$ with respect to the source coordinates $\xi_q$. Such a derivative, we saw in Section~\sr{3.2}, can be thought of physically as the equivalent of having a single couple (with arm in the $\xi_q$-direction) on $\Sigma$ at $\bg\xi$. The sum over $q$ in \er{3.18} is then telling us that each displacement component at $\vect x$ is equivalent to the effect of a sum of couples distributed over $\Sigma$.
 
-\begin{figure}[tbp]
+\begin{figure}[htbp]
   \centering\input{figures/fig3-07}
   \figcaption{3.7}{The nine possible couples that are required to obtain equivalent forces for a generally oriented displacement discontinuity in anisotropic media.}
 \end{figure}
@@ -314,7 +314,7 @@ In the case of a tension crack in the $\xi_3=0$ plane, only the slip component $
 \]
 Thus a tension crack is equivalent to a superposition of three vector dipoles with magnitudes in the ratio $1:1:(\lambda+2\mu)/\lambda$ (see Fig.~\fr{3.8}).
 
-\begin{figure}[tbp]
+\begin{figure}[htbp]
   \centering\input{figures/fig3-08}
   \figcaption{3.8}{The body-force equivalent for a tension crack in an isotropic medium.}
 \end{figure}

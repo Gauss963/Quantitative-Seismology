@@ -67,6 +67,10 @@
 \raggedbottom
 \setlength{\headheight}{14pt}
 \allowdisplaybreaks[1]
+\renewcommand{\topfraction}{.85}
+\renewcommand{\bottomfraction}{.6}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.8}
 
 % Running heads as in the book: "Chapter 2 / BASIC THEOREMS ..." on the left-hand
 % page, "2.1 Formulation" on the right-hand page.
@@ -92,7 +96,7 @@
   {\normalfont\sffamily\raggedleft}
   {\Large\spaced{Chapter}\enspace\fontsize{64}{64}\selectfont\thechapter}
   {4pt}
-  {{\titlerule[1.6pt]}\vspace{4ex}\fontsize{26}{32}\selectfont\bfseries}
+  {{\titlerule[1.6pt]}\vspace{4ex}\fontsize{25}{31}\selectfont\bfseries}
 \titlespacing*{\chapter}{0pt}{10pt}{75pt}
 \titleformat{\section}{\normalfont\sffamily\bfseries\large\raggedright}{\thesection}{1em}{}
 \titlespacing*{\section}{0pt}{4ex plus 1ex minus .2ex}{1.6ex plus .2ex}
@@ -135,9 +139,9 @@
 % ---------- Boxes ----------
 % \begin{seisbox}{2.1}{Title} ... \end{seisbox}: heavy rules above and below, thin
 % rules at the sides; a box that crosses a page is headed "(continued)".
-\newtcolorbox{seisbox}[2]{enhanced,breakable,sharp corners,colback=white,colframe=black,
+\newtcolorbox{seisbox}[2]{before={\par\Needspace{14\baselineskip}\vspace{5ex plus 1ex}\noindent},enhanced,breakable,sharp corners,colback=white,colframe=black,
   boxrule=.6pt,toprule=2.2pt,bottomrule=2.2pt,toprule at break=2.2pt,bottomrule at break=.6pt,
-  left=6mm,right=6mm,top=5mm,bottom=5mm,before skip=5ex plus 1ex,after skip=5ex plus 1ex,
+  left=6mm,right=6mm,top=5mm,bottom=5mm,after skip=5ex plus 1ex,
   before upper={\setlength{\parindent}{1.5em}\phantomsection\label{box:#1}%
     \addcontentsline{toc}{subsection}{\protect\numberline{\normalfont\scriptsize\sffamily BOX #1}#2}%
     \noindent\textsf{BOX \textbf{#1}}\\{\large\itshape #2}\par\vspace{2ex}\small\noindent\ignorespaces},
@@ -156,7 +160,7 @@
   \itemsep=.35ex\parsep=0pt\topsep=.6ex}}{\end{list}}
 \newcommand{\book}[1]{\item[]\hspace*{0pt}#1}
 % An address that does not fit on the line goes to the next one, unbroken.
-\newcommand{\webaddress}[2]{\item[]\raggedright\textit{#1}, \begingroup\let\nolinkurlorig\nolinkurl
+\newcommand{\webaddress}[2]{\item[]\raggedright\interlinepenalty=10000 \textit{#1}, \begingroup\let\nolinkurlorig\nolinkurl
   \renewcommand{\nolinkurl}[1]{\mbox{\nolinkurlorig{##1}}}#2\par\endgroup}
 \newenvironment{problemlist}{\begin{list}{}{\leftmargin=3em\labelwidth=2.5em\labelsep=.5em\itemsep=1ex
   \parsep=0pt\listparindent=1.5em\topsep=.5ex\renewcommand{\makelabel}[1]{\hfil##1}}}{\end{list}}

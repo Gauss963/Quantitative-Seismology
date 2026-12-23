@@ -1,0 +1,47 @@
+% Fig. 7.10: amplitude spectra of Rayleigh waves for an explosion. Curves traced from the scan.
+% scan: 323 80 60 280 290
+\begin{tikzpicture}[scan,frame line/.style={line width=1pt,line cap=butt,line join=miter},tick/.style={line width=.85pt,line cap=butt},
+  curve/.style={line width=1.15pt,line cap=butt},curve label/.style={font=\scriptsize,inner sep=0pt},every node/.style={font=\footnotesize,inner sep=0pt}]
+  \draw[frame line] (43.4,13.5) rectangle (186.7,201.4);
+  % logarithmic scale: y(m 10^n) = y(10^n) - D log10(m)
+  \draw[tick] foreach \m in {2,...,9} {(43.4,{60.6-47.1*log10(\m)}) -- +(4.2,0) (186.7,{60.6-47.1*log10(\m)}) -- +(-4.2,0)};
+  \draw[tick] foreach \m in {2,...,9} {(43.4,{107.1-46.5*log10(\m)}) -- +(4.2,0) (186.7,{107.1-46.5*log10(\m)}) -- +(-4.2,0)};
+  \draw[tick] foreach \m in {2,...,9} {(43.4,{154.35-47.25*log10(\m)}) -- +(4.2,0) (186.7,{154.35-47.25*log10(\m)}) -- +(-4.2,0)};
+  \draw[tick] foreach \m in {2,...,9} {(43.4,{201.4-47.05*log10(\m)}) -- +(4.2,0) (186.7,{201.4-47.05*log10(\m)}) -- +(-4.2,0)};
+  \draw[tick] foreach \y in {60.6,107.1,154.35} {(43.4,\y) -- +(6.8,0) (186.7,\y) -- +(-6.8,0)};
+  \draw[tick] foreach \i in {0,...,4} {({67.9+24*\i},13.5) -- +(0,6.6) ({67.9+24*\i},201.4) -- +(0,-6.6)};
+  % 0 km
+  \draw[curve] plot[smooth,tension=.55] coordinates {(68.2,37.4) (76.2,39.8) (84.1,42.3) (91.9,45.2) (99.5,48.6) (107.1,52.0) (114.8,55.2) (122.5,58.3) (130.3,61.1) (138.3,63.4) (146.4,65.3)
+    (154.6,66.8) (162.9,67.6)};
+  % 4.75 km
+  \draw[curve] plot[smooth,tension=.55] coordinates {(68.3,51.0) (77.0,49.6) (85.8,49.8) (94.5,51.3) (102.9,53.9) (111.1,57.1) (119.4,60.1) (127.8,62.8) (136.3,65.1) (144.9,67.0) (153.6,68.3)
+    (162.3,69.2)};
+  % 14.25 km
+  \draw[curve] plot[smooth,tension=.55] coordinates {(163.2,71.2) (154.7,70.4) (146.4,69.1) (138.0,67.5) (129.7,65.9) (121.4,64.0) (113.2,61.9) (105.0,59.8) (96.6,58.2) (88.2,59.0) (80.4,62.3)
+    (73.5,67.3) (68.0,73.7)};
+  % 33.25 km
+  \draw[curve] plot[smooth,tension=.55] coordinates {(162.5,76.1) (154.2,75.3) (145.8,74.4) (137.5,73.4) (129.2,72.3) (120.9,70.9) (112.6,69.5) (104.3,68.9) (95.9,69.9) (88.4,73.5) (82.6,79.6)
+    (77.8,86.5) (73.8,93.8) (70.7,101.6) (67.9,109.5)};
+  % 55 km
+  \draw[curve] plot[smooth,tension=.55] coordinates {(162.9,95.0) (154.1,95.2) (145.2,95.6) (136.3,96.3) (127.5,97.7) (118.9,99.6) (110.4,102.4) (102.5,106.4) (95.6,112.0) (90.1,119.0) (85.7,126.7)
+    (82.1,134.8) (78.9,143.1) (76.1,151.6) (73.8,160.2) (72.0,168.9) (70.4,177.6) (69.0,186.4)};
+  % 75 km
+  \draw[curve] plot[smooth,tension=.55] coordinates {(163.1,108.7) (154.4,110.4) (145.8,112.3) (137.3,114.5) (128.9,117.4) (120.8,121.0) (113.4,125.7) (106.8,131.6) (101.0,138.3) (96.0,145.6) (91.7,153.3)
+    (88.0,161.4) (85.2,169.7) (82.8,178.2) (80.6,186.8)};
+  % 95 km
+  \draw[curve] plot[smooth,tension=.55] coordinates {(163.2,121.4) (155.4,124.3) (147.7,127.4) (140.1,130.7) (132.8,134.6) (125.9,139.3) (119.6,144.6) (113.8,150.6) (108.7,157.1) (104.2,164.1) (100.2,171.4)
+    (96.9,178.9) (94.2,186.8)};
+  \node[curve label,anchor=east] at (64.5,37) {0};
+  \node[curve label,anchor=east] at (65.6,51.2) {4.75};
+  \node[curve label,anchor=east] at (66.6,73.4) {14.25};
+  \node[curve label,anchor=east] at (66.9,111.6) {33.25};
+  \node[curve label] at (68.4,190.8) {55};
+  \node[curve label] at (80.6,190.8) {75};
+  \node[curve label] at (93.2,190.8) {95};
+  \node[anchor=east] at (41,59.6) {$10^{-26}$};
+  \node[anchor=east] at (41,106.1) {$10^{-27}$};
+  \node[anchor=east] at (41,153.4) {$10^{-28}$};
+  \foreach \i in {0,...,4} \node at ({67.9+24*\i},207.6) {\pgfmathparse{int(10*\i+10)}\pgfmathresult};
+  \node at (116.8,219.7) {Period (s)};
+  \node[rotate=90] at (12,108) {Amplitude (cm-s)};
+\end{tikzpicture}%

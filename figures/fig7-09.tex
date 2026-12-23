@@ -1,0 +1,53 @@
+% Fig. 7.9: construction of the SH-wave solution with a traction discontinuity at the source depth. Curves traced from the scan.
+% scan: 318 105 70 400 340
+\begin{tikzpicture}[scan,thin line/.style={line width=.9pt,line cap=butt},traction/.style={line width=1.9pt,line cap=butt},
+  displacement/.style={line width=1.5pt,line cap=butt,dash pattern=on 5.2pt off 1.7pt},every node/.style={font=\footnotesize,inner sep=0pt}]
+  % (a)
+  \draw[thin line] (41.8,23.4) -- (41.8,216.2);
+  \draw[traction] plot[smooth,tension=.55] coordinates {(41.9,23.2) (49.3,30.3) (54.9,37.2) (58.5,45.3) (58.0,54.1) (53.8,61.9) (48.2,68.9) (42.6,75.8) (37.5,83.1) (32.9,90.7)};
+  \draw[traction] plot[smooth,tension=.55] coordinates {(61.9,92.2) (64.8,100.2) (66.8,108.5) (67.8,117.0) (68.2,125.5) (67.9,134.0) (67.0,142.5) (65.5,150.9) (63.6,159.3) (61.3,167.4) (58.5,175.5)
+    (55.5,183.5) (52.6,191.6) (50.0,199.7) (47.8,207.9) (45.9,216.2)};
+  \draw[displacement] plot[smooth,tension=.55] coordinates {(90.4,23.8) (89.8,32.2) (87.2,40.1) (82.5,47.1) (77.0,53.4) (71.4,59.6) (66.1,66.1) (61.9,73.3) (62.4,81.4) (68.5,87.1) (75.3,92.0)};
+  \draw[displacement] plot[smooth,tension=.55] coordinates {(75.4,91.6) (74.7,100.2) (73.8,108.8) (72.6,117.4) (71.1,125.9) (69.2,134.3) (66.7,142.6) (63.6,150.6) (59.9,158.4) (56.1,166.1) (52.6,174.0)
+    (49.6,182.1) (47.0,190.4) (45.1,198.8) (43.9,207.3) (43.2,215.9)};
+  \node at (42,12.6) {Traction free};
+  \node[anchor=east] at (37.6,26) {$z=0$};
+  \node[anchor=west] at (3,91.4) {Source};
+  \node[anchor=west] at (3,100.2) {depth};
+  \node[anchor=west] at (80,91.2) {$z=h$};
+  \node[anchor=east] at (36,134.6) {$\mathbf l=\mathbf l'+\dfrac{\mathbf l''}{\Delta}$};
+  \node at (44.4,222.4) {Radiation condition};
+  \node at (7,234) {\textbf{(a)}};
+  % (b)
+  \draw[thin line] (147.4,23.4) -- (147.3,91.5);
+  \draw[traction] (147.2,91.5) -- (147.2,216.6);
+  \draw[traction] plot[smooth,tension=.55] coordinates {(179.5,25.1) (176.3,32.8) (172.7,40.2) (168.4,47.3) (163.4,54.0) (157.7,60.0) (151.5,65.5) (144.9,70.5) (138.0,75.1) (131.3,80.0) (124.9,85.3)
+    (118.9,91.0)};
+  \draw[displacement] plot[smooth,tension=.55] coordinates {(189.6,26.6) (182.0,31.1) (174.2,35.3) (166.2,39.1) (158.1,42.5) (149.9,45.8) (141.7,49.1) (133.7,53.0) (127.1,58.6) (124.0,66.9) (125.5,75.6)
+    (130.4,82.9) (137.6,88.0) (146.0,90.7)};
+  \draw[thin line] (120,91.4) .. controls (120.8,93.4) and (121.6,94.1) .. (123.8,94.1) -- (130.4,94.1) .. controls (132.2,94.1) and (133,94.8) .. (133.4,96.8)
+    .. controls (133.8,94.8) and (134.6,94.1) .. (136.4,94.1) -- (143.6,94.1) .. controls (145.8,94.1) and (146.6,93.4) .. (147.2,91.6);
+  \node at (134,103.8) {$f_T$};
+  \node at (178.4,91.6) {$\mathbf l'$ specified just};
+  \node at (178.4,100.2) {above source};
+  \node at (138.6,134.5) {$\mathbf l'$};
+  \node at (122.2,234) {\textbf{(b)}};
+  % (c)
+  \draw[thin line] (254.2,23.4) -- (254.2,216.2);
+  \draw[traction] plot[smooth,tension=.55] coordinates {(233.8,23.6) (235.8,32.1) (238.8,40.3) (242.6,48.2) (246.8,55.9) (251.4,63.4) (255.9,70.9) (259.9,78.7) (263.2,86.8) (265.8,95.2) (267.4,103.8)
+    (268.4,112.6) (268.5,121.3) (267.4,130.0) (265.7,138.6) (263.8,147.2) (261.8,155.7) (259.8,164.2) (257.7,172.8) (256.0,181.4) (254.9,190.1) (254.3,198.8)
+    (254.0,207.6) (253.8,216.3)};
+  \draw[displacement] plot[smooth,tension=.55] coordinates {(261.3,23.5) (265.5,31.4) (269.4,39.5) (272.7,47.8) (275.0,56.5) (276.4,65.3) (277.1,74.2) (276.9,83.2) (276.1,92.1) (274.8,101.0) (273.0,109.7)
+    (270.8,118.4) (268.3,127.0) (265.8,135.6) (263.1,144.1) (260.6,152.7) (258.5,161.4) (257.0,170.3) (255.4,179.1) (254.6,188.0)};
+  \draw[thin line] (233.8,23.6) .. controls (234.2,21) and (235,20.1) .. (237,20.1) -- (241.2,20.1) .. controls (242.8,20.1) and (243.4,19.4) .. (243.7,17.8)
+    .. controls (244,19.4) and (244.6,20.1) .. (246.2,20.1) -- (251.2,20.1) .. controls (253.2,20.1) and (254,21) .. (254.2,23.6);
+  \node at (244.4,12) {$\Delta\times l_2'$};
+  \node at (246.6,134.5) {$\mathbf l''$};
+  \node at (253.6,222.4) {Radiation condition};
+  \node at (212,234) {\textbf{(c)}};
+  % legend
+  \draw[traction] (185.6,245.4) -- (236.2,245.4);
+  \draw[displacement] (185.6,256.1) -- (236.2,256.1);
+  \node[anchor=west] at (239.6,245.4) {Traction};
+  \node[anchor=west] at (239.6,256.1) {Displacement};
+\end{tikzpicture}%

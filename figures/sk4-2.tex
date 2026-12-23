@@ -1,0 +1,33 @@
+% Unnumbered sketch in Box 4.3: the spherical shell S of radius alpha tau centred on x
+% scan: 85 130 345 400 490
+\pgfdeclareradialshading{shellshade}{\pgfpointorigin}{gray(0bp)=(.8);gray(6.5bp)=(.77);gray(10.4bp)=(.68);gray(15.1bp)=(.58);gray(18.7bp)=(.46);gray(21bp)=(.54);gray(25bp)=(.76);gray(50bp)=(.76)}
+\begin{tikzpicture}[scan,line/.style={line width=.9pt}]
+  \coordinate (X) at (158.9,74); \coordinate (O) at (16,74);
+  \begin{scope}\clip (X) circle[radius=66.4]; \shade[shading=shellshade] (146,48) circle[radius=96];\end{scope} % light from the upper left
+  % edges of the ring dS: the circles at 32.3 and 44.6 degrees from the line x-O
+  \foreach \p/\a in {A/32.3,B/44.6} {
+    \coordinate (\p1) at ({158.9-66.4*cos(\a)},{74-66.4*sin(\a)}); \coordinate (\p2) at ({158.9-66.4*cos(\a)},{74+66.4*sin(\a)});}
+  \fill[black!38] plot[smooth,domain=-90:90,samples=25,variable=\t] ({158.9-66.4*cos(44.6)-5.2*cos(\t)},{74+66.4*sin(44.6)*sin(\t)})
+    -- plot[smooth,domain=90:-90,samples=25,variable=\t] ({158.9-66.4*cos(32.3)-3.6*cos(\t)},{74+66.4*sin(32.3)*sin(\t)}) -- cycle;
+  \draw[line] (O) -- ({158.9-66.4*cos(32.3)-3.6},74) ({158.9-66.4*cos(44.6)-5.2},74) -- (X);
+  \foreach \a/\w in {44.6/5.2,32.3/3.6}
+    \draw[line,line width=.8pt] plot[smooth,domain=-90:90,samples=25,variable=\t] ({158.9-66.4*cos(\a)-\w*cos(\t)},{74+66.4*sin(\a)*sin(\t)});
+  \draw[line] (A1) -- (B1) (A2) -- (B2);
+  \draw[line] (X) -- (B1) (X) -- ({158.9-66.4*cos(44.6)-5.2*cos(43)},{74-66.4*sin(44.6)*sin(43)});
+  \fill (15.4,74.3) -- (23,70.1) -- (102.4,37.6) -- (103.1,39.4) -- (23.7,71.9) -- cycle;
+  \draw[line,-{Latex[length=2mm,width=1.4mm]}] (138.8,74) .. controls (139,69.5) and (140,66) .. ($(X)!.372!($(158.9,74)+(-51,-32)$)$);
+  \draw[line,-{Latex[length=2mm,width=1.4mm]}] (154.6,55.3) .. controls (151.5,56.2) and (148.5,57.8) .. ($(X)!.29!(B1)$);
+  \draw[line] (219.9,22.7) -- (197.5,30.2);
+  \draw[line] ($(A2)!.18!(B2)$) -- (96.5,128.5);
+  \node at (94.5,31.5) {$\bm\xi$};
+  \node at (56.5,49.5) {$R$};
+  \node at (10,72) {$\bm\eta$};
+  \node at (16,82.5) {$O$};
+  \node at (161,81) {$\mathbf x$};
+  \node at (138.5,42) {$\alpha\tau$};
+  \node at (134,67.3) {$\theta$};
+  \node at (161.5,54) {$d\theta$};
+  \node at (94.5,134) {$dS$};
+  \node[anchor=west,inner sep=0pt] at (222,21) {Sphere $S$:};
+  \node[anchor=west,inner sep=0pt] at (222,32.5) {$|\mathbf x-\bm\xi|=\alpha\tau$};
+\end{tikzpicture}%

@@ -1,0 +1,33 @@
+% Fig. 4.2: far-field radiation patterns of a point force. The arrows stand (nearly) every 15 degrees on a circle:
+% radial for P, along the circle for S. The angle is counted from the direction of the force.
+% scan: 88 70 75 440 265
+\begin{tikzpicture}[scan,motion/.style={line width=1.1pt,line cap=butt,-{Latex[length=2.4mm,width=1.8mm]}},
+    trig/.style={line width=.9pt,line cap=butt},
+    bodyforce/.pic={\draw[line width=.9pt,line join=miter] (-1.9,16.5) -- (-1.9,-12.6) -- (-4.2,-12.6) -- (0,-16.8) -- (4.2,-12.6) -- (1.9,-12.6) -- (1.9,16.5) -- cycle;}]
+  % P: arrow of length \l centred on the circle; it points outwards above and inwards below
+  \foreach \t/\l in {0/21,15/20.2,30/18,45/15.3,60/10.6,75/8.8} \foreach \s in {1,-1} {
+    \draw[motion] ({86.5+\s*(71-\l/2)*sin(\t)},{97.2-(71-\l/2)*cos(\t)}) -- ({86.5+\s*(71+\l/2)*sin(\t)},{97.2-(71+\l/2)*cos(\t)});
+    \draw[motion] ({86.5+\s*(71+\l/2)*sin(\t)},{96.6+(71+\l/2)*cos(\t)}) -- ({86.5+\s*(71-\l/2)*sin(\t)},{96.6+(71-\l/2)*cos(\t)});}
+  \foreach \s in {1,-1} \node[dot,minimum size=.8mm] at ({86.5+\s*71},96.9) {};
+  \pic at (85.9,96) {bodyforce};
+  \draw[trig] (111,78.4) -- (116.2,78.4);
+  \draw[trig,line join=miter,-{Latex[length=1.8mm,width=1.1mm]}] (113.6,78.4) -- (113.6,87.9) -- (141.6,77.3);
+  \node[dot,minimum size=.8mm] at (153.8,72.2) {};
+  \node at (158.6,71.3) {$\mathbf x$};
+  \node at (129.7,90) {$\bm\gamma$};
+  \node at (85.5,9.5) {Far-field $P$};
+  \node at (87,122) {$x_j$-direction};
+  \node at (15.5,179) {\textbf{(a)}};
+  % S: arcs of length \l along the circle, all directed towards the top
+  \foreach \t/\l in {16.3/10.8,30.7/12.4,45.6/14.1,60.3/15.6,75.3/17.9,90/17.9,105/18.7,120/16.2,134.7/14.1,149.2/12.2,163.2/10.8} \foreach \s in {1,-1} {
+    \pgfmathsetmacro\h{\l/2/71.3*57.3}
+    \draw[motion] plot[smooth,domain=\t+\h:\t-\h,samples=7,variable=\u] ({279.8+\s*71.3*sin(\u)},{97-71.3*cos(\u)});}
+  \foreach \y in {25.7,168.3} \node[dot,minimum size=.8mm] at (279.8,\y) {};
+  \pic at (279.4,96) {bodyforce};
+  \draw[trig] (329.4,54.3) -- (334.6,54.3);
+  \draw[trig,line join=miter,-{Latex[length=1.8mm,width=1.1mm]}] (332,54.3) -- (332.2,80.8) -- (325.3,54.6);
+  \node at (321.5,78) {$\bm\gamma'$};
+  \node at (355,71.3) {$\mathbf x$};
+  \node at (278,9.5) {Far-field $S$};
+  \node at (216,179) {\textbf{(b)}};
+\end{tikzpicture}%

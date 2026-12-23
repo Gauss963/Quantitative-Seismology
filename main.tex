@@ -87,10 +87,32 @@
 
 % ---------- Headings ----------
 % \spaced{Title}: letterspaced capitals, for subsection headings and reading lists.
+% \wave{SV} in a title keeps the name of a wave in italics, \titlemath{T(\vect x)} a formula.
+\DeclareRobustCommand{\wave}[1]{\textit{#1}}
+\DeclareRobustCommand{\titlemath}[1]{$#1$}
 \ExplSyntaxOn
-\NewDocumentCommand\spaced{m}{\str_map_inline:en{\text_uppercase:n{#1}}
-  {\str_if_eq:nnTF{##1}{~}{\hskip.5em~plus.1em\relax}{##1\kern.09em}}}
-\cs_generate_variant:Nn\str_map_inline:nn{en}
+\tl_new:N \l__seis_title_tl
+\cs_new_protected:Npn \__seis_word_space: {\hskip.5em~plus.1em\relax}
+\cs_new_protected:Npn \__seis_letters:n #1 {\tl_map_inline:nn{#1}{##1\kern.09em}}
+\bool_new:N \l__seis_wave_bool
+\bool_new:N \l__seis_math_bool
+\tl_put_right:Nn \l_text_case_exclude_arg_tl {\titlemath}
+\cs_new_protected:Npn \__seis_eacute: {\'E}
+\cs_new_protected:Npn \__seis_endash: {\textendash}
+\NewDocumentCommand\spaced{m}{
+  \tl_set:Nn \l__seis_title_tl {#1}
+  \tl_replace_all:Nnn \l__seis_title_tl {\'e} {\__seis_eacute:}
+  \tl_replace_all:Nnn \l__seis_title_tl {--} {\__seis_endash:}
+  \tl_set:Nx \l__seis_title_tl {\exp_args:NV \text_uppercase:n \l__seis_title_tl}
+  \tl_replace_all:Nnn \l__seis_title_tl {~} {\__seis_word_space:}
+  \bool_set_false:N \l__seis_wave_bool
+  \tl_map_inline:Nn \l__seis_title_tl {
+    \bool_if:NTF \l__seis_math_bool {$##1$\kern.09em \bool_set_false:N \l__seis_math_bool} {
+    \tl_if_eq:nnTF {##1} {\titlemath} {\bool_set_true:N \l__seis_math_bool} {
+    \tl_if_eq:nnTF {##1} {\wave} {\bool_set_true:N \l__seis_wave_bool} {
+      \bool_if:NTF \l__seis_wave_bool
+        {\textit{\__seis_letters:n{##1}} \bool_set_false:N \l__seis_wave_bool}
+        {\tl_if_eq:nnTF {##1} {\__seis_word_space:} {##1} {##1\kern.09em}}}}}}}
 \ExplSyntaxOff
 \titleformat{\chapter}[display]
   {\normalfont\sffamily\raggedleft}
@@ -160,9 +182,11 @@
   before upper={\setlength{\parindent}{1.5em}\phantomsection\label{box:#1}%
     \addcontentsline{toc}{subsection}{\protect\numberline{\normalfont\scriptsize\sffamily BOX #1}#2}%
     \noindent\textsf{BOX \textbf{#1}}\\{\large\itshape #2}\par\vspace{2ex}\small\noindent\ignorespaces},
-  overlay first={\node[anchor=north east,font=\sffamily\itshape\footnotesize,inner sep=2pt] at (frame.south east) {(continued)};},
-  extras middle and last={top=11mm,overlay={\node[anchor=north west,inner sep=0pt,font=\sffamily]
-    at ([xshift=6.6mm,yshift=-6mm]frame.north west) {BOX \textbf{#1} \textit{(continued)}};}}}
+  pad after break=13.5mm,
+  overlay first={\boxcontinues},overlay middle={\boxcontinues\boxcontinued{#1}},overlay last={\boxcontinued{#1}}}
+\newcommand{\boxcontinues}{\node[anchor=north east,font=\sffamily\itshape\footnotesize,inner sep=2pt] at (frame.south east) {(continued)};}
+\newcommand{\boxcontinued}[1]{\node[anchor=north west,inner sep=0pt,font=\sffamily]
+  at ([xshift=6.6mm,yshift=-6mm]frame.north west) {BOX \textbf{#1} \textit{(continued)}};}
 
 % ---------- Further reading and problems ----------
 \newcommand{\shorthead}[2]{\par\Needspace{8\baselineskip}\addvspace{5ex}\noindent\rule{#1}{1.6pt}\par\nobreak\vspace{.6ex}%
@@ -208,11 +232,12 @@
 % Editorial notes, distinct from the book's own footnotes. Inside a display use
 % \ednotemark there and \ednotetext{...} just after it.
 \newcommand{\ednotemark}{{}^{\dagger}}
-\newcommand{\ednotetext}[1]{\begingroup\renewcommand{\thefootnote}{\ensuremath{\dagger}}%
+\newcommand{\ednotetext}[1]{\begingroup\renewcommand{\thefootnote}{\ensuremath{\dagger}}\let\thempfn\thefootnote\let\thempfootnote\thefootnote
   \footnotetext[0]{\emph{Transcription note.} #1}\endgroup}
 % Anchors at the folios of the printed edition.
 \newcommand{\origpage}[1]{\hypertarget{original.#1}{}}
 
+\pdfstringdefDisableCommands{\def\wave#1{#1}\def\titlemath#1{#1}\def\vect#1{#1}}
 \hypersetup{pdftitle={Quantitative Seismology},pdfauthor={Keiiti Aki and Paul G. Richards}}
 
 \begin{document}

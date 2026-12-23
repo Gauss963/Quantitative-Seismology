@@ -1,0 +1,15 @@
+% Fig. 7.8: Cartesian and cylindrical coordinates
+% scan: 311 80 70 240 190
+\begin{tikzpicture}[scan,axis/.append style={line width=1pt,line cap=butt,-{Latex[length=2.6mm,width=1.6mm]}}]
+  \coordinate (O) at (66.9,18.2);
+  \draw[axis] (84.4,10.7) -- (O) -- (9.8,41.6);
+  \draw[axis] (47.3,12.9) -- (O) -- (137.8,34.9);
+  \draw[axis] (O) -- (112.4,49.9);
+  \draw[axis] (O) -- (66.3,103);
+  \draw[axis,-{Latex[length=1.7mm,width=1.3mm]}] (97.3,25.3) .. controls (96.4,29) and (93.2,31.6) .. (88.5,33);
+  \node at (4.8,43.4) {$y$};
+  \node at (143.4,36.4) {$x$};
+  \node at (116.6,51.6) {$r$};
+  \node at (66.4,109.6) {$z$};
+  \node at (100.6,32.6) {$\phi$};
+\end{tikzpicture}%

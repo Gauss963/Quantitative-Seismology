@@ -1,0 +1,44 @@
+% Fig. 4.4: spherical polar coordinates for a shear dislocation
+% scan: 93 70 70 300 260
+\begin{tikzpicture}[scan,line/.style={line width=.8pt,black!75},ax/.style={line,line width=1pt,-{Latex[length=2.7mm,width=1.8mm]}},
+    unit/.style={line,-{Latex[length=1.9mm,width=1.4mm]}},proj/.style={line,line cap=butt,dash pattern=on 4.6pt off 2.4pt}]
+  \coordinate (O) at (42.8,174.4); \coordinate (X) at (123.9,31.2); \coordinate (Q) at (123.9,144.8);
+  % the fault area, with its net of white lines
+  \begin{scope}
+    \clip plot[smooth cycle,tension=.7] coordinates {(22,175) (26.5,170) (33,168) (42.5,165.2) (51,164.7) (57.5,167.5) (59.4,173) (56,177) (48,181.5) (40.5,185) (33,186.2) (26,184.2) (22,180)};
+    \fill[black!32] (15,160) rectangle (65,190);
+    \foreach \k in {0,...,6} {\draw[white,line width=.9pt] (15,{163.9+3.9*\k}) -- (65,{162.3+3.9*\k});
+      \foreach \j in {0,...,7} \draw[white,line width=.9pt] ({13+8*\j+4*mod(\k,2)},{167.6+3.9*\k}) -- ({15.6+8*\j+4*mod(\k,2)},{163.6+3.9*\k});}
+  \end{scope}
+  % motion of the far side (broken) and of the near side
+  \draw[line width=1.9pt,line cap=butt,dash pattern=on 5.4pt off 2pt] (70.5,179.8) -- (47.5,179.8);
+  \draw[line width=1.9pt,line cap=butt,dash pattern=on 5.4pt off 2pt,-{Latex[length=3.2mm,width=2.2mm]}] (22.5,179.8) -- (4.5,179.8);
+  \draw[line width=.7pt] (37,167.5) -- (39.8,171);
+  \draw[ax] (O) -- (42.2,26);
+  \draw[ax] (O) -- (221.5,174.4);
+  \draw[ax] (O) -- ($(O)!1.653!(123.9,115.2)$);
+  \draw[proj] (X) -- (Q);
+  \draw[proj] (Q) -- (O);
+  \draw[line width=2.3pt,black!75,line cap=butt] (O) -- (X);
+  \fill (O) circle[radius=2.4];
+  \draw[line width=2.3pt,line cap=butt,-{Latex[length=3.6mm,width=2.7mm]}] (8.3,171.6) -- (72.5,171.6);
+  % angles
+  \coordinate (T) at ($(O)!.342!(X)$); \coordinate (P) at ($(O)!.47!(Q)$);
+  \draw[unit] (42.5,131.2) .. controls (51,127) and (59,125.5) .. (T);
+  \draw[unit] (95,174.4) .. controls (93.5,167.5) and (89,162.7) .. (P);
+  \node[dot,black!75,minimum size=1.7mm] at (X) {};
+  \draw[unit] (X) -- (137.4,7.6);
+  \draw[unit] (X) -- (110.2,23.8);
+  \draw[unit] (X) -- (130,45.6);
+  \node at (144.5,9) {$\hat{\mathbf r}$};
+  \node at (104.5,20) {$\hat{\bm\phi}$};
+  \node at (136.5,46.5) {$\hat{\bm\theta}$};
+  \node at (31,31) {$x_3$};
+  \node at (32.5,48) {$\bm\nu$};
+  \node at (95,95) {$\mathbf x$};
+  \node at (180,87.5) {$x_2$};
+  \node at (54.5,120.5) {$\theta$};
+  \node at (97.5,165.5) {$\phi$};
+  \node at (207,183) {$x_1$};
+  \node[anchor=east,inner sep=1pt] at (37.5,163.5) {Area $A$};
+\end{tikzpicture}%

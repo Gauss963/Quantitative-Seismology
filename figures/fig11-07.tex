@@ -1,0 +1,51 @@
+% Fig. 11.7: the growing elliptical crack S(t) and the coordinates.
+% scan: 563 125 73 290 370
+\begin{tikzpicture}[scan,ar/.style={line width=.9pt,-{Latex[length=2.7mm,width=1.8mm]}},sm/.style={line width=.8pt,-{Latex[length=2.1mm,width=1.4mm]}},
+    dim/.style={line width=.8pt,-{Latex[length=2mm,width=1.3mm]}},lb/.style={fill=white,inner sep=1.2pt}]
+  % upper drawing: the fault is a grey ellipse with a white net parallel to the axes 1 and 2
+  \fill[black!42] (65.3,102.9) ellipse[x radius=27.2,y radius=20.6];
+  \begin{scope}
+    \clip (65.3,102.9) ellipse[x radius=27.4,y radius=20.8];
+    \foreach \k in {-7,...,7} \draw[white,line width=1.25pt] (25.5,{94.55+4.09*\k}) -- (105.5,{111.95+4.09*\k});
+    \foreach \k in {-6,...,6} \draw[white,line width=1.35pt] ({28+6.14*\k},140.8) -- ({108+6.14*\k},70.9);
+  \end{scope}
+  \draw[ar] (65.5,102.3) -- (65.5,13);
+  \draw[ar] (22,92.8) -- (147.8,120.2);
+  \draw[ar] (65.5,102.3) -- (16.3,145.3);
+  \draw[line width=.9pt] (65.5,102.3) -- (113,32);
+  \fill (113,32) circle[radius=1.6];
+  \draw[white,line width=3pt] (113,109.4) -- (113,115.6);
+  \draw[line width=.9pt,line cap=butt,dash pattern=on 6pt off 2pt] (113,34.6) -- (113,139.4);
+  \draw[line width=.9pt,line cap=butt,dash pattern=on 6pt off 2pt] (113,139.4) -- (65.5,102.3);
+  \draw[line width=1.6pt,line cap=butt,-{Triangle[harpoon,swap,length=2.9mm,width=3.4mm]}] (68.2,95.2) -- (54.5,108);
+  \draw[line width=1.9pt,line cap=butt,dash pattern=on 2.9pt off 1.5pt] (66.2,107.8) -- (55,117.6);
+  \draw[sm] (65.5,60.5) .. controls (74,60.7) and (80.5,66) .. (85,73.4);
+  \draw[sm] (39.9,124.7) .. controls (53,133.1) and (79,133.6) .. (92.3,123.2);
+  \node[lb] at (75.2,63.6) {$\theta$};
+  \node[lb] at (92.6,62.3) {$R$};
+  \node[lb] at (66,131) {$\phi$};
+  \node at (65.6,7) {$x_3$};
+  \node at (119.6,29.2) {$P$};
+  \node at (154,121.4) {$x_2$};
+  \node at (11.6,148.4) {$x_1$};
+  \node at (35,83) {$S(t)$};
+  % lower drawing: plan view
+  \begin{scope}[shift={(15,182)}]
+    \draw[line width=1.1pt] (51,34.7) ellipse[x radius=42,y radius=30.2];
+    \draw[ar,line width=1.4pt] (51,34.7) -- (129.5,34.7);
+    \draw[ar,line width=1.4pt] (51,34.7) -- (51,103.4);
+    \draw[line width=1.4pt] (51,34.7) -- (104,73.2);
+    \draw[line width=1.4pt,-{Latex[length=2.4mm,width=1.8mm]}] (65,44.87) -- (74,51.41);
+    \draw[sm] (51,78.2) .. controls (66,78.2) and (82,72.5) .. (91.5,64.12);
+    \draw[line width=.8pt] (51,26.6) -- (51,33) (93,26.6) -- (93,34.7) (42.4,34.7) -- (49.4,34.7) (42.4,64.9) -- (51,64.9);
+    \draw[dim] (68.3,29.8) -- (51.4,29.8); \draw[dim] (77.4,29.8) -- (92.6,29.8);
+    \draw[dim] (46.3,45.2) -- (46.3,35.1); \draw[dim] (46.3,54.4) -- (46.3,64.5);
+    \node at (72.8,29.5) {$vt$};
+    \node at (44.6,49.8) {$ut$};
+    \node[lb] at (62.6,43.1) {$r$};
+    \node[lb] at (70.4,75.4) {$\phi$};
+    \node at (43,12.6) {$S(t)$};
+    \node at (136,34.9) {$x_2$};
+    \node at (51.2,108.4) {$x_1$};
+  \end{scope}
+\end{tikzpicture}%

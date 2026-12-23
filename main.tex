@@ -143,6 +143,9 @@
 % Unnumbered run-in heading such as PROOF.
 \newcommand{\minorhead}[1]{\par\addvspace{2.6ex}\noindent\spaced{#1}\par\nobreak\vspace{1.2ex}\noindent\ignorespaces}
 
+% \smallhead{Cohesionless crack}: the lowest level of headings, small capitals at the indent (Section 11.2).
+\newcommand{\smallhead}[1]{\par\Needspace{4\baselineskip}\addvspace{3.4ex}\textsc{#1}\par\nobreak\vspace{.4ex}\noindent\ignorespaces}
+
 % \preface{to the First Edition}: chapter-like opening of a preface; \signed{names and date} closes it.
 \newcommand{\preface}[1]{\clearpage\thispagestyle{plain}\phantomsection
   \addcontentsline{toc}{chapter}{Preface #1}\markboth{\MakeUppercase{Preface #1}}{\MakeUppercase{Preface #1}}%
@@ -332,8 +335,8 @@
 \input{chapter8}  % Free Oscillations of the Earth
 \input{chapter9}  % Body Waves in Media with Depth-Dependent Properties
 \input{chapter10} % The Seismic Source: Kinematics
-% \input{chapter11} % The Seismic Source: Dynamics
-% \input{chapter12} % Principles of Seismometry
+\input{chapter11} % The Seismic Source: Dynamics
+\input{chapter12} % Principles of Seismometry
 \appendices
 \input{appendix1} % Glossary of Waves
 \input{appendix2} % Definition of Magnitudes

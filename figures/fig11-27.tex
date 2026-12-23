@@ -1,0 +1,23 @@
+% Fig. 11.27: regions of sub-Rayleigh and of super-shear rupture velocity.
+% scan: 599 75 72 295 222
+\begin{tikzpicture}[scan,line join=miter]
+  \draw[line width=1.2pt] (31.7,8.2) rectangle (212,117.7);
+  \draw[line width=.9pt,line cap=butt] (31.7,30.3) -- ++(8.2,0) (31.7,52) -- ++(8.2,0) (31.7,73.3) -- ++(8.2,0) (31.7,95.6) -- ++(8.2,0) (94.9,117.7) -- ++(0,-7.6) (158.6,117.7) -- ++(0,-7.6);
+  \draw[line width=1.6pt] plot[smooth,tension=.55] coordinates {(51.9,8.2) (52.8,14.6) (55.6,27.6) (57.8,36.6) (60.9,47.2) (64.4,57.1) (70.2,70.5) (76.7,82.1) (82.6,90.2) (87.8,96.2) (93.4,101.5) (98.2,105.2) (105.1,109.6) (109.6,111.6) (116.4,114.1) (125.6,116.6) (134.1,117.7)};
+  \fill (134.1,117.7) circle[radius=2pt];
+  \node[anchor=east] at (29,9) {0.5};
+  \node[anchor=east] at (29,30.6) {0.4};
+  \node[anchor=east] at (29,52) {0.3};
+  \node[anchor=east] at (29,73.4) {0.2};
+  \node[anchor=east] at (29,95) {0.1};
+  \node at (94.9,126.4) {1};
+  \node at (134.1,126.4) {1.63};
+  \node at (158.6,126.4) {2};
+  \node at (4.2,60) {$\dfrac{L_{\mathrm c}}{L}$};
+  \node[anchor=base] at (148,36.6) {Rupture propagation};
+  \node[anchor=base] at (148,45.7) {slower than};
+  \node[anchor=base] at (148,54.8) {Rayleigh velocity};
+  \node[anchor=west,inner sep=0pt] at (52.4,92.4) {Super-};
+  \node[anchor=west,inner sep=0pt] at (52.4,101.2) {shear};
+  \node at (127,139.4) {$(\sigma_{\mathrm s}-\sigma_0)/(\sigma_0-\sigma_{\mathrm d})$};
+\end{tikzpicture}%

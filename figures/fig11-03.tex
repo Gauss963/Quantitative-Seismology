@@ -6,8 +6,8 @@
     (7.6,35.2) -- (254,35.2) (7.6,154.3) -- (254,154.3);
   \node at (109.6,20.7) {In-plane\\ shear crack};
   \node at (206.2,20.7) {Step-function\\ dislocation};
-  \node at (34.3,98) {Particle\\ velocity of\\ transverse\\ component};
-  \node at (34.3,198.7) {Displacement\\ of\\ transverse\\ component};
+  \node[font=\footnotesize] at (34.3,98) {Particle\\ velocity of\\ transverse\\ component};
+  \node[font=\footnotesize] at (34.3,198.7) {Displacement\\ of\\ transverse\\ component};
   \node at (109.6,53) {$-\dfrac12\dfrac1{\sqrt{x'}}\,H(x')$};
   \node at (206,49.5) {$-\dfrac1{x'}$};
   \node at (111,171.8) {$\sqrt{x'}H(x')+\text{const.}$};
@@ -19,7 +19,7 @@
   \draw[cv] plot[smooth,samples=60,domain=40.2:3.28,variable=\t] ({206.23-\t},{104.4-129.3/\t});
   \draw[cv] plot[smooth,samples=60,domain=3.52:40.6,variable=\t] ({205.49+\t},{103.9+140.2/\t});
   \draw[sm] (123,104.4) -- (137,104.4); \node at (143.5,103.8) {$x'$};
-  \draw[sm] (230,104.4) -- (244,104.4); \node at (249.3,103.8) {$x'$};
+  \draw[sm] (228,103.9) -- (242,103.9); \node at (248.2,102.6) {$x'$};
   % displacement: x^{1/2} H(x) and log|x|
   \draw[cv] (68.9,222.5) -- (102.46,222.5) -- plot[smooth,samples=60,domain=0:6.83,variable=\t] ({102.46+\t*\t},{222.05-3.71*\t});
   \draw[cv] plot[smooth,tension=.6] coordinates {(165.7,189.1) (176.1,191) (183.4,193.4) (189.1,196.6) (193.7,200.8) (196.3,205) (199,212.4) (201,219.6) (202.1,226.6) (202.6,231)};

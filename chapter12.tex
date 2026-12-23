@@ -1,0 +1,1089 @@
+% Quantitative Seismology, 2nd ed. -- Chapter 12 (book pages 595--645, source PDF 605--655)
+% Source PDF 605
+\chapter{Principles of Seismometry}\label{ch:12}
+\origpage{595}%
+The data on which seismology depends are records of ground motion. To define ground motion carefully, we begin with a statement of what we mean by ground displacement. Consider a particle within the ground that, at time $t_0$, is located at $\vect x=(x,y,z)$ with respect to Cartesian axes that are fixed in an inertial reference frame. At time $t$, this particle has coordinates $\vect u+\vect x=(u+x,v+y,w+z)$ with respect to the same axes. The displacement $\vect u=\vect u(\vect x,t)$ is the \emph{ground displacement}. In Chapter~\chr{2} we called this formulation the Lagrangian description of motion. An instrument that is attached at $t_0$ to the ground at $\vect x$ and which responds to the time-dependence of $\vect u$ is a \emph{seismometer}. If the instrument makes a record of the ground motion, we shall often refer to it as a \emph{seismograph}.
+
+It is possible to measure Earth motions by a sensor fixed to an inertial reference frame. An example is the use of the radio signal from a quasar to measure ground motions by long-baseline interferometry; this has become an important tool in geodetic measurement. But all existing seismometers and seismographs are fixed to the Earth, not to an inertial reference frame. The receiver of seismic waves is moving with the object within which the waves are traveling. Furthermore, the reference frame with respect to which most seismic motions are conventionally reported is not, in fact, an inertial frame, but one that rotates steadily once every 24 hours. The fact that the observer is moving with the object during an earthquake makes the experimental aspects of seismometry distinctly different from those of most other branches of physical science.
+
+The challenge with any seismograph is to make recordings that are a linear and time-invariant response to ground motion. Seismic signals and noises cover wide ranges of frequency and amplitude, which for most of the 1900s led to the use of numerous different types of seismographs, typically with analog recording, that faithfully measured ground motion in narrow ranges of frequency and amplitude. For example, special instruments, many of them still in use, were designed with very low sensitivity to record (without going off scale) the strong ground motion found near the epicenter of damaging earthquakes. At the other extreme, highly sensitive seismographs capable of amplifying ground displacement by a factor of about $10^6$ at around 1~Hz were used at quiet sites for detecting weak signals from distant earthquakes and explosions. In Section~\sr{12.2.5} we shall describe the noise spectrum of ground motion, which includes power in the range 0.07 to 0.4~Hz due to ocean waves that couple their energy into the solid Earth. For several decades it was traditional in seismology
+% Source PDF 606
+\origpage{596}%
+to design most instruments to operate either in the frequency band below this range (so-called ``long-period'' seismometers, most useful for the study of teleseismic surface waves and normal modes), or in the band above ocean wave noise (``short-period'' seismometers, used for studying the arrival times and waveforms of teleseismic body waves, and regional waves such as $P_n$ and $L_g$). But two major developments changed these traditional practices. First, beginning in the 1960s, digital recording began to replace analog. This had the immediate advantage that more sophisticated data processing became possible. Signals could be automatically detected, and they could be filtered and stacked to enhance signal-to-noise ratios. A later advantage, as sensors and digital recorders improved, was that weak and strong signals could both be faithfully recorded from the same sensor. The second major development, beginning in the 1970s, was the successful construction of sensors that maintained sensitivity across broad bands of frequency, permitting the acquisition, in one seismogram, of all the information that had previously required long-period and short-period instrumentation.
+
+As an example of a modern broadband digital recording, Figure~\fr{12.1} shows the vertical ground motion at a station in China from an underground nuclear explosion in Kazakhstan at a distance of about 1000~km. The signal is very different in different frequency bands.
+
+\begin{figure}[htbp]
+  \centering
+  % Source PDF 607
+  \origpage{597}%
+  \input{figures/fig12-01}
+  \figcaption{12.1}{Broadband vertical-component seismogram of ground velocity recorded at station WMQ in China, for an underground nuclear explosion on 1989 July 8 in Kazakhstan at a distance of about 955~km, together with the results of filtering the original data with six different pass bands. The time scale begins at the source origin time. The peak signal strength is shown for each trace. Note that different seismic waves ($P_n$, $L_g$, surface waves) appear in different frequency bands, which would have required different instruments using traditional seismometry available prior to about 1980. A long period signal (0.01--0.05~Hz) can be clearly seen, about a hundred times smaller than the dominant signal (1--5~Hz). [Figure, courtesy of Won-Young Kim.]}
+\end{figure}
+
+In this chapter we shall describe basic instrumentation (Section~\sr{12.1}), the frequency and dynamic range of seismic signals and noises (Section~\sr{12.2}), and the main features of classical and modern seismometers (Section~\sr{12.3}). We still need to understand the older types of instrumentation, because they provided almost all the recordings we have of earthquakes prior to about 1980, and because they are still operating and acquiring useful data in many locations. As examples of classical or traditional instruments, we have in mind the short-period and long-period seismometers used with analog recording for the World-Wide Standardized Seismographic Network from about 1962 to the late 1980s. These instruments, and many like them in previous decades, featured an inertial sensor with a velocity transducer sending current into a galvanometer, whose output was recorded optically on paper. Modern instruments, as deployed by the Federation of Digital Seismographic Networks, including the IRIS Consortium and the U.S. Geological Survey, feature inertial sensors with feedback to improve linearity and increase bandwidth, and signals recorded digitally after being filtered to achieve a desired response (for example, flat to velocity).
+
+% Source PDF 608
+\origpage{598}%
+\section{Basic Instrumentation}\label{sec:12.1}
+
+There are two basic types of measurement used routinely today to quantify seismic motion. The one most commonly used is based on the principle of inertia, and the \emph{pendulum seismometer} is an example of an inertial sensor. The other type is based on the deformation of a small part of the Earth, and the \emph{strainmeter}, or \emph{strain seismometer}, is the sensor. This chapter is mostly about these two methods of measuring ground motion, and in this section we describe the two basic types of sensor. We shall later describe traditional inertial sensors introduced in the early 1900s, in which the relative velocity of the mass and its supporting frame is detected electromagnetically. We also describe modern inertial sensors, introduced in the 1970s, that incorporate feedback. And we describe a variety of strain sensors. At long period, the techniques of strain and displacement measurement, needed by seismologists, merge with the techniques of geodesy.
+
+In principle a third type of measurement is needed in seismology and geodesy, namely the measurement of rotation, to study changes in Earth rotation associated for example with the Chandler wobble and with tidal friction, and the rotation of tectonic plates as well as the rotation carried by $S$-waves (Takeo and Ito, 1997). Methods of rotation measurement could be based on the conservation of angular momentum, which can find application in numerous types of sensor. In the absence of external torque, the direction of the angular momentum of a gyroscope would stay the same in an inertial reference frame, allowing the measurement of rotation of the Earth-fixed gimbal system. Another useful property of the gyroscope is its precession under the action of torque, which also could be used for detecting rotation. Such devices are commonly used in inertial navigation and are beginning to be used in geophysics for more complete descriptions of Earth motion. The motions within a torus of superfluid helium are reported by Schwab \emph{et al.} (1997) as a way to measure Earth rotation (${\sim}\,15^\circ$/hour) with a precision of around two parts in $10^5$ after one hour. Their approach differs from one based on conservation of angular momentum in providing an estimate of absolute rotation. Ring laser rotational seismograms are described by McLeod \emph{et al.} (1998), who conclude that although these instruments are far too expensive and bulky for practical field deployments, foreseeable developments may eventually permit practical applications. Pancha \emph{et al.} (2000) report ring laser detection of rotations from teleseismic waves caused by two earthquakes (magnitudes 7.0 and 7.3).
+
+\subsection{Basic inertial seismometer}\label{sec:12.1.1}
+
+An inertial seismometer consists of a mass $M$ attached to a point of the Earth through a parallel arrangement of a spring and a dashpot, as shown in Figure~\fr{12.2}. Assuming that all motion is restricted to the $x$-direction, we denote the motion of the Earth in the inertial reference frame as $u(t)$ and the motion of mass $M$ relative to the Earth as $\xi(t)$. The spring will exert a force proportional to its elongation $\xi-l_0$ from its zero-tension length $l_0$, and the dashpot will exert a force proportional to the relative velocity $\dot\xi(t)$ between the mass and the Earth. Representing these constants of proportionality as $k$ and $D$, the equation of motion is given by
+\begin{equation}
+M\frac{d^2}{dt^2}\left[\xi(t)+u(t)\right]+D\frac{d\xi(t)}{dt}=Mg-k\left[\xi(t)-l_0\right]=-k\left[\xi(t)-\xi_0\right]. \eqn{12.1}
+\end{equation}
+
+% Source PDF 609
+\origpage{599}%
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig12-02}
+  \figcaption{12.2}{A seismometer based on an inertial sensor is essentially a mass suspended by a parallel arrangement of spring and dashpot. If the initial length of the spring (with no tension) is $l_0$, then the equilibrium length $\xi_0$ for a vertical sensor is related to the spring modulus ($k$), to the mass ($M$), and to the strength of the gravitational field ($g$) by $k(\xi_0-l_0)=Mg$ (used to eliminate $Mg$ and $l_0$ in equation \er{12.1}).}
+\end{figure}
+
+\noindent Rewriting the displacement $\xi(t)-\xi_0$ relative to the equilibrium position $\xi_0$ as $\xi(t)$, we have
+\begin{equation}
+\ddot\xi+2\eps\dot\xi+\omega_{\mathrm s}^2\xi=-\ddot u \eqn{12.2}
+\end{equation}
+where $2\eps=D/M$ and $\omega_{\mathrm s}^2=k/M$.
+
+The inertia sensor responds only to $\ddot u$, and equation \er{12.2} shows that we can reproduce the acceleration of Earth motion by a linear and measurable combination of $\xi(t)$ and its time derivatives. For very rapid Earth motion, the first term of the left-hand side of \er{12.2} dominates, and $\ddot\xi$ becomes nearly equal to $-\ddot u$. In other words, the record $\xi(t)$ reproduces the Earth's displacement $-u(t)$ if the movement is rapid. For very low frequency motion, in which the third term dominates, the term $\omega_{\mathrm s}^2\xi$ becomes nearly equal to $-\ddot u$. It follows that the record $\xi(t)$ reproduces the acceleration $\ddot u(t)$ if the motion is slow. The sensitivity in this case is proportional to $T_{\mathrm s}^2$, where $T_{\mathrm s}=2\pi/\omega_{\mathrm s}$ is the undamped period of the sensor and $\omega_{\mathrm s}$ is the corresponding undamped angular frequency.
+
+The response of such a seismometer to sinusoidal ground displacement $u(t)=Ue^{-i\omega t}$ can be written as $UX(\omega)e^{-i\omega t}$ where $U$ is the (constant) amplitude of the input sinusoid. $X(\omega)$ is called the \emph{frequency-response function}, and it completely describes the performance of the sensor. In general, the input spectrum $u(\omega)$ and output spectrum $\xi(\omega)$ are related by $\xi(\omega)=u(\omega)X(\omega)$, and equation \er{12.2} gives
+\begin{equation}
+X(\omega)=\frac{-\omega^2}{\omega^2+2i\eps\omega-\omega_{\mathrm s}^2}. \eqn{12.3}
+\end{equation}
+Defining the \emph{amplitude response} $|X(\omega)|$ and the \emph{phase delay} $\phi(\omega)$ by
+\[
+X(\omega)=|X(\omega)|e^{i\phi(\omega)},
+\]
+% Source PDF 610
+\origpage{600}%
+we find
+\begin{equation}
+|X(\omega)|=\frac{\omega^2}{\sqrt{(\omega^2-\omega_{\mathrm s}^2)^2+4\eps^2\omega^2}}\qquad\text{and}\qquad\phi(\omega)=-\tan^{-1}\frac{2\eps\omega}{\omega^2-\omega_{\mathrm s}^2}+\pi. \eqn{12.4}
+\end{equation}
+
+For $\omega\gg\omega_{\mathrm s}$, $|X(\omega)|\to1$ and $\phi(\omega)\to\pi$. In other words, the sensor displacement $\xi$ records the ground displacement faithfully at low$\ednotemark$ frequencies,%
+\ednotetext{Read ``high frequencies'': the statement is about $\omega\gg\omega_{\mathrm s}$; at low frequencies $\xi$ follows the acceleration.}
+but with reversed sign. The sign difference is usually eliminated by indicating the direction of ground motion properly on the record. Figure~\fr{12.3} shows $|X(\omega)|$ and $\phi(\omega)$ without the $\pi$ term in \er{12.4}. The curves are shown with $h=\eps/\omega_{\mathrm s}$ as a parameter; $h$ is the \emph{damping constant}, equal to half the reciprocal of the $Q$-value (the quality factor of a damped oscillator).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig12-03}
+  \figcaption{12.3}{Amplitude response $|X(\omega)|$ and phase delay $\phi(\omega)$ of an inertial seismometer according to \er{12.4}. $h$ is the dimensionless damping constant, $\eps/\omega_{\mathrm s}$.}
+\end{figure}
+
+The performance of an inertial seismometer can also be completely described by its response $f(t)$ to a unit impulsive acceleration $\ddot u(t)=\delta(t)$, the Dirac $\delta$-function. From equation \er{12.2}, $f(t)$ satisfies
+\begin{equation}
+\ddot f+2\eps\dot f+\omega_{\mathrm s}^2f=-\delta(t). \eqn{12.5}
+\end{equation}
+Taking the Fourier transform of both sides of \er{12.5} and putting
+\begin{equation}
+\intt f(t)e^{i\omega t}\,dt=f(\omega), \eqn{12.6}
+\end{equation}
+% Source PDF 611
+\origpage{601}%
+we have
+\begin{equation}
+f(\omega)=\frac{-1}{-\omega^2-2i\eps\omega+\omega_{\mathrm s}^2}. \eqn{12.7}
+\end{equation}
+Since $f(\omega)=-X(\omega)/\omega^2$, the frequency-response function can be obtained from the impulse-response function by the Fourier transform, and vice versa. From the inverse transform of \er{12.6},
+\begin{equation}
+f(t)=\frac1{2\pi}\intt\frac{e^{-i\omega t}\,d\omega}{\omega^2+2i\eps\omega-\omega_{\mathrm s}^2}=\frac1{2\pi}\intt\frac{e^{-i\omega t}\,d\omega}{(\omega-\omega_1+i\eps)(\omega+\omega_1+i\eps)}, \eqn{12.8}
+\end{equation}
+where $\omega_1^2=\omega_{\mathrm s}^2-\eps^2$. If we extend $\omega$ to the complex $\omega$-plane, we find that poles of the integrand always lie in the lower half-plane because $\eps>0$. Then, for $t<0$, the integral along the real axis can be replaced by one around the infinite semicircle in the upper half-plane, which vanishes because of the factor $|\exp(-i\omega t)|=\exp(+\operatorname{Im}\{\omega t\})$. Thus
+\begin{equation}
+f(t)=0,\qquad t<0. \eqn{12.9}
+\end{equation}
+For $t>0$, the residue contribution from the poles gives, in the case $\omega_{\mathrm s}>\eps$,
+\begin{equation}
+f(t)=\frac{-1}{\omega_1}e^{-\eps t}\sin\omega_1t, \eqn{12.10}
+\end{equation}
+and in the case $\omega_{\mathrm s}<\eps$,
+\begin{equation}
+f(t)=\frac{-1}{2\sqrt{\eps^2-\omega_{\mathrm s}^2}}\left\{\exp\left[-\left(\eps-\sqrt{\eps^2-\omega_{\mathrm s}^2}\right)t\right]-\exp\left[-\left(\eps+\sqrt{\eps^2-\omega_{\mathrm s}^2}\right)t\right]\right\}. \eqn{12.11}
+\end{equation}
+In the limiting case of $\omega_{\mathrm s}=\eps$, both formulas give
+\begin{equation}
+f(t)=-te^{-\eps t},\qquad t>0. \eqn{12.12}
+\end{equation}
+
+If the seismometer is underdamped ($\omega_{\mathrm s}\gg\eps$), the impulse response will show undesirable ringing. On the other hand, if it is overdamped ($\omega_{\mathrm s}\ll\eps$), one of the exponential decay constants in equation \er{12.11}, $\eps-\sqrt{\eps^2-\omega_{\mathrm s}^2}$, is nearly $\half(\omega_{\mathrm s}^2/\eps)$ and hence very small, and the response will be delayed longer for greater damping. For these reasons, the best practical result is usually obtained near the critical damping $\omega_{\mathrm s}=\eps$.
+
+The response $\xi(t)$ of the seismometer to an arbitrary ground acceleration $\ddot u(t)$ can be obtained by a convolution with the acceleration impulse response $f(t)$:
+\begin{equation}
+\xi(t)=\int_0^\infty\ddot u(t-\tau)f(\tau)\,d\tau, \eqn{12.13}
+\end{equation}
+and this is the general solution of \er{12.2}.
+
+% Source PDF 612
+\origpage{602}%
+\subsection{Stable long-period vertical suspension}\label{sec:12.1.2}
+
+The response of an inertial sensor at low frequency ($\omega\ll\omega_{\mathrm s}$) is found from \er{12.3} to be $X(\omega)\sim\omega^2/\omega_{\mathrm s}^2$, which in turn is proportional to the square of the sensor's free period. Therefore, finding a stable, long-period sensor was the most important problem of instrumental seismology for many years, until LaCoste invented the ``zero--initial-length'' spring in 1935. LaCoste's spring can theoretically achieve an infinite period without instability.
+
+Usually, when a spring is stretched, the applied load $F$ is proportional, via a modulus $k$, to the elongation $l-l_0$, where $l$ is the actual length and $l_0$ is known as the initial length. Thus a zero--initial-length spring is one in which the tension is proportional to the actual length. The zero--initial-length spring must be wound with a twist applied to the wire as it is coiled, and it has a residual tension even when no load is applied because of the finite size of the coils. When loaded slightly, the residual tension will keep the spring length unchanged until the load increases to a certain limit. Then the coils begin to separate and the spring length $l$ will increase proportionally with the load, $F=kl$.
+
+An easy but accurate test for checking whether a given spring has zero initial length is as follows: suspend the spring vertically with a load that extends it to some new equilibrium length $l$. Let it oscillate vertically about this equilibrium position, and measure the period $T$. We leave it as an exercise (Problem~\pr{12.2}) to show that $T=2\pi\sqrt{(l-l_0)/g}$ for any spring that obeys Hooke's law, and from this formula one can obtain $l-l_0$. Then, if $l-l_0$ is equal to the directly measured value of $l$, the spring has zero initial length.
+
+Figure~\fr{12.4} illustrates how the spring is used to measure the vertical component of ground motion. Mass $M$ is fixed to a boom that rotates around a hinge point $B$. One end of the zero--initial-length spring is connected to a point $A$ through a short flexible wire, and the other end is similarly connected to a point on the boom near mass $M$. Point $A$ is vertically above point $B$, and both are fixed to the Earth.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig12-04}
+  \figcaption{12.4}{Vertical (LaCoste) pendulum, with a zero--initial-length spring. Since the boom will also respond to a change in gravity, this instrument is sometimes called a \emph{gravimeter}.}
+\end{figure}
+
+Let us consider the equilibrium of the pendulum under no Earth movement. The torque around point $B$ due to the gravitational force exerted on $M$ is equal to $Mgh_1\sin\phi$, where $h_1$ is the boom length and $\phi$ is the angle between the boom and the vertical. Because of the zero initial length, the torque due to the spring is equal to $klh_2\sin\theta$, where $l$ is the spring length, $k$ is the spring constant, $h_2$ is the distance between $A$ and $B$, and $\theta$ is the angle between the spring and vertical. At the equilibrium position, the two torques balance each other:
+\[
+Mgh_1\sin\phi=klh_2\sin\theta.
+\]
+But from the sine rule we see that $l\sin\theta=h_1'\sin\phi$, where $h_1'$ is the distance along the boom from $B$ to the point of spring attachment. Therefore, the equilibrium condition is given by $Mgh_1\sin\phi=kh_1'h_2\sin\phi$, or
+\begin{equation}
+Mgh_1=kh_1'h_2. \eqn{12.14}
+\end{equation}
+Surprisingly, this balance condition is independent of $\phi$. In other words, once the lengths and mass are properly chosen, there is no restoring force. Any mass position is in equilibrium, so the pendulum has an infinite period.
+
+% Source PDF 613
+\origpage{603}%
+There are many conceptual ways of suspending mass and spring other than the one shown in Figure~\fr{12.4} to achieve an infinite period. In practice infinite period is unattainable, because of inexact spring length, hinge positions at not quite the right locations, finite restoring force of the hinge, variations in spring constant $k$ due to temperature change, variations in gravity, and other disturbances. Traditional long-period seismometers based on the zero--initial-length spring are usually operated at periods of 15 to 30~s, though periods up to 80~s have been attained in routine operation.
+
+As mentioned above, the sensitivity of a sensor to long-period acceleration is proportional to the square of the sensor's free period. From \er{12.2}, for a gradual change in acceleration by an amount $-\Delta a$, we have
+\[
+\xi=\frac{\Delta a}{\omega_{\mathrm s}^2}=\frac{\Delta a}{(2\pi)^2}T_{\mathrm s}^2.
+\]
+For example, if $T_{\mathrm s}\sim60$~s, $\xi\sim\Delta a\cdot10^2$~s$^2$. The pendulum mass will move by 1~mm when the acceleration changes by 1~milligal ($=10^{-3}$~cm/s$^2$).
+
+Stable long-period pendulums for a horizontal-component seismometer have been known for more than a hundred years. The long-period horizontal pendulum of the traditional seismograph---for example, for the World Wide Standardized Seismographic Network that dominated global seismology studies from about 1962 to 1982---is shown schematically in Figure~\fr{12.5}a. The top and bottom wires supporting the mass and boom are kept in tension by the weight. This method of suspension, originally due to Z\"ollner (1869), eliminated friction at the pivots that hampered earlier horizontal pendulums, which
+% Source PDF 614
+\origpage{604}%
+were based on the design shown in Figure~\fr{12.5}b. For small-amplitude oscillations, the pendulum moves in a plane inclined at an angle $\theta$ from the vertical plane. The component of gravity in this plane is $g\cos\theta$, so the pendulum period is $2\pi\sqrt{l/(g\cos\theta)}$, where $l$ is the boom length. As the boom direction approaches horizontal ($\theta\to\pi/2$), the oscillation period approaches infinity and becomes unstable. The maximum stable period achieved by a traditional horizontal-component instrument is around 30~s.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig12-05}
+  \figcaption{12.5}{Horizontal pendulums. (\textbf{a}) The Z\"ollner suspension. Both wires are kept in tension to avoid buckling instability. (\textbf{b}) Often called the ``garden gate'' suspension. The line $AB$, fixed to the Earth, is tipped slightly away from the vertical in both (a) and (b). In practice, the pivot at $B$ in (b) and in Figure~\fr{12.4} is provided with a hook, so that the pivot is under tension.}
+\end{figure}
+
+\subsection{Measurement of horizontal acceleration}\label{sec:12.1.3}
+
+For all sensors that use local $\vect g$ to define the vertical, it is not possible to distinguish between a horizontal acceleration of the ground and a contribution from gravity due to tilt. Figure~\fr{12.6} illustrates this situation using a simple pendulum. When the seismometer frame is tilted by an amount $\delta\Psi$, a torque will be exerted around the hinge and will cause pendulum motion relative to the frame. The effect of this torque is the same as that produced by a horizontal acceleration of magnitude $g\sin\delta\Psi$.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig12-06}
+  \figcaption{12.6}{Tilt causes apparent horizontal acceleration of a suspended mass.}
+\end{figure}
+
+A preliminary attempt to separate the effects of tilt and horizontal acceleration was made by Farrell (1969) using gyroscopes, but typically seismologists have been content with the rather arbitrary assumption that either acceleration or tilt dominates a particular signal. The response of the horizontal pendulum (Fig.~\fr{12.5}) has been analyzed in detail by
+% Source PDF 615
+\origpage{605}%
+Rodgers (1968), who described another problem with this design, apart from the ambiguity between tilt and horizontal acceleration. Although the instrument is sensitive primarily to horizontal accelerations (and their tilt equivalent) perpendicular to the boom, its response is affected also by along-the-boom accelerations and by tilt components that change the angle $\theta$ (see Fig.~\fr{12.5}). Rodgers called these ``parametric effects,'' because they act to change the free period of the instrument.
+
+It has been customary to consider the motion of a seismometer pendulum in Cartesian coordinates, where the gravitational force is directed parallel to the $z$-axis. Actually, the gravitational force is directed to a point, the center of the Earth. A design that takes this into account is the Schuler pendulum, used in inertial navigation. This design is shown in Figure~\fr{12.7}; the pendulum is hinged at $P$, and for simplicity in the derivation below, we shall consider a motion restricted to the $xy$-plane. The equation of pendulum motion is
+\begin{equation}
+J_p\frac{d^2\theta}{dt^2}=M(\vect h\times\vect g)_z-M\left(\vect h\times\frac{d^2\vect r}{dt^2}\right)_z, \eqn{12.15}
+\end{equation}
+where $J_p$ is the moment of inertia of the pendulum around $P$, $\theta$ is the rotation of the pendulum measured from the $x$-axis, $M$ is the mass of the pendulum; $\vect h$ is the position of the mass relative to $P$, $\vect g$ is the gravitational acceleration, and $\vect r$ is the position of $P$ relative to the center of the Earth.
+
+Let us consider the motion of the pendulum when $P$ moves horizontally, i.e., perpendicular to the direction toward the center of the Earth. In this case, the components of the acceleration vector $d^2\vect r/dt^2$ are $(-r\ddot\vartheta\sin\theta,r\ddot\vartheta\cos\theta,0)\ednotemark$, where $\vartheta$ is the angle between%
+\ednotetext{Read $(-r\ddot\vartheta\sin\vartheta,r\ddot\vartheta\cos\vartheta,0)$, which is perpendicular to $\vect r$. The last term of \er{12.16} is then $Mhr\ddot\vartheta\cos(\theta-\vartheta)$, that is, $Mhr\ddot\vartheta$ for a small deflection $\psi$.}
+% Source PDF 616
+\origpage{606}%
+$\vect r$ and the $x$-axis. The components of other vectors are $\vect h=(-h\cos\theta,-h\sin\theta,0)$ and $\vect g=(-g\cos\vartheta,-g\sin\vartheta,0)$. Equation \er{12.15} becomes
+\begin{equation}
+J_p\frac{d^2\theta}{dt^2}=Mhg\sin(\vartheta-\theta)+Mhr\ddot\vartheta. \eqn{12.16}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig12-07}
+  \figcaption{12.7}{The motion of a pendulum subjected to a gravitational force directed toward the center of the Earth. Cartesian axes here have directions fixed in inertial space.}
+\end{figure}
+
+\noindent Since the angle $\psi$ of deflection of the pendulum from the vertical is equal to $\theta-\vartheta$, we can rewrite the above equation as
+\begin{equation}
+J_p\left(\frac{d^2\psi}{dt^2}+\frac{d^2\vartheta}{dt^2}\right)+Mgh\sin\psi=Mhr\ddot\vartheta \eqn{12.17}
+\end{equation}
+or
+\begin{equation}
+J_p\left(\frac{d^2\psi}{dt^2}\right)+Mhg\sin\psi=-(J_p-Mhr)\ddot\vartheta. \eqn{12.18}
+\end{equation}
+The pendulum period $T_0$ for small $\psi$, for which $\sin\psi\sim\psi$, is given by
+\begin{equation}
+\frac{2\pi}{T_0}=\sqrt{\frac{Mgh}{J_p}}. \eqn{12.19}
+\end{equation}
+The force due to horizontal acceleration vanishes when $J_p=Mhr$. This condition is equivalent to
+\begin{equation}
+\frac{2\pi}{T_0}=\sqrt{\frac{Mgh}{Mhr}}=\sqrt{\frac gr}, \eqn{12.20}
+\end{equation}
+which is the period of a simple pendulum with length equal to the Earth's radius. The corresponding period is 84~min. A pendulum with this period is called a \emph{Schuler pendulum}.
+
+A Schuler pendulum carried by aircraft will always point to the center of the Earth, and will be unaffected by horizontal acceleration. If we mount an accelerometer on the Schuler pendulum, measure the horizontal acceleration during a flight from one point to another on the Earth, and then integrate that acceleration twice with respect to time, we can measure the distance between the two points.
+
+% Source PDF 617
+\origpage{607}%
+Instruments developed for inertial navigation thus have intrinsic potential for more exact description of Earth movements, such as distinguishing acceleration from tilt.
+
+\subsection{Measurement of strain and rotation}\label{sec:12.1.4}
+
+Consider a strain seismometer (or \emph{strainmeter}) that measures the relative displacement of two nearby points in the Earth, in a manner sketched in Figure~\fr{12.8}a. The movement at $P_1$ is transmitted to $P_1'$ by a bar fixed at $P_1$, and the relative position of $P_1'$ and $P_2$ is measured. Since ground motion in practice has periods very much longer than the natural period of waves in the bar, the strains in the bar itself are negligible and it can be considered rigid.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig12-08}
+  \figcaption{12.8}{Measurement of strain and tilt. (\textbf{a}) The bar $P_1P_1'$ is anchored at $P_1$ and rotates with $P_1$. (\textbf{b}) The bar $P_1P_1'$ is fixed at $P_1$, but $P_1$, $P_1'$, $P_2$ are effectively collinear. This arrangement is achieved either by pivoting the bar at $P_1$ or by having the sensor of $P_1'P_2$ be a capacitance detector that is insensitive to slight misalignments of $P_1$, $P_1'$, $P_2$. (\textbf{c}) A tiltmeter consisting of two fluid reservoirs, connected by a tube. Fluid levels $h_1$ and $h_2$ are monitored, and temporal changes in the quantity $(h_2-h_1)/L$ are interpreted as tilt. See Beavan and Bilham (1977) for discussion of temperature effects.}
+\end{figure}
+
+Initially, $P_1$ is located at $\vect x$ and $P_2$ at $\vect x+\delta\vect x$. These points subsequently undergo displacements $\vect u(\vect x)$ and $\vect u(\vect x+\delta\vect x)$, respectively, so that $P_2$ moves to $\vect u(\vect x)+(\delta\vect x\cdot\nabla)\vect u$. (We are using a Lagrangian description of the motion: see Section~\sr{2.1} and the first paragraph of this chapter.)
+
+The displacement of $P_1'$ is that of $P_1$ plus an additional term due to rotation $\half\curl\vect u$ (see equation \er{2.2}). To first order, the length and the orientation of the bar in its original position are given by the vector $\delta\vect x$, and the bar then rotates as $P_1$ rotates, so that the relative displacement of $P_2$ from $P_1'$ is $\vect u+(\delta\vect x\cdot\nabla)\vect u-\vect u-\half(\curl\vect u)\times\delta\vect x$. The $i$th component of this vector is
+\[
+\delta x_j\pd{u_i}{x_j}-\eps_{ijk}\left(\frac12\eps_{jlm}\pd{u_m}{x_l}\right)\delta x_k,
+\]
+% Source PDF 618
+\origpage{608}%
+which can be rewritten as $e_{ij}\,\delta x_j$, with $e_{ij}$ as the Cartesian components of the strain tensor:
+\[
+e_{ij}=\frac12\left(\pd{u_i}{x_j}+\pd{u_j}{x_i}\right).
+\]
+This result shows that the strainmeter, based on a bar that is anchored at one end, is indeed sensitive to strain components, but not to the rotation.
+
+But in practice, it is the scalar difference between $P_2P_1$ and $P_1'P_1$ that is measured, not the vector $e_{ij}\,\delta x_j$, so that $P_1$ need provide only a pivot for the bar and the ``bar'' can just as well be a wire. Rotation is not considered, and $P_2P_1$ and $P_1'P_1$ are aligned as in Figure~\fr{12.8}b. As shown following equation \er{2.3}, the length $|\delta\vect x+\delta\vect u|-|\delta\vect x|$ of $P_2P_1'$ is $e_{ij}\nu_i\nu_j|\delta\vect x|$, where $\bg\nu$ is a unit vector along the bar. In order to determine six components of strain, we need in general six different strainmeters, each oriented along a different direction $\bg\nu$. For a measurement made near the Earth's free surface, the condition of zero traction imposes three linear constraints on the stress components, so that only three different strainmeters are needed to determine the strain tensor completely. A variety of site effects can contaminate the local (measured) strain field, making it different from the strain field of geophysical interest. In particular, there can be a significant effect from the cavity within which the instrument is emplaced (Harrison, 1976a; Agnew, 1986) and from topography near the instrument site.
+
+A rotation sensor may be constructed by suspending a mass at its center of mass and coupling it to the Earth through a spring and a dashpot. This approach has been attempted but the sensitivity has been inadequate for producing a useful result. The use of gyroscopes and ring lasers to measure rotation is briefly mentioned near the beginning of Section~\sr{12.1}. Takeo and Ito (1997) note the utility of measuring rotation near a rupturing fault plane (to improve estimates of the distribution of slip on that fault surface), but as of this writing seismology still awaits a suitable instrument for making such measurements.
+
+As a special case, rotation about a horizontal axis is known in geophysics as \emph{tilt}. Small rotations can be represented vectorially with three components, and tilt is concerned with the two horizontal components. We have remarked already that the principles upon which tiltmeters and horizontal accelerometers are presently designed do not in any way permit a separation of the two effects. Pendulum tiltmeters have been used extensively for measuring solid Earth tides, as described in detail by Melchior (1966). Apart from pendulums, most common in geophysics is the use of two fluid-filled reservoirs connected by a tube (Fig.~\fr{12.8}c): measurement is made of the differential level in the reservoirs. Spatial fluctuations in temperature within the working fluid can give a spurious signal, which is reduced if the connection between the reservoirs is an open half-filled channel rather than a closed tube. Using a tiltmeter of this design, with 500 feet between reservoirs and with interferometers to measure water height, Michelson and Gale in 1919 were able to measure tidal tilting.
+
+Tilt can be measured over a short baseline via an air bubble that is free to move within the working fluid trapped under a slightly curved horizontal plate (Agnew, 1986). The bubble position is monitored continuously, so that, if tilt occurs, a signal is generated that is proportional to the bubble displacement. Harrison (1976b) has described the operation of a similar instrument, using a bubble trapped under an optical flat. If tilt occurs, the plate is
+% Source PDF 619
+\origpage{609}%
+re-leveled to maintain the bubble position. Using this feedback as the output signal, Harrison was able to measure the $M_2$ tide to about 0.5\% after 3~months of observation. However, short-base tiltmeters are inherently susceptible to very local site effects, which are hard to quantify. If nearby rock units are heterogeneous, then an applied overall strain can cause local tilting, which partly explains why closely spaced short-baseline tiltmeters do not always give the same signal.
+
+\section{Frequency and Dynamic Range of Seismic Signals and Noise}\label{sec:12.2}
+
+Most of the signals studied in seismology are transient, i.e., they have in practice a finite duration, such as seismograms from explosions and earthquakes. For such a transient signal $f(t)$, the Fourier transform $f(\omega)$ exists with the definition
+\begin{equation}
+f(\omega)=\intt f(t)e^{i\omega t}\,dt,\qquad\text{and}\qquad f(t)=\intt f(\omega)e^{-i\omega t}\frac{d\omega}{2\pi}, \eqn{12.21}
+\end{equation}
+in which $t$ is the time and $\omega$ is the angular frequency. We shall define the \emph{amplitude spectral density} as the absolute value of $f(\omega)$, and the \emph{phase-delay spectrum} $\phi(\omega)$, by
+\begin{equation}
+f(\omega)=|f(\omega)|e^{i\phi(\omega)}. \eqn{12.22}
+\end{equation}
+Our reason for calling $\phi$ the phase delay is given in Box~\br{5.5}. Since $f(t)$ is real,
+\begin{equation}
+f^*(\omega)=f(-\omega),\qquad|f(\omega)|=|f(-\omega)|,\qquad\text{and}\qquad\phi(\omega)=-\phi(-\omega), \eqn{12.23}
+\end{equation}
+where the asterisk indicates the complex conjugate.
+
+The unit of $|f(\omega)|$ is the unit of $f(t)$ divided by the unit of frequency ($\omega/2\pi$). For example, if $f(t)$ represents the ground displacement in cm, then the unit of $|f(\omega)|$ is cm per Hz---which explains why $|f(\omega)|$ is called the amplitude spectral \emph{density} (though the abbreviation ``amplitude spectrum'' is common). The most commonly used units of $\phi(\omega)$ are the radian or the circle (i.e., $2\pi$ radians).
+
+There are three other distinct types of signal for which the ordinary Fourier transform does not exist. One is the superposition of sinusoidal oscillations with frequencies $\omega_n$, such as the tidal Earth-strain caused by the gravitational attraction of the Sun and the Moon. For this, we define amplitude $A_n$ and phase delay $\phi_n$ in the following manner:
+\begin{equation}
+f(t)=\sum_nA_n\exp(-i\omega_nt+i\phi_n), \eqn{12.24}
+\end{equation}
+where $A_n$ has the same physical dimension as $f(t)$.
+
+Another type of signal we shall consider is the stationary stochastic process, such as ambient seismic ground noise caused by the atmosphere, the oceans, some volcanic processes, industrial activities, and traffic. These signals cannot be expressed either by \er{12.21} or by \er{12.24}. We first introduce the \emph{autocorrelation function} $P(\tau)$, defined as
+\begin{equation}
+P(\tau)=\langle f(t)f(t+\tau)\rangle, \eqn{12.25}
+\end{equation}
+% Source PDF 620
+\origpage{610}%
+where the symbols $\langle\ \rangle$ indicate averaging over time $t$. We then introduce the \emph{power spectral density}, $P(\omega)$, which is the Fourier transform of $P(\tau)$:
+\begin{equation}
+P(\omega)=\intt P(\tau)e^{i\omega\tau}d\tau. \eqn{12.26}
+\end{equation}
+The unit of $P(\omega)$ is the square of the unit of $f(t)$, divided by the unit of frequency ($\omega/2\pi$). For displacement $f(t)$ measured in cm, the unit of $P(\omega)$ is cm$^2$/Hz. Note that $P(\omega)$ does not contain information about the phase.
+
+The final type of signal we consider that lacks an ordinary Fourier transform is nonstationary, nonsinusoidal, and has unknown behavior outside the finite length of our record. We shall refer to signals of this type as ``drift.'' Approximating them as some overall time-dependent change, these signals may be characterized by the total change and the rise time. They may be approximated by a linear trend, in which case the rate of change will be the key parameter.
+
+When a signal has an approximately sinusoidal form with a certain frequency, the amplitude may be measured from the record. If the bandwidth of the signal is known, then one can estimate the amplitude or power spectral density. Likewise, if the spectral densities and the signal bandwidth are known, one can estimate the signal amplitude.
+
+For a rough approximation, the amplitude of a wavelet is the product of amplitude spectral density and bandwidth of the wavelet. For example, if $|f(\omega)|=F$ (a constant) for $-\omega_0<\omega<\omega_0$, $|f(\omega)|=0$ otherwise, and $\phi(\omega)=0$ for all $\omega$, then the corresponding signal $f(t)$ is
+\[
+f(t)=\frac1{2\pi}\int_{-\omega_0}^{\omega_0}Fe^{-i\omega t}\,d\omega=2\cdot Ff_0\cdot\frac{\sin\omega_0t}{\omega_0t},
+\]
+where $f_0=\omega_0/2\pi$. The maximum amplitude is at $t=0$, and is equal to $F\cdot2f_0$ (i.e., spectral amplitude $\times$ bandwidth) because $x^{-1}\sin x\to1$ as $x\to0$. Likewise, for a band-passed signal with $|f(\omega)|=F$ for $\omega_0<|\omega|<\omega_1$, $|f(\omega)|=0$ otherwise, and $\phi(\omega)=0$, we obtain
+\[
+f(t)=2Ff_1\frac{\sin\omega_1t}{\omega_1t}-2Ff_0\frac{\sin\omega_0t}{\omega_0t},
+\]
+where $f_1=\omega_1/2\pi$. The maximum amplitude occurs at $t=0$, and is
+\begin{equation}
+f(t)_{t=0}=F\cdot2(f_1-f_0), \eqn{12.27}
+\end{equation}
+which again is the product of the amplitude spectral density and the bandwidth.
+
+For the power spectral density $P(\omega)$ defined for noise, we obtain
+\begin{equation}
+P(\tau)=\frac1{2\pi}\intt P(\omega)e^{-i\omega\tau}\,d\omega, \eqn{12.28}
+\end{equation}
+which is the inverse transform of \er{12.26}. Thus
+\[
+P(\tau)\bigg|_{\tau=0}=\frac1{2\pi}\intt P(\omega)\,d\omega.
+\]
+% Source PDF 621
+\origpage{611}%
+On the other hand, by definition,
+\[
+P(\tau)\bigg|_{\tau=0}=\langle f^2(t)\rangle.
+\]
+Therefore, we have
+\begin{equation}
+\frac1{2\pi}\intt P(\omega)\,d\omega=\langle f^2(t)\rangle. \eqn{12.29}
+\end{equation}
+For example, if $P(\omega)=P$ for $\omega_0<|\omega|<\omega_1$, and $P(\omega)=0$ otherwise, then we have
+\begin{equation}
+\langle f^2(t)\rangle=P\cdot2(f_1-f_0). \eqn{12.30}
+\end{equation}
+Thus, for a rough approximation, the mean square amplitude of noise in the time domain is equal to the product of the power spectral density and the bandwidth.
+
+By using \er{12.27} and \er{12.30}, and knowing the bandwidth of the signal, we can approximately relate the amplitude spectral density to the amplitude, and the power spectral density to the mean square amplitude.
+
+With this background we can now make a survey of seismic signals and explore the frequency and dynamic range covered by various observations. In each case, we shall characterize the observations in terms of one of the four types of signal we have considered above.
+
+\subsection{Surface waves with periods around 20 seconds}\label{sec:12.2.1}
+
+The most prominent signals recorded by a traditional long-period seismograph for a distant shallow earthquake are surface waves with a period around 20~s. Body waves show smaller amplitude because of stronger geometrical spreading than surface waves. The surface waves with periods less than about 10 or 15~s suffer from scattering due to shallow heterogeneities, and those with periods longer than 25~s begin to lose energy into the asthenosphere. Besides, the magnification of traditional seismographs decreases with periods of more than 20~s. It was quite natural, therefore, that a magnitude scale $M_{\mathrm s}$ was introduced by Gutenberg and Richter (1936) based on the surface wave amplitude at a period of 20~s (see Appendix~\apr{2}).
+
+Figure~\fr{12.9} shows the amplitude of surface waves from a shallow earthquake with magnitude $M_{\mathrm s}=3$ as a function of epicentral distance. The curve is obtained from a table given by Richter (1958, p.~346). Sensitive long-period seismometers can detect a distant
+% Source PDF 622
+\origpage{612}%
+% Source PDF 623
+\origpage{613}%
+earthquake with $M_{\mathrm s}\sim3$, which will show an amplitude of 100~nm ($10^{-5}$~cm) at $\Delta=20^\circ$ and 10~nm at $\Delta=80^\circ$. On the other hand, the largest earthquake ($M_{\mathrm s}=8\half$) will show an amplitude of several cm at $\Delta=20^\circ$ and several mm at $80^\circ$. The large dynamic range of these signals (from $10^{-6}$~cm to 1~cm) imposes heavy demands on seismic instrumentation and recording media (see Box~\br{12.2}).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig12-09}
+  \figcaption{12.9}{Amplitude of surface waves from a shallow earthquake with magnitude $M_{\mathrm s}=3$ as a function of epicentral distance.}
+\end{figure}
+
+\begin{seisbox}{12.1}{Terminology associated with large ranges in value}
+In astronomy, acoustics, seismology, and other physical sciences, and in electrical engineering, there is often the need to measure physical fields whose values range over many orders of magnitude. It is natural to report such values on specialized logarithmic scales, such as those underlying astronomical and seismic magnitudes. But there is also a standard terminology for measurement over large ranges, which is widely applied across all of these different physical subjects.
+
+For example, whether the measurement is pressure, displacement, acceleration, volts or electrical current, the so-called \emph{dynamic range}, $R$, of the measuring system is commonly taken to be the ratio of the amplitudes of the largest signal to the smallest signal. The limitation at the low end comes from system sensitivity, and at the high end typically comes from requiring system linearity. (Signals that are too big will ``clip'' or ``go off scale.'')
+
+The ratio $R$ is commonly reported in decibels (abbreviated as dB), derived from $R$ by the formula $20\log_{10}R$. For example, if $R$ is a million, the dynamic range would be 120~dB. (The decibel unit is based on a power ratio, and conventionally the squared original signal is referred to as a power signal regardless of whether it is displacement$^2$ or acceleration$^2$, or a true physical power signal such as volts$\times$current. The dynamic range in bels is given as $\log_{10}R^2$, which is $2\log_{10}R$ and hence equal to $20\log_{10}R$ in decibels.)
+
+It is also common to state the amplitude of a particular measurement, of signal or background noise, in units of decibels above or below a standard signal level. For example, Figure~\fr{12.12} shows noise levels in the frequency domain using measurements of power spectral density, which are referenced to the standard levels of 1(m/s)$^2$ per Hz (Fig~\fr{12.12}a) and 1(m/s$^2$)$^2$ per Hz (Fig~\fr{12.12}b). Because these reference values and the right-hand vertical axes of Fig~\fr{12.12}ab are already in power units, their logarithms are in bels and the dB values as shown are simply $10\log_{10}(\text{power})$.
+
+The output of a digital recording system is typically a stream of integer numbers, sometimes called counts, representing a physical signal that has been sampled at different times. The instrument response to various inputs is then in units of ``counts per input unit.'' For example, an instrument designed to be ``flat to velocity'' between two specified frequencies would respond to input ground velocity with an approximately constant output value of counts per m/s, for input with frequency lying between the two specified frequencies. A common convention is to change this definition slightly so that two specified frequencies are given, say $f_{\text{lower}}$ and $f_{\text{upper}}$, such that the signal amplitude is a few dB (often 3~dB) down from its maximum value between $f_{\text{lower}}$ and $f_{\text{upper}}$.
+
+Early digitizers used in seismology were applied to sensors that had dynamic ranges of a few hundred or in some cases up to about a thousand. Since $1000\sim2^{10}$, and the underlying physical signal could have positive and negative values, only 11 binary bits were needed to record the full range of signals, large and small. Early digitizers were usually 8-bit or 10-bit, though the Soviet Union developed an 11-bit digitizing system used for example at the Borovoye Geophysical Observatory in Northern Kazakhstan, when it began digital seismic recording in 1966. Improved sensors became widely available in the 1970s and 1980s with much larger dynamic range, requiring more bits for faithful recording. Western scientists had access to 12-bit systems at fairly low cost in the mid-1970s, then 16-bit digitizers became standard for a few years, only to be superceded by 24-bit systems, which are appropriate for signals ranging from $\pm1$ up to $\pm8$~million (dynamic range of about 140~dB). It should be noted that in practice the bottom few bits are used to record background noise levels. Since the lowest signal level will be comparable to such noise, the number of bits of signal will be less than 24 for a 24-bit recording system, and in this sense the dynamic range will be less than 140~dB.
+\end{seisbox}
+
+\begin{seisbox}{12.2}{Recording media}
+Digital recording is superior to analog recording, both in dynamic range and in ease of processing on computers. For a few decades it had the drawback of relatively low density of information per unit area of recorded medium, which for many years placed inconvenient restrictions on the amount of data that could be recorded in the field. But beginning in the 1970s, VCR technology for increasing the information density on tapes became available, which used helical scanning for analog recording, and which was further developed in the 1980s to solve the practical problem of recording large amounts of easily usable digital information.
+
+Cheap mass storage can preserve the enormous volume of digital data produced by modern instruments, for temporary field deployments as well as for fixed stations. It became common in the mid-1990s to use hard disks in the field with a capacity of 1~Gbyte, backed up on cheap tapes holding several Gbytes each. At data centers, mass storage in the late 1990s was still based largely upon tape rather than optical technology, with tape libraries of a thousand or more cartridges accessed via robot, and methods of helical scanning that place up to 50 Gbytes of data on a single cartridge. It can be expected that major improvements in recording technology will continue, driven largely by the entertainment industry (including digital television).
+
+Note that seismological data centers differ from mass storage systems where data is kept in large blocks, in that seismologists often want access to numerous short time segments of the data, corresponding to the arrival times (at different stations) of particular waveforms, none of which may have long duration.
+\end{seisbox}
+
+As described in Section~\sr{12.1}, three different types of sensor are needed in seismology: the inertial sensor, which is sensitive to acceleration; the strainmeter, which measures strain in the Earth beneath it; and various sensors for measuring rotation. It is instructive to give the value of acceleration $\alpha$, strain $\eps$, and rotation $\theta$ associated with the 20-s surface waves from a small earthquake, say $M_{\mathrm s}\sim3$. For plane Rayleigh waves with period 20~s, phase velocity 3.5~km/s, and displacement amplitude 0.1~$\mu$m (appropriate for $M_{\mathrm s}\sim3$ at distances of a few tens of degrees), we have
+\begin{align*}
+\alpha&\sim\left(\frac{2\pi}{20}\right)^2\cdot10^{-5}\text{ cm/s}^2\sim10^{-6}\text{ gal}=10^{-9}\text{ g},\\
+\eps&\sim\frac{2\pi}{3.5\times10^5\times20}\cdot10^{-5}\sim10^{-11},\\
+\theta&\sim\eps=10^{-11}\sim2\times10^{-6}\text{ arc-s}.
+\end{align*}
+% Source PDF 624
+\origpage{614}%
+Large explosions, such as an underground nuclear test, generate 20-s surface waves with amplitude approximately proportional to the yield (Marshall \emph{et al.}, 1971). A 1-megaton shot in hard rock roughly corresponds to $M_{\mathrm s}\sim5$, and thus the most sensitive long-period seismometer will detect a distant shot of several kilotons (corresponding to $M_{\mathrm s}\sim3$).
+
+\subsection{\wave{P}-waves for \titlemath{\texorpdfstring{5^\circ<\Delta<110^\circ}{5\textdegree\ < Delta < 110\textdegree}}}\label{sec:12.2.2}
+
+The signal level of $P$-waves from a distant earthquake may be found from Gutenberg's calibration curve (see Richter, 1958, p.~688) for determining the body-wave magnitude $m_{\mathrm b}$. Figure~\fr{12.10} shows the value of $A/T$ as a function of epicentral distance, where $A$ is the amplitude in $\mu$m and $T$ is the period in seconds for a shallow earthquake with $m_{\mathrm b}=4$. This curve can be used to find $m_{\mathrm b}$ for any shallow earthquake, as
+\[
+m_{\mathrm b}=4+\log_{10}(A/T)_{\text{obs}}-\log_{10}(A/T)_{m_{\mathrm b}=4},
+\]
+where $(A/T)_{\text{obs}}$ is the observed value of $A/T$ at a certain epicentral distance (which must be known), and $(A/T)_{m_{\mathrm b}=4}$ is the value obtained from Figure~\fr{12.10} for that distance. For $P$-waves recorded by traditional short-period seismographs at teleseismic distances, $T$ is approximately 1~s, and the amplitude of ground motion for $m_{\mathrm b}=4$ is about 10~nm at $\Delta=20^\circ$ and 1~nm at $\Delta=90^\circ$. These signals may be detected by sensitive short-period seismometers provided background noise is small. With an array of instruments in the same general region, signals can be stacked (after a time shift to align the individual arrivals, using the coherence of the signal and the incoherence of the noise), to achieve almost an order of magnitude greater sensitivity (i.e., down to a few tenths of 1~nm). The greatest earthquake ($m_{\mathrm b}\sim8$) will show $A/T$ of 1~mm/s$\ednotemark$\ednotetext{Read ``0.1~mm/s'': $m_{\mathrm b}=8$ means $10^4$ times the value for $m_{\mathrm b}=4$, which is 10~nm/s at 20$^\circ$. With $T=10$~s the amplitude is then 1~mm.} at $\Delta=20^\circ$. For such large earthquakes, $T$ may be about 10~s, and the amplitude on the order of 1~cm. Again we see a requirement for large dynamic range, from $10^{-7}$~cm to 1~cm.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig12-10}
+  \figcaption{12.10}{The value of $A/T$ ($A={}$amplitude, $T={}$period) for a shallow earthquake with $m_{\mathrm b}=4$, as a function of epicentral distance.}
+\end{figure}
+
+The 1~nm (nanometer) displacement at $T=1$~s corresponds to an acceleration of $4\times10^{-9}$~g, and to rotations and strains of around $10^{-12}$.
+
+\subsection{Range of amplitude spectral densities for surface waves and \wave{P}-waves}\label{sec:12.2.3}
+
+In Figures~\fr{12.9} and \fr{12.10}, we showed signal amplitudes as a function of distance. Figure~\fr{12.11} shows the amplitude spectral density (defined in Section~\sr{12.2}) as a function of frequency for both surface waves and $P$-waves at $\Delta=90^\circ$.
+
+% Source PDF 625
+\origpage{615}%
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig12-11}
+  \figcaption{12.11}{The ranges of amplitude spectral density for surface waves at the epicentral distance 90$^\circ$ corresponding to the range of $M_{\mathrm s}$ from $3\half$ to $8\half$; for $P$-waves at 90$^\circ$ corresponding to the range of $m_{\mathrm b}$ from 4 to 8; and for $S$-waves from microearthquakes at distance 30~km corresponding to magnitude $M_{\mathrm L}$ from $-1$ to 3.}
+\end{figure}
+
+The solid lines with specified magnitudes represent typical spectral densities for the smallest detectable events and the largest events. They are obtained by interpreting empirical data with the aid of theoretical spectra calculated for a realistic Earth model (Box~\br{7.7}) and using a scaling law for earthquake sources (Figure~\fr{10.14}).
+
+The broken lines indicate the rough limits of the spectral range usually studied for each type of wave. For surface waves studied teleseismically, the high-frequency limit corresponds to a period of about 10~s. Shorter waves are either hidden in the high ambient seismic noise shown later, in Figure~\fr{12.12}, or are scattered by the strong lateral heterogeneity of the Earth near the surface. The effect is path-dependent: paths in an ocean basin wipe out Rayleigh waves with periods shorter than about 15~s, whereas paths in a shield area transmit short-period surface waves over long distances. The low-frequency limit is determined by the sensitivity of conventional seismometers, and may in some cases be reduced if instruments with greater sensitivity can be operated in quiet sites.
+
+For $P$-waves, the high-frequency limit is due primarily to attenuation. The low-frequency limit for small events is due to the characteristic response of traditional short-period seismographs, which are designed to suppress the frequency range of high ambient noise, discussed below. For larger events, it is possible to extend the spectral range to longer periods.
+
+\subsection{Microearthquake waves at short distance}\label{sec:12.2.4}
+
+Figure~\fr{12.11} also shows the frequency and dynamic range of $S$-waves from microearthquakes observed at $\Delta\sim30$~km. The microearthquake is usually defined as an earth\-%
+% Source PDF 626
+\origpage{616}%
+quake with $M_{\mathrm L}<3$, where $M_{\mathrm L}$ is the Richter magnitude originally defined for local earthquakes in southern California. The lower-magnitude limit $M_{\mathrm L}\sim-1$ is typical and is determined by the ambient noise. The displacement amplitude for $M_{\mathrm L}\sim-1$ at $\Delta=30$~km is on the order of $10^{-7}$~cm, with frequencies up to several tens of Hz. The corresponding acceleration (${\sim}\,10^{-6}$~g) is, however, considerably higher than the thresholds for teleseismic $P$- and $S$-waves, so that instrumentation can be less sophisticated. The corresponding strain and rotation are on the order of $10^{-9}$. Seismic signals from earthquakes even smaller than $M_{\mathrm L}\sim-1$ are sometimes recorded, for example in the context of an aftershock survey to detect ``nanoearthquakes,'' where special field efforts are made so that the distance between source and instrument is only a few km.
+
+\subsection{Ambient seismic noise}\label{sec:12.2.5}
+
+Figure~\fr{12.12} shows the low noise and high noise models of Peterson (1993), who proposed them as lower and upper bounds of the background noise found for stations on hard basement rock, based on many years of making noise surveys in different frequency bands. No station is as quiet as this low noise model across the whole band shown, but the background at a particular site may reach the LNM level for some smaller range of frequency. Another point to bear in mind, when comparing the low noise model of Figure~\fr{12.12} with a particular station, is that some stations are quiet because of their location in a region that not only has low noise from local sources (far from towns, railroads, lakes, and seas), but also because of a location where seismic waves regionally are attenuated (for example, because of elevated temperatures in a tectonic region, associated with low seismic $Q$ values). Such attenuation can reduce signal as well as noise, reducing the benefit of low noise when evaluating the signal-to-noise ratio, which is what determines the quality of recordings and in general the
+% Source PDF 627
+\origpage{617}%
+utility of the station. The best stations for global studies are located in regions with low noise from local sources, and with high seismic $Q$ values for waves propagating in both crust and upper mantle.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig12-12}
+  \figcaption{12.12}{(\textbf{a}) Velocity power spectra and (\textbf{b}) acceleration power spectra of ambient seismic noise at noisy and quiet conditions. These are respectively the high noise model (HNM) and low noise model (LNM) of Peterson (1993). No single station has these noise curves. Instead, LNM represents the lower envelope of the noise for a series of quiet stations on hard basement rock remote from cultural activities when there is no strong wind in the vicinity of the stations. HNM is the upper envelope, for a series of stations as sited in practice where various sources of noise may be a problem. The typical station will be subject to noise somewhere between the extremes of LNM and HNM.}
+\end{figure}
+
+The main features of the noise spectra commonly found at a particular station are two peaks, usually at about 0.2~Hz and about 0.07~Hz. Both peaks are due to ocean waves. The smaller peak occurs at the primary frequency at which most ocean waves are observed and is considered to be due to the action of ocean waves on coasts, as proposed first by Wiechert in 1904. Part of the main peak was explained by Longuet-Higgins in 1950 as due to the pressure from standing ocean waves, which may be formed by waves traveling in opposite directions in the source region of a storm or near the coast. This mechanism generates seismic waves with a frequency twice that of ocean waves. Hasselman (1963) showed that both theories quantitatively explain seismic and ocean-wave observations. The minimum in noise power beginning at long periods of around 40~s was first reported by Savino \emph{et al.} (1972), who used records of the first global network of so-called high-gain long-period (HGLP) seismographs developed by Pomeroy \emph{et al.} (1969) and installed at eight stations around the world.
+
+The level of noise recorded on vertical-component seismographs housed in an airtight casing on competent rock is independent of local meteorological conditions and of the depth of overburden. On the other hand, horizontal-component long-period seismographs are affected by the noise due to local meteorological conditions if the vault is shallow. This effect attenuates quickly with depth. The noise level in power can be reduced to 10\% of the level at the surface by placing the seismograph at a depth of 100 meters. This substantial decay was correctly predicted by Sorrells (1971), who modeled the noise source by a wind-induced pressure field propagating as a plane wave with ground-level wind velocities (see Problem~\pr{12.3}).
+
+The power spectra in Figure~\fr{12.12}b are for ground acceleration. Showing the information in these units is preferred for some purposes, because the two curves (LNM, HNM) then span a smaller vertical range than for the velocity spectra.
+
+\subsection{Amplitude of free oscillations}\label{sec:12.2.6}
+
+The amplitude of free oscillations excited by an earthquake attenuates with time (see Figure~\fr{8.3}). The initial amplitude corrected for attenuation was obtained for the great Chilean earthquake of 1960 by Benioff \emph{et al.} (1961). This measurement was made by a strainmeter, and the initial strain amplitudes for the fundamental-mode spheroidal free oscillations, ${}_0S_2$ ($T=54$~min), ${}_0S_5$ (20~min), and ${}_0S_{19}$ (6~min) were $2\times10^{-11}$, $8\times10^{-11}$, and $2\times10^{-9}$ respectively.
+
+Free oscillations from the same earthquake were also observed by the LaCoste--Romberg tidal gravimeter. Power spectral analysis by Ness \emph{et al.} (1961) revealed spectral peaks with amplitude about $0.1-1\times(10^{-9}\text{ g})^2$/cph (cycles per hour) and bandwidth a small fraction of 1~cph. The vertical acceleration amplitude of these oscillations, therefore, was a fraction of $10^{-9}$~g.
+
+An estimate for the initial displacement amplitude was given by Abe (1970) for the Kurile Islands earthquake of 1963 October 13 ($M_{\mathrm s}=8\tfrac14$, seismic moment${}=7.5\times10^{28}$ dyn-cm) and for the great Alaska earthquake of 1964 March 28 ($M_{\mathrm s}=8.3$, seismic moment${}=7.6\times10^{29}$ dyn-cm). The initial amplitudes were about $10^{-2}$~cm for ${}_0S_{10}$ through ${}_0S_{14}$ for the Alaskan earthquake.
+
+% Source PDF 628
+\origpage{618}%
+Free-oscillation peaks from individual earthquakes as small as $M_{\mathrm s}=6.5$ can now be routinely detected. The signal level of these peaks in the frequency range 10 to 20~cph (25 to 60~mHz)$\ednotemark$%
+\ednotetext{Read ``2.5 to 6~mHz'': 10 to 20 cycles per hour are 2.8 to 5.6~mHz.}
+is about $10^{-21}$~g$^2$/cph, that is, about $3.5\times10^{-16}$~(m$^2$/s$^4$)/Hz.
+
+\subsection{Amplitudes of solid Earth tide, Chandler wobble, plate motion, and moonquakes}\label{sec:12.2.7}
+
+The semi-diurnal and diurnal Earth tides are the largest signals in the frequency range lower than 1~cph. Their acceleration peak-to-peak amplitude is about $3\times10^{-7}$~g, and their strain amplitude is about $10^{-7}$.
+
+The variation of latitude due to free nutation was predicted by Euler in 1765, and was named after Chandler, a merchant in Cambridge, Massachusetts, who discovered the wobble period of 428 days. The amplitude of the wobble is about 0.2~arc-s, or $10^{-6}$~radian.
+
+The fastest relative rotation of lithospheric plates is that of the Pacific plate relative to the Antarctic plate at the rate of $10^{-6}$~degree/year (Le Pichon, 1968) or $2\times10^{-8}$~radian/year. Plates have relative motion typical amounting to a few cm/year, which can accumulate as strain (eventually relieved by earthquakes) over distances on the order of 100~km near plate boundaries. Faithful measurement of the resulting strain rates ($10^{-14}$~s$^{-1}$) requires extremely high instrumental stability.
+
+Natural moonquakes (category A, Latham \emph{et al.}, 1971) were recorded with amplitudes in the range $10^{-8}-10^{-7}$~cm with periods around 1~s. The noise spectra (Fig.~\fr{12.12}) for the Earth show that they could not be detected teleseismically on the Earth. A challenge in building the seismometers used on the Moon in the 1960s and 1970s was that these instruments had to be designed to operate in an environment quieter than anywhere on Earth.
+
+\subsection{Seismic motion in the epicentral area}\label{sec:12.2.8}
+
+Figure~\fr{12.13}a shows the peak horizontal ground acceleration (in units of gravitational acceleration) as a function of distance to the closest surface trace of fault slip for three ranges of earthquake magnitude summarized by Page \emph{et al.} (1975). The largest value is 1.25~g recorded on a rock ridge 3~km from the fault plane during the 1971 San Fernando, California, earthquake (magnitude 6.6). The 1992 Petrolia earthquake and the 1994 Northridge earthquake, both in California, also led to recordings of peak acceleration in excess of 1~g. Figure~\fr{12.13}b shows Campbell's (1997) summary fit to strong motion data, giving the variation of peak acceleration with distance and magnitude.
+
+\begin{figure}[htbp]
+  \centering
+  % Source PDF 629
+  \origpage{619}%
+  \input{figures/fig12-13}
+  \figcaption{12.13}{(\textbf{a}) Peak horizontal ground acceleration (in units of gravitational acceleration) as a function of distance to the closest surface trace of fault slip. Different symbols are used for different magnitude ranges. [After Page \emph{et al.}, 1975; copyright by the American Association for the Advancement of Science.] (\textbf{b}) Scaling of peak acceleration with magnitude and distance, for horizontal and vertical components, obtained as a fit to strong motion data. [From Campbell, 1997; published by the Seismological Society of America.]}
+\end{figure}
+
+A curve for the typical acceleration spectral density is given in Figure~\fr{12.14} for a station at a distance of 8~km from the fault break of a medium-sized earthquake (Temblor station record during the Parkfield, California, earthquake 1966 June 28; $M_{\mathrm s}=6.3$, $M_{\mathrm L}=5.5$, seismic moment${}=1.4\times10^{25}$ dyn-cm). The curve was obtained from the actual record for periods shorter than 1~s and by an extrapolation for periods longer than 1~s using an appropriate dislocation model.
+
+For a complete description of the source mechanism of an earthquake, it is necessary to obtain a wide spectral range such as that shown in Figure~\fr{12.14}. This requirement poses a difficult problem in seismic instrumentation. As Figure~\fr{12.14} shows, the main signal
+% Source PDF 630
+\origpage{620}%
+has its peak acceleration spectral density of 100~(cm/s$^2$)/Hz at 3~Hz, which corresponds to acceleration amplitudes of 0.3~g. On the other hand, the acceleration amplitude of the signal contained in the spectral band around 0.01~Hz is about $10^{-6}$~g. The problem is to isolate low-frequency signal with amplitude one millionth of that of the coexisting high-frequency signal. Therefore, linearity is a very important requirement for the instrument in wide-band near-field seismic experiments. Since no physical sensor is perfectly linear, a small fraction of high frequency waves will be rectified and show up as a spurious low-frequency motion that will contaminate long-period signals.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig12-14}
+  \figcaption{12.14}{An example of acceleration spectral density in the epicentral area of a medium-sized earthquake.}
+\end{figure}
+
+\subsection{Strain amplitudes of gravitational waves}\label{sec:12.2.9}
+
+Einstein's general relativity theory predicts the existence of gravitational waves as ripples in the fabric of space and time, which will be produced by violent events such as the spiraling together and final collision of two black holes or neutron stars, or by supernova explosions. These gravitational waves potentially are detectable as a squeezing and stretching of matter in directions perpendicular to the direction of wave propagation (Abramovici \emph{et al.}, 1992). On Earth, the outcome of violent sources of gravitational waves within a distance of several tens of millions of light years is predicted to be a strain signal of about $10^{-22}$ or $10^{-21}$, which is several orders of magnitude smaller than the strains we have discussed so far. The gravitational wave strain signal is comparable to the diameter of a hydrogen atom (${\sim}\,10^{-10}$~m) in the distance of the Earth from the Sun (${\sim}\,1.5\times10^{11}$~m).
+
+The Laser Interferometer Gravitational-Wave Observatory (LIGO) was built in the 1990s at two sites located about 2,000~km apart, and began operations in 2002. One site is at Hanford, Washington, the other near Livingston, Louisiana. Each site contains two 4-km long interferometers arranged in an L shape. The gravitational wave strain signature, about $10^{-12}\mu$m over 4~km, is to be amplified by bouncing laser light many many times between mirrors and measuring to within a thousandth of a fringe. Since Earth strain due to microseismic noise is measured at around $10^{-10}$ or more at these sites, and acoustic noises from local pipelines, traffic, and aircraft will also impact the installations, isolators must reduce unwanted environmental noise by many orders of magnitude to have a chance of permitting detection of gravitational waves. The isolators, originally conceived
+% Source PDF 631
+\origpage{621}%
+as alternating layers of rubber and steel, are now more elaborate. Seismic noise is expected to be the dominant noise below about 70~Hz, because vibration isolation systems work less effectively at lower frequencies. The range from about 70 to about 300~Hz appears to be the best detection band for the first operational LIGO system. Detections will be needed at both sites to build confidence that gravitational waves are indeed observed.
+
+\begin{seisbox}{12.3}{Engineering response spectra}
+The concept of a response spectrum was introduced in Section~\sr{12.1.1} as the output spectrum of a seismometer divided by the input spectrum of ground motion. The instrument output is then the product or convolution of the input and the response, depending on whether we are using the frequency domain or the time domain. These are basic ideas in linear filter theory.
+
+In the terminology of engineering seismology, a ``response spectrum'' means something quite different. Engineers are interested in the response of buildings, rather than seismometers, and we begin this discussion with the equation for displacement $\xi(t)$ of a building mass $M$ that is exposed to ground motion via structure with stiffness $k$ and damping $D$, so that $M\ddot\xi+D\dot\xi+k\xi=-M\ddot u$. In this way the building is treated as a one-degree-of-freedom system, with an equation that can be rewritten as
+\begin{equation}
+\ddot\xi+2\eps\dot\xi+\omega^2\xi=-\ddot u, \beqn{12.3}{1}
+\end{equation}
+in which the natural frequency $\omega=\sqrt{k/M}$ and $2\eps=D/M$. Critical damping corresponds to $\eps=\omega$.
+
+Equation \ber{12.3}{1} here, for motion in a building, is the same as \er{12.2} for the motion of a pendulum used as a seismic sensor. Following the steps from \er{12.2} to \er{12.13}, we can show that the solution of \ber{12.3}{1}, if $\omega>\eps$, is the convolution
+\begin{equation}
+\xi(t,\omega,\eps)=-\ddot u(t)*\left(\frac{e^{-\eps t}}{\omega_1}\sin\omega_1t\right)\qquad\text{where}\quad\omega_1=\sqrt{\omega^2-\eps^2}. \beqn{12.3}{2}
+\end{equation}
+
+If $\ddot u$ is known, $\xi(t,\omega,\eps)$ can be computed from \ber{12.3}{2} for different values of $(\omega,\eps)$. The \emph{engineering response spectrum}, SD, is then defined to be the maximum value of $|\xi(t,\omega,\eps)|$ for all values of $t$. This definition has three major differences from response spectra of seismometers. First, the engineering response spectrum is based on time-domain motions driven by $\ddot u$ and hence is different for every earthquake. Second, it is a function of the natural frequency and damping of the responding objects---which we can think of as a double series of different buildings, rather than a particular seismometer subjected to a series of different frequencies. Third, it is derived from the maximum value of $|\xi(t,\omega,\eps)|$, not from an rms value or a mean, and not from a spectral ratio.
+
+We have defined $\text{SD}=\text{SD}(\omega,\eps)$ as the engineering displacement response spectrum, and in a similar way we could define SV and SA based on maximum values of $|\dot\xi(t,\omega,\eps)|$ and $|\ddot\xi(t,\omega,\eps)|$ as $t$ varies. But instead it is common to work with the so-called pseudo velocity spectrum PSV and the pseudo acceleration spectrum PSA, defined as $\text{PSV}=\omega\text{SD}$ and $\text{PSA}=\omega^2\text{SD}$. Hudson (1962) showed $\text{SV}\sim\text{PSV}$ and $\text{SA}\sim\text{PSA}$ over most of the usual frequency and damping ranges of relevance in engineering seismology.
+
+% Source PDF 632
+\origpage{622}%
+An advantage of the two pseudo spectra is that values of SD, PSV, and PSA can all be read off a single figure of the type shown below.
+
+\boxfig{\input{figures/figB12-03}}
+\noindent Typical earthquake response spectra, shown as a tripartite logarithmic plot. Damping values are 0, 2, 5, 10, and 20\% of critical (the smoothest curve correspond to the greatest damping). These spectra are based on an accelerogram record of ground motion $\ddot u$ for the 1940 Imperial Valley, California, earthquake. For 30 years this recording was famous as providing one of the very few examples of near-field strong ground motion. As indicated by Figures~\fr{12.13}ab, many such near-field records are now available. From D. E. Hudson (1979).
+\par\vspace{1.5ex}
+
+Basically this figure is a plot of log PSV vs.\ log~$T$ where period $T=2\pi/\omega$, and a factor of 10 has the same length on the vertical and horizontal axes. It follows that values of SD ($=\text{PSV}/\omega$) and PSA ($=\text{PSV}\times\omega$) can be read off axes rotated $\mp45^\circ$ from the PSV axis.
+\end{seisbox}
+
+% Source PDF 633
+\origpage{623}%
+
+\section{Detection of Signal}\label{sec:12.3}
+Now that we have reviewed the frequency and dynamic range of various seismic signals, let us consider more practical aspects of seismic sensors. First, of course, the seismometer must be sensitive enough to detect the signal. The sensitivity of a sensor is ultimately limited by the thermal noise generated in its dissipative elements.
+
+\subsection{Brownian motion of a seismometer pendulum}\label{sec:12.3.1}
+A pendulum with one degree of freedom (i.e., with movement restricted to one direction) has mean kinetic energy given by $\half kT$ ($k=$ Boltzmann's constant) when it is in thermal equilibrium with the surrounding air at the absolute temperature $T$ (degrees Kelvin). If it had more energy, it would warm the air by accelerating the motion of air molecules. If it had less energy, the collision of air molecules would accelerate the pendulum motion.
+
+Referring back to Figure~\fr{12.2} and equations \er{12.1} and \er{12.2}, the motion of the pendulum due to the force $e(t)$ exerted by the collision of air molecules is the solution of the equation
+\begin{equation}
+M\ddot\xi+D\dot\xi+k\xi=e(t). \eqn{12.31}
+\end{equation}
+The solution is given by the convolution of $e(t)$ with the impulse response $f(t)$ obtained earlier in equation \er{12.10}:\ednotetext{In \er{12.32} a minus sign is missing, since $f(t)$ in \er{12.10} is the response to the force $-M\delta(t)$, see \er{12.5}. The same holds for \er{12.35}, where $\dot f(0)=-1$. The mean squares are not affected.}
+\begin{equation}
+\xi(t)=\frac1M\ednotemark\int_{-\infty}^te(t')f(t-t')\,dt'. \eqn{12.32}
+\end{equation}
+Since the motions of individual molecules are independent and uncorrelated, the autocorrelation of $e(t)$ should have the form
+\begin{equation}
+\langle e(t)e(t')\rangle=\sigma^2\delta(t-t'), \eqn{12.33}
+\end{equation}
+where $\sigma^2$ is determined by the condition that the mean kinetic energy of the pendulum is equal to $\half kT$. From \er{12.32}, we have
+\begin{align*}
+M\langle\dot\xi^2(t)\rangle&=\frac1M\int_{-\infty}^t\dot f(t-t')\,dt'\int_{-\infty}^t\langle e(t')e(t'')\rangle\dot f(t-t'')\,dt''\\
+&=\frac{\sigma^2}M\int_{-\infty}^t[\dot f(t-t')]^2\,dt'=\frac{\sigma^2}M\int_0^\infty[\dot f(\tau)]^2\,d\tau.
+\end{align*}
+Then, using equations \er{12.9} and \er{12.10}, we have
+\begin{equation}
+M\langle\dot\xi^2(t)\rangle=\frac{\sigma^2}M\cdot\frac1{4\eps}=kT \eqn{12.34}
+\end{equation}
+or
+\[
+\sigma^2=4M\eps kT.
+\]
+% Source PDF 634
+\origpage{624}%
+Since the pendulum mass is moving with velocity $\dot\xi(t)$ under the force $e(t)$, the power received is\ednotetext{In \er{12.35} read $2\eps kT$: at the end point $t'=t$ only half of the $\delta$-function counts. This is also the power $D\langle\dot\xi^2\rangle=2\eps M\cdot kT/M$ that the dashpot dissipates.}
+\begin{equation}
+\begin{aligned}
+\langle\dot\xi(t)e(t)\rangle&=\frac1M\int_{-\infty}^t\langle e(t)e(t')\rangle\dot f(t-t')\,dt'\\
+&=\frac{\sigma^2}M\dot f(0)=4\eps kT\ednotemark.
+\end{aligned} \eqn{12.35}
+\end{equation}
+This shows that there is no thermal noise power if $\eps=0$. In other words, if there is no lossy element, energy cannot flow into the system, because the outflow and inflow must balance at equilibrium. Only the dashpot can convert its kinetic energy into heat; the mass and spring cannot.
+
+In order to see the noise generation of the dashpot more directly, we can remove the spring and then compute the power:
+\begin{equation}
+\langle\dot\xi(t)e(t)\rangle=\frac{\langle e(t)e(t)\rangle}{2\eps M}=\frac{\sigma^2\,\delta(0)}{2\eps M}. \eqn{12.36}
+\end{equation}
+The power is infinite! But the power spectral density defined in \er{12.26} is finite. Since $\delta(t)=1/(2\pi)\intt\exp(-i\omega t)\,d\omega$, we can write
+\begin{equation}
+\langle\dot\xi(t)e(t)\rangle=\frac{\sigma^2\,\delta(0)}{2\eps M}=\frac1{2\pi}\cdot\frac{\sigma^2}{2\eps M}\intt d\omega=\int_0^\infty4kT\,df, \eqn{12.37}
+\end{equation}
+where $f=\omega/(2\pi)$. In other words, the available thermal power of the dashpot in the frequency band of width $\Delta f$ is $4kT\,\Delta f$. This form of thermal power is independent of $\eps$, and is applicable not only to any mechanical dissipative system but also to an electrical dissipative system. For example, the bandwidth of our pendulum system is about $\eps$, and the total noise power is $4\eps kT$ according to equation \er{12.35}, giving the power density $4kT$. The noise power from an electric resistance $R$ may be expressed as $\langle V^2\rangle/R$, where $V$ is voltage. Equating this power to $4kT\,\Delta f$, we obtain the well-known formula for Johnson noise:
+\begin{equation}
+\langle V^2\rangle=4RkT\,\Delta f. \eqn{12.38}
+\end{equation}
+
+Let us now consider the ground acceleration $\alpha(t)$ that would generate pendulum motion equal to its Brownian motion. Since the acceleration produces the force $M\alpha(t)$, the available noise power of the dashpot is
+\[
+M\langle\dot\xi(t)\alpha(t)\rangle=\frac M{2\eps}\langle\alpha(t)\alpha(t)\rangle=4kT\,\Delta f
+\]
+or
+\begin{equation}
+\langle\alpha^2(t)\rangle=\frac{8\eps kT\,\Delta f}M. \eqn{12.39}
+\end{equation}
+% Source PDF 635
+\origpage{625}%
+This gives a ground acceleration equivalent to the Brownian motion of the pendulum. Using $Q^{-1}=2\eps/\omega_{\mathrm s}$, where $2\pi/\omega_{\mathrm s}=T_{\mathrm s}$ is the undamped pendulum period, \er{12.39} is rewritten as
+\begin{equation}
+\frac{\langle\alpha^2(t)\rangle}{\Delta f}=\frac{8\pi kT}{MQT_{\mathrm s}}. \eqn{12.40}
+\end{equation}
+Thus the instrumental acceleration-noise power-density is inversely proportional to the product of mass, instrument $Q$, and pendulum period.
+
+For comparison with the ground-noise spectra given in Figure~\fr{12.12}, it is interesting to note that the Low Noise Model ground-noise spectrum is approximately flat in acceleration for frequencies in the range 0.002 to 0.03~Hz, and also for frequencies greater than about 1.5~Hz. In order to estimate the instrument parameters required for the thermal noise to be kept below the ground noise, we can therefore fit \er{12.40} to the observed LNM ground noise spectra, shown in Figure~\fr{12.12}b, at long periods and short periods separately. From the figure, we would want\ednotetext{The two powers of ten are interchanged: Figure~\fr{12.12}b gives about $10^{-19}$ below 0.03~Hz and $10^{-17}$ above 1.5~Hz, and these are the values that lead to \er{12.41} and \er{12.42}. The unit of an acceleration power density is (m/s$^2$)$^2$/Hz.}
+\begin{align*}
+\frac{8\pi kT}{MQT_{\mathrm s}}&<10^{-17}(\mathrm{m/s})^2/\mathrm{Hz}\ednotemark&&\text{at frequencies below 0.03~Hz,}\\
+&<10^{-19}(\mathrm{m/s})^2/\mathrm{Hz}\ednotemark&&\text{at frequencies above 1.5~Hz.}
+\end{align*}
+
+Putting $kT\sim4\times10^{-14}$~erg, we therefore find that the requirement for thermal noise to be below the ground noise is given approximately by
+\begin{equation}
+MQT_{\mathrm s}>1\text{~kg-s}\qquad\quad\text{for long periods} \eqn{12.41}
+\end{equation}
+and
+\begin{equation}
+MQT_{\mathrm s}>0.01\text{~kg-s}\qquad\quad\text{for short periods.} \eqn{12.42}
+\end{equation}
+The traditional long-period seismograph has about a 10-kg mass and a period of 15--30~s, easily satisfying \er{12.41} with near-critical damping ($Q=\half$). One of the first instruments to satisfy the long-period requirement \er{12.41} with much smaller mass was an accelerometer described by Block and Moore (1970). This instrument had $M$ about 10 grams and a relatively short period of 1~s, and it achieved low thermal noise by making the pendulum $Q$ high (200) and using capacitive sensing and electrostatic feedback---techniques we discuss further in Section~\sr{12.3.6}.
+
+Many simple short-period seismometers still in common use have pendulum periods of 0.1 to 1~s. The mass required to overcome the thermal noise is then only 10 to 100 grams. The pendulum mass traditionally used in the short-period sensor of the Worldwide Standardized Seismographic System is much larger. The sensing device of these instruments (a moving coil in a magnet gap) requires a larger pendulum mass for greater signal power, as shown in the next section.
+
+\subsection{Electromagnetic velocity sensor}\label{sec:12.3.2}
+The motion of a pendulum relative to the seismometer frame was for decades measured most commonly in seismology by the electromagnetic velocity sensor shown schematically
+% Source PDF 636
+\origpage{626}%
+in Figure~\fr{12.15}. A voltage $V(t)$ is generated across the terminals of a coil that is fixed to the mass $M$ and is moving with velocity $\dot\xi(t)$ through a magnetic field. The terminal is shunted by resistance $R$, representing the internal resistance of the recorder. Let $l$ represent the length of coil wire within the magnetic field of flux density $B$, and assume that the directions of coil movement, magnetic field, and electric current in the coil are perpendicular to each other.
+
+\begin{figure}[htbp]
+\centering\input{figures/fig12-15}
+\figcaption{12.15}{When a coil attached to the mass moves through the magnetic field, the voltage across the coil terminals is proportional to the relative velocity between mass and magnet.}
+\end{figure}
+
+Consider first the mechanical work done by the mass moving through the magnetic field. The force $F$ encountered is, by the Biot--Savart law,
+\begin{equation}
+F=IlB, \eqn{12.43}
+\end{equation}
+where $I$ is the current in the coil. The mechanical power consumed is
+\begin{equation}
+F\dot\xi=IlB\dot\xi. \eqn{12.44}
+\end{equation}
+This power must be consumed by the resistance $R+R_0$ ($R$ for the shunt and $R_0$ for the coil), since these are the only dissipative elements of the system. Thus we have $VI=IlB\dot\xi$ or
+\begin{equation}
+V=lB\dot\xi. \eqn{12.45}
+\end{equation}
+If we write $G$ for $lB$, we find the interesting result that $V=G\dot\xi$ and $F=GI$, which is a special case of Onsager's reciprocal theorem on irreversible thermodynamics.
+
+% Source PDF 637
+\origpage{627}%
+It follows that
+\begin{equation}
+I=\frac{G\dot\xi}{R_0+R} \eqn{12.46}
+\end{equation}
+and
+\[
+F=\frac{G^2\dot\xi}{R_0+R}.
+\]
+With this force $F$ acting on the mass, the equation of motion of the pendulum is
+\begin{equation}
+\ddot\xi+\omega_{\mathrm s}^2\xi=-\ddot u-\frac{G^2}{R_0+R}\frac{\dot\xi}M. \eqn{12.47}
+\end{equation}
+Comparing \er{12.47} with the equation for a pendulum with dashpot \er{12.2}, we find
+\begin{equation}
+2\eps=\frac{G^2}{(R_0+R)M}. \eqn{12.48}
+\end{equation}
+In general, if the pendulum's mechanical attenuation is not zero but $\eps_0$, the total damping is given by
+\begin{equation}
+\eps=\eps_0+\frac{G^2}{2(R_0+R)M}. \eqn{12.49}
+\end{equation}
+The electric power generated in the shunt resistance by the pendulum motion $\dot\xi(t)$ is, from \er{12.46},
+\begin{equation}
+\langle VI\rangle=R\langle I^2\rangle=\frac{RG^2}{(R_0+R)^2}\langle\dot\xi^2(t)\rangle. \eqn{12.50}
+\end{equation}
+In order to make the sensor powerful, $G^2/(R_0+R)$ must be large---which, from \er{12.49}, tends to increase the attenuation $\eps$, potentially making the pendulum response insensitive to ground motion. In order to keep $\eps$ small, we have to increase $M$. This is the reason a large mass is needed for a sensitive instrument without an electronic amplifier.
+
+Neglecting $\eps_0$, critical damping is achieved for
+\begin{equation}
+\frac\eps{\omega_{\mathrm s}}=\frac{G^2}{2(R_0+R)M\omega_{\mathrm s}}=1 \eqn{12.51}
+\end{equation}
+or
+\begin{equation}
+\frac{G^2}{R_0+R}=2M\omega_{\mathrm s}. \eqn{12.52}
+\end{equation}
+Putting \er{12.52} into \er{12.50}, the power is given by
+\begin{equation}
+\langle VI\rangle=\frac R{R_0+R}\cdot2M\omega_{\mathrm s}\langle\dot\xi^2\rangle. \eqn{12.53}
+\end{equation}
+% Source PDF 638
+\origpage{628}%
+The power is proportional to mass and inversely proportional to pendulum period. The internal resistance of the coil cannot be much larger than the shunt resistance for effective operation. For a traditional seismometer with mass 5~kg and period 1~s, \er{12.53} gives
+\[
+\langle VI\rangle\sim5\times10^3\times2\pi\times\langle\dot\xi^2\rangle.
+\]
+The highest ground-noise level, such as caused by traffic in a city built on soft sediment, may amount to $\sqrt{\langle\dot\xi^2\rangle}\simeq10^{-2}$~cm/s. Then
+\[
+\langle VI\rangle\sim1\text{~erg/s}=10^{-7}\text{~W},
+\]
+showing the impracticality of generating electricity from traffic noise using a seismometer.
+
+The electromagnetic sensor was introduced to seismology by Galitzin in 1914. He treated seismometry with the exact methods of experimental physics, and cleared up the question of identification of $P$- and $S$-waves once and for all for teleseismic events.
+
+Galitzin used a galvanometer to measure the voltage generated by the electromagnetic sensor. A galvanometer is a coil suspended by a thin fiber at its center of mass in a magnetic field, so that electric current passing through the coil will exert a torque around the fiber. A mirror is attached to the coil, and the deflection of the mirror is optically recorded. For several decades this design provided the most common seismographic system at many observatories, and it is still widely in use.
+
+The power sensitivity of such a system is proportional to the pendulum mass, as shown by \er{12.53}. If the mass is large, it is difficult to damp its oscillation electromagnetically as shown in equation \er{12.48}. We need a high $G$-value to obtain a high-gain seismometer. Before 1939, the quality of magnets was poor and the available magnetic flux $B$ was limited; the only way to increase $G$ was to increase the length $l$ of the coil. Benioff's (1932) variable reluctance seismograph achieved this by using a magnet as the pendulum mass, which moves between two armatures fixed to the seismometer frame and wound with a long wire. He was able to damp critically a pendulum mass of 100~kg at periods of about 1~s. His seismograph supplied valuable data on short-period body waves at teleseismic distances.
+
+Rihn (1969) gives an estimate for the volume $V$ of magnet necessary to provide critical damping for a pendulum with mass $M$ and period $T$: for the ALNICO~V magnet, $V$~(cm$^3$)~$=50\,M$~(kg)$/T$~(s).
+
+With the improved quality of modern magnets, we no longer need a 100-kg mass to gain the required sensitivity at short periods. Willmore (1960) summarized the later development of electromagnetic sensors and concluded that a pendulum mass of 5~kg is just right for a system directly coupled to a galvanometer. He also showed that, for pendulum periods longer than 1~s, one can minimize the total instrument weight by using the magnet as the pendulum mass.
+
+One can further reduce the mass by using an amplifier or by using a displacement transducer. The Block--Moore accelerometer with a mass of 10~gm can sense a displacement of 1~nm at 5-s periods. Broadband Guralp and Streckeisen feedback instruments introduced in the 1980s have masses of a few tens of grams. The classic pendulum seismograph of Wiechert had to overcome the friction of the pen running over smoked paper. The largest
+% Source PDF 639
+\origpage{629}%
+mass of a Wiechert seismograph was 17 tons and achieved a magnification of $10^4$, which corresponds to a minimum detectable displacement at a 5-s period of more than 10~nm.
+
+\subsection{The response characteristics of traditional observatory seismographs}\label{sec:12.3.3}
+In traditional observatory seismographs, such as those at stations of the World-Wide Standardized Seismographic Network, the output current of the electromagnetic transducer coil is fed into a sensitive galvanometer through an attenuating circuit, such as that shown in Figure~\fr{12.16}. $V_1$ is the electromotive force induced in the transducer coil, and $V_2$ is that in the galvanometer coil. The currents $I_1$ and $I_2$ may be expressed in terms of the motions of the two coils. The equation of motion for the coils, on the other hand, includes the force terms due to these currents. The complete description of the galvanometer deflection corresponding to a given ground motion requires the solution of a fourth-order differential equation. A historical summary of the analysis of this problem can be found in Eaton (1957). Here we shall follow Hagiwara (1958), who gave a simple and practical description of the solution. In a later section we shall briefly describe the merits of feedback systems, now common in modern instruments.
+
+\begin{figure}[htbp]
+\centering\input{figures/fig12-16}
+\figcaption{12.16}{Transducer--recorder circuit of a traditional observatory seismograph.}
+\end{figure}
+
+The seismometer motion $\xi$ is affected by a restoring force $-G_1I_1$, where $G_1$ is the electrodynamical constant of the seismometer (coil and magnet), so that the equation for the relative motion of the moving mass in a traditional instrument is
+\begin{equation}
+\ddot\xi+2\eps_{0\mathrm s}\dot\xi+\omega_{\mathrm s}^2\xi=-\ddot u-\frac{G_1I_1}M. \eqn{12.54}
+\end{equation}
+Here, $\eps_{0\mathrm s}$ is the mechanical damping of the seismometer, $\omega_{\mathrm s}$ is the undamped resonant frequency, $u$ is the ground motion, and $M$ is the moving mass of \er{12.2}.
+
+% Source PDF 640
+\origpage{630}%
+The current $I_2$ in the galvanometer leads to a couple, $G_2I_2$, which acts to rotate the galvanometer mirror through an angle $\Phi$. Here, $G_2$ is the electrodynamical constant of the galvanometer, and
+\begin{equation}
+\ddot\Phi+2\eps_{0\mathrm g}\dot\Phi+\omega_{\mathrm g}^2\Phi=\frac{G_2I_2}K, \eqn{12.55}
+\end{equation}
+where $\eps_{0\mathrm g}$ is the mechanical damping of the galvanometer, $\omega_{\mathrm g}$ is its undamped resonant frequency, and $K$ is the moment of inertia of the galvanometer coil and mirror.
+
+We can regard the current $I_1$ as the sum of currents due to two separate voltage sources:
+\begin{equation}
+\begin{aligned}
+I_1&=(\text{current through $R_1$ with $V_2=0$})&&{}+(\text{current through $R_1$ with $V_1=0$})\\
+&=I_1\bigg|_{V_2=0}&&{}+I_1\bigg|_{V_1=0}.
+\end{aligned} \eqn{12.56}
+\end{equation}
+$R_1$ here is the resistance of the seismometer coil. $V_2$ can be maintained at zero if the galvanometer coil is physically restrained from moving; such a coil is said to be \emph{clamped}. Similarly, $I_1|_{V_1=0}$ is given by clamping the seismometer coil. From \er{12.46} we have
+\[
+I_1\bigg|_{V_2=0}=\frac{G_1}{Z_{11}}\dot\xi,
+\]
+with the impedance $Z_{11}$ here being the ratio of $V_1$ to $I_1$ when the galvanometer is clamped. Similarly,
+\[
+I_2\bigg|_{V_1=0}=-\frac{G_2}{Z_{22}}\frac{d\Phi}{dt},
+\]
+with $Z_{22}$ as the impedance $V_2/I_2$ with a clamped seismometer. This last current flows partly through the attenuator circuit and partly through the seismometer coil, so that
+\[
+I_1\bigg|_{V_1=0}=-\frac{\mu_2G_2}{Z_{22}}\frac{d\Phi}{dt},
+\]
+where $\mu_2=(I_1/I_2)|_{V_1=0}$ is an attenuation factor. From \er{12.56} we conclude that
+\begin{equation}
+I_1=\frac{G_1}{Z_{11}}\dot\xi-\frac{\mu_2G_2}{Z_{22}}\frac{d\Phi}{dt}, \eqn{12.57}
+\end{equation}
+and similarly
+\begin{equation}
+I_2=\frac{\mu_1G_1}{Z_{11}}\dot\xi-\frac{G_2}{Z_{22}}\frac{d\Phi}{dt}\qquad\text{with }\mu_1=\left(\frac{I_2}{I_1}\right)_{V_2=0}. \eqn{12.58}
+\end{equation}
+
+When \er{12.57} is substituted into the seismometer equation \er{12.54}, we see that an extra damping term is present, and
+% Source PDF 641
+\origpage{631}%
+\begin{equation}
+\ddot\xi+2\eps_{\mathrm s}\dot\xi+\omega_{\mathrm s}^2\xi=-\ddot u+\frac{\mu_2G_1G_2}{Z_{22}M}\frac{d\Phi}{dt}. \eqn{12.59}
+\end{equation}
+$\eps_{\mathrm s}$ now is the total seismometer damping, $\eps_{0s}+\half G_1^2/(Z_{11}M)$ (cf.\ \er{12.49}). The reaction of the galvanometer on the seismometer motions is quantified by the last term in \er{12.59}.
+
+When \er{12.58} is substituted into the galvanometer equation \er{12.55}, we find
+\begin{equation}
+\ddot\Phi+2\eps_{\mathrm g}\dot\Phi+\omega_{\mathrm g}^2\Phi=\frac{\mu_1G_1G_2}{Z_{11}K}\dot\xi, \eqn{12.60}
+\end{equation}
+in which $\eps_{\mathrm g}$ is the total galvanometer damping, $\eps_{0\mathrm g}+\half G_2^2/(Z_{22}K)$.
+
+The seismograph response $\Phi(t)$, for a given input $u(t)$, can be obtained by solving the fourth-order equation that results when $\dot\xi$ is eliminated between \er{12.59} and \er{12.60}. We find that
+\begin{equation}
+\begin{aligned}
+\ddot{\ddot\Phi}+2(\eps_{\mathrm s}+\eps_{\mathrm g})\dot{\ddot\Phi}+[\omega_{\mathrm s}^2+\omega_{\mathrm g}^2+4\eps_{\mathrm s}\eps_{\mathrm g}(1-\sigma^2)]\ddot\Phi\hspace{4em}&\\
+{}+2(\eps_{\mathrm s}\omega_{\mathrm g}^2+\eps_{\mathrm g}\omega_{\mathrm s}^2)\dot\Phi+\omega_{\mathrm s}^2\omega_{\mathrm g}^2\Phi=-\frac{\mu_1G_1G_2}{Z_{11}K}\dot{\ddot u}&,
+\end{aligned} \eqn{12.61}
+\end{equation}
+where\ednotetext{In the last expression for $\sigma^2$ the factor $\mu_1\mu_1$ should be $\mu_1\mu_2$, as in the expression before it.}
+\[
+\sigma^2=\frac{\mu_1\mu_2G_1^2G_2^2}{4Z_{11}Z_{22}MK\eps_{\mathrm s}\eps_{\mathrm g}}=\frac{\mu_1\mu_1\ednotemark(\eps_{\mathrm s}-\eps_{0s})(\eps_{\mathrm g}-\eps_{0\mathrm g})}{\eps_{\mathrm s}\eps_{\mathrm g}}.
+\]
+The quantity $\sigma^2$ is a dimensionless measure of the \emph{coupling} between seismometer and galvanometer. The coupling is small when the attenuation is strong, and the electromagnetic damping is small relative to the mechanical damping. The effect of coupling on the shape of the seismograph response is strongest when the periods of pendulum and galvanometer are equal. Even then, according to Hagiwara (1958), if we take $\sigma^2<\frac14$, the maximum deviation from the zero-coupling response is about 20\% in amplitude and about 15$^\circ$ in phase. If the coupling is neglected ($\sigma^2=0$), the reaction term ($\propto d\Phi/dt$) in \er{12.59} is taken as zero, and the response function of the seismograph can be easily calculated. Taking $u=U\exp(-i\omega t)$, the solution of \er{12.59} is $\xi=\omega^2U\exp(-i\omega t)/[-\omega^2-2i\eps_{\mathrm s}\omega+\omega_{\mathrm s}^2]$. From this as input to \er{12.60} we find
+\begin{equation}
+\Phi=\frac{\mu_1G_1G_2(-i\omega)}{Z_{11}K[-\omega^2-2i\eps_{\mathrm g}\omega+\omega_{\mathrm g}^2]}\,\frac{\omega^2Ue^{-i\omega t}}{[-\omega^2-2i\eps_{\mathrm s}\omega+\omega_{\mathrm s}^2]}. \eqn{12.62}
+\end{equation}
+For large $\omega$, we have
+\begin{equation}
+\Phi\sim\frac{\mu_1G_1G_2}{Z_{11}K}\left(\frac1{i\omega}\right)Ue^{-i\omega t}. \eqn{12.63}
+\end{equation}
+For small $\omega$, we have
+\begin{equation}
+\Phi\sim\frac{\mu_1G_1G_2}{Z_{11}K}\left(\frac{\omega^3}{i\omega_{\mathrm s}^2\omega_{\mathrm g}^2}\right)Ue^{-i\omega t}. \eqn{12.64}
+\end{equation}
+% Source PDF 642
+\origpage{632}%
+The above equations show that the amplitude response peaks at frequencies between $\omega_{\mathrm s}$ and $\omega_{\mathrm g}$, decreases with increasing frequency as $\omega^{-1}$ for higher frequencies, and decreases with increasing period as $T^{-3}$ for longer periods.
+
+The absolute value of seismograph sensitivity is determined by a product of constants, $\mu_1G_1G_2/Z_{11}K$, which is easily measured. For example, if we put a constant current $I_0$ through the galvanometer coil, the deflection $\Phi$ is given by \er{12.55} as
+\[
+\Phi=\frac{G_2}{K\omega_{\mathrm g}^2}I_0,
+\]
+from which $G_2/K$ can be calculated. Other quantities are discussed earlier.
+
+The phase response can also be calculated easily using \er{12.62}. Putting $\Phi=|\Phi|\exp[-i\omega t+i\phi(\omega)]$, $\phi(\omega)$ represents the instrumental phase delay. A small problem here is the choice of sign in \er{12.62} or a phase uncertainty by $\pi$. The choice depends on how the instrument is calibrated. Suppose we are calibrating a vertical-component seismograph and we apply a downward impulse on the pendulum mass. The galvanometer deflection trace will swing to one direction, which will be marked as ``up'' because the downward mass movement corresponds to an upward ground movement. For an impulsive movement, the seismograph will respond according to the high-frequency asymptotic characteristics \er{12.63}. With the choice of sign given in \er{12.62}--\er{12.64}, the response would be like a \emph{negative} step, because this is the time-domain signal corresponding to $(1/i\omega)$ as $\omega\to\infty$. But since we now designate the direction of galvanometer swing as ``up'' when the ground moves impulsively ``up'', we change the sign of \er{12.63} so that
+\[
+\Phi\sim\frac{\mu_1G_1G_2}{Z_{11}K}U\cdot\frac1\omega\exp(-i\omega t+i\pi/2)\qquad\text{as }\omega\to\infty.
+\]
+The signs for \er{12.62} and \er{12.64} must also be reversed. The phase delay is $+\pi/2$ for infinite frequency, decreases monotonically with decreasing frequency, and reaches $-3\pi/2$ at zero frequency (see Box~\br{12.4}).
+
+The phase values shown in Hagiwara's original figures must be corrected by adding $\pi$ in order to be consistent with this conventional method of marking the direction of Earth movement on the record. Corrected phase delays as well as the amplitude response curves are shown in Figure~\fr{12.17} for various coupling constants $\sigma^2$, in the case of $\omega_{\mathrm s}/\omega_{\mathrm g}=6$ and $\eps_{\mathrm s}/\omega_{\mathrm s}=\eps_{\mathrm g}/\omega_{\mathrm g}=1$, which roughly apply to the long-period seismographs of WWSSN stations. (Such seismographs are often referred to as ``15--100 instruments.'' The numbers here, 15 and 100, are, respectively, the seismometer free period and the galvanometer free period, both in seconds. Also common are 30--100 instruments. A widely used WWSSN short-period seismograph has the configuration 1--0.75.)
+
+\begin{figure}[htbp]
+\centering\input{figures/fig12-17}
+\figcaption{12.17}{Amplitude and phase-delay response for various coupling constants $\sigma^2$. [After Hagiwara, 1968.]}
+\end{figure}
+
+\subsection{High sensitivity at long periods}\label{sec:12.3.4}
+The frequency response of the traditional velocity-transducer--galvanometer system attenuates inversely proportional to the cube of period at long periods, as shown in \er{12.64}. By increasing the pendulum period, the highly attenuating range can be pushed further toward longer periods. In Section~\sr{12.1} we mentioned LaCoste's pendulum, which operates stably at periods of several tens of seconds.
+
+% Source PDF 643
+\origpage{633}%
+Two basically different ways of improving high sensitivity at long periods are the use of (1)~a displacement transducer instead of a velocity transducer and (2)~a strain sensor instead of an inertial sensor. Either way, the low-frequency response is improved proportionately with the period. Both improvements were combined in Benioff's extensometer (1959), which successfully recorded the Earth's free oscillations during the great Chilean earthquake of 1960.
+
+The displacement transducer developed by Benioff used a capacitor plate attached to the moving part of the seismometer and sandwiched between two plates fixed to the frame. But the circuitry had inherent nonlinearities for large displacement. Later displacement transducers use a different circuitry, though also based on capacitors. For the circuit shown in Figure~\fr{12.18}, a fixed-frequency oscillator (16~kHz in Block and Moore, 1966; 3~kHz in Stacey \emph{et al.}, 1969; and 500~kHz in Buck \emph{et al.}, 1971) supplies equal and opposite voltage
+% Source PDF 645, below the end of Box 12.4 (PDF 644 and 645, folios 634 and 635)
+on the capacitor plates $P_1$ and $P_2$ by use of a transformer with a split secondary. The center tap of the secondary is grounded. When the plate $P_0$ is in the mid position, the voltage of $P_0$ relative to the ground is zero. Since the capacitance of a pair of parallel plates is inversely proportional to the distance between the plates, the voltage of $P_0$ is directly proportional to the displacement of $P_0$ from the midpoint. This voltage can be measured very precisely by the tuned amplifier---either a lock-in amplifier or a synchronous detector---because the signal frequency is precisely known. An important point about the lock-in method used with a capacitive sensor is that the the signal is being measured at a high frequency, thus lowering the noise (since most electronic devices have much increased noise at a few Hz and below).
+
+\begin{figure}[htbp]
+\centering\input{figures/fig12-18}
+\figcaption{12.18}{Displacement transducer. The plate $P_0$ is attached to the moving part of the seismometer, and the other two plates are attached to the frame. With this design, response is linear over a wide range of input ground motions.}
+\end{figure}
+
+\begin{seisbox}{12.4}{General features of the response of a traditional electromagnetic seismograph}
+% Source PDF 644
+\origpage{634}%
+We have seen how an instrument that records seismic motions can usefully be thought of in terms of several components. It is informative to look at the frequency response of each component, using an approximate theory if necessary to get a simple result. We shall find responses that are proportional to different powers of frequency, so that graphical display is best done with log--log plots.
+
+As examples of the basic inertial sensor, we have considered masses on both springs and pendulums. For these devices, the output $\xi$ (Fig.~\fr{12.2}) has an amplitude response $|X(\omega)|$ given by \er{12.4}. $|X(\omega)|$ is just the ratio between output and input amplitude spectra, $|\xi(\omega)|/|u(\omega)|$. It tends to a constant at high frequencies, and is proportional to $\omega^2$ at low frequencies, so that the behavior is roughly as shown in Figure~A below.
+
+\boxfig{\input{figures/figB12-04}}
+
+\noindent The main features of the sensor's displacement response are its constant amplitude at frequencies above $\omega_{\mathrm s}$ and its rapid falloff (12~db per octave) below $\omega_{\mathrm s}$. In Figure~B, the coil response is proportional to frequency at all frequencies. In Figure~C, the galvanometer response is constant below its natural frequency ($\omega_{\mathrm g}$) and falls off rapidly at higher frequencies. Summing the first three log (response) curves, in the case $\omega_{\mathrm g}<\omega_{\mathrm s}$, we see in Figure~D an extremely rapid falloff at low frequencies. If, instead, $\omega_{\mathrm s}<\omega_{\mathrm g}$, the shape of the total response is unchanged. Note that double differentiation to get acceleration response (i.e., response to ground acceleration) corresponds to multiplying (a) by $\omega^{-2}$, so that it will be flat below $\omega_{\mathrm s}$ and decay according to $\omega^{-2}$ at higher frequencies.
+
+% Source PDF 645
+\origpage{635}%
+The next component may be a coil, for which $\xi(\omega)$ is the input and current $I(\omega)$ is the output. From \er{12.46} we see that the amplitude-response spectrum of this component is proportional to $\omega$ (Figure~B), because $\dot\xi(\omega)=-i\omega\xi(\omega)$.
+
+The final component may be a galvanometer, for which $I(\omega)$ is the input and the mirror angle $\Phi(\omega)$, perhaps multiplied by some frequency-independent constant, is the output. We have made the simplifying assumptions that the current in the galvanometer is directly related (proportional) to the current in the seismometer coil and that neither current has a feedback effect (coupling) on the pendulum motion. From \er{12.55}, it follows that the galvanometer response, $\Phi(\omega)/I(\omega)$, has an amplitude that is constant at low frequencies and behaves like $\omega^{-2}$ at high frequencies (Figure~C).
+
+The total response is a product of the component responses, becoming a summation when studied with log (response) plots. Typically, one finds for the so-called ``velocity pickup'' (i.e., the coil), that the total response is as shown in Figure~D. If the inertial sensor has its displacement output (instead of its velocity output) directly converted to an electrical signal, then the final response is merely the sum of Figures~A and~C. In modern instruments, the seismometer output (inertial sensor plus coil) may become the input to a variety of electronic amplifiers with different frequency characteristics, in which case curves in Figures~A and~B must be added to the amplifier response.
+
+The phase-delay spectrum is approximated, for the inertial sensor, by a step jump from $-\pi$ to 0 as $\omega$ increases through $\omega_{\mathrm s}$. (It is assumed that the direction of ground motion has been properly marked, as discussed following equation \er{12.4}.) For the coil, the phase delay is constant at $-\pi/2$, and for the galvanometer the phase delay is a step jump from 0 to $\pi$ as $\omega$ increases through $\omega_{\mathrm g}$. These delays are shown in gray in the figures.
+\end{seisbox}
+
+The strain seismometer has a certain advantage over the inertial seismometer as a sensor of long-period waves. Consider a simple harmonic wave with velocity $c$ propagating in the $x$-direction. Let the displacement $u$ in the $x$-direction be
+\[
+u=Ue^{-i\omega(t-x/c)}.
+\]
+Then the extensional strain in the $x$-direction is
+\[
+\pd ux=\frac{i\omega}cUe^{-i\omega(t-x/c)}.
+\]
+% Source PDF 646
+\origpage{636}%
+If a displacement transducer is used, the output voltage will be proportional to $\omega U/c$. On the other hand, the sensor displacement, at periods longer than the pendulum period, will be proportional to $\omega^2U$ (see \er{12.3} for $\omega\ll\omega_{\mathrm s}$). In other words, as mentioned earlier, the strain sensor's frequency response is better than that of the pendulum, the improvement increasing proportionately with the period at long periods.
+
+Another advantage of the strainmeter is that it can record secular strain changes, whereas the pendulum seismometer cannot respond to zero frequency signals except for those produced by tilt and by changes in the gravity field.
+
+A disadvantage of the strainmeter, however, is its use of the Earth as a part of the instrument. The presence of cracks, joints, loose rocks, water, and other weak material having unpredictable mechanical behavior tends to introduce undesirable noise and makes the system more nonlinear and even nonstationary.
+
+\subsection{The nonlinearity of the seismic sensor}\label{sec:12.3.5}
+The response of any physical system is nonlinear unless the magnitude of the input is very small. The seismograph is no exception. Let us start with the nonlinearity of the traditional seismograph described in Section~\sr{12.3.3}. Berckhemer and Schneider (1964) made a careful study of ground displacement by solving the fourth-order differential equation of the Galitzin--Wilip seismograph ($T_{\mathrm s}$ (seismometer pendulum period)~$=12$~s, $T_{\mathrm g}$ (galvanometer period)~$=12$ and 50~s) and the Press--Ewing seismograph ($T_{\mathrm s}=30$~s, $T_{\mathrm g}=100$~s), on an analog computer at the Stuttgart Institute of Technology.
+
+The records of earthquakes at long distances indicated the ground displacement coming back to the initial position after the passage of seismic waves. On the other hand, the waveforms from nearby earthquakes indicated a residual displacement, or more precisely a parabolic increase in displacement corresponding to a permanent change in acceleration. A typical record of such a long-period transient waveform is shown in Figure~\fr{12.19}. In order to explain these records, it was required that an earthquake of magnitude~5 produce a permanent change in acceleration of the order of $10^{-7}$ to $10^{-8}$~g at a distance of about 100 km. This means a change of gravity by 0.01--0.1 milligal for the vertical component, and a tilt of $10^{-7}$--$10^{-8}$ radian for the horizontal component. Press (1965) suspected instrumental hysteresis as the cause, inasmuch as the observed tilt was three to four orders of magnitude larger than the value he calculated for that size earthquake using a simple dislocation model. We know since the mid-1960s that dislocation models work quite well, but Berckhemer and Schneider (1964) instead took the tilt to be a real phenomenon, and rejected the reality of
+% Source PDF 648
+\origpage{638}%
+gravity change. They attributed it to a nonlinearity of the vertical-component seismograph, which they were able to explain in a qualitative way.
+
+\begin{figure}[htbp]
+\centering\input{figures/fig12-19}
+\figcaption{12.19}{Typical record of a near earthquake by a traditional long-period seismograph.}
+\end{figure}
+
+\begin{seisbox}{12.5}{Poles and zeros}
+% Source PDF 647
+\origpage{637}%
+A succinct convention has been developed in many fields of physical science for quantifying the response function of a causal linear time-invariant system such as a seismometer. The response is simply given by specifying the location of poles and zeros of the transformed impulse response. This could be done using the Fourier transform---for example by specifying the poles and zeros of expressions such as \er{12.3} and \er{12.7}---but conventionally for decades the specification has been based on the Laplace transform, $f(s)=\int_0^\infty f(t)e^{-st}dt$, rather than the Fourier transform.
+
+Linearity means that the principle of superposition applies. If the inputs $u_1(t)$ and $u_2(t)$ separately produce outputs $\xi_1(t)$ and $\xi_2(t)$ respectively, then for any constants $A$ and $B$ the input $Au_1(t)+Bu_2(t)$ produces the response $A\xi_1(t)+B\xi_2(t)$. Time invariance means that the response does not change with time---for example, because of changes in temperature, or aging of materials. The response of any linear time-invariant system to the steady-state unit input $e^{-i\omega t}$ contains only the same steady-state variation $e^{-i\omega t}$, multiplied by a frequency-dependent factor $f(\omega)$ which we have called the frequency response. Because the input $u(t)$ is the sum of its frequency components, linearity tells us that the output is $\xi(t)=\frac1{2\pi}\intt u(\omega)f(\omega)e^{-i\omega t}d\omega=u(t)*f(t)$.
+
+All the sensors of seismic motion described in this chapter have idealized outputs that satisfy ordinary differential equations with constant coefficients. This is true for the simplest pendulums as well as for compound instruments involving various magnets, coils, capacitors, electronic filters, and feedback loops. Such instruments have a relationship between input ground motion $u(t)$ and output $\xi(t)$ in the form
+\begin{equation}
+a_n\frac{d^n\xi}{dt^n}+a_{n-1}\frac{d^{n-1}\xi}{dt^{n-1}}+\cdots+a_0\xi=b_m\frac{d^mu}{dt^m}+b_{m-1}\frac{d^{m-1}u}{dt^{m-1}}+\cdots+b_0u. \beqn{12.5}{1}
+\end{equation}
+See, for example, the relationship \er{12.61} for the traditional seismograph.
+
+An input $u(t)$ that first becomes nonzero at time $t=0$ has an output $\xi(t)$ that also is zero prior to $t=0$, and by Laplace-transforming \ber{12.5}{1} we obtain the response
+\begin{equation}
+f(s)\equiv\frac{\xi(s)}{u(s)}=\frac{b_ms^m+b_{m-1}s^{m-1}+\cdots+b_0}{a_ns^n+a_{n-1}s^{n-1}+\cdots+a_0}. \beqn{12.5}{2}
+\end{equation}
+Since the numerator and denominator here are both polynomials, we can factor them and express \ber{12.5}{2} in terms of their roots:
+\begin{equation}
+f(s)=K\frac{\prod\limits_{i=1}^m(s-z_i)}{\prod\limits_{j=1}^n(s-p_j)}, \beqn{12.5}{3}
+\end{equation}
+where $K=b_m/a_n$. The roots of the numerator, $z_1,z_2,\ldots z_m$, are called the \emph{zeros} and those of the denominator, $p_1,p_2,\ldots p_n$, are called the \emph{poles} of the response. Since the two polynomials in \ber{12.5}{2} have real coefficients, the poles and zeros are themselves either real, or else occur in complex conjugate pairs. Since the response is causal, the singularities of \ber{12.5}{3} must all lie in the left half-plane (i.e., $\operatorname{Re}(p_j)\le0$). The traditional seismograph response, derived from \er{12.61}, has three zeros and four poles. The instrument used in the Global Seismographic Network, operated by the IRIS Consortium and the U.S. Geological Survey, has a response described in detail by Fels and Berger (1994). It has five zeros, all of them real, and 14 poles, four of them real and ten that occur as five pairs of conjugate complex values.
+
+The response $f$ is easily obtained in the time domain by expressing \ber{12.5}{3} as a sum of partial fractions and inverting them one by one.
+\end{seisbox}
+
+The nonlinearity they considered is due to the bow-stringing effect of a helical spring. A strong earthquake at a short distance will shake the seismograph strongly and may cause an oscillation of the spring, as depicted in Figure~\fr{12.20}. Assuming a sinusoidal fundamental mode of oscillation with the amplitude $a$ at the center, the spring length will be
+\[
+l=\int_0^{l_0}\sqrt{1+\left(\frac{dy}{dx}\right)^2}\,dx\qquad\text{where}\qquad y=a\sin\left(\frac{\pi x}{l_0}\right).
+\]
+For small values of $(a/l_0)$ this gives
+\[
+l\sim l_0\left[1+\frac14\left(\frac{a\pi}{l_0}\right)^2\right].
+\]
+The angle $\delta\theta$ will be
+\[
+\delta\theta=\frac{dy}{dx}\bigg|_{x=0}=\frac{a\pi}{l_0}.
+\]
+
+\begin{figure}[htbp]
+\centering\input{figures/fig12-20}
+\figcaption{12.20}{Bow-stringing of a helical spring.}
+\end{figure}
+
+The torque exerted by the spring is
+\[
+(T+\delta T)\,h\sin(\theta+\delta\theta)\sim Th\sin\theta+\delta T\,h\sin\theta+Th\cos\theta\,\delta\theta-Th\sin\theta\frac{(\delta\theta)^2}2,
+\]
+where $T$ is the tensional force exerted by the spring to maintain itself at length $l_0$, and $\delta T$ is the change in $T$ due to the bow-stringing effect.
+
+% Source PDF 649
+\origpage{639}%
+For the zero--initial-length spring with spring constant $k$, we can go on to find that
+\[
+T=kl_0\qquad\text{and}\qquad\delta T=k\frac{l_0}4\left(\frac{a\pi}{l_0}\right)^2.
+\]
+Then the torque exerted by the spring is
+\[
+(T+\delta T)\,h\sin(\theta+\delta\theta)=Th\sin\theta\left[1-\frac14\left(\frac{a\pi}{l_0}\right)^2\right]+Th\cos\theta\,\delta\theta.
+\]
+Since $\delta\theta$ is a rapidly oscillating term due to bow-stringing, it vanishes on the average. Thus the effect of bow-stringing averaged over time is always to reduce the torque in the spring and hence to lower the mass position. This effect transforms a high-frequency disturbance into a low-frequency spurious signal. For the LaCoste-type vertical seismometer, this effect will always look like a step increase of gravity.
+
+Nonlinearity was also a serious problem for early designs of strain seismometer. Sacks \emph{et al.}\ (1971) specifically designed a strainmeter free from the effects of nonlinearity and hysteresis, and installed three of them at Matsushiro, Japan, close to a quartz-tube strainmeter. Their instrument consists of a liquid-filled resilient tube, which is buried in a borehole and held in tight contact with the rock wall. The coupling between the wall and the tube is made by the use of expanding cement. The tube is designed to follow the minute distortion of the borehole down to $10^{-6}\ \mu$m. The instrument measures only the dilatational strain. Their principal observation was that a number of strain changes associated with near earthquakes had been recorded by the quartz extensometer, but not by the borehole strainmeter. Their result suggests that many strain changes observed by the quartz extensometer may be spurious and probably due to nonlinearity. \'Ag\'ustsson \emph{et al.}\ (1999) describe volumetric strain changes measured with the borehole instrument, which are reliably associated with an earthquake in Iceland that was possibly triggered by magmatic intrusion.
+
+\subsection{Feedback seismometers}\label{sec:12.3.6}
+We have seen that a traditional seismometer is based upon measurement of ground motion against an inertial reference, such as a pendulum or a mass on a spring. The best modern seismometers sense ground motion using the same inertial principle, but add an additional electromagnetic or electrostatic restoring force in a direction such that the inertial mass closely follows the motion of the ground. Such a system provides \emph{negative feedback}. Because relative motion between the mass and its surroundings (moving with the ground) is greatly reduced, this type of system can avoid the parametric effects mentioned in Section~\sr{12.1.3}, and the nonlinearities associated with excursions from what (without the feedback) would be the equilibrium position. The electric voltage or current that generates the restoring force is nearly proportional to ground acceleration, and is used as the output signal. Such an approach, based on an electronic network without moving elements, can have linearity and dynamic range that are greatly superior to those of mechanical systems
+% Source PDF 650
+\origpage{640}%
+with relative motion between their components. Because feedback affects signal and ground noise equally, it does not affect detection capability.
+
+As an example of a simple acceleration feedback system, we follow Usher \emph{et al.}\ (1979) and show ground motion $\ddot u$ in Figure~\fr{12.21} as an input to the inertial sensor with free period $\omega_{\mathrm s}=\sqrt{k/M}$ and damping $\eps=D/M\ednotemark$.\ednotetext{Read $\eps=D/(2M)$, as after \er{12.2}; $\omega_{\mathrm s}$ is the natural frequency, not the period.} The sensor output is detected by a coil, which in the traditional instrument delivers current to a galvanometer. But in Figure~\fr{12.21} the coil output goes to a second differentiator with output voltage $V(s)=KAs^2\xi(s)$. A feedback system then delivers an acceleration $\ddot x_{\mathrm f}(s)$, proportional to $V$, which is applied as a negative acceleration to the inertial sensor.
+
+\begin{figure}[htbp]
+\centering\input{figures/fig12-21}
+\figcaption{12.21}{Schematic for an acceleration feedback seismometer. The seismometer mass is made to appear very large. Adapted from Usher \emph{et al.}\ (1979).}
+\end{figure}
+
+The equations governing this system are
+\[
+\ddot x_{\mathrm{total}}=\ddot u-\ddot x_{\mathrm f},\qquad V=\frac{KA\,s^2}{s^2+2\eps s+\omega_{\mathrm s}^2}\,\ddot x_{\mathrm{total}},\qquad\ddot x_{\mathrm f}=\beta V
+\]
+so that the overall response is
+\begin{equation}
+\frac V{\ddot u}=\frac{KA\,s^2}{s^2(1+KA\beta)+2\eps s+\omega_{\mathrm s}^2}. \eqn{12.65}
+\end{equation}
+In effect, the original mass $M$ has been increased to $M(1+KA\beta)$, and the natural frequency has been decreased to $\omega_{\mathrm s}/\sqrt{1+KA\beta}$.
+
+A simple displacement feedback system is shown in Figure~\fr{12.22}. Here, the inertial sensor is monitored with a displacement transducer, which is then amplified to provide an output voltage $V(s)=rA\xi(s)$. In this case the feedback system delivers an acceleration $rA\beta V\ednotemark$, applied in the negative direction to the inertial sensor. The governing equations are\ednotetext{The feedback acceleration is $\beta V=rA\beta\xi$, as Figure~\fr{12.22} shows and as is needed to obtain \er{12.66}; read $\ddot x_{\mathrm f}=\beta V$.}
+\[
+\ddot x_{\mathrm{total}}=\ddot u-\ddot x_{\mathrm f},\qquad V=\frac{rA}{s^2+2\eps s+\omega_{\mathrm s}^2}\,\ddot x_{\mathrm{total}},\qquad\ddot x_{\mathrm f}=rA\beta V\ednotemark
+\]
+% Source PDF 651
+\origpage{641}%
+and the overall response is
+\begin{equation}
+\frac V{\ddot u}=\frac{rA}{s^2+2\eps s+(\omega_{\mathrm s}^2+rA\beta)}. \eqn{12.66}
+\end{equation}
+Here, the original stiffness of the sensor has effectively been increased. The response is flat to acceleration from low frequencies up to near the new natural frequency, $\sqrt{\omega_{\mathrm s}^2+rA\beta}$.
+
+\begin{figure}[htbp]
+\centering\input{figures/fig12-22}
+\figcaption{12.22}{Schematic for a displacement feedback seismometer. The seismometer spring is effectively made to appear very stiff. Adapted from Usher \emph{et al.}\ (1979).}
+\end{figure}
+
+We saw in \er{12.41} and \er{12.42} that the requirement for thermal noise to lie below ground noise can be met with instruments of low mass (a few tens of grams) and period around 1~s, provided the instrument $Q$ is large enough (on the order of 100). An advantage of seismometers with low values of $M$ and $T_{\mathrm s}$ is that, unlike traditional electromagnetic seismographs, they can be made small enough for borehole deployments. A borehole can provide a temperature-stable environment, as well as the ground-noise reduction needed for good recordings of weak horizontal-component seismic signals.
+
+The importance of operating sensitive long-period and broadband seismometers under rigid environmental control is recognized as a key step in the series of improvements that lie between Galitzin's instruments of the early 1900s, and the modern observatory instrument. The high-gain long-period system of Pomeroy \emph{et al.}\ (1969) was the first to place seismometers in an airtight chamber with controls to maintain near-constant temperature. (Slight temperature changes of air at normal pressure would change the buoyancy force acting on the inertial mass.) Wielandt and Streckeisen (1982) describe a compact feedback instrument that is placed in a chamber with air evacuated down to a pressure around 10~mbar. With careful attention to the design of springs and circuit elements, such broadband instruments are operated with internal noise less than ground noise over a band ranging at least from 0.3 to 300~s period and typically from 0.1 to 3000~s, and have a dynamic range of 140~dB. The key to the compact design is replacement of the traditional zero--initial-length spring with a leaf spring, made of a rectangular piece of metal. Wielandt achieved details of the design shown in Figure~\fr{12.23} by trial and error with the help of computer simulation, and it can be constructed with a long natural period of oscillation. Wielandt and Steim (1986) describe a modification to the feedback circuit of these instruments, giving
+% Source PDF 652
+\origpage{642}%
+them an output flat to ground velocity from 0.2 to 360~s period. This wide band is well suited to the study of normal modes, surface waves, and most teleseismic body waves, but it does not extend sufficiently far at the short period end to record the information carried by regional waves such as $P_g$, $P_n$, $S_n$ and $L_g$, which may include ground motion at frequencies above 20~Hz. Short-period signals are particularly important in discriminating between earthquakes and explosions. For such work, the instrument used for the records in Figure~\fr{12.1} is more suitable.
+
+\begin{figure}[htbp]
+\centering\input{figures/fig12-23}
+\figcaption{12.23}{Spring geometry of a vertical component seismometer, in which the inertial mass is supported by a leaf spring. The spring is bent over into an arch, with its left-hand end fixed to the frame. The right-hand end is fixed to the boom to which the inertial mass is attached. This type of spring is stiff compared to the traditional spring (which can bow-string as shown in Figure~\fr{12.20}), and its lowest resonance is at 80~Hz. Adapted from Wielandt and Streckeisen (1982).}
+\end{figure}
+
+We conclude by noting that much progress has been made to develop seismometers capable of recording across wide bands of frequency and amplitude. But for the great variety of signals to be observed, it is still not possible to record ground motions faithfully by use of a single instrument.
+
+\furtherreading
+\begin{reading}
+\book{Agnew, D. C. Strainmeters and tiltmeters. \emph{Reviews of Geophysics}, \textbf{24}, 579--624, 1986.}
+\book{Beauchamp, K. G., ed. \emph{Exploitation of Seismograph Networks}. Leiden, Noordhoff: International Publishing, 1975.}
+% Source PDF 653
+\book{\origpage{643}Fels, J.-F., and J. Berger. Parametric analysis and calibration of the STS-1 seismometer of the IRIS/IDA seismographic network. \emph{Bulletin of the Seismological Society of America}, \textbf{84}, 1580--1592, 1994.}
+\book{Kanamori, H. Importance of historical seismograms for geophysical research. In \emph{Historical Seismograms and Earthquakes of the World}, edited by W. H. K. Lee, H. Meyers, and K. Shimazaki, 16--33. 1988.}
+\book{LaCoste, L. C. Measurement of gravity at sea and in the air. \emph{Reviews of Geophysics}, \textbf{5}, 477--526, 1967.}
+\book{McLeod, D. P., G. E. Stedman, T. H. Webb, and U. Schreiber. Comparison of standard and ring laser rotational seismograms. \emph{Bulletin of the Seismological Society of America}, \textbf{88}, 1495--1503, 1998.}
+\book{Melton, B. S. The sensitivity and dynamic range of inertial seismographs. \emph{Reviews of Geophysics and Space Physics}, \textbf{14}, 93--116, 1976.}
+\book{Murphy, A., J. Savino, J. Rynn, G. Choy, and K. McCamy. Observations of long-period (10~s--100~s) seismic noise at several worldwide locations. \emph{Journal of Geophysical Research}, \textbf{77}, 5042--5049, 1972.}
+\book{Riedesel, M. A., R. D. Moore, and J. A. Orcutt. Limits of sensitivity of inertial seismometers with velocity transducers and electronic amplifiers. \emph{Bulletin of the Seismological Society of America}, \textbf{80}, 1725--1752, 1990.}
+\book{Rodgers, P. W. The response of the horizontal pendulum seismometer to Rayleigh and Love waves, tilt, and free oscillations of the earth. \emph{Bulletin of the Seismological Society of America}, \textbf{58}, 1384--1406, 1968.}
+\book{Sax, L. R. Stationarity of seismic noise. \emph{Geophysics}, \textbf{33}, 668--674, 1968.}
+\book{Scales, J. A., and R. Snieder. What is noise? \emph{Geophysics}, \textbf{63}, 1122--1124, 1998.}
+\book{Scherbaum, F. \emph{Of Poles and Zeroes: Fundamentals of Digital Seismology}. Hingham, Mass.: Kluwer Academic Publishers, 1996.}
+\book{Usher, M. J., R. F. Burch, and C. Guralp. Wide-band feedback seismometers. \emph{Physics of the Earth and Planetary Interiors}, \textbf{18}, 38--50, 1979.}
+\book{Wielandt, E., and G. Streckeisen. The leaf-spring seismometer: Design and performance. \emph{Bulletin of the Seismological Society of America}, \textbf{72}, 2349--2367, 1982.}
+\book{Wielandt, E., and J. Steim. A digital very-broad-band seismograph. \emph{Annales Geophysicae}, Series B, \textbf{4}, 227--232, 1986.}
+\end{reading}
+
+\problems
+\begin{problemlist}
+\problem{12.1} Show that the convolution \er{12.13} can also be written in the form
+\[
+\xi(t)=\int_0^\infty u(t-\tau)\ddot f(\tau)\,d\tau.
+\]
+\problem{12.2} Show that the period $T$ of a mass suspended vertically by a spring is equal to $T=2\pi\sqrt{(l-l_0)/g}$, where $l$ is the equilibrium length of the spring (under its gravitational load) and $l_0$ is the initial length (under no tension).
+% Source PDF 654
+\problem{12.3} \origpage{644}This problem is motivated by the need to know how much ground motion is caused by atmospheric disturbances, and how much this motion (which is noise, for most studies) can be reduced by burying seismometers at some depth (Sorrells, 1971).
+
+Consider a homogeneous half-space with its surface at $z=0$. Suppose that a moving pressure is applied to the surface, and is modeled by boundary conditions $\tau_{zx}=\tau_{yz}=0$, $\tau_{zz}=-P\exp[i\omega(x/c-t)]$.
+\begin{parts}
+\item Show that $P$--$SV$ motion in the half-space is given by the motion-stress vector $\vect f=\vect F\vect w$, where $\vect f$ and $\vect F$ are given by \er{5.60} and \er{5.65}$\ednotemark$, and\ednotetext{Read \er{5.62} and \er{5.69}, and for the Rayleigh function below \er{5.56}.}
+\[
+\vect w=\frac{iP}{\omega\rho\beta^2\mathsf R(p)}\begin{pmatrix}\left(\dfrac1{\beta^2}-2p^2\right)\dfrac1\alpha\\[2ex]\dfrac{-2p\xi}\beta\\[1.6ex]0\\0\end{pmatrix}
+\]
+where $p=c^{-1}$, $\mathsf R(p)$ is the Rayleigh function \er{5.54}$\ednotemark$, and $\xi=\sqrt{1/\alpha^2-p^2}$.
+\item If $c\ll\beta$ and $\omega zc/2\beta^2\ll1$ show that the horizontal and vertical components of displacement are, respectively,\ednotetext{In $u_x$ the factor $i$ belongs to the second exponent: read $e^{-\omega z/c}\exp[i\omega(x/c-t)]$, as in $u_z$. The solution of part a) in the limit $c\ll\beta$ also has the factor $cP/(2\omega\rho\beta^2)$ instead of $cP/(\omega\rho\beta^2)$ in both components.}
+\[
+u_x=\frac{icP}{\omega\rho\beta^2}\ednotemark\left[\frac{\beta^2}{\alpha^2-\beta^2}-\frac{\omega z}c\right]e^{i\omega z/c}\exp\left[-\omega\left(\frac xc-t\right)\right]\ednotemark
+\]
+and
+\[
+u_z=\frac{cP}{\omega\rho\beta^2}\ednotemark\left[\frac{\alpha^2}{\alpha^2-\beta^2}+\frac{\omega z}c\right]e^{-\omega z/c}\exp\left[i\omega\left(\frac xc-t\right)\right].
+\]
+\item If $P$ is a few millibars, and $\omega$ is a frequency corresponding to periods of a few minutes, how deeply should long-period seismometers be buried, according to the above equations, to ensure that seismic noise due to atmospheric disturbances is at most a few nanometers?
+\end{parts}
+\problem{12.4} Show that the coil response, in part (b) of the figure in Box~\br{12.4}, can be characterized as ``rising at 6~dB per octave.'' (\emph{Note:} An octave represents a factor of 2 in frequency.) What is the corresponding number of dB per octave for the low frequency response ($\omega<\omega_{\mathrm g}$) in part (d) of the same figure?
+\problem{12.5} From the outputs of a pendulum and a strainmeter at the same site, how could you obtain the surface-wave dispersion? (That is, how could you study the frequency dependence of phase velocity $c(\omega)$, where $c$ is given in terms of frequency and horizontal wavenumber by $c=\omega/k$?)
+\problem{12.6} Give a schematic (similar to Figures~\fr{12.21} and~\fr{12.22}) for a velocity feedback seismometer, and show that with an appropriate choice of parameters it can make the damping very high.
+% Source PDF 655
+\problem{12.7} \origpage{645}With reference to Box~\br{12.3}, suppose that a building (treated as a one-degree-of-freedom system) is subjected to ground acceleration $\ddot u(t)=A\sin\Omega tH(t)$. If $\eps=0$ (no damping), show that the resulting building displacement is\ednotetext{In the second term read $\sin(\omega+\Delta\omega)t$, with $t$ multiplying the whole sum, as in the first term.}
+\[
+\xi(t)=\frac A{2\omega}\left[\frac{\sin(\Delta\omega t)}{\Delta\omega}\cos(\omega+\Delta\omega)t-\frac{\sin(\omega+\Delta\omega t)\ednotemark}{\omega+\Delta\omega}\cos(\Delta\omega t)\right]
+\]
+where $\Delta\omega=\half(\Omega-\omega)$. In the limit as $\Omega\to\omega$, show that
+\[
+\xi=\frac A{2\omega^2}(\omega t\cos\omega t-\sin\omega t).
+\]
+[These two solutions indicate that displacements can grow with time to large and thus hazardous values, if a building is subjected to ground motion close to, or at, its resonant frequency. The growth continues indefinitely in this case, because the input shaking has no end.]
+
+If the ground motion has finite duration at a fixed frequency, so that $\ddot u=A\sin\Omega tH(t)H(T-t)$, show that the undamped engineering displacement response spectrum $\mathrm{SD}(\omega,\eps)|_{\eps=0}$ is approximately $AT/(2\omega)$ if $|(\Omega-\omega)T|\ll1$ and $\omega T\gg1$. [This result makes clear the importance of the \emph{duration} of shaking at frequencies close to resonance, since the undamped response spectrum near these frequencies has amplitude proportional to $T$.]
+\end{problemlist}

@@ -1,0 +1,26 @@
+% Fig. 11.11: local coordinates at the crack tip.
+% scan: 568 255 75 365 193
+\begin{tikzpicture}[scan,ar/.style={line width=1pt,-{Latex[length=2.7mm,width=1.8mm]}},ln/.style={line width=1.1pt},
+    sm/.style={line width=.8pt,-{Latex[length=2mm,width=1.4mm]}}]
+  \coordinate (O) at (10.1,110); \coordinate (P) at (39.5,39.3);
+  \draw[ar] (O) -- (10.1,11.8);
+  \draw[ar] (O) -- (97.3,110);
+  \draw[line width=1.8pt,line cap=butt] (10.1,28.7) .. controls (21,28.7) and (30,31.4) .. (P) .. controls (52,49.7) and (63.7,76) .. (63.7,110);
+  \draw[ln] (O) -- (P) -- (92,39.3);
+  % t along the tangent, n at right angles to it
+  \draw[ln,-{Latex[length=2.7mm,width=1.8mm]}] ($(P)+30.6*(.768,.6405)$) -- ($(P)-26.7*(.768,.6405)$);
+  \draw[ln,-{Latex[length=2.7mm,width=1.8mm]}] (P) -- ($(P)+32*(.6405,-.768)$);
+  \draw[sm] ($(P)+(17.3,0)$) arc[start angle=0,end angle=-50.17,radius=17.3];
+  \draw[sm] ($(O)+(17.9,0)$) arc[start angle=0,end angle=-67.42,radius=17.9];
+  \draw[line width=.8pt] (62.6,90.6) -- (72.8,83.2);
+  \node at (10,5.6) {$x_2$};
+  \node[anchor=west] at (97,110) {$x_1$};
+  \node at (62.6,10.4) {$n$};
+  \node at (26.2,19) {$t$};
+  \node at (37.8,30.8) {$P$};
+  \node at (61.4,32.4) {$\chi$};
+  \node at (31.2,77) {$R$};
+  \node at (43,91.6) {$S(t)$};
+  \node at (31.6,100) {$\phi$};
+  \node at (79.6,81.6) {$\partial S$};
+\end{tikzpicture}%

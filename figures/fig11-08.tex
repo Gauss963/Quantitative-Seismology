@@ -1,0 +1,17 @@
+% Fig. 11.8: the Cagniard path in the complex q-plane.
+% scan: 565 75 73 225 208
+\begin{tikzpicture}[scan,ar/.style={line width=1.1pt,-{Latex[length=2.7mm,width=1.8mm]}}]
+  \draw[ar] (22.3,117) -- (22.3,5);
+  \draw[ar] (22.3,117) -- (145.5,117);
+  \draw[line width=.8pt,line join=miter] plot[domain=0:70,samples=71,variable=\k] ({20.9+2.8*mod(\k,2)},{70.5-\k*57.5/70});
+  \fill (22.3,70.5) circle[radius=1.7] (98,73) circle[radius=1.7];
+  \draw[line width=1.8pt,line cap=butt,-{Latex[length=3.4mm,width=2.2mm]}] plot[smooth,tension=.55] coordinates
+    {(22.3,81.4) (28.6,81.3) (36.1,80.6) (44.6,79) (52.4,76.6) (63.3,72.4) (74.9,66) (84.9,59.6) (95.4,51.5) (105,42.8) (114,34.2) (123.3,24.4)};
+  \node at (9.8,17) {$\operatorname{Im}q$};
+  \node[rotate=90] at (12.4,48.6) {Branch cut};
+  \node[anchor=west,inner sep=0pt,font=\footnotesize] at (25.6,67.6) {$i(w^2+1)^{1/2}$};
+  \node[rotate=35] at (82.6,52.6) {Cagniard};
+  \node[rotate=43] at (103.6,35.2) {path};
+  \node at (105.4,81.2) {$q=q_{uv}(w)$};
+  \node at (127.5,125.2) {$\operatorname{Re}q$};
+\end{tikzpicture}%

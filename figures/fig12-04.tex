@@ -3,13 +3,14 @@
 \begin{tikzpicture}[scan,line width=.9pt,ar/.style={-{Latex[length=2.8mm,width=1.7mm]}},sp/.style={line width=.9pt}]
   \coordinate (A) at (187.1,20.3); \coordinate (B) at (187.1,123.8); \coordinate (C) at (57.5,146.8);
   % wall
-  \draw[line width=.6pt] foreach \k in {0,...,24} {(187.1,{10.9+6.17*\k}) -- (196,{19.7+6.17*\k})};
+  \draw[line width=.6pt] foreach \k in {0,...,23} {(187.1,{10.9+6.41*\k}) -- (196,{19.7+6.41*\k})};
   \draw[line width=1.6pt,line cap=butt] (187.1,6.2) -- (187.1,166.7);
   % spring: 34 turns
   \draw[sp] (A) -- (182.2,24.8) .. controls (181.9,26.8) and (184,28.6) .. (183.9,30.4) .. controls (183.8,32.4) and (182.6,33.3) .. (180.4,33.1)
      .. controls (178.6,32.9) and (177.3,32.3) .. (175.7,31.4);
-  \draw[sp] plot[smooth,domain=0:34.4,samples=827,variable=\t]
+  \draw[sp] plot[smooth,domain=-.5:34.4,samples=839,variable=\t]
      ({68.96+3.168*\t-4.1*cos(360*\t)-3*sin(360*\t)},{135.49-3.128*\t-4.88*cos(360*\t)+1.43*sin(360*\t)});
+  \draw[sp] (71.48,141.93) .. controls (69,143.1) and (66.5,143.4) .. (64,143.2) -- (C);
   % boom
   \draw[line width=1.1pt] (36,150.8) -- (181,123.6) -- (181,126.6) -- (36,154) (181,125.1) -- (B);
   \draw[line width=1.2pt,fill=white] (20.8,155.3) circle[radius=15.3];
@@ -22,16 +23,16 @@
   \draw[ar] (101.6,68.2) .. controls (80,92.5) and (64,118) .. (57.8,145.4);
   \node at (104.6,65.2) {$l$};
   % dimension h_1'
-  \draw[ar] (127,121) .. controls (143,117.5) and (167,117.8) .. (183.8,123);
-  \draw[ar] (119,122.7) .. controls (97,126.8) and (76,135.6) .. (58.8,146);
+  \draw[ar] (128.6,120.7) .. controls (143,117.6) and (167,117.8) .. (183.8,123);
+  \draw[ar] (117.4,123) .. controls (97,126.8) and (76,135.6) .. (58.8,146);
   \node at (123,121.8) {$h_1'$};
   % dimension h_1
-  \draw[ar] (116,159.6) -- (187,146);
-  \draw[ar] (106,161.6) -- (21,177.8);
+  \draw[ar] (117.4,159.3) -- (187,146);
+  \draw[ar] (104.8,161.8) -- (21,177.8);
   \node at (111,161) {$h_1$};
   % dimension h_2
-  \draw[ar] (203.7,67.5) .. controls (203,50) and (199,31.5) .. (189.8,20.9);
-  \draw[ar] (203.8,75.8) .. controls (203.6,95) and (199.5,113) .. (189.8,122.9);
+  \draw[ar] (203.7,66.4) .. controls (203,50) and (199,31.5) .. (189.8,20.9);
+  \draw[ar] (203.8,76.9) .. controls (203.6,95) and (199.5,113) .. (189.8,122.9);
   \node at (204,71.5) {$h_2$};
   % angles
   \draw[-{Latex[length=2mm,width=1.4mm]}] (187.1,41.3) .. controls (183.5,40.8) and (180.5,39.9) .. (177.2,38.2);

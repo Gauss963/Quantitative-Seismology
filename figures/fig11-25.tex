@@ -1,0 +1,18 @@
+% Fig. 11.25: stress ahead of a crack tip and the grid points.
+% scan: 596 240 72 385 185
+\begin{tikzpicture}[scan,ar/.style={line width=.9pt,-{Latex[length=2.8mm,width=1.8mm]}}]
+  \draw[line width=1.1pt] (43.2,7.6) -- (43.2,73.3);
+  \draw[ar,line width=1.1pt] (7.8,73.3) -- (138,73.3);
+  \draw[line width=1.6pt] plot[smooth,tension=.55] coordinates {(44.8,7.6) (45.6,13) (46.8,19.4) (48.9,28.1) (50.7,33.9) (53.7,40.4) (56.9,46.3) (59.3,49.2) (62.1,51.7) (64.4,53.2) (69.7,55.9) (77,58.3) (82.1,59.4) (92.6,60.9) (102,61.7) (122.9,62.9) (132,63.2)};
+  \draw[line width=1pt] (79.4,69.8) -- (79.4,76.8) (115.6,69.8) -- (115.6,76.8) (23.8,71.4) -- (26.6,75.2) (23.8,75.2) -- (26.6,71.4) (59.9,71.4) -- (62.7,75.2) (59.9,75.2) -- (62.7,71.4) (95.6,71.4) -- (98.4,75.2) (95.6,75.2) -- (98.4,71.4);
+  \fill (43.2,73.3) circle[radius=1.9pt];
+  \draw[line width=.9pt] (53.7,40.4) -- (67,31.2);
+  \draw[line width=1pt,-{Latex[length=2.2mm,width=1.5mm]}] (43.2,88.4) -- (43.2,78);
+  \node[anchor=west,inner sep=0pt] at (68.4,35.4) {$\dfrac{K}{\sqrt{2\pi x'}}\,H(x')$};
+  \node at (49.6,81.6) {0};
+  \node at (79.4,82) {$d$};
+  \node at (115.6,82) {$2d$};
+  \node at (134.2,81.6) {$x'$};
+  \node[anchor=base] at (43.2,96.6) {Crack};
+  \node[anchor=base] at (43.2,106.2) {tip};
+\end{tikzpicture}%

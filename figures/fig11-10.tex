@@ -1,0 +1,46 @@
+% Fig. 11.10: synthetic displacements near a growing crack. The curves are traced from the scan.
+% scan: 567 105 70 400 302
+\begin{tikzpicture}[scan,ar/.style={line width=.9pt,-{Latex[length=2.6mm,width=1.7mm]}},ya/.style={line width=.9pt,-{Latex[length=2.1mm,width=1.3mm]}},
+    sm/.style={line width=.8pt,-{Latex[length=2mm,width=1.3mm]}},hf/.style={line width=.9pt,line cap=butt,-{Triangle[harpoon,swap,length=2.3mm,width=2.6mm]}},
+    pa/.style={line width=1.6pt,line cap=butt},tr/.style={line width=1.3pt,line cap=butt,dash pattern=on 6pt off 1.5pt},
+    st/.style={circle,draw,line width=1pt,inner sep=0pt,minimum size=10.3pt,font=\footnotesize}]
+  \draw[ar] (159.7,14) -- (215.8,14); \draw[ar] (159.7,14) -- (103.7,14);
+  \draw[sm] (159.7,14) -- (159.7,43.6);
+  \draw[hf] (167.3,8.4) -- (152,8.4); \draw[hf] (152.7,18.6) -- (168.2,18.6);
+  \node at (222,14) {$x_1$}; \node at (160.5,49.3) {$x_3$};
+  \node[st] at (170.6,25.4) {1}; \fill (170.6,18.4) circle[radius=.8];
+  \node[st] at (201.2,25.4) {2}; \fill (201.2,18.4) circle[radius=.8];
+  \node[st] at (232.3,25.4) {3}; \fill (232.3,18.4) circle[radius=.8];
+  \node[st] at (263.6,25.4) {4}; \fill (263.6,18.4) circle[radius=.8];
+  \node at (184.2,61) {$u_1$}; \node at (184.2,77.6) {$u_3$};
+  \draw[pa,line width=1.3pt] (190.6,61) -- (233,61); \draw[tr,line width=1.1pt] (190.6,77.3) -- (233,77.3);
+  \node[anchor=west,inner sep=0pt] at (238,61) {Parallel}; \node[anchor=west,inner sep=0pt] at (238,77.6) {Transverse};
+  \draw[ar] (24.1,72.8) -- (97.6,72.8); \draw[ya] (24.1,88.8) -- (24.1,56); \node[st] at (12.6,73.1) {1};
+  \draw[ar] (24.1,115.6) -- (155,115.6); \draw[ya] (24.1,131) -- (24.1,99); \node[st] at (12.6,115.9) {2};
+  \draw[ar] (24.1,158.4) -- (223.6,158.4); \draw[ya] (24.1,174.2) -- (24.1,141); \node[st] at (12.6,158.7) {3};
+  \draw[ar] (24.1,201.5) -- (291.2,201.5); \draw[ya] (24.1,217.5) -- (24.1,183); \node[st] at (12.6,201.8) {4};
+  \draw[pa] plot[smooth,tension=0.55] coordinates
+    {(42.5,72.5) (52,72.4) (57,72) (60,71.1) (63,69.3) (66,66.7) (70,63) (73,60) (76.3,57.3)};
+  \draw[tr] plot[smooth,tension=0.55] coordinates
+    {(57,72.6) (60,71.8) (62.5,70.3) (65,69) (67,68.5) (71,68.2) (74,68) (78.3,68.4)};
+  \draw[pa] plot[smooth,tension=0.55] coordinates
+    {(67,115.3) (80,115) (90,114.3) (95,113.4) (100,111.3) (104,109) (108,105.5) (112,101.9) (116,98.3) (120,95) (124,90.3) (130,82.6) (138.3,72.8)};
+  \draw[tr] plot[smooth,tension=0.55] coordinates
+    {(80,116) (88,116.3) (92,116.8) (95,117.8) (98.5,118.6) (101.5,118.6) (104.5,117.6) (107,115.4) (109.5,111.8) (111.8,107) (113.8,103.3) (116,100.3) (118.5,98.4) (122,97.3) (127,97.2) (143,97.2)};
+  \draw[pa] plot[smooth,tension=0.55] coordinates
+    {(96,158) (120,157.9) (132,157.8) (140,157) (148,155.2) (155,152.2) (161,148.5) (166,143.8) (171,137.5) (175,132.8) (180,128.2) (184.5,122.3) (190,113.8) (197,104) (204.6,93)};
+  \draw[tr] plot[smooth,tension=0.55] coordinates
+    {(112,158.8) (124,159) (131,159.7) (138,160.8) (145,163) (149,164.6) (153,165.2) (156,165.5) (159.5,164.6) (163,161.6) (166,157.4) (168.5,152) (170.5,146.5) (172,142) (174,136.5) (176,132.5) (180,128.6) (183,127.6) (188,127.3) (196,127.9) (206,128.9) (214.5,129.7)};
+  \draw[pa] plot[smooth,tension=0.55] coordinates
+    {(126,201.1) (150,200.9) (170,200.6) (185,200) (195,198.8) (205,197) (213,194.3) (219.5,190.5) (224.5,186.2) (229,180.8) (233,174.5) (236.5,169.8) (240.5,165.8) (244,161) (248,153.8) (254,143) (259.8,133.6)};
+  \draw[tr] plot[smooth,tension=0.55] coordinates
+    {(140,202.2) (160,202.6) (170,203.1) (180,204) (188,205.8) (195,208) (201,210.6) (206,212.4) (211,213) (215.5,212.2) (220,209.6) (224,205.2) (227,200) (230.2,193) (233.3,184.5) (235.9,176) (237.7,170) (239.4,165) (241,161.8) (243.5,159.2) (247,158.3) (253,157.9) (260.3,158.8)};
+  \draw[sm] (42.5,81.5) -- (42.5,73.3); \node[inner sep=0pt] at (42.8,85.8) {$P$};
+  \draw[sm] (56.3,81.5) -- (56.3,73.3); \node[inner sep=0pt] at (56.6,85.8) {$S$};
+  \draw[sm] (67,125.5) -- (67,116.2); \node[inner sep=0pt] at (67.3,129.7) {$P$};
+  \draw[sm] (98.5,129) -- (98.5,119.2); \node[inner sep=0pt] at (98.8,133.4) {$S$};
+  \draw[sm] (96,168) -- (96,159); \node[inner sep=0pt] at (96.3,172.2) {$P$};
+  \draw[sm] (148.9,174.5) -- (148.9,165.4); \node[inner sep=0pt] at (149.2,179) {$S$};
+  \draw[sm] (126.2,211) -- (126.2,202); \node[inner sep=0pt] at (126.5,215.3) {$P$};
+  \draw[sm] (200.7,220) -- (200.7,211.2); \node[inner sep=0pt] at (201.0,224.4) {$S$};
+\end{tikzpicture}%

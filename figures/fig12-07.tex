@@ -4,7 +4,7 @@
   \coordinate (O) at (48.6,121.9); \coordinate (P) at (140,8.3); \coordinate (M) at (124.3,65);
   \draw[line width=1.1pt] (47.9,4.3) -- (O) (8.6,145.6) -- (O) -- (169,144.9) (O) -- (P);
   \path (O) -- (169,144.9) coordinate[pos=.476] (Q);
-  \draw[line width=2.6pt,line cap=butt] (P) -- (M);
+  \draw[line width=2.6pt,line cap=butt] (P) -- (125.5,61.5);
   \draw[line cap=butt,dash pattern=on 7.4pt off 3.2pt] (M) -- (Q);
   \draw[line width=1.1pt,fill=white] (M) circle[radius=5.3];
   \node at (M) {M};
@@ -13,9 +13,9 @@
   \node at (170.2,30.2) {Motion of $P$};
   \draw[ar] (118.2,35.4) .. controls (121.3,38.9) and (125,41) .. (130.3,42.3);
   \node at (125,34.4) {$\psi$};
-  \draw[ar] (66.6,125.3) .. controls (67.4,118.6) and (65,111.6) .. (59.6,108.2);
+  \draw[ar] (66.6,125.3) .. controls (66.9,118.4) and (64.2,112.4) .. (59.6,108.2);
   \node at (61.4,118) {$\vartheta$};
-  \draw[ar] (121.8,135.9) .. controls (122.3,126) and (118.4,118.9) .. (110.4,116.2);
+  \draw[ar] (121.8,135.9) .. controls (122,128) and (118,119.5) .. (110.4,116.2);
   \node at (116,126.8) {$\theta$};
   \node at (41.3,7) {$y$};
   \node at (134.4,5.4) {$P$};
@@ -23,5 +23,7 @@
   \node at (138.3,42) {$\vect h$};
   \node at (10,137) {$z$};
   \node at (166.3,138.3) {$x$};
-  \node[align=center] at (54.5,136.6) {Center\\of\\the Earth};
+  \node[font=\footnotesize] at (54,130.3) {Center};
+  \node[font=\footnotesize] at (54.6,138.3) {of};
+  \node[font=\footnotesize] at (55.2,146.3) {the Earth};
 \end{tikzpicture}%

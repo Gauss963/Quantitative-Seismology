@@ -1,0 +1,14 @@
+% Fig. 11.26: slip-weakening law; the shaded area is the surface energy.
+% scan: 597 60 75 230 215
+\begin{tikzpicture}[scan,ar/.style={line width=.9pt,-{Latex[length=2.8mm,width=1.8mm]}},da/.style={line width=.8pt,line cap=butt,dash pattern=on 5pt off 2pt}]
+  \fill[black!38] (21.4,40.4) -- (71.9,93.8) -- (21.4,93.8) -- cycle;
+  \draw[da] (21.4,93.8) -- (71.9,93.8) -- (71.9,122.2);
+  \draw[ar] (21.4,122.2) -- (21.4,15.8);
+  \draw[ar] (21.4,122.2) -- (142.4,122.2);
+  \draw[line width=1.1pt] (21.4,40.4) -- (71.9,93.8) -- (137,93.8);
+  \node at (21.4,9.6) {$\sigma$};
+  \node at (11.6,39.4) {$\sigma_{\mathrm s}$};
+  \node at (11.6,93.6) {$\sigma_{\mathrm d}$};
+  \node at (71.9,130) {$D$};
+  \node at (150.6,122) {$\Delta u$};
+\end{tikzpicture}%

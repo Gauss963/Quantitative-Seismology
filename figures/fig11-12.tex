@@ -1,0 +1,25 @@
+% Fig. 11.12: the staggered grid; spacing of the grid points 36 pt.
+% scan: 572 240 73 405 235
+\begin{tikzpicture}[scan,ar/.style={line width=1.1pt,-{Latex[length=2.7mm,width=1.8mm]}},sm/.style={line width=.9pt,-{Latex[length=2mm,width=1.3mm]}},
+    sq/.pic={\fill (-2.1,-2.1) rectangle (2.1,2.1);},ci/.pic={\fill (0,0) circle[radius=2.2];},
+    di/.pic={\draw[line width=1.2pt,line join=miter,fill=white] (0,-2.7) -- (2.7,0) -- (0,2.7) -- (-2.7,0) -- cycle;},
+    tr/.pic={\draw[line width=1.2pt,line join=miter,fill=white] (0,-1.9) -- (1.8,1.3) -- (-1.8,1.3) -- cycle;}]
+  \draw[ar] (21.7,145) -- (21.7,9.5);
+  \draw[ar] (21.7,145) -- (153,145);
+  \foreach \x/\y in {21.7/145,57.7/145,93.7/145,129.7/145,21.7/109,21.7/73,21.7/37} \fill[white] (\x,\y) circle[radius=3.5];
+  \foreach \x/\y in {21.7/145,93.7/145,21.7/73,93.7/73} \pic at (\x,\y) {sq};
+  \foreach \x/\y in {57.7/145,129.7/145,57.7/73,129.7/73} \pic at (\x,\y) {di};
+  \foreach \x/\y in {21.7/109,93.7/109,21.7/37,93.7/37} \pic at (\x,\y) {tr};
+  \foreach \x/\y in {57.7/109,129.7/109,57.7/37,129.7/37} \pic at (\x,\y) {ci};
+  \draw[sm] (10.3,104.5) -- (10.3,73); \draw[sm] (10.3,114.5) -- (10.3,145);
+  \draw[sm] (52.2,156.6) -- (21.7,156.6); \draw[sm] (63.2,156.6) -- (93.7,156.6);
+  \node[rotate=90] at (10,109.5) {$\Delta z$};
+  \node at (57.7,156.4) {$\Delta r$};
+  \node at (21.6,4.8) {$z$};
+  \node at (158.3,144.8) {$r$};
+  \node at (49.4,65.6) {$\Sigma_{rr}$}; \node at (66.4,65.6) {$\Sigma_{zz}$};
+  \node at (48.6,80.4) {$\Sigma_{\phi\phi}$}; \node at (67,80.4) {$\Sigma_{r\phi}$};
+  \node at (101.2,67) {$\dot u$}; \node at (101.2,78) {$\dot v$};
+  \node at (65.2,108.6) {$\dot w$};
+  \node at (103.2,101.6) {$\Sigma_{zr}$}; \node at (103.6,116.4) {$\Sigma_{z\phi}$};
+\end{tikzpicture}%

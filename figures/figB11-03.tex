@@ -1,0 +1,30 @@
+% Box 11.3: integration path for a crack tip moving with constant velocity (the head of the t-axis is lost in the scan).
+% scan: 583 160 335 340 492
+\begin{tikzpicture}[scan,ar/.style={line width=.9pt,-{Latex[length=2.8mm,width=1.8mm]}},da/.style={line width=.8pt,line cap=butt,dash pattern=on 5pt off 2pt}]
+  \draw[line width=1.5pt] (148.8,4.5) -- (66.33,151.5);
+  \draw[da] (116.5,3.5) -- (34.03,150.5);
+  \draw[line width=1.1pt] (17.71,137) -- (61.33,101.85);
+  \draw[line width=2.4pt,line cap=butt] (61.33,101.85) -- (121.31,53.5);
+  \draw[ar] (28.8,156.5) -- (28.8,8.6);
+  \draw[ar] (10,137) -- (164,137);
+  \draw[line width=.8pt,-{Latex[length=2mm,width=1.4mm]}] (75.5,84.8) -- (137.6,84.8);
+  \draw[line width=.8pt,-{Latex[length=2mm,width=1.4mm]}] (103.75,84.8) -- (103.75,55.4);
+  \draw[da] (28.8,53.5) -- (121.31,53.5) (121.31,53.5) -- (121.31,137) (82.48,84.8) -- (82.48,137);
+  \draw[line width=.9pt] (115.1,6) -- (127.5,6) (135.6,6) -- (147.96,6);
+  \draw[line width=.8pt] (74,65.4) -- (90,78.74) (138.8,38) -- (133.15,32.4);
+  \fill (103.75,84.8) circle[radius=1.7pt];
+  \node at (28.8,2.6) {$t$};
+  \node at (131.6,5.6) {$d$};
+  \node at (20.4,53.5) {$t_0$};
+  \node[anchor=base] at (52.3,66.6) {Integration};
+  \node[anchor=base] at (52.3,76.4) {path};
+  \node[anchor=west,inner sep=0pt] at (140.6,40) {$x_2(t)\propto vt$};
+  \node[anchor=west,inner sep=0pt] at (140.6,49.6) {(crack tip)};
+  \node at (143,84.4) {$x'$};
+  \node at (110.6,90.6) {$O'$};
+  \node[rotate=38.9] at (41.4,110.4) {$x\propto\beta t$};
+  \node[font=\footnotesize] at (33.2,143) {$O$};
+  \node at (82.48,143) {$x$};
+  \node at (121.31,143.4) {$x_2(t_0)$};
+  \node at (168.4,137) {$x$};
+\end{tikzpicture}%

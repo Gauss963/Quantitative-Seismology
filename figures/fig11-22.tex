@@ -1,0 +1,14 @@
+% Fig. 11.22: stress and slip rate.
+% scan: 588 290 72 430 215
+\begin{tikzpicture}[scan,ar/.style={line width=.9pt,-{Latex[length=2.8mm,width=1.8mm]}},da/.style={line width=.8pt,line cap=butt,dash pattern=on 5pt off 2pt}]
+  \draw[ar] (20.2,127) -- (20.2,16.6);
+  \draw[ar] (20.2,127) -- (130.4,127);
+  \draw[da] (20.2,49.5) -- (48.5,49.5) (20.2,113) -- (48.5,113) -- (48.5,127);
+  \draw[line width=1.7pt] (20.2,127) -- (48.5,49.5) -- (48.5,113) -- (127.8,113);
+  \node at (21,10.4) {$\sigma_{yz}$};
+  \node at (11.4,49.5) {$\sigma_{\mathrm c}$};
+  \node at (11.4,113) {$\sigma_{\mathrm d}$};
+  \node[rotate=69.9,font=\footnotesize] at (31.1,75.4) {$\sigma_{yz}=\gamma\ \Delta\dot w$};
+  \node at (48.5,135.6) {$v_{\mathrm c}$};
+  \node[anchor=base west,inner sep=0pt] at (55.6,137.4) {Slip rate, $\Delta\dot w$};
+\end{tikzpicture}%

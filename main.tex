@@ -115,6 +115,13 @@
 % Unnumbered run-in heading such as PROOF.
 \newcommand{\minorhead}[1]{\par\addvspace{2.6ex}\noindent\spaced{#1}\par\nobreak\vspace{1.2ex}\noindent\ignorespaces}
 
+% \preface{to the First Edition}: chapter-like opening of a preface; \signed{names and date} closes it.
+\newcommand{\preface}[1]{\clearpage\thispagestyle{plain}\phantomsection
+  \addcontentsline{toc}{chapter}{Preface #1}\markboth{\MakeUppercase{Preface #1}}{\MakeUppercase{Preface #1}}%
+  \vspace*{10pt}\noindent\rule{\linewidth}{1.6pt}\par\vspace{4ex}
+  {\raggedleft\sffamily\bfseries\fontsize{25}{31}\selectfont Preface\\\large\MakeUppercase{#1}\par}\vspace{75pt}\noindent\ignorespaces}
+\newcommand{\signed}[1]{\par\vspace{4ex}\noindent\hspace*{\fill}\begin{tabular}{@{}>{\itshape}l@{}}#1\end{tabular}\par}
+
 % ---------- Numbers and references ----------
 % Every number is given exactly as printed. \eqn{2.5} tags and labels an equation and
 % \er{2.5} refers to it. References turn into links; one to a chapter that is not yet
@@ -127,6 +134,9 @@
 \newcommand{\br}[1]{\reflink{box:#1}{#1}}
 \newcommand{\pr}[1]{\reflink{prob:#1}{#1}}
 \newcommand{\chr}[1]{\reflink{ch:#1}{#1}}
+\newcommand{\tr}[1]{\reflink{tab:#1}{#1}}
+% An equation printed a second time under its old number: "(6.43 again)".
+\newcommand{\eqnagain}[1]{\tag{\reflink{eq:#1}{#1} again}}
 % Equations (1), (2), ... inside a box: \beqn{2.6}{1} and \ber{2.6}{1}.
 \newcommand{\beqn}[2]{\tag{#2}\label{eq:box#1-#2}}
 \newcommand{\ber}[2]{\reflink{eq:box#1-#2}{(#2)}}
@@ -135,6 +145,11 @@
 \DeclareCaptionLabelFormat{seis}{\textsf{FIGURE \textbf{#2}}}
 \captionsetup{labelformat=seis,labelsep=newline,font=small,justification=justified,singlelinecheck=false}
 \newcommand{\figcaption}[2]{\renewcommand{\thefigure}{#1}\caption{#2}\label{fig:#1}}
+% Tables have their caption above and heavy rules (\tabrule) at the top and bottom.
+\DeclareCaptionLabelFormat{seistab}{\textsf{TABLE \textbf{#2}}}
+\captionsetup[table]{labelformat=seistab,position=top,skip=6pt}
+\newcommand{\tabcaption}[2]{\renewcommand{\thetable}{#1}\caption{#2}\label{tab:#1}}
+\newcommand{\tabrule}{\specialrule{1.8pt}{2pt}{4pt}}
 
 % ---------- Boxes ----------
 % \begin{seisbox}{2.1}{Title} ... \end{seisbox}: heavy rules above and below, thin
@@ -167,12 +182,19 @@
 \newcommand{\problem}[1]{\item[#1]\phantomsection\label{prob:#1}\ignorespaces}
 \newlist{parts}{enumerate}{1}
 \setlist[parts]{label=\alph*),leftmargin=1.8em,itemsep=.6ex,topsep=.8ex,parsep=0pt,listparindent=1.5em}
+% (i), (ii), ... in the running text; \begin{romanlist}[resume] goes on counting after a break.
+\newlist{romanlist}{enumerate}{1}
+\setlist[romanlist]{label=(\roman*),leftmargin=2.6em,labelsep=.6em,itemsep=.6ex,topsep=.8ex,parsep=0pt,listparindent=1.5em}
 
 % ---------- Notation ----------
 \newcommand{\vect}[1]{\mathbf{#1}}     % u, x, T, G, ... and tensors M, m
 \newcommand{\bg}[1]{\bm{#1}}           % bold Greek: \bg{\xi}, \bg{\nu}, \bg{\tau}
 \newcommand{\uv}[1]{\hat{\mathbf{#1}}} % unit vectors \uv{x}
 \newcommand{\scr}[1]{\mathcal{#1}}     % thermodynamic quantities U, Q, T, S, W, F
+\newcommand{\Pu}{\acute{P}}            % upgoing (acute) and downgoing (grave) waves, and with two
+\newcommand{\Pd}{\grave{P}}            % letters the reflection and transmission coefficients:
+\newcommand{\Su}{\acute{S}}            % \Pu\Sd is the coefficient for upgoing P to downgoing S
+\newcommand{\Sd}{\grave{S}}
 \newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
 \newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
 \newcommand{\pop}[1]{\frac{\partial}{\partial #1}}
@@ -235,7 +257,7 @@
 
 \setcounter{page}{5}
 \tableofcontents
-% \input{preface}
+\input{preface}
 
 % ================= Main matter =================
 \mainmatter

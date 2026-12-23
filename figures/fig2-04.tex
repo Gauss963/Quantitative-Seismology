@@ -1,0 +1,21 @@
+% Fig. 2.4: a small disc. The frame of the scope is centred on the front face, with
+% x along the long axis of the ellipse and y along -n.
+\begin{tikzpicture}[scan]
+  \begin{scope}[cm={.823,-.568,.568,.823,(120.5,49.5)}]
+    \fill[black!28] (-54.4,0) arc[start angle=180,end angle=0,x radius=54.4,y radius=18.7]
+      -- (54.4,8) arc[start angle=0,end angle=180,x radius=54.4,y radius=18.7] -- cycle;
+    \draw[line width=.9pt] (0,0) ellipse[x radius=54.4,y radius=18.7];
+    \draw[line width=.9pt] (-54.4,0) -- (-54.4,8) arc[start angle=180,end angle=0,x radius=54.4,y radius=18.7] -- (54.4,0);
+    \coordinate (O) at (0,0);
+    \coordinate (B) at (0,26.7);      % both on the rim of the back face
+    \coordinate (C) at (11.6,26.27);
+  \end{scope}
+  \draw[heavy] (O) -- ++(-34.9,-50.5);
+  \draw[heavy] (O) -- ++(-75.2,-26.9);
+  \draw[heavy] (B) -- ++(29.5,42.7);
+  \draw[heavy] (C) -- ++(67,24);
+  \node at (98,3) {$\mathbf n$};
+  \node at (41,14.5) {$\mathbf T(\mathbf n)$};
+  \node[anchor=west,inner sep=1pt] at (170,107) {$-\mathbf n$};
+  \node[anchor=west,inner sep=1pt] at (207,77) {$\mathbf T(-\mathbf n)$};
+\end{tikzpicture}%

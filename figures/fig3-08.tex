@@ -1,0 +1,19 @@
+% Fig. 3.8: tension crack and its three vector dipoles
+\begin{tikzpicture}[scan,couple/.style={line width=2pt,-{Latex[length=2.8mm,width=2.2mm]}}]
+  \draw[line width=.7pt] (42,65.5) -- (54.7,54.2) -- (75.5,60.3) -- (62.8,71.6) -- cycle;
+  \coordinate (O) at (59,62);
+  % opening of the crack, above and below; the part under the crack is broken
+  \draw[line width=.7pt] (57,71) -- (57,76) -- (54.5,76) -- (59.2,81) -- (64,76) -- (61.5,76) -- (61.5,71);
+  \draw[line width=.7pt,dash pattern=on 1.6pt off 1.2pt] (57,70) -- (57,66.5) -- (61.5,66.5) -- (61.5,70.5);
+  \draw[line width=.7pt,fill=white] (56.7,60.5) -- (56.7,50) -- (54.2,50) -- (59,45.2) -- (63.8,50) -- (61.3,50) -- (61.3,60.5) -- cycle;
+  \draw[axis] (O) -- (59,3);
+  \draw[axis] (O) -- (117,78.5);
+  \draw[axis] (O) -- (12.5,109);
+  \begin{scope}[shift={(203.5,60)}]
+    \coordinate (e1) at (-48,48.5); \coordinate (e2) at (59,16.7); \coordinate (e3) at (0,-58.5);
+    \foreach \k in {1,2,3} \draw[axis] (0,0) -- (e\k);
+    \foreach \k/\a/\b in {1/.09/.29,2/.09/.31,3/.12/.51} \foreach \s in {1,-1} {
+      \draw[couple] ($\s*\a*(e\k)$) -- ($\s*\b*(e\k)$);
+      \node[dot,minimum size=1.2mm] at ($\s*\a*(e\k)$) {};}
+  \end{scope}
+\end{tikzpicture}%

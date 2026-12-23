@@ -1,0 +1,23 @@
+% Fig. 3.5: two single-couple distributions
+\begin{tikzpicture}[scan,fault/.style={line width=2.2pt,line cap=butt}]
+  \draw[axis] (112,47.5) -- (112,4.5);
+  \draw[axis] (17.5,47.5) -- (238,47.5);
+  \draw[fault] (17.5,47.5) -- (212,47.5);
+  \foreach \a/\b in {17/34.5,44.5/72.5,82/142.5,151/181,190.5/207.5} {
+    \draw[half arrow] (\a,41) -- (\b,41);
+    \draw[half arrow] (\b,54) -- (\a,54);}
+  \node at (102,8.5) {$\xi_3$};
+  \node at (232,57) {$\xi_1$};
+  \node at (8,61) {\textbf{(a)}};
+  \begin{scope}[shift={(0,132)}]
+    \draw[axis] (112,0) -- (112,-46);
+    \draw[axis] (17.5,0) -- (237,0);
+    \draw[fault] (17.5,0) -- (208,0);
+    \foreach \x/\y/\h in {22.5/29/14,55.5/62/20.5,106/118/31,161/168/20.5,196/203/14} {
+      \draw[half arrow'] (\x,-\h) -- (\x,\h);
+      \draw[half arrow'] (\y,\h) -- (\y,-\h);}
+    \node at (99,-42) {$\xi_3$};
+    \node at (232,9.5) {$\xi_1$};
+    \node at (8,24) {\textbf{(b)}};
+  \end{scope}
+\end{tikzpicture}%

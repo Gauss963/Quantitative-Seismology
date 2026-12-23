@@ -1,0 +1,23 @@
+% Fig. 3.6: a single-couple plus single-force system
+\begin{tikzpicture}[scan,fault/.style={line width=2.2pt,line cap=butt}]
+  \draw[axis] (110,0) -- (110,-38);
+  \draw[axis] (15,0) -- (225,0);
+  \draw[fault] (15,0) -- (204.5,0);
+  \foreach \a/\b in {15.5/32,42.5/71,80.5/139,149.5/178,188.5/205} {
+    \draw[half arrow] (\a,-6.5) -- (\b,-6.5);
+    \draw[half arrow] (\b,6.5) -- (\a,6.5);}
+  \node at (100,-34) {$\xi_3$};
+  \node at (219,9.5) {$\xi_1$};
+  \node at (7,12.5) {\textbf{(a)}};
+  \begin{scope}[shift={(0,109.5)}]
+    \draw[axis] (110,0) -- (110,-44);
+    \draw[axis] (15,0) -- (225,0);
+    \draw[fault] (15,0) -- (204.5,0);
+    % the forces end on the fault, from above on the left and from below on the right
+    \foreach \x/\y in {18/-83.5,49/-54.5,75.5/-31,94/-15,126/15,144.5/31.5,170.5/55,202/83.5}
+      \draw[line width=1pt,line cap=butt,-{Latex[length=2.8mm,width=2.4mm]}] (\x,\y) -- ({\x},{1*sign(\y)});
+    \node at (100,-40) {$\xi_3$};
+    \node at (219,10) {$\xi_1$};
+    \node at (7,11) {\textbf{(b)}};
+  \end{scope}
+\end{tikzpicture}%

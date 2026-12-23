@@ -34,7 +34,23 @@
   heavy/.style={line width=1.4pt,-{Latex[length=3mm,width=2mm]}},
   force/.style={line width=1.8pt,-{Latex[length=2.6mm,width=2.2mm]}},
   dot/.style={circle,fill,inner sep=0pt,minimum size=1.5mm},
+  % Coordinates of the figures are printer's points measured on the printed page
+  % (y downwards), enlarged by 10% for the wider A4 text block.
+  scan/.style={x=1.1pt,y=-1.1pt,font=\small},
+  % A force of a couple: the head has one barb only.
+  half arrow/.style={line width=1pt,line cap=butt,-{Latex[harpoon,length=3.4mm,width=2.8mm]}},
+  half arrow'/.style={line width=1pt,line cap=butt,-{Latex[harpoon,swap,length=3.4mm,width=2.8mm]}},
 }
+% \shadedbody{centre}{outline}{shading angle}{f/l/d, ...}: a smooth body with a soft
+% light spot. Copies of the outline shrunk by the factor f are laid on top of each other,
+% each running from l% to d% white in the given direction.
+\newcommand{\shadedbody}[4]{\foreach \f/\l/\d in {#4}
+  \shade[scale around={\f:#1},shading=axis,top color=white!\l!black,bottom color=white!\d!black,shading angle=#3]
+    plot[smooth cycle,tension=.8] coordinates {#2};}
+% The fault surface: a net of lines parallel to the axes 1 and 2, cut off at the outline.
+\newcommand{\faultnet}[1]{\begin{scope}\clip plot[smooth cycle,tension=.7] coordinates {#1};
+  \draw[Guide,line width=.45pt] foreach \k in {-20,...,20} {(-100,{90+4.8*\k}) -- (400,{82+4.8*\k})}
+    foreach \k in {-20,...,50} {({10*\k-100},200) -- ({10*\k+231},0)};\end{scope}}
 
 % ---------- Layout ----------
 \setlength{\parskip}{0pt}
@@ -81,6 +97,10 @@
 \renewcommand*\l@section{\@dottedtocline{1}{1.5em}{2.6em}}
 \renewcommand*\l@subsection[2]{\@dottedtocline{2}{4.1em}{3.6em}{\itshape #1}{#2}}
 \makeatother
+% \longsection{Short running head}{Full title}
+\newcommand{\longsection}[2]{\let\fullsectionmark\sectionmark
+  \renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}%
+  \section{#2}\let\sectionmark\fullsectionmark}
 % Unnumbered run-in heading such as PROOF.
 \newcommand{\minorhead}[1]{\par\addvspace{2.6ex}\noindent\spaced{#1}\par\nobreak\vspace{1.2ex}\noindent\ignorespaces}
 

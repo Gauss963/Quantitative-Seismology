@@ -1,0 +1,585 @@
+% Quantitative Seismology, 2nd ed. -- Chapter 3 (book pages 37--62, source PDF 51--76)
+% Source PDF 51
+\chapter{Representation of Seismic Sources}\label{ch:3}
+\origpage{37}%
+Seismic waves are set up by winds, ocean waves, meteorite impacts, rocket launchings, and atmospheric explosions---even by people walking around in the vicinity of seismometers. These, however, are examples of sources external to the solid Earth, and they can usually be analyzed within the simple framework of time-varying tractions applied to the Earth's surface. Other sources that, for many practical purposes, are also external, include volcanic eruptions, vented explosions, and spalling (free fall of a surface layer thrown upward by an underground explosion). For internal sources, such as earthquakes and underground explosions, the analytical framework is more difficult to develop, because the equations governing elastic motion \er{2.17}--\er{2.18} do not hold throughout the solid Earth. This chapter is about internal sources, and we shall distinguish two different categories: faulting sources and volume sources.
+
+A faulting source is an event associated with an internal surface, such as slip across a fracture plane. A volume source is an event associated with an internal volume, such as a sudden (explosive) expansion throughout a volumetric source region. We shall find that a unified treatment of both source types is possible, the common link being the concept of an internal surface across which discontinuities can occur in displacement (for the faulting source) or in strain (for the volume source).
+
+The mathematical description of internal seismic sources has classically been pursued along two different lines: first, in terms of a body force applied to certain elements of the medium containing the source; and second, by some discontinuity in displacement or strain (e.g., across a rupturing fault surface or across the surface of a volume source). The second approach can usefully be incorporated into the first if we can find body-force equivalents to discontinuities in displacement and strain. We begin our analysis by developing body-force equivalents in some detail for simple shearing across a fault surface, showing that radically different systems of forces can be equivalent to exactly the same displacement discontinuity. We then develop the general theory for faulting sources, following Burridge and Knopoff (1964), and finally we outline the theory for a volume source.
+
+The motions recorded in a seismogram are a result both of propagation effects and of source effects. Thus a major reason for seeking a better understanding of the source mechanism has been to isolate the propagation effects, since these bear information on the Earth's internal structure. Since the pioneering work of Sykes (1967), earthquake source
+% Source PDF 52
+\origpage{38}%
+mechanisms have been studied to chart the motions of tectonic plates. Source theory can elucidate physical processes such as those taking place in volcanoes. It continues to be developed with a view to predicting earthquake hazards at engineering sites, on the basis of geological and geophysical data on the properties of nearby faults and the distribution of regional stresses.
+
+\longsection{Representation Theorems for an Internal Surface}{Representation Theorems for an Internal Surface; Body-Force Equivalents for Discontinuities in Traction and Displacement}\label{sec:3.1}
+
+The representation theorems obtained in Chapter~\chr{2} can be a powerful aid in seismic source theory if the surface $S$ is chosen to include two adjacent surfaces internal to the volume $V$. The motivation here comes from the work of H. F. Reid, whose study of the San Andreas fault before and after the 1906 San Francisco earthquake led to general recognition that earthquake motion is due to waves radiated from spontaneous slippage on active geological faults. We shall discuss this source mechanism in more detail in Sections \sr{3.2} and \sr{3.3}, and the dynamical processes involved (and other source mechanisms) in Chapter~\chr{11}. Our present concern is simply to show how the process of slip on a buried fault, and the waves radiated from it, can naturally be analyzed by our representation theorems.
+
+For applications of \er{2.41}--\er{2.43}, we shall take the surface of $V$ to consist of an external surface labeled $S$ (see Fig.~\fr{3.1}) and two adjacent internal surfaces, labeled $\Sigma^+$ and $\Sigma^-$, which are opposite faces of the fault. If slip occurs across $\Sigma$, then the displacement field is discontinuous there and the equation of motion is no longer satisfied throughout the interior of $S$. However, it \emph{is} satisfied throughout the ``interior'' of the surface $S+\Sigma^++\Sigma^-$, and to this we can apply our previous representation results.
+
+\begin{figure}[tbp]
+  \centering\input{figures/fig3-01}
+  \figcaption{3.1}{A finite elastic body, with volume $V$ and external surface $S$, and an internal surface $\Sigma$ (modeling a buried fault) across which discontinuities may arise. That is, displacements on the $\Sigma^-$ side of $\Sigma$ may differ from displacements on the $\Sigma^+$ side of $\Sigma$. The normal to $\Sigma$ is $\bg\nu$ (pointing from $\Sigma^-$ to $\Sigma^+$), and the displacement discontinuity is denoted by $[\vect u(\bg\xi,\tau)]$ for $\bg\xi$ on $\Sigma$, with square brackets referring to the difference $\vect u(\bg\xi,\tau)|_{\Sigma^+}-\vect u(\bg\xi,\tau)|_{\Sigma^-}$. In general, a similar difference may be formed for the tractions (due to external applied forces on $\Sigma$), but for spontaneous rupture the tractions must be continuous, and then $\bigl[\vect T(\vect u,\bg\nu)\bigr]=\vect 0$.}
+\end{figure}
+
+The surface $S$ is no longer of direct interest (it may be the surface of the Earth), and we shall assume that both $\vect u$ and $\vect G$ satisfy the same homogeneous boundary conditions on
+% Source PDF 53
+\origpage{39}%
+$S$---though not on $\Sigma$ (see below). Then from \er{2.41}, using \er{2.39} and renaming some variables and indices,
+\begin{equation}
+\begin{aligned}
+u_n(\vect x,t)={}&\intt d\tau\iiint_Vf_p(\bg\eta,\tau)G_{np}(\vect x,t-\tau;\bg\eta,0)\,dV(\bg\eta)\\
+&+\intt d\tau\iint_\Sigma\Bigl\{\Bigl[u_i(\bg\xi,\tau)c_{ijpq}\nu_j\partial G_{np}(\vect x,t-\tau;\bg\xi,0)/\partial\xi_q\Bigr]\\
+&\hspace{6.5em}-\Bigl[G_{np}(\vect x,t-\tau;\bg\xi,0)T_p(\vect u(\bg\xi,\tau),\bg\nu)\Bigr]\Bigr\}\,d\Sigma.
+\end{aligned} \eqn{3.1}
+\end{equation}
+This formula uses $\bg\eta$ as the general position within $V$, and $\bg\xi$ as the general position on $\Sigma$. Square brackets are used for the difference between values on $\Sigma^+$ and $\Sigma^-$ (see caption for Fig.~\fr{3.1}).
+
+As yet, nothing has been assumed for the boundary conditions on $\Sigma$. Although the choice for $\vect u$ must conform to actual properties of displacement and traction across a rupturing fault surface, the choice for $\vect G$ can be made in any fashion that turns out to be useful. Thus, for $\vect u$, the slip on a fault leads to a nonzero value for $[\vect u]$, but the continuity of traction (see the proof of \er{2.7}, and Problem~\pr{2.8}) implies $\bigl[\vect T(\vect u,\bg\nu)\bigr]=\vect 0$. The simplest and most commonly used way to establish a defining property of $\vect G$ on $\Sigma$ is to take $\Sigma$ as an artificial surface across which $\vect G$ and its derivatives are continuous, so that $\vect G$ satisfies the equation of motion \er{2.36} even on $\Sigma$. This is by far the easiest Green function to compute for the volume $V$, and (in the absence of body forces for $\vect u$) it gives the representation
+\begin{equation}
+u_n(\vect x,t)=\intt d\tau\iint_\Sigma\bigl[u_i(\bg\xi,\tau)\bigr]\,c_{ijpq}\nu_j\pop{\xi_q}G_{np}(\vect x,t-\tau;\bg\xi,0)\,d\Sigma. \eqn{3.2}
+\end{equation}
+
+It is not surprising that displacement on the fault is enough to determine displacement everywhere: this feature of \er{3.2} might have been expected from the uniqueness theorem. Nevertheless, it \emph{is} at first sight surprising that no boundary conditions on $\Sigma$ are needed for the Green function that describes waves propagating from the source. One might expect that motions occurring on the fault would set up waves that are themselves diffracted in some fashion by the fault surface. But although this interaction complicates the determination of the slip function $[\vect u(\bg\xi,\tau)]$, it does not enter into the determination of the Green function used in \er{3.2}, and many seismologists have used this formula to compute the motions set up by some assumed model of the slip function. We shall describe examples of such integrations in Chapter~\chr{10}.
+
+\subsection{Body-force equivalents}\label{sec:3.1.1}
+
+The earthquake model we have just described does not directly involve any body forces, though the representation \er{3.2} does give displacement at $(\vect x,t)$ as an integral over contributing Green functions, each of which is the same as if it had been set up by a body force. Thus there must be some sense in which an active fault surface can be regarded as a surface distribution of body forces.
+
+% Source PDF 54
+\origpage{40}%
+To determine this body-force equivalent, we start with \er{3.1} and assume still that $\Sigma$ is transparent to $\vect G$. Making no assumptions about $[\vect u]$ and $\bigl[\vect T(\vect u,\vect n)\bigr]$ across $\Sigma$ (so that sources of traction are also allowed), we find
+\begin{equation}
+\begin{aligned}
+u_n(x,t)\ednotemark={}&\intt d\tau\iiint_Vf_p(\bg\eta,\tau)G_{np}(\vect x,t-\tau;\bg\eta,0)\,dV(\bg\eta)\\
+&+\intt d\tau\iint_\Sigma\Bigl\{\bigl[u_i(\bg\xi,\tau)\bigr]\,c_{ijpq}\nu_jG_{np,q}(\vect x,t-\tau;\bg\xi,0)\\
+&\hspace{6.5em}-\Bigl[T_p(\vect u(\bg\xi,\tau),\bg\nu)\Bigr]\,G_{np}(\vect x,t-\tau;\bg\xi,0)\Bigr\}\,d\Sigma(\bg\xi).
+\end{aligned} \eqn{3.3}
+\end{equation}
+\ednotetext{The $x$ on the left-hand side is printed in light type; elsewhere, as in \er{3.1}, it is the bold position vector $\vect x$.}%
+
+The discontinuities on $\Sigma$ can be localized within $V$ by using the delta function $\delta(\bg\eta-\bg\xi)$. For example, $\bigl[\vect T\bigr]\,d\Sigma(\bg\xi)$ has the dimensions of force, and its body-force distribution (i.e., force/unit volume) is $\bigl[\vect T\bigr]\,\delta(\bg\eta-\bg\xi)d\Sigma$ as $\bg\eta$ varies throughout $V$. The traction discontinuity in \er{3.3} therefore contributes the displacement
+\[
+\intt d\tau\iiint_V\left\{-\iint_\Sigma\Bigl[T_p(\vect u(\bg\xi,\tau),\bg\nu)\Bigr]\,\delta(\bg\eta-\bg\xi)\,d\Sigma\right\}G_{np}(\vect x,t-\tau;\bg\eta,0)\,dV.
+\]
+Since this expression has precisely the form of a body-force contribution (see the first term in the right-hand side of \er{3.3}), the body-force equivalent of a traction discontinuity on $\Sigma$ is given by $\vect f^{\,[\vect T]}$, where
+\begin{equation}
+\vect f^{\,[\vect T]}(\bg\eta,\tau)=-\iint_\Sigma[\vect T(\vect u(\bg\xi,\tau),\bg\nu)]\delta(\bg\eta-\bg\xi)\,d\Sigma(\bg\xi). \eqn{3.4}
+\end{equation}
+
+The displacement discontinuity is harder to interpret, displacement being less simply related to force than is traction. We use the delta-function derivative $\partial\delta(\bg\eta-\bg\xi)/\partial\eta_q$ to localize points of $\Sigma$ within $V$. This function has the property
+\[
+\pop{\xi_q}G_{np}(\vect x,t-\tau;\bg\xi,0)=-\iiint_V\pop{\eta_q}\delta(\bg\eta-\bg\xi)G_{np}(\vect x,t-\tau;\bg\eta,0)\,dV(\bg\eta),
+\]
+so that the displacement discontinuity in \er{3.3} contributes the displacement
+\[
+\intt d\tau\iiint_V\left\{-\iint_\Sigma\bigl[u_i(\bg\xi,\tau)\bigr]\,c_{ijpq}\nu_j\pop{\eta_q}\delta(\bg\eta-\bg\xi)\,d\Sigma\right\}G_{np}(\vect x,t-\tau;\bg\eta,0)\,dV
+\]
+at position $\vect x$ and time $t$. The body-force equivalent $\vect f^{\,[\vect u]}$ of a displacement discontinuity on $\Sigma$ can now be recognized from this expression as
+\begin{equation}
+f_p^{\,[\vect u]}(\bg\eta,\tau)=-\iint_\Sigma\bigl[u_i(\bg\xi,\tau)\bigr]\,c_{ijpq}\nu_j\pop{\eta_q}\delta(\bg\eta-\bg\xi)\,d\Sigma. \eqn{3.5}
+\end{equation}
+
+% Source PDF 55
+\origpage{41}%
+\begin{seisbox}{3.1}{On the use of effective slip and effective elastic moduli in the source region}
+We are using the words ``fault plane'' and ``fault surface,'' symbolized by $\Sigma$, as mathematical entities that have no thickness. Yet there are many places in the world where Earth scientists have direct access to fault regions, and one often finds there a zone of crushed and deformed rock, perhaps several meters thick, so that geologists often speak of ``fault gouge'' and a ``fault zone.'' What, then, is meant by our claim that body-force equivalents depend only on elastic moduli at the fault surface?
+
+The fault zone itself may be as wide as 200 meters, which for most but not all purposes is far less than the wavelengths of detectable seismic radiation, in which case it is the displacement change across the whole fault zone that is the apparent displacement discontinuity, initiating waves which propagate out of the source region. Therefore, in almost all practical cases, the elastic moduli for equations \er{3.2}, \er{3.3}, and \er{3.5} are the constants appropriate for the competent (unaltered) rock adjoining the fault zone. Exceptions may arise with fault zone effects that may be significant for seismic wave excitation at frequencies of interest to strong motion seismology (Aki, 1996).
+\end{seisbox}
+
+Although the integrand here involves 27 terms (summation over $i,j,q$), which are different for each $p$, we shall find important examples in which only two or three terms are nonzero. The body-force equivalents \er{3.4} and \er{3.5} hold for a general inhomogeneous anisotropic medium, and they are remarkable in their dependence on properties of the elastic medium only at the fault surface itself.
+
+Since faulting within the volume $V$ is an internal process, the total momentum and total angular momentum must be conserved. It follows that the total force due to $\vect f^{\,[\vect u]}$, and the total moment of $\vect f^{\,[\vect u]}$ about any fixed point, must be zero. Thus
+\begin{equation}
+\iiint_V\vect f^{\,[\vect u]}(\bg\eta,\tau)\,dV(\bg\eta)=\vect 0\qquad\text{for all $\tau$,} \eqn{3.6}
+\end{equation}
+and
+\begin{equation}
+\iiint_V(\bg\eta-\bg\eta_0)\times\vect f^{\,[\vect u]}(\bg\eta,\tau)\,dV(\bg\eta)=\vect 0\qquad\text{for all $\tau$ and any fixed $\bg\eta_0$.} \eqn{3.7}
+\end{equation}
+
+To verify \er{3.6}, note that the $p$-component of the left-hand side is $-\iint_\Sigma\bigl[u_i\bigr]\,c_{ijpq}\nu_j\bigl\{\iiint_V\partial\delta(\bg\eta-\bg\xi)/\partial\eta_qdV\bigr\}\,d\Sigma(\bg\xi)$. The volume integral here is $\iint_S\delta(\bg\eta-\bg\xi)n_q\,dS(\bg\eta)$, which vanishes because $\bg\eta$ on $S$ can never equal $\bg\xi$ ($S$ and $\Sigma$ having no common point).
+
+% Source PDF 56
+\origpage{42}%
+To verify \er{3.7}, write the $m$-component of the left-hand side as
+\begin{align*}
+&\iiint_V\eps_{mnp}(\eta_n-\eta_{0n})f_p^{\,[\vect u]}dV\\
+&\quad=-\iint_\Sigma c_{ijpq}\nu_j\bigl[u_i\bigr]\left\{\iiint_V\eps_{mnp}(\eta_n-\eta_{0n})\pop{\eta_q}\delta(\bg\eta-\bg\xi)\,dV\right\}d\Sigma\quad\note{from \er{3.5}}\\
+&\quad=+\iint_\Sigma\eps_{mqp}c_{ijpq}\nu_j\bigl[u_i\bigr]\,d\Sigma\qquad\left(\text{using }\pop{\eta_q}(\eta_n-\eta_{0n})=\delta_{nq}\right)\\
+&\quad=0\qquad\note{using the symmetry $c_{ijpq}=c_{ijqp}$}.
+\end{align*}
+
+As a simple example of a body force that is equivalent to a field discontinuity, consider the case of a body force applied at just one point, and in a particular direction (e.g., the body force for a Green function, given by \er{2.4}). This can instead be regarded as a discontinuity in a component of stress. To obtain the equivalence, take $x_3$ as the depth direction and consider a vertical point force, with magnitude $F$, applied at $(0,0,h)$ and time $\tau=0$ and held steady. Then
+\begin{equation}
+\vect f(\bg\eta,\tau)=(0,0,F)\delta(\eta_1)\delta(\eta_2)\delta(\eta_3-h)H(\tau). \eqn{3.8}
+\end{equation}
+This source can instead be regarded as a discontinuity in traction across one point of the plane $\xi_3=h$, with
+\begin{equation}
+\bigl[\vect T(\bg\xi,\tau)\bigr]_{\xi=(\xi_1,\xi_2,h^-)}^{\xi=(\xi_1,\xi_2,h^+)}=-(0,0,F)\delta(\xi_1)\delta(\xi_2)H(\tau), \eqn{3.9}
+\end{equation}
+i.e., $\tau_{13}$, $\tau_{23}$ are continuous, and the jump is in $\tau_{33}$. The equivalence of \er{3.8} and \er{3.9} can be shown by a straightforward application of \er{3.4}.
+
+The most important example of a body-force equivalent in seismology is found in shear faulting, and we next take up this subject in some detail.
+
+\section{A Simple Example of Slip on a Buried Fault}\label{sec:3.2}
+
+The seismic waves set up by fault slip are the same as those set up by a distribution on the fault of certain forces with canceling moment. The distribution (for given fault slip) is not unique, but in an isotropic medium it can always be chosen as a surface distribution of double couples. This conclusion was unexpected, in view of arguments used in a long-lasting debate on the question of whether earthquakes should be modeled by a single couple or by a double couple. Those who advocated the single-couple theory did believe that earthquakes were due to slip on a fault, but they intuitively thought for many years that such slip was equivalent to a single couple (composed of two forces corresponding to the motions on opposite sides of the fault). An intuitive approach is often dangerous in elastodynamics. On the other hand, some of those who advocated the double-couple theory thought that an earthquake must be voluminal collapse under pre-existing shear stress. The fault theory of earthquake sources (now recognized as the equivalent of a double couple) has gained strong
+% Source PDF 57
+\origpage{43}%
+support from increasing amounts of data obtained very close to the source region, as well as support from the radiation patterns observed at great distances.
+
+\begin{figure}[tbp]
+  \centering\input{figures/fig3-02}
+  \figcaption{3.2}{A fault surface $\Sigma$ within an isotropic medium is shown lying in the $\xi_3=0$ plane. Slip is presumed to take place in the $\xi_1$-direction across $\Sigma$, as shown by the heavy arrows. Motion on the side $\Sigma^+$ (i.e., $\xi_3=0^+$) is along the direction of $\xi_1$ increasing, and on the side $\Sigma^-$ is along $\xi_1$ decreasing.}
+\end{figure}
+
+As shown in Figure~\fr{3.2}, we shall take the fault $\Sigma$ to lie in the plane $\xi_3=0$, so that $\nu_1=\nu_2=0$. For the case that we are calling ``fault slip'', $[\vect u]$ is parallel to $\Sigma$ and so $[\vect u]$ has no component in the $\xi_3$-direction. Let $\xi_1$ be the direction of slip, so that $\bigl[u_2\bigr]=\bigl[u_3\bigr]=0$. Then the body-force equivalent, from \er{3.5}, reduces to
+\[
+f_p(\bg\eta,\tau)=-\iint_\Sigma\bigl[u_1(\bg\xi,\tau)\bigr]\,c_{13pq}\pop{\eta_q}\delta(\bg\eta-\bg\xi)\,d\xi_1\,d\xi_2.
+\]
+In isotropic (though still possibly inhomogeneous) media, we can find from \er{2.33} that all $c_{13pq}$ vanish, except $c_{1313}=c_{1331}=\mu$. Hence
+\begin{equation}
+\begin{aligned}
+f_1(\bg\eta,\tau)&=-\iint_\Sigma\mu(\bg\xi)\,\bigl[u_1(\bg\xi,\tau)\bigr]\,\delta(\eta_1-\xi_1)\delta(\eta_2-\xi_2)\pop{\eta_3}\delta(\eta_3)\,d\xi_1\,d\xi_2,\\
+f_2(\bg\eta,\tau)&=0,\\
+f_3(\bg\eta,\tau)&=-\iint_\Sigma\mu\,\bigl[u_1\bigr]\,\pop{\eta_1}\delta(\eta_1-\xi_1)\delta(\eta_2-\xi_2)\delta(\eta_3)\,d\xi_1\,d\xi_2.
+\end{aligned} \eqn{3.10}
+\end{equation}
+
+First, let us look at $f_1$, which we shall find represents a system of single couples (forces in $\pm\eta_1$-direction, arm along $\eta_3$-direction, moment along $\eta_2$-direction) distributed over $\Sigma$. The integral above yields
+\begin{equation}
+f_1(\bg\eta,\tau)=-\mu(\bg\eta)\,\bigl[u_1(\bg\eta,\tau)\bigr]\,\pop{\eta_3}\delta(\eta_3). \eqn{3.11}
+\end{equation}
+As shown in Figure~\fr{3.3}, this component may be thought of as point forces distributed over the plane $\eta_3=0^+$ and opposed forces distributed over the plane $\eta_3=0^-$.
+
+% Source PDF 58
+\origpage{44}%
+\begin{figure}[tbp]
+  \centering\input{figures/fig3-03}
+  \figcaption{3.3}{Interpretive diagrams for the first component, $f_1$, of the body-force equivalent to fault slip of the type shown in Figure~\fr{3.2}. \textbf{(a)} The spike $\bigl(-\delta(\eta_3),0,0\bigr)$ is plotted against $\eta_3$. (That is, a spike in the $-\eta_1$-direction, acting at $\eta_3=0$.) \textbf{(b)} The derivative $\bigl((-\partial/\partial\eta_3)\delta(\eta_3),0,0\bigr)$ is plotted against $\eta_3$. The body force $(f_1,0,0)$ is proportional to this quantity (see equation \er{3.11}). \textbf{(c)} Heavy arrows show the distribution of $f_1$ over the $\Sigma^+$ side of $\Sigma$ and over the $\Sigma^-$ side (broken arrows). This is the body-force component that would intuitively be expected in any body-force model of the motions shown in Figure~\fr{3.2}.}
+\end{figure}
+
+The total force due to $f_1$ vanishes (see discussion of \er{3.6}), but the moment of this force component alone does not. The total moment about the $\eta_2$-axis is
+\[
+\iiint_V\eta_3f_1\,dV=-\iiint_V\eta_3\mu\,\bigl[u_1\bigr]\,\pop{\eta_3}\delta(\eta_3)\,d\eta_1\,d\eta_2\,d\eta_3=\iint_\Sigma\mu\,\bigl[u_1(\bg\xi,\tau)\bigr]\,d\Sigma.
+\]
+If slip is averaged over $\Sigma$ to define the quantity
+\[
+\overline u(\tau)=\frac{\iint_\Sigma\bigl[u_1(\bg\xi,\tau)\bigr]\,d\Sigma}{A},
+\]
+where $A=\iint_\Sigma d\Sigma$ is the fault area, and if the fault region is homogeneous (so that $\mu$ is constant), then the total moment about the $\eta_2$-axis due to $f_1(\bg\xi,\tau)$ is simply $\mu\overline uA$ along the direction of $\eta_2$ increasing.
+
+% Source PDF 59
+\origpage{45}%
+\begin{figure}[tbp]
+  \centering\input{figures/fig3-04}
+  \figcaption{3.4}{Interpretive diagrams for the third component, $f_3$, of the body-force equivalent to fault slip $\bigl[u_1\bigr]$. \textbf{(a)} An assumed variation of slip $\bigl[u_1\bigr]$ with $\eta_1$, at fixed $\eta_2$ and $\tau$. \textbf{(b)} The corresponding derivative $\partial\bigl[u_1\bigr]/\partial\eta_1$. \textbf{(c)} The distribution of single forces $f_3$ with varying $\eta_1$ (see equation \er{3.12}). This distribution will clearly yield a net couple, with moment in the $-\eta_2$-direction.}
+\end{figure}
+
+The body-force equivalent, given in \er{3.10}, also involves $f_3$, and we shall find that this represents a system of single forces. Taking the $\eta_1$-derivative outside the integration, we find
+\begin{equation}
+f_3(\bg\eta,\tau)=-\pop{\eta_1}\bigl\{\mu\,\bigl[u_1(\bg\eta,\tau)\bigr]\bigr\}\,\delta(\eta_3). \eqn{3.12}
+\end{equation}
+Although this component is not itself a couple at each point on $\Sigma$, in the sense that we have shown $f_1$ to be a couple, the whole distribution of $f_3$ across $\Sigma$ does have a net moment. Figure~\fr{3.4} shows how $f_3$ can reverse direction at different points of $\Sigma$. The total moment about the $\eta_2$-axis is
+\begin{align*}
+\iiint_V\eps_{213}\eta_1f_3\,dV&=\iiint_V\eta_1\pop{\eta_1}\bigl\{\mu\,\bigl[u_1\bigr]\bigr\}\,\delta(\eta_3)\,d\eta_1\,d\eta_2\,d\eta_3\\
+&=\iint_\Sigma\xi_1\pop{\xi_1}\{\mu[u_1]\}\,d\xi_1\,d\xi_2=-\iint_\Sigma\mu[u_1]\,d\xi_1\,d\xi_2.
+\end{align*}
+(This last equality follows from an integration by parts, using a fault surface $\Sigma$ defined to have $[\vect u]=\vect 0$ around its perimeter.) In a homogeneous source region, it follows that the total moment due to $f_3$ is $-\mu\overline uA$, which is equal in magnitude to the total moment of $f_1$, but acts in the opposite direction. We obtained this result in more general form in \er{3.7}, but have found here the two canceling contributions that arise.
+
+% Source PDF 60
+\origpage{46}%
+We have now shown that fault slip is equivalent to a distribution of single couples ($f_1$), plus a distribution of single forces ($f_3$) that have the net effect of an opposing couple. Yet the classical force equivalent for fault slip is a double-couple distribution over $\Sigma$, as was first shown for a finite fault by Maruyama in 1963. The fact is that force equivalents to a given fault slip are not unique. A direct way to see this, and to obtain the double-couple density as well as the single-couple/single-force density, is to write out representation \er{3.2} for the fault slip described in Figure~\fr{3.2}. The result is
+\begin{equation}
+u_n(\vect x,t)=\intt d\tau\iint_\Sigma\mu\,\bigl[u_1\bigr]\left\{\pd{G_{n1}}{\xi_3}+\pd{G_{n3}}{\xi_1}\right\}d\Sigma. \eqn{3.13}
+\end{equation}
+The first term here in curly brackets, $\partial G_{n1}(\vect x,t-\tau;\bg\xi,0)/\partial\xi_3$, is the limit of
+\[
+\frac{G_{n1}(\vect x,t-\tau;\bg\xi+\eps\hat{\bg\xi}_3,0)-G_{n1}(\vect x,t-\tau;\bg\xi-\eps\hat{\bg\xi}_3,0)}{2\eps}
+\]
+as $\eps\to0$. (We take $\hat{\bg\xi}_i$ as a unit vector in the $\xi_i$-direction.) This is the single-couple distribution shown in Figure~\fr{3.5}a. The second term in \er{3.13} involves the limit of
+\[
+\frac{G_{n3}(\vect x,t-\tau;\bg\xi+\eps\hat{\bg\xi}_1,0)-G_{n3}(\vect x,t-\tau;\bg\xi-\eps\hat{\bg\xi}_1,0)}{2\eps},
+\]
+and this single-couple distribution is shown in Figure~\fr{3.5}b. These two systems form a double-couple distribution, and we must ask why the earlier set of body-force equivalents we derived, \er{3.10}, made up a single couple plus a single force. The answer can be seen if one term in \er{3.13} is integrated by parts, giving
+\begin{equation}
+u_n(\vect x,t)=\intt d\tau\iint_\Sigma\mu\left(\bigl[u_1\bigr]\pd{G_{n1}}{\xi_3}-\left[\pd{u_1}{\xi_1}\right]G_{n3}\right)d\Sigma. \eqn{3.14}
+\end{equation}
+
+\begin{figure}[tbp]
+  \centering\input{figures/fig3-05}
+  \figcaption{3.5}{The radiation from these two distributions is the same as the radiation from slip on a fault. In this sense, these two single-couple distributions, taken together, are equivalent to fault slip. Note that there is no net couple, and no net force, acting on any element of area in the fault plane ($\xi_3=0$).}
+\end{figure}
+
+This force system is illustrated in Figure~\fr{3.6}; clearly it is the same as the system we found first of all, shown in Figures \fr{3.3} and \fr{3.4}. There is always a single couple ($f_1$, Figs.~\fr{3.3}, \fr{3.5}a, and \fr{3.6}a) made up of forces in the same direction as fault-surface displacements (Fig.~\fr{3.2}). But a complete equivalent to fault slip has another part, which may be regarded as a distribution of single forces ($f_3$, Figs.~\fr{3.4} and \fr{3.6}b), a distribution of single couples (Fig.~\fr{3.5}b), or an appropriate linear combination of these alternative extremes. For a given element of area $d\Sigma$ on the fault, these force systems are physically quite different: from the integrand in representation \er{3.13}, there appears to be no force or moment acting on $d\Sigma$; but from \er{3.14}, there does appear to be both force and moment acting on $d\Sigma$, although we showed earlier that $f_1$ and $f_3$ integrate to give zero net force and zero net moment on the whole of $\Sigma$.
+
+\begin{figure}[tbp]
+  \centering\input{figures/fig3-06}
+  \figcaption{3.6}{Another force system that is equivalent to fault slip (compare with Fig.~\fr{3.5}). \textbf{(a)} and \textbf{(b)} here constitute a single-couple plus single-force system, which has zero total couple and zero total force for the whole fault surface. But individual elements of area are acted on by a couple and a force.}
+\end{figure}
+
+We have brought out these results in some detail, because they show the limited utility of force equivalents for studying the actual forces occurring in dynamic processes of fault slip. Whereas the body-force equivalent to fault slip \emph{is} unique (see Box~\br{3.3}), force equivalents in the sense of this section are \emph{not} unique (force equivalents in this case being force/unit area on a finite fault). It is the whole fault surface that is radiating seismic waves, and we cannot
+% Source PDF 61
+\origpage{47}%
+assess from \er{3.13} or \er{3.14} the actual contribution made to the radiation by individual elements of fault area. This makes sense in physical terms, because individual elements of fault area do not move dynamically in isolation from neighboring parts of the source region. Force equivalents (usually chosen as the double-couple distribution) find their main use only when the slip function $[\vect u(\bg\xi,\tau)]$ has been determined (or guessed), and then they are important because they enable one to compute the radiation by weighting Green functions.
+
+At great distance from a rupturing fault, it often occurs that the only waves observed are those with wavelengths much greater than linear dimensions of $\Sigma$, the causative fault.
+% Source PDF 62
+\origpage{48}%
+(Higher frequency components are relatively weak even at the source---see Chapter~\chr{11}---and are more effectively attenuated during propagation.) In such cases $\Sigma$ acts as a point source, and if we also assume that the only waves observed have periods much longer than the source duration then the slip is localized by replacing $\bigl[\vect u(\xi_1,\xi_2,\tau)\bigr]$ by the concentrated distribution $\overline{\vect u}A\delta(\xi_1)\delta(\xi_2)H(\tau)$. Then $f_3$, as well as $f_1$, becomes a single couple, and the double-couple point source equivalent to fault slip is
+\begin{equation}
+\begin{aligned}
+f_1(\bg\eta,\tau)&=-M_0\delta(\eta_1)\delta(\eta_2)\pop{\eta_3}\delta(\eta_3)H(\tau)\\
+f_2(\bg\eta,\tau)&=0\\
+f_3(\bg\eta,\tau)&=-M_0\pop{\eta_1}\delta(\eta_1)\delta(\eta_2)\delta(\eta_3)H(\tau),
+\end{aligned} \eqn{3.15}
+\end{equation}
+where
+\begin{equation}
+M_0=\mu\overline uA=\mu\times\text{ average slip }\times\text{ fault area.} \eqn{3.16}
+\end{equation}
+
+We call $M_0$ the \emph{seismic moment}. It is perhaps the most fundamental parameter we can use to measure the strength of an earthquake caused by fault slip. Measured values of $M_0$ range from about $10^{30}$ dyn-cm (1960 Chilean earthquake, 1964 Alaskan earthquake) down to around $10^{12}$ dyn-cm for microearthquakes, and $10^5$ dyn-cm for microfractures in laboratory experiments on loaded rock samples. Even for geophysics, twenty-five orders of magnitude is an exceptionally large range to be spanned by a single physical variable. The first person to obtain the double-couple equivalence for an effective point source of slip was Vvedenskaya (1956). The first estimate of seismic moment was made by Aki (1966) for the Niigata earthquake of 1964, using long-period Love waves observed by the World-Wide Standard Seismograph Network. Moment estimates are now made routinely within hours, or even minutes, after the occurrence of significant earthquakes. The limiting factors are the time taken for seismic waves to travel through the Earth's interior to the stations whose data are used; and the time taken for the recorded waveform data to be passed to the processing site where the estimate is made.
+
+Kanamori (1977) introduced the concept of \emph{moment magnitude} to seismology. This is simply a magnitude scale based on the seismic moment of an earthquake, which must first be estimated. His definition of the moment magnitude, denoted as $M_{\mathrm w}$, is
+\begin{equation}
+\log M_0=1.5M_{\mathrm w}+16.1 \eqn{3.17}
+\end{equation}
+in which the constants were chosen so that $M_{\mathrm w}$ is approximately the same as the surface wave magnitude (see Appendix 2) for a certain class of earthquakes. Magnitude scales in seismology have traditionally been defined empirically, usually as some type of distance-corrected measure of the strength of ground shaking. However, the moment magnitude, being derived from a physical characteristic of the source (namely, $M_0$), is fundamentally different from these empirical magnitudes.
+
+% Source PDF 63
+\origpage{49}%
+We have defined $M_0$ as a constant, but for some purposes it is useful to evaluate the seismic moment as a function of time, given by $\mu\overline u(t)A$, in which $\overline u$ is averaged at time $t$. In these cases, $M_0H(\tau)$ in \er{3.15} is replaced by $M_0(\tau)$, and (in the terminology of Chapter~\chr{10}) we speak of the ``rise time'' being different from zero.
+
+Note that there is a fundamental ambiguity in identifying the fault plane associated with the point-source double couple \er{3.15}. We have worked in this section with a fault surface normal to the $x_3$-direction and slip parallel to the $x_1$-direction. If the fault surface instead is taken normal to the $x_1$-direction and slip is taken parallel to the $x_3$-direction in a faulting episode with the same moment, then the equivalent body force is again \er{3.15}. It follows that there can be no information in the seismic radiation or static displacement field from an effective point-source of slip that will enable one to distinguish between the fault plane and its \emph{auxiliary plane} (i.e., the plane perpendicular to both the fault and the slip).
+
+\section{General Analysis of Displacement Discontinuities across an Internal Surface \texorpdfstring{$\Sigma$}{Σ}}\label{sec:3.3}
+
+In this section we introduce the seismic \emph{moment tensor}, $\vect M$. This is a quantity that depends on source strength and fault orientation, and it characterizes all the information about the source that can be learned from observing waves whose wavelengths are much longer than the linear dimensions of $\Sigma$. In this case, the source is effectively a point source with an associated radiation pattern, and the moment tensor can often be estimated in practice for a given earthquake by using long-period teleseismic data. In practice, seismologists usually use moment tensors that are confined to sources having a body-force equivalent given by pairs of forces alone (couples, vector dipoles). Such sources include geologic faults (shearing) and explosions (expansion), with $\vect M$ as a second-order tensor. For forces differentiated more than once, sources can be characterized by higher order moment tensors (see Julian \emph{et al.}, 1998).
+
+For sources of finite extent, we shall introduce the seismic \emph{moment density tensor}, $\vect m$, which can often be thought of as $d\vect M/d\Sigma$, or as $d\vect M/dV$ for a volume source.
+
+There are two ways in which this section generalizes Section~\sr{3.2}. First, the coordinate axes are not taken in directions related to directionalities of the source. (This generality is important, because the direction of slip and the orientation of the fault plane are not usually known \emph{a priori}, but must be deduced from the radiated seismic waves.) Second, discontinuities are to be allowed in the displacement component normal to the fault plane, so that expansions or contractions can be simulated.
+
+Our starting point for the general analysis of displacement discontinuities is the representation \er{3.2}, but using now the convolution symbol $*$ so that
+\begin{equation}
+u_n(\vect x,t)=\iint_\Sigma\bigl[u_i\bigr]\,\nu_jc_{ijpq}*\pop{\xi_q}G_{np}\,d\Sigma. \eqn{3.18}
+\end{equation}
+Note that $f*g=\int_0^tf(\tau)g(t-\tau)\,d\tau=\int_0^tf(t-\tau)g(\tau)\,d\tau=\intt f(\tau)g(t-\tau)\,d\tau$ if $f(t)$ and $g(t)$ are zero for $t<0$. If $X_0$ is the amplitude of a force applied in the $p$-direction at $\bg\xi$ with general time variation, then the convolution $X_0*G_{np}$ gives the $n$-component of displacement at $(\vect x,t)$ due to the varying point force at $\bg\xi$. More generally, if the force
+% Source PDF 64
+\origpage{50}%
+applied at $\bg\xi$ is $\vect F(\bg\xi,\tau)$, then we can sum over $p$ and write $F_p*G_{np}$ for the $n$-component of displacement at $(\vect x,t)$. For displacement discontinuities as in \er{3.18}, there are instead derivatives of $G_{np}$ with respect to the source coordinates $\xi_q$. Such a derivative, we saw in Section~\sr{3.2}, can be thought of physically as the equivalent of having a single couple (with arm in the $\xi_q$-direction) on $\Sigma$ at $\bg\xi$. The sum over $q$ in \er{3.18} is then telling us that each displacement component at $\vect x$ is equivalent to the effect of a sum of couples distributed over $\Sigma$.
+
+\begin{figure}[tbp]
+  \centering\input{figures/fig3-07}
+  \figcaption{3.7}{The nine possible couples that are required to obtain equivalent forces for a generally oriented displacement discontinuity in anisotropic media.}
+\end{figure}
+
+For three components of force and three possible arm directions, there are nine generalized couples, as shown in Figure~\fr{3.7}. Thus the equivalent surface force corresponding to an infinitesimal surface element $d\Sigma(\bg\xi)$ can be represented as a combination of nine couples. In general, we need ``couples'' with force and arm in the same direction (cases $(1,1)$, $(2,2)$, $(3,3)$ of Fig.~\fr{3.7}), and these are sometimes called \emph{vector dipoles.}
+
+Since $\bigl[u_i\bigr]\,\nu_jc_{ijpq}*\partial G_{np}/\partial\xi_q$ in \er{3.18} is the $n$-component of the field at $\vect x$ due to couples at $\bg\xi$, it follows that $\bigl[u_i\bigr]\,\nu_jc_{ijpq}$ is the strength of the $(p,q)$ couple. The dimensions of $\bigl[u_i\bigr]\,\nu_jc_{ijpq}$ are moment per unit area, and this makes sense because the contribution from $\bg\xi$ has to be a surface density, weighted by the infinitesimal area element $d\Sigma$ to give a moment contribution. We define
+% Source PDF 65
+\origpage{51}%
+\begin{equation}
+m_{pq}=\bigl[u_i\bigr]\,\nu_jc_{ijpq} \eqn{3.19}
+\end{equation}
+to be the components of the \emph{moment density tensor}, $\vect m$. In terms of this symmetric tensor, which is time dependent, the representation theorem for displacement at $\vect x$ due to general displacement discontinuity $\bigl[\vect u(\bg\xi,\tau)\bigr]$ across $\Sigma$ is
+\begin{equation}
+u_n(\vect x,t)=\iint_\Sigma m_{pq}*G_{np,q}\,d\Sigma. \eqn{3.20}
+\end{equation}
+When we have learned more about the Green function (in Chapter~\chr{4}), we shall find that the time dependence of the integrand in \er{3.20} is quite simple, because if $\vect x$ is many wavelengths away from $\bg\xi$, then convolution with $\vect G$ gives a field at $(\vect x,t)$ that depends on what occurs at $\bg\xi$ only at ``retarded time,'' i.e., $t$ minus some propagation time between $\bg\xi$ and $\vect x$.
+
+For an isotropic body, it follows from \er{2.33} and \er{3.19} that
+\begin{equation}
+m_{pq}=\lambda\nu_k\,\bigl[u_k(\bg\xi,\tau)\bigr]\,\delta_{pq}+\mu\left(\nu_p\Bigl[u_q(\bg\xi,\tau)\Bigr]+\nu_q\Bigl[u_p(\bg\xi,\tau)\Bigr]\right). \eqn{3.21}
+\end{equation}
+Further, if the displacement discontinuity (or slip) is parallel to $\Sigma$ at $\bg\xi$, the scalar product $\bg\nu\cdot[\vect u]$ is zero and
+\begin{equation}
+m_{pq}=\mu\left(\nu_p\Bigl[u_q\Bigr]+\nu_q\Bigl[u_p\Bigr]\right). \eqn{3.22}
+\end{equation}
+
+In the case of $\Sigma$ lying in the plane $\xi_3=0$, with slip only in the $\xi_1$-direction, we have the source model considered in Section~\sr{3.2}, and for this the moment density tensor is
+\[
+\vect m=\begin{pmatrix}0&0&\mu\,\bigl[u_1(\bg\xi,\tau)\bigr]\\0&0&0\\\mu\,\bigl[u_1(\bg\xi,\tau)\bigr]&0&0\end{pmatrix},
+\]
+which is the now familiar double couple.
+
+In the case of a tension crack in the $\xi_3=0$ plane, only the slip component $\bigl[u_3\bigr]$ is nonzero, and from \er{3.21} we find
+\[
+\vect m=\begin{pmatrix}\lambda\,\bigl[u_3(\bg\xi,\tau)\bigr]&0&0\\0&\lambda\,\bigl[u_3(\bg\xi,\tau)\bigr]&0\\0&0&(\lambda+2\mu)\,\bigl[u_3(\bg\xi,\tau)\bigr]\end{pmatrix}.
+\]
+Thus a tension crack is equivalent to a superposition of three vector dipoles with magnitudes in the ratio $1:1:(\lambda+2\mu)/\lambda$ (see Fig.~\fr{3.8}).
+
+\begin{figure}[tbp]
+  \centering\input{figures/fig3-08}
+  \figcaption{3.8}{The body-force equivalent for a tension crack in an isotropic medium.}
+\end{figure}
+
+The above results have been developed for a fault plane $\Sigma$ of finite extent, but in practice the seismologist often has data that are good only at periods for which the whole of $\Sigma$ is effectively a point source. For these waves, the contributions from different surface elements $d\Sigma$ are all approximately in phase, and the whole surface $\Sigma$ can be considered as a system of couples located at a point, say the center of $\Sigma$, with \emph{moment tensor} equal to the integral of moment density over $\Sigma$. Thus, for an effective point source,
+\begin{equation}
+u_n(\vect x,t)=M_{pq}*G_{np,q}\,, \eqn{3.23}
+\end{equation}
+% Source PDF 66
+\origpage{52}%
+where the moment tensor components are
+\begin{equation}
+M_{pq}=\iint_\Sigma m_{pq}\,d\Sigma=\iint_\Sigma\bigl[u_i\bigr]\,\nu_jc_{ijpq}\,d\Sigma,\qquad\text{i.e.,}\qquad m_{pq}=\frac{dM_{pq}}{d\Sigma}. \eqn{3.24}
+\end{equation}
+
+In \er{3.23} we have one of the most important equations of this chapter. Later in this book, we shall evaluate the Green function and the different waves it contains. Thus in Chapter~\chr{4} we shall use ray theory for $\vect G$ and interpret \er{3.23} in terms of body waves excited by given $\vect M$ (equation \er{4.96}). In Chapter~\chr{7}, we shall find the surface waves excited by $\vect M$ (equations \er{7.148}--\er{7.151}), and in Chapter~\chr{8} the normal modes of the whole Earth \er{8.38}.
+
+In terms of seismic moment $M_0$, and with the choice of coordinate axes made in Section~\sr{3.2}, the moment tensor for an effective point source of slip is
+\begin{equation}
+\vect M=\begin{pmatrix}0&0&M_0\\0&0&0\\M_0&0&0\end{pmatrix}. \eqn{3.25}
+\end{equation}
+
+Equations \er{3.24} justify the name ``moment tensor density'' for $\vect m$. In the case of a finite source, we can now interpret the representation \er{3.20} as an areal distribution of point sources, each point having the moment tensor $\vect m\,d\Sigma$.
+
+We conclude this section with an interesting use of ``seismic moment,'' suggested by Brune (1968), involving the kinematic motions of tectonic plates. Such motions lead frequently to a type of regional seismicity in which many different earthquakes share the same fault plane (although any one event will involve slip over only a part of the whole fault area). If $M_0^i$ is the seismic moment of the $i$th earthquake in a series of $N$ earthquakes in time interval $\Delta T$, it follows from the definition of $M_0^i$ that the total slip due to the whole series is
+\begin{equation}
+\Delta U=\frac{\sum\limits_{i=1}^NM_0^i}{\mu S}, \eqn{3.26}
+\end{equation}
+% Source PDF 67
+\origpage{53}%
+where $S$ is the total area broken in the series. $\Delta U$ is averaged over all of $S$, and all the terms in the right-hand side of \er{3.26} can be estimated. If all the plate motion occurs seismically, and if the seismicity during $\Delta T$ is representative of the activity on that plate margin for longer time scales, then $\Delta U/\Delta T$ is an estimate of the relative velocity of the plates, regarded as slow-moving rigid bodies, and it can be obtained from seismic data alone.
+
+\begin{seisbox}{3.2}{On uses of the word ``moment'' in seismic source theory}
+In rotational mechanics, it is often enough to speak of a couple possessing the qualities of magnitude and a single direction. The magnitude of a couple is then a scalar quantity called the moment. In our study of displacement discontinuities, however, and body-force equivalents, we imply more directional qualities behind the word ``couple'' than is the case in rigid-body rotational mechanics. For us, ``couple'' involves the directions of both force and lever arm. A result of this is that the quantity ``moment'' jumps up from scalar to tensor.
+
+Second-order Cartesian tensors in mathematical physics are usually quantities that relate one physical vector to another. One example is given by equation \er{2.16}, in which the stress tensor is a device for obtaining traction from the vector orientation of an area element. Another example is the inertia tensor $\vect I$, which gives angular momentum $\vect h$ from angular velocity $\bg\omega$ via $h_i=I_{ij}\omega_j$. In seismic source theory, however, the moment tensor is an input rather than a filter, and it is operated on by a third-order tensor to yield vector displacement (see \er{3.20} and \er{3.23}).
+\end{seisbox}
+
+\section{Volume Sources: Outline of the Theory and Some Simple Examples}\label{sec:3.4}
+
+In order to develop equations for seismic waves from buried explosions or from rapid phase transformations, it is necessary to introduce the concept of a volume source. We shall describe such a source in terms of a transformational (or stress-free) strain introduced in the source volume, and shall develop properties of an associated seismic moment tensor.
+
+Let us illustrate this concept by a set of imaginary cutting, straining, and welding operations described by Eshelby (1957). First, we separate the source material by cutting along a closed surface $\Sigma$ that surrounds the source, and we remove the source volume (the ``inclusion'') from its surroundings (the ``matrix''). We suppose that the material removed is held in its original shape by tractions having the same value over $\Sigma$ as the tractions imposed across $\Sigma$ by the matrix before the cutting operation. Second, we let the source material undergo transformational strain $\Delta e_{rs}$. By this, we mean that $\Delta e_{rs}$ occurs without changing the stress within the inclusion, hence the name ``stress-free strain.'' It is this strain that characterizes the seismic source. Processes that can be described by stress-free strain include phase transformation, thermal expansion, and some plastic deformations. Stress-free strain is a static concept. Third, we apply extra surface tractions that will restore the source volume to its original shape: this will result in an additional stress field $-c_{pqrs}\,\Delta e_{rs}=-\Delta\tau_{pq}$ throughout the inclusion, and the additional tractions applied on its surface $\Sigma$ are $-c_{pqrs}\,\Delta e_{rs}\nu_q$, where $\nu_q$ is the outward normal on $\Sigma$. Since $\Delta\tau_{pq}$ is a static field, $\Delta\tau_{pq,q}=0$. The stress in the matrix is still unchanged, being held at its original value
+% Source PDF 68
+\origpage{54}%
+by tractions imposed across the internal surface $\Sigma$, and having the same value as tractions imposed on the matrix by the inclusion before it was cut out. Fourth, we put the inclusion back in its hole (which is exactly the correct shape) and weld the material across the cut. The traction on $\Sigma^-$ is now an amount $-c_{pqrs}\,\Delta e_{rs}\nu_q$ greater than that on $\Sigma^+$, leading to a traction discontinuity (in the $\bg\nu$-direction) of amount $+c_{pqrs}\,\Delta e_{rs}\nu_q$. This traction is due to applied surface forces that are external to the source and which act on the inclusion to maintain its correct shape. Fifth, we release the applied surface forces over $\Sigma^-$. Since traction is actually continuous across $\Sigma$, this amounts to imposing an apparent traction discontinuity of $-(c_{pqrs}\,\Delta e_{rs})\nu_q$. The elastic field produced in the matrix by the whole process is that due to the apparent traction discontinuity across $\Sigma$.
+
+\begin{seisbox}{3.3}{Body-force equivalents and the seismic moment tensor}
+For a general displacement discontinuity across $\Sigma$, it follows from \er{3.5} that
+\[
+f_p=-\pop{\eta_q}\Bigl\{[u_i]\nu_jc_{ijpq}\delta(\Sigma)\Bigr\}\,,
+\]
+where, by $\delta(\Sigma)$, we mean a one-dimensional spatial Dirac delta function that is zero off $\Sigma$. Thus, if $\Sigma$ lies in the plane $\eta_3=0$, $\delta(\Sigma)=\delta(\eta_3)$ for points $(\eta_1,\eta_2)$ on $\Sigma$.
+
+It must be emphasized that $\vect f$ is a force \emph{per unit volume}, and it is unique. (Once $\bigl[u_i\bigr]$ is given on $\Sigma$, then $\vect u$ is determined everywhere, and $\vect f=\vect L(\vect u)$, where $\vect L$ is given in Box~\br{2.4}.) The ambiguities mentioned in Section~\sr{3.2} arise only when equivalent \emph{surface} forces are sought. Thus the above formula for $f_p$ does not give a distribution of couples and dipoles. Such a distribution arises only after the displacement representation $\iiint_VG_{np}\{f_p\}\,dV$ has been integrated by parts and the $\eta_3$ integration completed to give \er{3.18}, which may then be interpreted in terms of equivalent surface forces. These are nonunique---see \er{3.13} and \er{3.14}---but a surface distribution of couples and vector dipoles is always possible.
+
+We have introduced the seismic moment tensor in the form $M_{pq}=\iint_\Sigma\bigl[u_i\bigr]\,\nu_jc_{ijpq}\,d\Sigma$, but from the above formula for body force it is easy to show that
+\[
+M_{pq}=\iiint_Vf_p\eta_q\,dV(\bg\eta).
+\]
+This result can be used to extend the definition of $\vect M$, since it can be used for any body-force distribution, and not just for the body-force equivalent to a displacement discontinuity. With this definition, the moment (in the ordinary sense of rotational mechanics) of body-forces $\vect f$ about the $i$th axis is $\iiint_V\eps_{ijk}\eta_jf_k\,dV=\eps_{ijk}M_{kj}$, which is zero whenever the moment tensor is symmetric (e.g., in \er{3.24}).
+\end{seisbox}
+
+The above procedure can be extended to a dynamic case of seismic wave generation, since, at any given time, a transformational strain $\Delta e_{rs}$ can be defined for the unrestrained material. For each instant, it is still true that $\Delta\tau_{pq,q}=0$ because stress-free strain (and the stress derived from it) is a static concept. The seismic displacement generated by the
+% Source PDF 70
+\origpage{56}%
+discontinuity in traction was given by \er{3.3}. Putting $[T_p]=-(c_{pqrs}\,\Delta e_{rs})\nu_q$ in \er{3.3}, we get
+\begin{equation}
+u_n(\vect x,t)=\intt d\tau\iint_\Sigma c_{pqrs}\,\Delta e_{rs}\nu_qG_{np}(\vect x,t-\tau;\bg\xi,0)\,d\Sigma(\bg\xi). \eqn{3.27}
+\end{equation}
+
+% Source PDF 69
+\origpage{55}%
+\begin{seisbox}{3.4}{The strain energy released by earthquake faulting}
+Within a medium that initially has a static stress field $\bg\sigma^0$, we suppose that a displacement discontinuity develops across an internal surface $\Sigma$. This leads to a displacement field $\vect u(\vect x,t)$, measured with reference to the initial configuration, and from $\vect u$ we can determine the additional time-dependent strain and the additional stress $\bg\tau$. Then the total stress is $\bg\sigma=\bg\sigma^0+\bg\tau$, and after all motions have died down the new static stress field is $\bg\sigma^1$. If $\Delta E$ is defined as the change in strain energy throughout the medium, from its initial static configuration to its final static configuration, it can be shown that
+\begin{equation}
+\Delta E=-\half\int_\Sigma\bigl[u_i\bigr]\,(\sigma_{ij}^0+\sigma_{ij}^1)\nu_j\,d\Sigma, \beqn{3.4}{1}
+\end{equation}
+where $[\vect u]$ is the final offset. (See Fig.~\fr{3.1} for definitions of $[\quad]$ and $\bg\nu$.) Equation \ber{3.4}{1} is known as the Volterra relation (Steketee, 1958; Savage, 1969a).
+
+This result (which we derive below) can be simply restated in terms of work apparently done by tractions on the fault surface. We can say from \ber{3.4}{1} that the drop in strain energy throughout the medium, $-\Delta E$, is the positive quantity obtained by imagining a quasi-static growth of traction that is linear with offset:
+\begin{equation}
+T=T^0+(T^1-T^0)\frac{U}{[u]}\qquad\text{for}\qquad0\leq U\leq[u] \beqn{3.4}{2}
+\end{equation}
+(for each component of traction $T$ and displacement $U$). Integrating from 0 to $[u]$ to get the total work done on $\Sigma$ then gives \ber{3.4}{1}.
+
+Several points now need to be made about this relation between $\Delta E$ and the average stress.
+
+The liberated energy, $-\Delta E$, supplies the work actually done on the two faces $\Sigma^+$ and $\Sigma^-$ as they grind past each other, plus the work done in initiating the process of fracture. We discuss these two types of work in Chapter~\chr{11}. Moreover, $-\Delta E$ supplies the seismic energy $E_{\mathrm s}$ that is radiated away from the source region. It is natural to introduce the \emph{seismic efficiency}, $\eta$, as the ratio $E_{\mathrm s}/(-\Delta E)$. Then
+\begin{equation}
+E_{\mathrm s}=-\eta\,\Delta E=\half\eta\int_\Sigma\bigl[u_i\bigr]\,(\sigma_{ij}^0+\sigma_{ij}^1)\nu_j\,d\Sigma. \beqn{3.4}{3}
+\end{equation}
+If the average of the two static tractions does not vary strongly over $\Sigma$, then for the type of tangential slip shown in Figure~\fr{3.2} we see that \ber{3.4}{3} can be expressed in terms of the moment $M_0=\mu\int_\Sigma\bigl[u_1\bigr]\,d\Sigma$. This gives
+\begin{equation}
+E_{\mathrm s}=\eta M_0\overline\sigma/\mu, \beqn{3.4}{4}
+\end{equation}
+where $\overline\sigma=\half(\sigma_{13}^0+\sigma_{13}^1)$.
+
+From estimates that can be made of $E_{\mathrm s}$, $M_0$, and $\mu$, it thus becomes possible from \ber{3.4}{4} to estimate the product $\eta\overline\sigma$, called the \emph{apparent stress} by Wyss and Brune (1968, 1971). The reason for this name is that $\eta\overline\sigma$ would be the stress that \emph{appears} to be acting on the fault, if we make the assumption that the observed radiated energy is equal to the liberated strain energy. (The assumption here is not a good one. The seismic efficiency is at most a few percent, so that only a small fraction of the liberated energy is radiated as seismic waves.)
+
+Since the slip function $[\vect u(\bg\xi,t)]$ in \er{3.18} determines all displacements (and hence strain and stress increments) throughout the medium, it also determines the stress drop, $\bg\sigma^0-\bg\sigma^1$. But there is no way one can work purely from observations of the radiated field $\vect u(\vect x,t)$ and learn anything about the absolute level of stress in the source region. Putting this another way, and using \ber{3.4}{1}, one can make the following statement. If the same slip function $[\vect u(\bg\xi,t)]$ occurs on $\Sigma$ in two different faulting events with different initial stresses, then all the seismic displacements will be the same for the two events: but the strain energies liberated for the two events may be quite different.
+
+It remains, then, to prove our main result \ber{3.4}{1}. This is a formula of great generality, and a correct derivation can be given by considering the quasi-static deformation we described in \ber{3.4}{2}. We shall give an explicit proof for the special case in which the internal strain energy $\scr U$ is given by a strain--energy function $\scr W$ (see Section~\sr{2.2}). Further, we assume there is an accessible reference state of zero stress and zero strain. The initial stresses and strains just prior to faulting are $\sigma_{ij}^0$ and $e_{ij}^0$, and $\vect u$ is measured from this state.
+
+From \er{2.32} applied to the total stresses and strains, we get
+\begin{align*}
+\scr W&=\half(\sigma_{ij}^0+\tau_{ij})(e_{ij}^0+u_{i,j})\qquad\note{using symmetry of $\sigma_{ij}$}\\
+&=\scr W^0+\half\sigma_{ij}u_{i,j}+\half c_{ijkl}u_{k,l}e_{ij}^0\\
+&=\scr W^0+\half\sigma_{ij}u_{i,j}+\half\sigma_{kl}^0u_{k,l}\qquad\note{using \er{2.30}}.
+\end{align*}
+Thus the increase in internal energy in the new static configuration is
+\begin{equation}
+\Delta E=\int_V(\scr W^1-\scr W^0)\,dV=\half\int_V(\sigma_{ij}^1+\sigma_{ij}^0)u_{i,j}\,dV, \beqn{3.4}{5}
+\end{equation}
+where $V$ is the whole elastic volume containing $\Sigma$ (see Fig.~\fr{3.1}). Since $\sigma_{ij}^0$ and $\sigma_{ij}^1$ are static stress fields, \er{2.17} implies $\sigma_{ij,j}^0=\sigma_{ij,j}^1=0$ (we assume there are no body forces). From \ber{3.4}{5}, we obtain
+\[
+\Delta E=\half\int_V\{(\sigma_{ij}^0+\sigma_{ij}^1)u_i\}_{,j}\,dV,
+\]
+to which we can apply Gauss's divergence theorem, regarding $V$ as the interior of $S+\Sigma^++\Sigma^-$. This does give \ber{3.4}{1} if $S$ is a rigid surface, or if, like the surface of the Earth, it is free.
+\end{seisbox}
+
+\noindent If the integrand and its derivatives with respect to $\bg\xi$ are continuous, we can apply the Gauss theorem to obtain
+\begin{equation}
+u_n(\vect x,t)=\intt d\tau\iiint_V\pop{\xi_q}\Bigl\{c_{pqrs}\,\Delta e_{rs}G_{np}(\vect x,t-\tau;\bg\xi,0)\Bigr\}\,dV(\bg\xi) \eqn{3.28}
+\end{equation}
+% Source PDF 71
+\origpage{57}%
+($V$ here refers only to the volume of the inclusion, i.e., the source volume). Using $\partial(c_{pqrs}\,\Delta e_{rs})/\partial\xi_q=\Delta\tau_{pq,q}=0$, we can rewrite \er{3.28} and obtain
+\begin{equation}
+u_n(\vect x,t)=\iiint_Vc_{pqrs}\,\Delta e_{rs}*\pd{G_{np}}{\xi_q}\,dV. \eqn{3.29}
+\end{equation}
+Comparing this volume integral with the surface integral in \er{3.18}, one sees that it is natural to introduce a moment-density tensor
+\begin{equation}
+\frac{dM_{pq}}{dV}=c_{pqrs}\,\Delta e_{rs} \eqn{3.30}
+\end{equation}
+with the dimensions of moment per unit volume (compare also with \er{3.24}). Then
+\begin{equation}
+u_n(\vect x,t)=\iiint_V\frac{dM_{pq}}{dV}*\pd{G_{np}}{\xi_q}\,dV. \eqn{3.31}
+\end{equation}
+Note that $\Delta\tau_{pq}=dM_{pq}/dV$ is not the stress drop (the difference between the initial equilibrium stress and the final equilibrium stress in the source region), as is clear from its definition. The stress drop is not limited to the source volume, but $\Delta\tau_{pq}$ vanishes outside the source volume. $\Delta\tau_{pq}$ is called the ``stress glut'' by Backus and Mulcahy (1976).
+
+For long waves, for which the whole of $V$ is effectively a point source, the whole volume $V$ can be considered a system of couples located at a point, say the center of $V$, with moment tensor equal to the integral of moment density over $V$. Thus, for an effective point source, \er{3.23} applies, with the moment tensor components
+\begin{equation}
+M_{pq}=\iiint_Vc_{pqrs}\,\Delta e_{rs}\,dV. \eqn{3.32}
+\end{equation}
+
+For example, if a shear collapse occurs in a homogeneous isotropic body of volume $V$ with the nonzero transformational strain components $\Delta e_{13}=\Delta e_{31}$, say, the moment tensor is
+\begin{equation}
+\vect M=2\mu V\begin{pmatrix}0&0&\Delta e_{13}\\0&0&0\\\Delta e_{13}&0&0\end{pmatrix}. \eqn{3.33}
+\end{equation}
+The seismic radiation is identical to the point source equivalent to a fault slip, except that the seismic moment $M_0$ is given by $2\mu\,\Delta e_{13}V$. For a group of earthquakes in an intraplate seismic zone, a cumulative strain may be more meaningful than a cumulative slip given by \er{3.26}. Kostrov (1974) suggested summing moments for a group of earthquakes sharing the same source mechanism in a given volume to find the total strain in the volume. From \er{3.33}, the total strain $\Delta E_{13}$ may be estimated as
+\begin{equation}
+\Delta E_{13}=\frac{\sum\limits_{i=1}^NM_0^i}{2\mu V}, \eqn{3.34}
+\end{equation}
+where $M_0^i$ is the moment of the $i$th earthquake.
+
+% Source PDF 72
+\origpage{58}%
+Finally, let us consider a spherical volume with radius $a$ undergoing a transformational expansion. The stress-free strain components in this case are $\Delta e_{12}=\Delta e_{13}=\Delta e_{23}=0$ and $\Delta e_{11}=\Delta e_{22}=\Delta e_{33}=\frac13\,\Delta V/V$, where $\Delta V/V$ is the fractional change in volume and $V=\frac43\pi a^3$. For this expansion in an isotropic medium, $c_{pqrs}\,\Delta e_{rs}=(\lambda+\frac23\mu)\delta_{pq}\,\Delta V/V$ and from \er{3.32} we have
+\begin{equation}
+\vect M=\begin{pmatrix}(\lambda+\frac23\mu)\Delta V&0&0\\0&(\lambda+\frac23\mu)\Delta V&0\\0&0&(\lambda+\frac23\mu)\Delta V\end{pmatrix}. \eqn{3.35}
+\end{equation}
+Thus a spherical source with transformational volume expansion is equivalent to three mutually perpendicular dipoles, as shown in Figure~\fr{3.7}. In the above equation, $\Delta V$ is the stress-free volume change and should not be confused with the volume change $\delta V$ of a confined source region, as discussed in Problem~\pr{3.8}.
+
+\furtherreading
+\begin{reading}
+\book{Backus, G., and M. Mulcahy. Moment tensors and other phenomenological descriptions of seismic sources---I. Continuous displacements. \emph{Geophysical Journal of the Royal Astronomical Society}, \textbf{46}, 341--361, 1976.}
+\book{Backus, G., and M. Mulcahy. Moment tensors and other phenomenological descriptions of seismic sources---II. Discontinuous displacements. \emph{Geophysical Journal of the Royal Astronomical Society}, \textbf{47}, 301--329, 1976.}
+\book{Bowers, D., and J. A. Hudson. Defining the scalar moment of a seismic source with a general moment tensor. \emph{Bulletin of the Seismological Society of America}, \textbf{89}, 1390--1394, 1999.}
+\book{Burridge, R., and L. Knopoff. Body force equivalents for seismic dislocations. \emph{Bulletin of the Seismological Society of America}, \textbf{54}, 1875--1888, 1964.}
+\book{Ekstr\"om, G. Anomalous earthquakes on volcano ring-fault structures. \emph{Earth and Planetary Science Letters}, \textbf{128}, 707--712, 1994.}
+\book{Eshelby, J. D. The determination of the elastic field of an ellipsoidal inclusion and related problems. \emph{Proceedings of the Royal Society}, \textbf{A241}, 376--396, 1957.}
+\book{Heaton, T. H., and R. E. Heaton. Static deformations from point forces and force couples located in welded elastic Poissonian half-spaces: Implications for seismic moment tensors. \emph{Bulletin of the Seismological Society of America}, \textbf{79}, 813--841, 1989.}
+\book{Jost, M., and R. B. Herrmann. A student's guide to and review of moment tensors. \emph{Seismological Research Letters}, \textbf{60}, 37--57, 1989.}
+\book{Julian, B. R., A. D. Miller, and G. R. Foulger. Non-double-couple earthquakes 1. Theory. \emph{Reviews of Geophysics}, \textbf{36}, 525--549, 1998.}
+\book{Kostrov, B. V. Seismic moment and energy of earthquakes and seismic flow of rock. \emph{Izvestia, Physics of the Solid Earth}, 13--21, January 1974.}
+\book{Kostrov, B. V., and S. Das. \emph{Principles of earthquake source mechanics}, New York: Cambridge University Press, 1988.}
+\book{Maruyama, T. On force equivalents of dynamic elastic dislocations with reference to the earthquake mechanism. \emph{Bulletin of the Earthquake Research Institute, Tokyo University}, \textbf{41}, 467--486, 1963.}
+% Source PDF 73
+\origpage{59}%
+\book{Press, F., and C. Archambeau. Release of tectonic strain by underground nuclear explosions. \emph{Journal of Geophysical Research}, \textbf{67}, 337--342, 1962.}
+\book{Pujol, J., and R. B. Herrmann. A student's guide to point sources in homogeneous media. \emph{Seismological Research Letters}, \textbf{61}, 209--224, 1990.}
+\book{Savage, J. C. Steketee's paradox. \emph{Bulletin of the Seismological Society of America}, \textbf{59}, 381, 1969.}
+\book{Steketee, J. A. Some geophysical applications of the theory of dislocations. \emph{Canadian Journal of Physics}, \textbf{36}, 1168--1198, 1958.}
+\book{Stump, B. W., and L. R. Johnson. Higher-degree moment tensors---the importance of source finiteness and rupture propagation on seismograms. \emph{Geophysical Journal of the Royal Astronomical Society}, \textbf{69}, 721--743, 1982.}
+\end{reading}
+
+\problems
+\begin{problemlist}
+\problem{3.1} Equations \er{3.26} and \er{3.34} are written as scalar equations, because in their derivation it has been assumed that earthquakes in a given region (on $S$, or within $V$) all have moment tensors with the same orientations.
+
+Generalize \er{3.26} to a vector equation and \er{3.34} to a tensor equation in cases where earthquakes in the series (on $S$ or in $V$) have moment tensors of arbitrary orientation. (For \er{3.26}, however, continue to assume that the displacement discontinuity for each event is a shear and that $S$ is planar.)
+\problem{3.2} In our derivation of \er{3.2}, we have assumed that the elastic moduli are continuous across $\Sigma$ and that $G_{np}$ and $\partial G_{np}/\partial\xi_q$ are continuous. If the elastic moduli are \emph{not} continuous across $\Sigma$, interpret part of the integrand in \er{3.2} as a traction, and show that this representation is still valid, although $\partial G_{np}/\partial\xi_q$ may not be continuous across the surface. (\emph{Note:} For purposes of defining $\vect G$, assume $\Sigma^+$ and $\Sigma^-$ have been glued together. These surfaces---which can still move---then do not have relative motion.)
+\problem{3.3} In the discussion following equations \er{3.15} and \er{3.16}, we introduced the time-dependent seismic moment given by $M_0(t)=\mu\overline u(t)A$. Is $\overline u(t)$ here averaged over the area $A(t)$ that has ruptured at time $t$, or is it averaged over $A(\infty)$, the area that ultimately is ruptured during the seismic event under consideration? (\emph{Hint:} Does it matter?)
+\problem{3.4} Show that the moment tensor $\vect M$ described in terms of a double couple in Section~\sr{3.2} and equation \er{3.25}, i.e.,
+\[
+\vect M=\begin{pmatrix}0&0&M_0\\0&0&0\\M_0&0&0\end{pmatrix},
+\]
+can equivalently be described by
+\[
+\vect M=\begin{pmatrix}M_0&0&0\\0&0&0\\0&0&-M_0\end{pmatrix}
+\]
+% Source PDF 74
+\origpage{60}%
+where components of $\vect M$ are now referred to the principal axes of $\vect M$ as coordinate axes. (By definition, the principal axes of a symmetric tensor are such that the off-diagonal components of the tensor, referred to these axes, are all zero.)
+
+In terms of body-force equivalents, this result is illustrated by the following diagram:
+\begin{center}
+\input{figures/figP3-04}
+\end{center}
+This shows that a double couple is equivalent to a pair of vector dipoles, equal in magnitude but opposite in sign.
+\problem{3.5} Show that a seismic point source described by a symmetric second-order moment tensor $\vect M$ can be thought of as an isotropic point source $\vect M_{\mathrm I}$ plus two double couples. Is this a unique decomposition of such a point source?
+
+Show that $\vect M$ can also be written in the form
+\[
+\vect M=\vect M_{\mathrm I}+(M_1-M_2)\begin{pmatrix}0&0&0\\0&-1&0\\0&0&1\end{pmatrix}+M^{\mathrm{CLVD}}\begin{pmatrix}-\frac12&0&0\\0&-\frac12&0\\0&0&1\end{pmatrix},
+\]
+in which $M_i$ $(i=1,2,3)$ are the principal moments. The last term here is called a ``compensated linear vector dipole,'' having axial symmetry and no volume change. If $M_1-M_2$ is the largest difference between principal moments, then $M^{\mathrm{CLVD}}$ quantifies the extent to which the deviatoric part of the moment tensor differs from a pure double couple.
+\problem{3.6} Show that the body-force equivalent to a point source at $\bg\xi$ with moment tensor $M_{pq}$ is given by
+\[
+f_p(\vect x,t)=-M_{pq}(t)\pop{x_q}\delta(\vect x-\bg\xi).
+\]
+\problem{3.7} Consider a spherical cavity with radius $a$ inside a homogeneous isotropic body. When a uniform step in pressure, $\delta pH(t)$, is applied at the surface of the cavity, spherically symmetric waves will be generated, which have displacement only in the radial direction. After the waves have passed, displacement everywhere tends to its final static value, which characterizes the final outward expansion due to the applied pressure in the cavity.
+\begin{parts}
+\item Use the vector wave equation of Problem~\pr{2.1} to show that this static displacement satisfies $\nabla(\nabla\cdot\vect u)=\vect 0$.
+% Source PDF 75
+\origpage{61}%
+\item Hence, in this problem with spherical symmetry, show that the radial displacement is proportional to $1/r^2$ (for $a\leq r$, so that this is a so-called external solution).
+\item Show from equations \er{2.50} and \er{2.46} that for this problem the radial stress is given by
+\[
+\tau_{rr}=(\lambda+2\mu)\pd{u_r}{r}+\frac{2\lambda}{r}u_r.
+\]
+\item The walls of the cavity will oscillate at first, after the constant step in pressure is applied, but will eventually be displaced outward a constant amount. Let this final static displacement be $\delta a$. Show that
+\[
+\delta p=4\mu\frac{\delta a}{a}.
+\]
+\end{parts}
+\problem{3.8} Suppose that a spherical volume with radius $a$, inside a homogeneous isotropic unbounded medium, undergoes expansion with stress-free volumetric strain given by $\Delta V/V$ where $V=\frac43\pi a^3$. The moment tensor is given by equation \er{3.35}, but now we shall consider the effects of the rest of the medium, which prevents the actual strain from attaining its stress-free value.
+
+The confinement of the source region means that instead of radius $a$ expanding to $a+\Delta a$ (where $\Delta V$ is given to first order by $4\pi a^2\Delta a$), and being subjected to zero pressure, the final static radius is given by $a+\delta a$, subjected to pressure $\delta p$. We can build upon the results of Problem~\pr{3.7} to obtain relationships between the stress-free changes characterized by $\Delta a$ and $\Delta V$ (see equation \er{3.35}) and the actual final static changes, $\delta a$ and $\delta V$.
+\begin{parts}
+\item Use the method of Problem~\pr{3.7} to show that within the source region the final static radial displacement is proportional to $r$. (This is the so-called internal solution.) If $A$ is the constant of proportionality such that the static radial displacement is $Ar$, show that the associated radial stress $\tau_{rr}$ is a constant and the final static value of pressure throughout the source region is
+\[
+\delta p=-(3\lambda+2\mu)A.
+\]
+\item For this problem we can evaluate key steps in the series of cutting and welding operations first described by Eshelby and covered in Section~\sr{3.4}. The static displacement of the surface of the source region, due to the effects of confinement, is from $\Delta a$ to $\delta a$ as pressure changes from the stress-free value (which is zero, by definition) to the final actual static value, $\delta p$. Show then that
+\[
+\delta p=\frac{3\lambda+2\mu}{a}(\Delta a-\delta a)
+\]
+and hence, from a relationship given in Problem~\pr{3.7}, that
+\[
+\Delta a=\frac{\lambda+2\mu}{\lambda+\frac23\mu}\delta a.
+\]
+% Source PDF 76
+\origpage{62}%
+\item As indicated in equation \er{3.35}, the moment tensor is isotropic. In general $M_{pq}=M_0(t)\delta_{pq}$ is a function of time that depends on details of the process by which the source region undergoes its change in properties. The final static value from \er{3.35} is given by
+\[
+M_0(\infty)=(\lambda+\tfrac23\mu)\,\Delta V
+\]
+where $\Delta V$ is the final value of the stress-free volume change. Show that it is also given in terms of the actual final (static) volume change $\delta V$ by
+\[
+M_0(\infty)=(\lambda+2\mu)\,\delta V.
+\]
+\item Show that the actual volume change $\delta V$ is independent of $a$, in the sense that having proved $M_0(\infty)=(\lambda+2\mu)\delta V$ as above for some small value of $a$, we can choose a larger value of $a$ and evaluate the outward actual static displacement for this new surface. But $\delta V$ is unchanged in value. (\emph{Hint:} Use the exterior solution, mentioned in Problem~\pr{3.7}.)
+
+[We shall find in later chapters that the time-dependent moment is an important property of the seismic source, which can often be obtained from seismograms, and that the final value $M_0(\infty)$ is related simply to the long-period spectrum of observed signals. Our equations relating moment to $\Delta V$ and $\delta V$ enable measurements of $M_0(\infty)$ to be interpreted in terms of volume change at the source, for isotropic sources. We see that the actual volume change of a source that wants to expand, $\delta V$ in the present problem, is approximately half the size of the stress-free volume change (since $(\lambda+2\mu)/(\lambda+\frac23\mu)\sim2$), as noted by M\"uller (2001). Earlier, M\"uller (1973b) showed that for isotropic sources the scalar moment is $(\lambda+2\mu)\times\text{area}\times\text{outward displacement}$. In the notation used here, $\text{area}\times\text{outward displacement}=4\pi a^2\times\delta a=\delta V$. Explosive sources are sometimes quantified by this volume change. We are free to take the value of $a$ large enough to confine all nonelastic processes to the interior region, and as noted above the actual volume increment $\delta V$ has meaning independent of any value of $a$. The actual volume increment $\delta V$ represents the expansion that the nonlinear source region applies to the external linearly elastic region. M\"uller's 1973 result complements the fact that for shear faulting the double couple is based on a scalar moment given by $\mu\times\text{area}\times\text{slip}$. This too can be thought of as the output from the nonlinear region, where rocks are fracturing and shearing, applied to the external elastic region. The product given by $\text{area}\times\text{slip}$ is called the \emph{potency}. Heaton and Heaton (1989) and Ben-Zion (2001) recommend that the potency be used to quantify earthquake (shear dislocation) sources, instead of the seismic moment ($\mu\times\text{potency}$). Like $\delta V$, potency has the dimensions of volume change. The potency, $\delta V$, and seismic moment all provide ways to characterize quantitative attributes of the nonlinear source, which are needed to interpret measurements made in the linearly elastic region.]
+\end{parts}
+\end{problemlist}

@@ -1,0 +1,37 @@
+% Fig. 3.3: the first component of the body-force equivalent
+\begin{tikzpicture}[scan,spike/.style={line width=2pt,line cap=butt,line join=miter},
+    force/.style={line width=1.5pt,-{Latex[length=2.4mm,width=2mm]}}]
+  \begin{scope}[shift={(-20,-120)}]
+    \draw[axis] (98,21) -- (98,7);
+    \draw[axis] (98,69.5) -- (147.5,69.5);
+    \draw[spike] (98,23) -- (98,118) (50,69.5) -- (98,69.5);
+    \node at (108,12) {$\eta_3$};
+    \node at (142,79) {$\eta_1$};
+    \node at (56,114) {\textbf{(a)}};
+  \end{scope}
+  \begin{scope}[shift={(130,-115)}]
+    \draw[axis] (89,13) -- (89,0);
+    \draw[spike] (89,15.5) -- (89,62.5) -- (137,62.5) (42,68.5) -- (89,68.5) -- (89,113);
+    \draw[axis] (20,65.5) -- (154.5,65.5);
+    \node at (99,4) {$\eta_3$};
+    \node at (149,75) {$\eta_1$};
+    \node at (47.5,109) {\textbf{(b)}};
+  \end{scope}
+  \faultnet{(42,108) (50,98) (65,87) (80,74) (105,70) (160,68) (215,69) (235,75) (250,88) (255,101) (250,115) (240,126)
+    (225,136) (180,141) (150,139) (130,134) (105,131.5) (60,130) (45,121)}
+  \coordinate (O) at (141,101.5);
+  \draw[axis] (O) -- (141,22.5);
+  \draw[axis] (O) -- (275.5,24);
+  \draw[axis] (O) -- (283.5,101.5);
+  % opposed forces above (solid) and below (broken) the fault, one pair per point
+  \foreach \x/\y in {104/77,153.5/77,76.3/96.5,197/96.5,127/106.5,76.3/116.5,171.7/116.5,200.7/128} {
+    \draw[force] (\x,\y) -- ++(23.5,0);
+    \draw[force,line cap=butt,dash pattern=on 4pt off 1.5pt] (\x,\y+8.5) -- ++(-25,0);
+    \node[dot,minimum size=1.1mm] at (\x,\y) {}; \node[dot,minimum size=1.1mm] at (\x,\y+8.5) {};}
+  \node at (131.5,31) {$\eta_3$};
+  \node at (276,36) {$\eta_2$};
+  \node at (276,111) {$\eta_1$};
+  \node at (181.5,53.5) {$f_1$};
+  \node[fill=white,inner sep=1pt] at (238,92) {$\Sigma$};
+  \node at (36,138) {\textbf{(c)}};
+\end{tikzpicture}%

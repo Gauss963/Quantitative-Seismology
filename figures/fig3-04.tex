@@ -1,0 +1,27 @@
+% Fig. 3.4: the third component of the body-force equivalent. Curve (c) is curve (b)
+% turned upside down, since f_3 is minus the derivative of the slip.
+\begin{tikzpicture}[scan,curve/.style={line width=1.6pt}]
+  \newcommand{\slope}{(46,0) (50,-3) (56,-13) (62,-16.5) (75,-17.6) (86,-17.2) (95,-13) (103,-6) (109.5,0) (120,12) (131,27)
+    (135,37) (138.5,49) (145,51.5) (151,49) (153.5,39) (155,19) (156.8,5) (161,0)}
+  \draw[axis] (23,42.5) -- (198.5,42.5);
+  \draw[curve] plot[smooth] coordinates {(40,42.5) (52,40.8) (60,38) (70,33.3) (80,28) (90,23.5) (100,20.2) (113,18.5) (122,19.4)
+    (130,22.8) (140,31.4) (148,38) (154,41.4) (161,42.5)};
+  \node at (143,12) {$[u_1]$};
+  \node at (192.5,51.5) {$\eta_1$};
+  \node at (14,53) {\textbf{(a)}};
+  \begin{scope}[shift={(0,121)}]
+    \draw[axis] (20,0) -- (198.5,0);
+    \draw[curve] plot[smooth,tension=.5] coordinates {\slope};
+    \node at (139,-18) {$\dfrac{\partial[u_1]}{\partial\eta_1}$};
+    \node at (15,9) {\textbf{(b)}};
+  \end{scope}
+  \begin{scope}[shift={(0,240)}]
+    \draw[axis] (20,0) -- (198.5,0);
+    \draw[curve,name path=force,yscale=-1] plot[smooth,tension=.5] coordinates {\slope};
+    \foreach \x in {52.5,57,61.5,65.5,69.7,74,78.3,82.5,87,91,95.3,99.5,112.5,116.3,120.3,124.5,128.8,133,137,141.2,145.5,150,154.3} {
+      \path[name path=arm] (\x,20) -- (\x,-55);
+      \draw[line width=.6pt,-{Latex[length=1.7mm,width=1.2mm]},name intersections={of=force and arm}] (\x,0) -- (intersection-1);}
+    \node at (97,-24) {$f_3$};
+    \node at (17,9) {\textbf{(c)}};
+  \end{scope}
+\end{tikzpicture}%

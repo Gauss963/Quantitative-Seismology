@@ -1,0 +1,38 @@
+% Fig. 2.5: the small tetrahedron OABC
+\begin{tikzpicture}[scan,
+    traction/.style={line width=.7pt,-{Latex[length=2.6mm,width=1.8mm]}},
+    normal/.style={traction,dash pattern=on 4pt off 2pt}]
+  \coordinate (O) at (51.5,197); \coordinate (A) at (93,197);
+  \coordinate (B) at (175,127);  \coordinate (C) at (51.5,32);
+  \fill[black!15] (A) -- (B) -- (C) -- cycle;
+  \fill[black!34] (O) -- (A) -- (C) -- cycle;
+  \draw[traction] (O) -- (207,197);
+  \draw[traction] (O) -- (51.5,3.5);
+  \draw[heavy] (O) -- ($(O)!1.31!(B)$);
+  \draw[line width=1.4pt] (O) -- (A) -- (B) -- (C) -- cycle (O) -- (B) (A) -- (C);
+  % on ABC, OBC, OCA, OAB: traction (solid) and outward normal (dashed)
+  \draw[traction] (114,128) -- (180,22.5);
+  \draw[normal] (114,128) -- (190,58.5);
+  \draw[traction] (95,132) -- (-19,88);
+  \draw[normal] (95,132) -- (-6,132);
+  \draw[traction] (66.5,154) -- (4,161.8);
+  \draw[normal] (66.5,154) -- ($(66.5,154)-.43*(123.5,-70)$);
+  \draw[traction] (103,179) -- (125.5,217);
+  \draw[normal] (103,179) -- (103,238);
+  \foreach \p in {(114,128),(95,132),(66.5,154),(103,179)} \node[dot,minimum size=1.2mm] at \p {};
+  \node at (42,6) {$x_3$};
+  \node at (43,32) {$C$};
+  \node at (50,206.5) {$O$};
+  \node at (92,206.5) {$A$};
+  \node at (204,206.5) {$x_1$};
+  \node at (182,133.5) {$B$};
+  \node at (208,97) {$x_2$};
+  \node at (184,14) {$\mathbf T(\mathbf n)$};
+  \node at (195,54) {$\mathbf n$};
+  \node at (-11,80) {$\mathbf T(-\hat{\mathbf x}_1)$};
+  \node at (-4,121.5) {$-\hat{\mathbf x}_1$};
+  \node[anchor=east,inner sep=1pt] at (1,162.5) {$\mathbf T(-\hat{\mathbf x}_2)$};
+  \node at (12,195) {$-\hat{\mathbf x}_2$};
+  \node[anchor=west,inner sep=1pt] at (129,219) {$\mathbf T(-\hat{\mathbf x}_3)$};
+  \node[anchor=west,inner sep=1pt] at (109,235) {$-\hat{\mathbf x}_3$};
+\end{tikzpicture}%

@@ -1,0 +1,15 @@
+% Fig. 3.2: slip across a fault surface
+\begin{tikzpicture}[scan]
+  \faultnet{(36,97) (55,75) (75,60) (115,57) (150,53.5) (200,53) (225,58) (237,64) (244,76) (246,88) (243,99) (234,111)
+    (215,119) (195,124) (145,124) (110,120) (62,120.5) (45,114) (37,104)}
+  \coordinate (O) at (131,87);
+  \draw[axis] (O) -- (129.7,8);
+  \draw[axis] (O) -- (266,5.5);
+  \draw[axis] (O) -- (273,84.7);
+  \draw[heavy,line width=1.8pt] (71,72.7) -- (199.5,70.6);
+  \draw[heavy,line width=1.8pt,line cap=butt,dash pattern=on 5pt off 1.8pt] (199.5,102) -- (70,104.1);
+  \node[fill=white,inner sep=1pt] at (227,75) {$\Sigma$};
+  \node at (121,13) {$\xi_3$};
+  \node at (268,18) {$\xi_2$};
+  \node at (269,94) {$\xi_1$};
+\end{tikzpicture}%

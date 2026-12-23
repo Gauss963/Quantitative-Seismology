@@ -1,0 +1,18 @@
+% Fig. 3.7: the nine couples. In panel (p,q) a force along +p acts at a point on the
+% positive q-axis and a force along -p at the opposite point.
+\begin{tikzpicture}[scan,couple/.style={line width=2.3pt,-{Latex[length=2.8mm,width=2.4mm]}}]
+  \foreach \p in {1,2,3} \foreach \q in {1,2,3} {
+    \begin{scope}[shift={({(\q-1)*105},{(\p-1)*97})}]
+      \coordinate (e1) at (-25,23); \coordinate (e2) at (30,9.6); \coordinate (e3) at (0,-35);
+      \foreach \k/\s in {1/.26,2/.25,3/.22} \draw[axis] ($-\s*(e\k)$) -- (e\k);
+      \pgfmathsetmacro{\arm}{\p==\q ? .15 : {.22,.19,.18}[\q-1]}
+      \pgfmathsetmacro{\len}{\p==\q ? .42 : {.48,.45,.44}[\p-1]}
+      \foreach \s in {1,-1} {
+        \draw[couple] ($\s*\arm*(e\q)$) -- ($\s*\arm*(e\q)+\s*\len*(e\p)$);
+        \node[dot,minimum size=1.2mm] at ($\s*\arm*(e\q)$) {};}
+      \node at (-31,26.5) {1};
+      \node at (36,11) {2};
+      \node at (0,-42) {3};
+      \node at (-17,-24) {$(\p,\q)$};
+    \end{scope}}
+\end{tikzpicture}%

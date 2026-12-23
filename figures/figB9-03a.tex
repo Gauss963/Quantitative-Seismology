@@ -1,0 +1,20 @@
+% Box 9.3, figure A: Abel's hill.
+% scan: 428 170 330 325 445
+\begin{tikzpicture}[scan,ar/.style={line width=.9pt,-{Latex[length=3mm,width=2mm]}},dm/.style={line width=.8pt,-{Latex[length=2.2mm,width=1.4mm]}}]
+  \draw[ar] (29,100.3) -- (29,14);
+  \draw[ar] (29,100.3) -- (145,100.3);
+  \draw[line width=1.2pt] plot[smooth,tension=.8] coordinates {(29,100.3) (35.7,90.1) (43.1,81.4) (51.6,73.1) (62.4,65.4) (73,59.8) (83.5,54) (91.6,48.4) (100.2,40.8) (106,34.2) (111.7,24.9)};
+  \draw[line width=2pt] (81,55.4) -- (85.2,53);
+  \fill (111.7,24.9) circle[radius=1.6pt];
+  \draw[line width=.8pt,line cap=butt,dash pattern=on 5.4pt off 1.5pt] (29,52.8) -- (85.5,52.8) (29,54.8) -- (82,54.8);
+  \draw[dm] (47.3,43.6) -- (47.3,52.7);
+  \draw[dm] (47.3,64.3) -- (47.3,54.9);
+  \node at (56,46) {$d\xi$};
+  \node at (87.6,59.4) {$ds$};
+  \node at (29.2,8.4) {$x$};
+  \node at (150.6,100.3) {$y$};
+  \node at (115,18.4) {$P$};
+  \node at (129.5,26.2) {$(x,y)$};
+  \node at (27.2,105.6) {$O$};
+  \node at (11.6,105.6) {\textbf{A}};
+\end{tikzpicture}%

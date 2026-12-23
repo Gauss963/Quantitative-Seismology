@@ -1,0 +1,96 @@
+% Fig. 9.43: generalized PKP: (a) travel times, (b)--(d) paths of integration. The curves of (a) meet exactly at C and D.
+% scan: 486 108 88 400 662
+% The figure is as high as a page of the book: the scale is .95 here (not 1.1), so that figure and caption fit on one page.
+\begin{tikzpicture}[scan,x=.95pt,y=-.95pt,line cap=butt,tc/.style={line width=1.75pt},ax/.style={line width=.8pt},st/.style={line width=.7pt},
+    path/.style={black!45,line width=1.6pt},hd/.style={-{Latex[length=2.9mm,width=2.1mm]}}]
+  % (a)
+  \draw[line width=1pt] (40.5,5.6) rectangle (210.2,177.7);
+  \foreach \d in {120,130,140,150} \draw[ax] ({40.5+3.4*(\d-110)},5.6) -- +(0,8.3) ({40.5+3.4*(\d-110)},177.7) -- +(0,-7.6) node[below,yshift=-10pt] {\d};
+  \foreach \d in {880,890,900,910,920} \draw[ax] (40.5,{177.7-3.294*(\d-870)}) node[left,xshift=-2pt] {\d} -- +(8.7,0);
+  \foreach \d in {880,890,900,910} \draw[ax] (210.2,{177.7-3.294*(\d-870)}) -- +(-8.7,0);
+  \node[left,xshift=-2pt] at (40.5,177.4) {870};
+  \node[below,yshift=-2.5pt] at (40.5,177.7) {110};
+  \coordinate (B) at (156,121.8); \coordinate (C) at (182.5,100.8); \coordinate (D) at (66.6,102.4);
+  \draw[tc] plot[smooth,tension=.55] coordinates {(B) (160.5,112.6) (166.8,99.6) (187,56.6) (203.6,21.6) (210.1,6.6)};
+  \draw[tc] plot[smooth,tension=.55] coordinates {(B) (159.3,115.6) (162.5,111.2) (166,107.6) (170,104.8) (175.5,102.3) (C)};
+  \draw[tc] plot[smooth,tension=.55] coordinates {(D) (84,103.5) (100,103.9) (114.9,103.5) (140,102.6) (165,101.6) (C)};
+  \draw[tc] plot[smooth,tension=.55] coordinates {(D) (84,103.6) (100,104.5) (113,105.2) (130,107) (145.4,109.6) (160.5,113.2) (177.7,119) (191.9,125.4) (200.2,130.3) (210.1,137)};
+  \draw[line width=1.05pt,dash pattern=on 5.6pt off 2pt] (41.4,101.2) -- (D);
+  \draw[line width=1.05pt,dash pattern=on 5.6pt off 2pt] plot[smooth,tension=.55] coordinates {(130,107) (137,107.6) (150,108.5) (166,109.8) (182,111.4) (197,113.3) (210,115.7)};
+  \fill (206.2,15.9) -- (199.7,21.6) -- (203.2,22.5) -- (205.4,25) -- cycle;
+  \fill (206.3,134.4) -- (197.2,132.4) -- (199.2,129.7) -- (199.9,126.6) -- cycle;
+  \draw[st] (181,111.8) -- (166.8,139.6) (187.4,124.9) -- (177.5,153.2);
+  \node at (200.5,11.3) {$A$};
+  \node at (153,128.5) {$B$};
+  \node at (188,100) {$C$};
+  \node at (70.5,95.5) {$D$};
+  \node at (196.5,139.8) {$F$};
+  \node[anchor=east] at (182.5,61.5) {\textit{PKP}};
+  \node at (126.5,96) {\textit{PKiKP}};
+  \node[anchor=east] at (168.5,142.3) {\textit{PKIIKP}};
+  \node[anchor=east] at (179.5,155.8) {\textit{PKIKP}};
+  \node[rotate=90] at (5.5,91) {$T-2\Delta$ (s)};
+  \node at (125.5,202) {$\Delta$ (degree)};
+  \node at (6.5,197.5) {\textbf{(a)}};
+  % (b)
+  \draw[ax] (41,229.5) -- (41,323.5) (30,278) -- (229,278) (137.2,274.2) -- (137.2,281.8) (162.1,274.2) -- (162.1,281.8);
+  \draw[path] (80.4,228.6) -- (129.6,278);
+  \draw[path,hd] (80.4,228.6) -- (98.2,246.47);
+  \draw[st] plot[smooth,tension=.7] coordinates {(117.7,271) (119.6,274) (122.8,277.6) (125.6,279.8) (128.4,281)} plot[smooth,tension=.7] coordinates {(113.8,274.9) (116.6,276.2) (119.4,278.6) (121.8,281.6) (124,285.3)};
+  \node at (24,241) {Im $p$};
+  \node at (222.5,288) {Re $p$};
+  \node at (109,246.5) {$\Gamma_1$};
+  \node at (93,265.5) {\textit{PKiKP}};
+  \node at (137.6,268.3) {$p_{\mathrm c}$};
+  \node at (162.3,289) {$p_{\mathrm g}$};
+  \node at (195.5,243) {Poles};
+  \node at (169.5,310.5) {Poles};
+  \node at (6.5,319.5) {\textbf{(b)}};
+  % (c)
+  \draw[ax] (41,349.5) -- (41,446.5) (30,399.8) -- (229,399.8) (137.4,395.8) -- (137.4,403.7) (162.4,395.8) -- (162.4,403.7);
+  \draw[path] (81.8,445.9) -- (128.9,399.8);
+  \draw[path,hd] (81.8,445.9) -- (100.2,427.89);
+  \foreach \d in {0,10.1,20.3,31} \draw[st,xshift=\d*.95pt] plot[smooth,tension=.7] coordinates {(91.7,393.2) (89.3,396.5) (86,399.7) (81,402.7)} plot[smooth,tension=.7] coordinates {(95.8,397.2) (92,399) (89.3,401.6) (85.8,407)};
+  \node at (24,363) {Im $p$};
+  \node at (223.5,410.5) {Re $p$};
+  \node[anchor=west] at (75.5,370.5) {\textit{PKmIKP}};
+  \node[anchor=west] at (75.5,382) {$m=1,2,\ldots$};
+  \node at (109.5,431) {$\Gamma_2$};
+  \node at (137.8,389.6) {$p_{\mathrm c}$};
+  \node at (163,411) {$p_{\mathrm g}$};
+  \node at (197,364) {Poles};
+  \node at (172.5,433.5) {Poles};
+  \node at (6.5,442.5) {\textbf{(c)}};
+  % (d)
+  \draw[path,line width=2pt] (127.8,522.9) -- (248.2,522.9);
+  \draw[path,hd] (248.2,522.9) -- (285.2,559.7);
+  \draw[path,dash pattern=on 6.2pt off 2.2pt] (83.5,478) -- (127.5,522.3);
+  \draw[path,dash pattern=on 6.2pt off 2.2pt] (84,567.4) -- (127.8,523.7);
+  \draw[ax] (41,471) -- (41,569.7) (30,523.7) -- (285,523.7) (137.6,519.7) -- (137.6,527.5) (162.5,519.7) -- (162.5,527.5) (245.9,519.7) -- (245.9,527.5);
+  \draw[st] plot[smooth,tension=.7] coordinates {(190.2,514.9) (187,519.5) (183.5,523.2) (178.2,525.9)} plot[smooth,tension=.7] coordinates {(196,519.8) (191.5,522.5) (187.5,526) (183.3,531)}
+     plot[smooth,tension=.7] coordinates {(227.5,516) (230.3,520) (234.5,523.5) (238.8,525.8)} plot[smooth,tension=.7] coordinates {(222.6,520) (226.5,522.8) (229.8,526.5) (232.8,531.2)};
+  \node at (24,484.5) {Im $p$};
+  \node at (279,535.5) {Re $p$};
+  \node at (106.5,488) {$\Gamma_1$};
+  \node at (110,557.5) {$\Gamma_2$};
+  \node at (72.5,508.5) {Poles};
+  \node at (197.5,485.5) {Poles};
+  \node at (281.5,485.5) {Poles};
+  \node [font=\footnotesize] at (194,506.5) {$\mathit{PKP}_{BC}$};
+  \node [font=\footnotesize] at (234.5,506.5) {$\mathit{PKP}_{AB}$};
+  \node at (137.6,535) {$p_{\mathrm c}$};
+  \node at (162.5,535) {$p_{\mathrm g}$};
+  \node at (246,535) {$p_{\mathrm d}$};
+  \node at (210.3,534.5) {$\Gamma$};
+  \node at (263.5,549.8) {$\Gamma$};
+  \node at (8.5,566) {\textbf{(d)}};
+  \foreach \x/\y in {182.9/228.9,182.1/232.7,181.1/237.5,179.7/242,178.1/247.3,176/253,173.4/258.7,170.8/264.7,167.4/271.5,142.1/283.5,145.5/289.3,147.9/295.1,
+      149.9/300.4,151.1/304.9,152.2/309.1,153.1/313.3,153.9/317.6,154.6/321.8,155.2/325.5,182.4/350.6,181.9/353.3,181.3/356.7,180.6/360.4,179.6/364.7,
+      178.7/369.1,177.6/372.9,176.2/377.2,174.8/381.9,172.9/386.1,170.5/390.6,167.6/395.3,142.2/405.6,145.4/410.8,147.7/415.1,149.1/419.2,150.5/423.4,
+      151.8/427.7,153/431.7,153.9/435.3,154.7/439.2,155.4/442,182.5/472.2,181.9/475.9,181.1/480.4,180.1/484.8,179.1/489.1,177.9/493.5,176.2/498.4,
+      174.5/502.9,172.5/507.6,170.2/512.4,167.5/517.8,266.9/471.8,266.5/475,265.5/478.8,264.5/483.1,263.2/488.1,261.6/492.7,260.1/497.8,257.9/503.5,
+      255.9/508.5,253.5/513.1,250.6/518,137/515,130.8/515.3,124.5/515.9,118.4/516.3,112.9/516.4,107.1/516.9,101.9/517.2,97.2/517.6,92.3/517.9,
+      87.7/518.4,82.6/518.8,78.1/519,73.8/519.4,69.6/519.8,65.4/520.2,61.1/520.4,57.6/520.8,53.8/521.4,50.4/521.8,47.5/522.2,155.9/445,
+      41.6/523.6,43.2/523,45.4/522.6}
+    \fill (\x,\y) circle[radius=1pt];
+\end{tikzpicture}%

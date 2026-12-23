@@ -1,0 +1,16 @@
+% Fig. 9.18: ray path in a spherical Earth model. Source and receiver lie on the Earth's surface and on the two radii.
+% scan: 427 250 70 370 195
+\begin{tikzpicture}[scan,ar/.style={line width=.9pt,-{Latex[length=3mm,width=2mm]}},dm/.style={line width=.8pt,-{Latex[length=2.2mm,width=1.4mm]}}]
+  \draw[line width=1.1pt] (10.20,35.17) arc[start angle=-119.95,end angle=-59.98,radius=99.45];
+  \draw[dm,line width=.9pt] (48.60,13.22) arc[start angle=-95.83,end angle=-115.85,radius=106.53];
+  \draw[dm,line width=.9pt] (70.00,13.19) arc[start angle=-84.30,end angle=-64.21,radius=106.53];
+  \draw[line width=.8pt] (9.90,17.40) -- (36.30,68.52) (41.60,78.78) -- (60.10,114.60) -- (109.20,16.40) (60.10,114.60) -- (76.91,23.37);
+  \draw[line width=.9pt] (59.2,49.9) -- (59.2,68.8) (59.5,79.5) -- (60.10,114.60);
+  \draw[line width=2pt] plot[smooth,tension=.8] coordinates {(17.19,31.51) (23.90,37.10) (31.50,42.20) (40.80,46.50) (50.20,49.20) (59.20,50.00) (66.50,49.40) (73.50,47.50) (80.50,44.80) (88.00,41.20) (95.00,36.40) (101.81,31.18)};
+  \draw[line width=2pt,-{Latex[length=4mm,width=2.6mm]}] (86,42.2) -- (94.2,37);
+  \draw[line width=.8pt] (74.1,39.2) to[bend left=22] (80.4,44.6);
+  \node at (59.3,12.2) {$\Delta(p)$};
+  \node at (81.8,36.6) {$i$};
+  \node at (40,74.4) {$r_\oplus$};
+  \node at (59.6,74.2) {$r_p$};
+\end{tikzpicture}%

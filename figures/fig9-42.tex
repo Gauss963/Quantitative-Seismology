@@ -1,0 +1,25 @@
+% Fig. 9.42: the interference head wave. The interface is a circle of radius R; the points of transmission and of internal
+% reflection lie on it, those of one ray at equal angles.
+% scan: 481 105 385 395 515
+\begin{tikzpicture}[scan,line cap=butt,declare function={R=169.5;ang(\x)=asin((\x-143.4)/169.5);},ray/.style={line width=1.2pt}]
+  \begin{scope}[shift={(143.4,261)}]
+    \draw[line width=.7pt] plot[domain={ang(42.5)}:{ang(243.5)},samples=41,smooth,variable=\a] ({R*sin(\a)},{-R*cos(\a)});
+    \draw[ray] plot[domain={ang(77.9)}:{-ang(77.9)},samples=31,smooth,variable=\a] ({R*sin(\a)},{-R*cos(\a)});
+    \foreach \n/\x in {0/77.9,1/66.2,2/74,3/77.9} \foreach \s/\k in {l/1,r/-1} \coordinate (\n\s) at ({\k*R*sin(ang(\x))},{-R*cos(ang(\x))});
+    \coordinate (top) at (0,-R);
+    \foreach \s/\k in {l/1,r/-1} \coordinate (m\s) at ({\k*R*sin(ang(77.9)/3)},{-R*cos(ang(77.9)/3)});
+  \end{scope}
+  \coordinate (S) at (16,52.3);
+  \coordinate (T) at (271.8,52.2);
+  \draw[ray] (S) -- (1l) -- (1r) -- (T);
+  \draw[ray] (S) -- (2l) -- (top) -- (2r) -- (T);
+  \draw[ray] (S) -- (3l) -- (ml) -- (mr) -- (3r) -- (T);
+  \draw[ray] (S) -- (top) -- (T);
+  \draw[line width=.8pt,dash pattern=on 4.6pt off 1.5pt] (102.7,8) -- (0l);
+  \fill (S) circle[radius=1.9pt] (T) circle[radius=1.9pt];
+  \node at (15,44) {Source};
+  \node at (272.5,44) {Receiver};
+  \node[rotate=77] at (85,36.8) {Critical ray};
+  \node[rotate=17] at (213.5,62) {Reflection};
+  \node[rotate=47] at (254.3,85.3) {Transmitted waves};
+\end{tikzpicture}%

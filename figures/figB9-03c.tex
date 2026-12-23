@@ -1,0 +1,20 @@
+% Box 9.3, figure C: the same area, made up of vertical strips.
+% scan: 429 185 315 315 420
+\begin{tikzpicture}[scan,ar/.style={line width=.9pt,-{Latex[length=3mm,width=2mm]}},dm/.style={line width=.8pt,-{Latex[length=2.2mm,width=1.4mm]}}]
+  \fill[black!15] (29.5,87.5) -- (29.5,33.4) -- (91.84,33.4) -- cycle;
+  \draw[ar] (29.5,87.5) -- (29.5,12.8);
+  \draw[ar] (29.5,87.5) -- (112,87.5);
+  \draw[line width=.8pt] (29.5,87.5) -- (106.7,20.5) (29.5,33.4) -- (91.84,33.4) -- (91.84,87.5);
+  \draw[line width=.9pt] (59.8,33.4) -- (59.8,61.20) (61.3,33.4) -- (61.3,59.90);
+  \draw[line width=.8pt] (60.5,60.60) -- (60.5,87.5);
+  \draw[line width=.8pt,line cap=butt,dash pattern=on 5pt off 2pt] (29.5,60.60) -- (60.5,60.60);
+  \node at (29.2,6.2) {$x$};
+  \node at (23.6,33.4) {$\eta$};
+  \node at (23.6,60.6) {$\xi$};
+  \node at (59.9,95.4) {$\xi$};
+  \node at (92.7,95.4) {$\eta$};
+  \node at (118,87.5) {$\xi$};
+  \node at (110.5,15.4) {$x=\xi$};
+  \node at (25.8,95) {$O$};
+  \node at (11.8,95) {\textbf{C}};
+\end{tikzpicture}%

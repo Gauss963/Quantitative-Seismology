@@ -1,0 +1,18 @@
+% Fig. 9.37b: travel times of P4KP.
+% scan: 473 255 70 435 255
+\begin{tikzpicture}[scan]
+  \draw[line width=1.1pt] (38.7,5) -- (38.7,155.5) -- (170,155.5);
+  \draw[line width=.9pt] foreach \y in {12.4,52.9,94.1,134.8} {(38.7,\y) -- (47,\y)}
+    foreach \x in {52.1,79.4,106.9,134.4,161.6} {(\x,147.8) -- (\x,155.5)};
+  \draw[line width=1.8pt] (46.6,147.7) -- (62,131.2) -- (85.5,105.8);
+  \draw[line width=1.8pt] plot[smooth,tension=.55] coordinates {(46.6,147.7) (68.5,125.4) (90.2,104.4) (110.2,85.2) (137.1,60.6) (162.9,38)};
+  \foreach \p in {(152.8,34),(146.6,41.6),(144.6,44.1),(138.6,50.8),(134.4,55.4),(125,64.3),(110.4,83.1),(107.6,84.5),(100.1,92.2),(95.8,96.1),(90.4,101.8)}
+    \draw[line width=1pt,line cap=butt,shift={\p}] (-1.4,0) -- (1.4,0) (0,-1.4) -- (0,1.4);
+  \foreach \y/\t in {12.4/49,52.9/48,94.1/47,134.8/46} \node[anchor=east] at (36.5,\y) {\t};
+  \foreach \x/\t in {52.1/40,79.4/50,106.9/60,134.4/70,161.6/80} \node at (\x,163) {\t};
+  \node[rotate=90] at (17.5,76) {Travel time (min)};
+  \node at (107.5,176.5) {$\Delta$ (degrees)};
+  \node at (79.8,100.5) {$A$};
+  \node[inner sep=0pt] at (43.6,150.2) {$B$};
+  \node at (8.2,164.5) {(\textbf{b})};
+\end{tikzpicture}

@@ -1,5 +1,5 @@
 % Fig. 9.36: amplitude of P near the shadow boundary of the core. Traced curves; both pass through their
-% common points at 105.. and near 112.7 degrees.
+% common points near 106 and 112.7 degrees.
 % scan: 468 145 375 360 565
 \begin{tikzpicture}[scan,lab/.style={font=\footnotesize,inner sep=1pt}]
   \draw[line width=1.1pt] (47.2,12.2) rectangle (198.3,159.2);
@@ -19,9 +19,9 @@
   \foreach \y/\t in {27.6/9.5,57/10.0,86.8/10.5,115.4/11.0,144.6/11.5} \node[lab,anchor=east] at (43,\y) {$-\,\t$};
   \foreach \x/\t in {47.2/105,84.8/110,122.4/115,160.1/120,198.3/125} \node[lab] at (\x,167) {\t};
   \node[lab] at (122.4,180) {$\Delta$ (degrees)};
-  \node[lab,rotate=90] at (12.5,85.5) {$\log_e|u_r|$};
+  \node[lab,rotate=90] at (12.5,85.5) {${\log_e}|u_r|$};
   \node[lab] at (166,24.5) {$P$-wave};
-  \node[lab,anchor=west] at (153,88.5) {$f=0.1$ Hz};
+  \node[lab,font=\fontsize{8}{9}\selectfont,anchor=west] at (153.3,89) {$f=0.1$ Hz};
   \node[lab,anchor=west] at (136.8,127) {$f=1.0$ Hz};
   \node[lab,anchor=west] at (76,117.2) {Ray theory};
   \node[lab,anchor=west] at (76,127) {Numerical};

@@ -1,0 +1,50 @@
+% Fig. 9.46: rays S, Sp, shear-coupled PL and SP_diff in crust and mantle. All interfaces are circles of radius 180; ray points lie on them.
+% scan: 491 123 76 385 436
+\begin{tikzpicture}[scan,line cap=butt,arcs/.style={line width=1pt},ray/.style={line width=1.7pt,line join=round},
+    hd/.style={ray,-{Latex[length=3.1mm,width=2.2mm]}},
+    declare function={f(\x,\c,\t)=\t+180*(1-cos(asin((\x-\c)/180)));}]
+  % (a)
+  \draw[arcs] plot[domain=11.5:107.5,samples=50] (\x,{f(\x,59.5,15.8)});
+  \draw[arcs] plot[domain=11.5:20.7,samples=8] (\x,{f(\x,59.5,26.9)}) plot[domain=43:107.5,samples=40] (\x,{f(\x,59.5,26.9)});
+  \draw[ray] (37,66.5) -- (59.8,{f(59.8,59.5,26.9)}) -- (61.1,{f(61.1,59.5,15.8)});
+  \draw[hd] (37,66.5) -- (43.9,54.52);
+  \node at (59,6) {Direct $S$};
+  \node[rotate=8,font=\footnotesize,inner sep=0pt] at (31.8,28.7) {Moho};
+  \node[anchor=west,inner xsep=0pt,font=\footnotesize] at (100.3,26.6) {Crust};
+  \node[anchor=west,inner xsep=0pt,font=\footnotesize] at (99.6,39.5) {Mantle};
+  \node at (34.7,75) {Incident $S$};
+  \node at (7.5,83) {\textbf{(a)}};
+  % (b)
+  \draw[arcs] plot[domain=160:256.3,samples=50] (\x,{f(\x,208,15.7)}) plot[domain=160:256.3,samples=50] (\x,{f(\x,208,26.5)});
+  \draw[ray] (185.5,66) -- (208,{f(208,208,26.5)}) -- (217,{f(217,208,15.7)});
+  \draw[hd] (185.5,66) -- (192.4,53.9);
+  \node at (219.5,6.5) {$Sp$};
+  \node at (182.5,75) {$S$};
+  \node at (156,83) {\textbf{(b)}};
+  % (c)
+  \draw[arcs] plot[domain=71:197.5,samples=60] (\x,{f(\x,134.3,105.8)}) plot[domain=71:197.5,samples=60] (\x,{f(\x,134.3,117.1)});
+  \draw[ray] (89.4,159) -- (96.8,{f(96.8,134.3,117.1)}) plot[smooth] coordinates {(96.8,{f(96.8,134.3,117.1)}) (104,122.1) (113,122.5) (128,121.9) (142,120.5) (156.6,{f(156.6,134.3,117.1)})} -- (158.3,{f(158.3,134.3,105.8)});
+  \draw[hd] (89.4,159) -- (92.27,144.5);
+  \node at (127.5,130) {$P$};
+  \node at (88.4,167) {$S$};
+  \node at (65,172.5) {\textbf{(c)}};
+  % (d)
+  \draw[arcs] plot[domain=71:198,samples=60] (\x,{f(\x,134.8,195.9)}) plot[domain=71:198,samples=60] (\x,{f(\x,134.8,207.2)});
+  \draw[ray] (89.6,249.2) -- (96.7,{f(96.7,134.8,207.2)}) plot[smooth] coordinates {(96.7,{f(96.7,134.8,207.2)}) (103,211.8) (110,211.2) (117,209.8) (124,{f(124,134.8,207.2)})}
+     plot[smooth] coordinates {(124,{f(124,134.8,207.2)}) (130,208.9) (137.3,209.4) (144,209) (150.5,{f(150.5,134.8,207.2)})}
+     plot[smooth] coordinates {(150.5,{f(150.5,134.8,207.2)}) (157,210) (164,211.6) (171,212.4) (178.5,{f(178.5,134.8,207.2)})} -- (183.1,{f(183.1,134.8,195.9)});
+  \draw[hd] (89.6,249.2) -- (92.45,234.4);
+  \node at (109,218.3) {$P$};
+  \node at (135.8,217) {$P$};
+  \node at (166.3,219) {$P$};
+  \node at (89.3,257.5) {$S$};
+  \node at (67,263) {\textbf{(d)}};
+  % (e)
+  \draw[arcs] plot[domain=71.3:198.2,samples=60] (\x,{f(\x,135.3,286.5)}) plot[domain=71.3:198.2,samples=60] (\x,{f(\x,135.3,297.4)});
+  \draw[ray] (89.6,340) -- (96.9,{f(96.9,135.3,297.4)}) plot[domain=96.9:172.2,samples=50] (\x,{f(\x,135.3,297.4)}) -- (174.7,{f(174.7,135.3,286.5)});
+  \draw[hd] (89.6,340) -- (92.45,325.2);
+  \node at (182.5,281) {$\mathit{SP}_{\mathrm{diff}}$};
+  \node at (136.5,305.7) {$P$};
+  \node at (89,347.5) {$S$};
+  \node at (67.3,350.5) {\textbf{(e)}};
+\end{tikzpicture}%

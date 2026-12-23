@@ -1,0 +1,28 @@
+% Fig. 9.37e: the complex p-plane for P4KP. The path runs over the label "245 s" in the book, too.
+% scan: 473 110 495 415 620
+\begin{tikzpicture}[scan,lab/.style={font=\footnotesize,inner sep=1pt}]
+  \begin{scope}[black!60,line width=1.5pt]
+    \draw (28.9,112.4) -- (142,70.9) -- (291.6,108.4);
+    \draw[line width=1.5pt,-{Latex[length=3.2mm,width=2.4mm]}] (28.9,112.4) -- ($(28.9,112.4)!.525!(142,70.9)$);
+    \draw[line width=1.5pt,-{Latex[length=3.2mm,width=2.4mm]}] (142,70.9) -- ($(142,70.9)!.572!(291.6,108.4)$);
+  \end{scope}
+  \draw[line width=1pt,-{Latex[length=2.8mm,width=2mm]}] (29.2,70.2) -- (294.6,70.2);
+  \draw[line width=.9pt] (29.2,62.3) -- (29.2,77.6) (142,62.3) -- (142,70.2) (236.4,63) -- (236.4,70.2)
+    foreach \x in {99.7,171.7,241.8} {(\x,70.2) -- (\x,77.7)};
+  \draw[line width=.9pt] plot[smooth] coordinates {(101,73.2) (105,71.6) (108,69.7) (111.2,65.7) (113.8,60.6)}
+    plot[smooth] coordinates {(106.6,79) (108.5,75.4) (111.9,71) (115.7,68.3) (119.8,66.2)}
+    plot[smooth] coordinates {(168.8,60) (171.1,64.7) (174.5,69.3) (177.9,71.8) (182.2,73.3)}
+    plot[smooth] coordinates {(162.8,66.1) (167.2,68.2) (170.7,71.6) (174,75.4) (176,79.4)};
+  \draw[line width=.7pt] (140.4,44.4) -- (115.5,65.6) (161.8,44.6) -- (168.9,64.8);
+  \foreach \p in {(255.5,7.2),(255.1,10.8),(254.5,14),(253.9,17.9),(253.2,21.6),(252.3,25.6),(251.3,30),(250,34.8),(248.4,40.2),(246.7,45.2),(244.6,50.5),(242.1,56.5),(239.1,63.3)}
+    \fill \p circle[radius=1];
+  \node[lab] at (151.5,39) {Saddles};
+  \node[lab,rotate=78] at (242,26.5) {Poles};
+  \node[lab] at (29.5,55.5) {$p_0$};
+  \node[lab] at (142.3,55.5) {$p_{\mathrm B}$};
+  \node[lab] at (233.5,55.5) {$p_{\mathrm d}$};
+  \foreach \x/\t in {29.2/240,99.7/245,171.7/250,241.8/255} \node[lab] at (\x,85.5) {\t\ s};
+  \node[lab] at (289.5,85.5) {$\operatorname{Re}p$};
+  \node[lab] at (72,103.5) {$\Gamma$};
+  \node at (12,116.5) {(\textbf{e})};
+\end{tikzpicture}

@@ -1,0 +1,38 @@
+% Fig. 9.37d: tunneling of PKP. Seven rays in the core run between points of the core's circle that are
+% symmetric about y=96; nine legs in the mantle begin just outside it and end on the outer circle.
+% scan: 473 270 270 450 465
+\begin{tikzpicture}[scan,line width=1.1pt,line cap=butt]
+  \coordinate (O) at (92.5,96);
+  \draw (O) circle[radius=80.5] (O) circle[radius=46.2];
+  % points where the seven rays enter (e) and leave (f) the core
+  \foreach \a [count=\i] in {-53.6,-45.4,-37.4,-32.7,-27.8,-20.8,-13} {
+    \coordinate (e\i) at ($(O)+(\a:46.2)$); \coordinate (f\i) at ($(O)+(-\a:46.2)$);}
+  \coordinate (S) at ($(O)+(-85:80.5)$);
+  % from the source: three thin rays, the core-grazing ray (heavy), and a ray that stays in the mantle
+  \draw plot[smooth,tension=.7] coordinates {(S) (101.7,25) (106.5,35.5) (113,46.4) (e1)};
+  \draw plot[smooth,tension=.7] coordinates {(S) (101.8,24.6) (106.9,35.2) (113.9,46.4) (e2)};
+  \draw plot[smooth,tension=.7] coordinates {(S) (101.9,24.2) (107.3,34.9) (114.7,46.4) (121.6,57.4) (e3)};
+  \draw[line width=2pt] plot[smooth,tension=.7] coordinates {(S) (101.9,24) (107,34.2) (114.2,45.8) (122.1,57.7) (127.1,64.6) (e4)};
+  \draw[line width=1.3pt] plot[smooth,tension=.7] coordinates {(S) (102.1,23.6) (107.2,34.2) (114.1,45.3) (120.4,53.6) (131.8,67.4) (143.4,80.6) (157.1,94.8) (163.8,100.4) ($(O)+(7.2:80.5)$)};
+  % in the core
+  \draw plot[smooth,tension=.7] coordinates {(e1) (119.8,68.1) (121.2,77.9) (124.3,87.5) (129.1,96.8) (f7)};
+  \draw plot[smooth,tension=.7] coordinates {(e2) (123.8,69.1) (123.5,79.4) (124.9,89.5) (128,99.7) (f6)};
+  \draw plot[smooth,tension=.7] coordinates {(e3) (126.4,75.6) (124.8,85) (124.6,95) (127,106.2) (f5)};
+  \draw[line width=2.2pt] plot[smooth,tension=.7] coordinates {(e4) (127,79) (124.9,87.5) (124.2,96) (124.9,104.5) (127.1,113) (f4)};
+  \draw plot[smooth,tension=.7] coordinates {(e5) (127.4,85.5) (124.9,97) (124.7,107) (126.4,116.4) (f3)};
+  \draw plot[smooth,tension=.7] coordinates {(e6) (128.2,92) (125,102.5) (123.5,112.6) (123.9,122.9) (f2)};
+  \draw plot[smooth,tension=.7] coordinates {(e7) (129.4,95.2) (124.4,104.5) (121.4,114.1) (120.3,123.9) (f1)};
+  % from the core--mantle boundary to the surface; the heavy ray leaves the core as a tangent
+  \draw plot[smooth,tension=.7] coordinates {(145,95.8) (138.8,111) (134.6,124.6) (132,140.6) (131.6,150) (132.1,159) ($(O)+(59.6:80.5)$)};
+  \draw plot[smooth,tension=.7] coordinates {(145,102) (137.6,116) (131.3,130.2) (127.1,143.6) (125.4,153) (124.7,162) ($(O)+(66.4:80.5)$)};
+  \draw plot[smooth,tension=.7] coordinates {(143.9,106) (134.4,120.8) (126.1,135.4) (121.4,147.6) (118.3,158.9) ($(O)+(72.2:80.5)$)};
+  \draw plot[smooth,tension=.7] coordinates {(141.2,113.6) (130.9,126) (122.4,137.9) (115.6,150.4) (111.5,160) ($(O)+(78.4:80.5)$)};
+  \draw[line width=2.2pt] plot[smooth,tension=.7] coordinates {(f4) (126.6,127.4) (120.6,134.4) (112.9,144.2) (106.2,154) (101.3,164.6) ($(O)+(85.7:80.5)$)};
+  \draw plot[smooth,tension=.7] coordinates {(137.9,121.2) (126.6,131.4) (113.3,143.6) (107.2,151) (101.4,160) (96.9,168.6) ($(O)+(88.7:80.5)$)};
+  \draw plot[smooth,tension=.7] coordinates {(132.8,127.4) (121.2,135.4) (109.7,144.2) (101.4,152) (94.1,160.4) (88.5,169) ($(O)+(95.1:80.5)$)};
+  \draw plot[smooth,tension=.7] coordinates {(128.8,131.8) (117,138.6) (105.3,145.4) (94.9,152.8) (85.9,161.2) (80,168.1) ($(O)+(101.7:80.5)$)};
+  \draw plot[smooth,tension=.7] coordinates {(125.4,134.8) (114.4,140) (103.4,144.2) (92.6,150.2) (82.9,156.8) (74.6,164.3) ($(O)+(107.7:80.5)$)};
+  \node at (99.3,8) {Source};
+  \node at (97.5,184) {$A$};
+  \node at (14.3,188.5) {(\textbf{d})};
+\end{tikzpicture}

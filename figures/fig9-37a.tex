@@ -1,0 +1,22 @@
+% Fig. 9.37a: the path of P4KP. All turning points of the path lie on the two circles.
+% scan: 473 70 78 262 240
+\begin{tikzpicture}[scan]
+  \coordinate (O) at (102.4,79.5);
+  \draw[line width=1pt] (O) circle[radius=62.8] (O) circle[radius=33.7];
+  \coordinate (S) at ($(O)+(-90.8:62.8)$); \coordinate (A) at ($(O)+(-27.7:62.8)$);
+  \coordinate (k1) at ($(O)+(-45:33.7)$); \coordinate (k2) at ($(O)+(36.4:33.7)$); \coordinate (k3) at ($(O)+(120.6:33.7)$);
+  \coordinate (k4) at ($(O)+(204.7:33.7)$); \coordinate (k5) at ($(O)+(-69.8:33.7)$);
+  \begin{scope}[line width=2.4pt,line join=miter,line cap=butt]
+    \draw plot[smooth,tension=.7] coordinates {(S) (103.9,27.2) (109.6,38.2) (117.2,47.3) (k1)};
+    \draw plot[smooth,tension=.7] coordinates {(k5) (123,51.3) (131.1,52.6) (139.1,53) (148.1,52.1) (A)};
+    \clip (O) circle[radius=34.4]; % the pointed corners end on the circle
+    \draw plot[smooth,tension=.7] coordinates {(k1) (123.2,60.8) (120.9,68.6) (120.5,77.6) (121.9,86.1) (124.6,92.6) (k2)}
+      -- plot[smooth,tension=.7] coordinates {(k2) (120.4,96.6) (112.6,95.7) (104.9,96.5) (97.9,98.7) (91.5,102.4) (k3)}
+      -- plot[smooth,tension=.7] coordinates {(k3) (86.5,102) (86.8,94) (85.2,84.9) (80.4,74.6) (k4)}
+      -- plot[smooth,tension=.7] coordinates {(k4) (80.5,66.8) (88.2,66) (95.6,63.9) (103.4,59.6) (109.4,54) (k5)};
+  \end{scope}
+  \draw[line width=2.4pt,line join=round] ($(k1)+(-1.8,-1.7)$) -- (k1) -- ($(k1)+(-.9,1.7)$) ($(k5)+(2.4,.8)$) -- (k5) -- ($(k5)+(-1.1,2)$);
+  \node at (101.4,8.8) {Source};
+  \node at (165,47.5) {$A$};
+  \node at (11,155.5) {(\textbf{a})};
+\end{tikzpicture}

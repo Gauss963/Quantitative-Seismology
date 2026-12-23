@@ -15,7 +15,7 @@
   \node at (118.7,91.3) {$L$};
   \node at (10.2,109) {\textbf{(a)}};
   % (b)
-  \coordinate (O) at (22,288.2); \coordinate (x) at (155,141); \coordinate (p) at (155,245); \coordinate (x2) at (56.6,226);
+  \coordinate (O) at (22,288.2); \coordinate (x) at (155.4,141); \coordinate (p) at (155.4,245); \coordinate (x2) at (56.6,226);
   \draw[ar] (22,298.5) -- (22,137.7);
   \draw[ar] (8.3,288.2) -- (175,288.2);
   \draw[ar] (O) -- (x2);
@@ -27,10 +27,10 @@
   \draw[line width=.7pt,dash pattern=on 4.6pt off 2.2pt,line cap=butt] (O) -- (p) -- (x);
   \path[name path=th] (O) ++(270:33) arc[start angle=270,end angle=340,radius=33];
   \path[name intersections={of=th and ray,by=T}];
-  \draw[ah] let \p1=($(T)-(O)$),\n1={atan2(\y1,\x1)} in (O) ++(270:33) arc[start angle=270,end angle={-\n1},radius=33];
-  \draw (49.6,288.2) to[out=-87,in=26,looseness=.95] (R);
+  \draw[ah] let \p1=($(T)-(O)$),\n1={atan2(\y1,\x1)} in (O) ++(270:33) arc[start angle=270,end angle={360-\n1},radius=33];
+  \draw (49.6,288.2) to[out=88,in=-30,looseness=1] (R);
   \coordinate (f) at ($(O)!(68,274)!(p)$);
-  \draw[ah] (76.7,288.2) to[out=-93,in=40,looseness=.95] (f);
+  \draw[ah] (76.7,288.2) to[out=92,in=-38,looseness=1] (f);
   \node at (21.8,131.3) {$x_3$};
   \node at (155,135) {$\mathbf x$};
   \node at (57,218.8) {$x_2,\,\xi_2$};

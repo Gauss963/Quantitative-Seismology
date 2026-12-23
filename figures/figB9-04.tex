@@ -1,0 +1,23 @@
+% Box 9.4, figure: tau(p) at p = 0.16 as the maximum of T - pX.
+% scan: 437 135 225 370 390
+\begin{tikzpicture}[scan,da/.style={line width=.9pt,line cap=butt,dash pattern=on 5.4pt off 1.8pt},ar/.style={line width=.9pt,-{Latex[length=3mm,width=2mm]}},dm/.style={line width=.8pt,-{Latex[length=2.2mm,width=1.4mm]}}]
+  \draw[ar,line width=1.2pt] (47.6,139) -- (47.6,13.2);
+  \draw[ar,line width=1.2pt] (47.6,139) -- (221.8,139);
+  \draw[line width=.9pt] (47.6,34.1) -- (54.6,34.1) (47.6,62.3) -- (54.6,62.3) (47.6,89.6) -- (54.7,89.6) (47.6,117.7) -- (54.9,117.7);
+  \draw[line width=.8pt] (122.6,131.4) -- (122.6,139) (191.9,131.4) -- (191.9,139);
+  \draw[line width=1.9pt] plot[smooth,tension=.8] coordinates {(58.9,112.2) (70,105.9) (81.5,98.8) (92.5,91.5) (101.8,85.1) (107.4,80.7) (119.2,72.4) (133.7,62.1) (144.6,55.8) (151.5,52) (159,49.6) (166.4,48.8) (173.6,49) (180.6,50) (187.4,52.3) (195,55.3) (203,59) (208.3,61.8)};
+  \foreach \x/\y in {58.8/112.4,68.6/105.4,81.5/98.4,92.1/89.6,101.9/85.2,107.4/80.9,119.4/72.1,133.7/62,144.6/55.8,157.1/49.3,166.2/48.5,173.6/48.8,180.4/50.2,187.5/52.8,195.2/55.4,201.4/60.2,208.4/61.7} \fill (\x,\y) circle[radius=1.6pt];
+  \draw[line width=1pt] (47.6,80.6) -- (107.4,80.6) -- (107.4,139);
+  \draw[line width=.8pt] (106.4,140) -- (94.7,152.9) (168.2,140) -- (157.2,152.6);
+  \draw[da,-{Latex[length=2.2mm,width=1.4mm]}] (162,48.8) -- (47.9,48.8);
+  \draw[da,-{Latex[length=2.2mm,width=1.4mm]}] (169,49.4) -- (169,138.8);
+  \node at (47.2,7.4) {$\tau$};
+  \foreach \y/\t in {34.1/4 s,62.3/3,89.6/2,117.7/1} \node[anchor=east,inner sep=0pt] at (43.2,\y) {\t};
+  \node[anchor=east,inner sep=0pt] at (43.8,48.8) {$\tau(p=0.16)$};
+  \node[anchor=east,inner sep=0pt] at (43.8,80.6) {$T_i-0.16X_i$};
+  \node at (122.6,146) {100 km};
+  \node at (191.2,146) {200 km};
+  \node at (91.4,157) {$X_i$};
+  \node at (169.6,156.4) {$X(p=0.16)$};
+  \node at (227.6,139) {$X$};
+\end{tikzpicture}%

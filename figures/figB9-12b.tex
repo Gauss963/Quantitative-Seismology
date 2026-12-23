@@ -1,0 +1,20 @@
+% Box 9.12, Fig. B: paths of integration for a source near the turning point.
+% scan: 485 118 182 380 340
+\begin{tikzpicture}[scan,line cap=butt,path/.style={line width=1.7pt},hd/.style={line width=.85pt,-{Latex[length=2.7mm,width=1.7mm]}}]
+  \draw[hd] (25.6,110.1) -- (25.6,5);
+  \draw[hd] (25.6,110.1) -- (253.8,110.1);
+  \draw[path] (73.2,69.8) -- (127,110.1) (73,149.8) -- (127,110.1);
+  \draw[path,-{Latex[length=3.5mm,width=2.4mm]}] (127,110.1) -- (219.5,110.1);
+  \draw[path,-{Latex[length=3.3mm,width=2.7mm]}] (73.2,69.8) -- (104.8,93.47);
+  \draw[path,-{Latex[length=3.3mm,width=2.7mm]}] (73,149.8) -- (105.2,126.13);
+  \node[anchor=east] at (21.5,8.7) {Im $p$};
+  \node at (249.5,120) {Re $p$};
+  \node at (106.5,71.5) {$-\grave\xi_{\mathrm s}\pi_{\mathrm s}^{(2)}$};
+  \node at (106.5,147.7) {$\acute\xi_{\mathrm s}\pi_{\mathrm s}^{(1)}$};
+  \node at (196,95.3) {$-\check\xi_{\mathrm s}\bigl[\pi_{\mathrm s}^{(1)}+\pi_{\mathrm s}^{(2)}\bigr]$};
+  \node at (128.7,117.5) {$p_{\mathrm s}$};
+  \node at (81.8,88) {$\Gamma_1$};
+  \node at (82.5,132) {$\Gamma_2$};
+  \node at (200.5,120.3) {$\Gamma_3$};
+  \node at (6.3,149) {\textbf{B}};
+\end{tikzpicture}%

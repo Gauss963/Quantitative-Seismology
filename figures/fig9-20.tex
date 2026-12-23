@@ -1,0 +1,47 @@
+% Fig. 9.20: ray paths, travel times and ray parameter for a homogeneous layer over a half-space.
+% scan: 432 75 380 260 640
+\begin{tikzpicture}[scan,cu/.style={line width=1.3pt},every plot/.style={smooth,tension=.8},ar/.style={line width=.9pt,-{Latex[length=3mm,width=2mm]}},dm/.style={line width=.8pt,-{Latex[length=2.2mm,width=1.4mm]}}]
+  % rays
+  \draw[ar] (25.3,18) -- (168.5,18);
+  \draw[line width=.8pt,-{Latex[length=2mm,width=1.2mm]}] (26.4,19.5) -- (102.5,19.5);
+  \draw[line width=.9pt] (25.3,53.6) -- (167,53.6) (58.7,39.4) -- (58.7,66.3) (53,46.9) to[bend left=16] (58.7,44.9);
+  \draw[line width=.9pt] (59,55) -- (130.3,55);
+  \draw[cu,-{Latex[length=3.4mm,width=2.2mm]}] (26.4,19.5) -- (94.7,53.6) -- (155.4,19.5);
+  \draw[cu,-{Latex[length=3.4mm,width=2.2mm]}] (26.4,19.5) -- (59,55) (130.3,55) -- (156.4,20);
+  \draw[dm] (25.3,30.6) -- (25.3,18.6);
+  \draw[dm] (25.3,40.2) -- (25.3,53.4);
+  \node at (25.3,35.4) {$h$};
+  \node at (25.5,11.6) {0};
+  \node at (80.5,25.2) {$P$};
+  \node[rotate=28] at (115.5,34) {$P_MP$};
+  \node[rotate=52] at (135.6,39.4) {$P_n$};
+  \node at (52.4,40) {$i_n$};
+  \node at (163.4,47.8) {$c_0$};
+  \node at (163.4,58.6) {$c_1$};
+  \node at (174,18) {$X$};
+  % travel times
+  \draw[ar] (25.2,151.2) -- (25.2,74.6);
+  \draw[ar] (25.2,151.2) -- (168.2,151.2);
+  \draw[cu] (25.2,151.2) -- (154.4,76.6);
+  \draw[cu,line width=.9pt,line cap=butt,dash pattern=on 5pt off 1.7pt] plot coordinates {(25.8,116.9) (38,116.5) (50,115) (62,112.7) (72,110.4) (80,108.4)};
+  \draw[cu] plot coordinates {(80,108.4) (95,103.1) (109.3,97.2) (119.5,92.4) (136.4,84.2) (154,75.8)};
+  \draw[cu] (80,108.4) -- (160.9,89);
+  \node at (25.2,69.4) {$T$};
+  \node[rotate=30] at (56.6,127.6) {$P$};
+  \node[rotate=27] at (110,89.2) {$P_MP$};
+  \node at (156.6,96.6) {$P_n$};
+  \node at (174,151.2) {$X$};
+  % ray parameter
+  \draw[ar] (25.3,251.7) -- (25.3,174);
+  \draw[ar] (25.3,251.7) -- (168.4,251.7);
+  \draw[cu] (25.3,196) -- (157,196);
+  \draw[cu] plot coordinates {(79,216.4) (85,213.4) (92.9,209.9) (106.4,205.2) (124.6,201.1) (135.1,199.6) (147.9,198.7) (157,198.4)};
+  \draw[cu] (79,216.4) -- (157,216.4);
+  \node at (29.6,168.6) {$p=dT/dX$};
+  \node at (82,190.4) {$P$};
+  \node at (122.4,208.6) {$P_MP$};
+  \node at (144.5,222.4) {$P_n$};
+  \node[anchor=east,inner sep=0pt] at (22,195.6) {$c_0^{-1}$};
+  \node[anchor=east,inner sep=0pt] at (22,216) {$c_1^{-1}$};
+  \node at (174,251.7) {$X$};
+\end{tikzpicture}%

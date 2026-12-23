@@ -1,15 +1,15 @@
-% Fig. 10.9: the geometry of the growth of Delta phi'. The locus (heavy) and the circle rho = rho_0 are traced and pass exactly through
+% Fig. 10.9: the geometry of the growth of Delta phi'. The locus (heavy) and the circle rho = rho_0 are smoothed traces and pass exactly through
 % their two common points A and B, the ends of the broken chord; rho_0 and rho_1 end in B.
 % scan: 516 180 205 390 430
 \begin{tikzpicture}[scan,line width=.85pt,ar/.style={line width=.8pt,-{Latex[length=2.1mm,width=1.2mm]}}]
-  \coordinate (O) at (43.8,220); \coordinate (Q) at (121.2,16.7); \coordinate (A) at (68.4,42.6); \coordinate (B) at (143,72.3);
-  \draw plot[smooth,tension=.55] coordinates {(12.1,47.2) (29.6,43.6) (42.1,42.2) (55,41.9) (A) (77.1,43.8) (89.9,46.3) (106.8,51.6) (114.1,54.5) (125.1,59.8) (B) (154.8,80.6) (170.3,95.9) (177.1,104.6) (182.4,112.6)};
-  \draw[line width=1.9pt,line cap=butt] plot[smooth,tension=.55] coordinates {(47.7,57.4) (52.2,52.8) (59.4,47.2) (A) (78.4,39) (88.6,37.4) (95.1,37.4) (100.6,38.1) (112,41.2) (122.3,47.1) (131.7,54.8) (138.1,62.7) (B) (146.2,80.3) (148.9,93.4) (149.3,99.7)};
+  \coordinate (O) at (43.8,220); \coordinate (Q) at (121.2,16.7); \coordinate (A) at (68.4,42.8); \coordinate (B) at (143,71.8);
+  \draw plot[smooth,tension=.55] coordinates {(12.07,46.93) (25.61,44.44) (39.33,42.73) (53.21,42.09) (A) (81.00,44.60) (94.62,47.85) (107.87,52.39) (120.63,58.13) (132.82,64.97) (B) (155.19,81.51) (165.24,91.05) (174.42,101.37) (182.59,112.45)};
+  \draw[line width=1.9pt,line cap=butt] plot[smooth,tension=.55] coordinates {(47.59,57.33) (56.01,50.19) (64.94,44.52) (A) (74.38,40.42) (84.20,38.02) (94.19,37.44) (104.02,38.72) (113.39,41.79) (122.02,46.52) (129.66,52.72) (136.19,60.17) (141.49,68.70) (B) (145.52,78.17) (148.19,88.52) (149.38,99.69)};
   \draw[line width=.75pt,dash pattern=on 6pt off 2pt,line cap=butt] (A) -- (B);
   \draw[-{Latex[length=2.8mm,width=1.6mm]}] (O) -- (Q);
   \draw (O) -- ($(O)!.49!(B)$) ($(O)!.555!(B)$) -- (B);
   \coordinate (c) at ($(O)!.652!(Q)$);
-  \draw (c) -- ($(c)!.38!(B)$) ($(c)!.53!(B)$) -- (B);
+  \draw (c) -- ($(c)!.35!(B)$) ($(c)!.545!(B)$) -- (B);
   % Delta phi'
   \draw let \p1=($(Q)-(O)$),\p2=($(B)-(O)$),\n1={atan2(-\y1,\x1)},\n2={atan2(-\y2,\x2)} in (O) ++(\n1:52.7) arc[start angle=\n1,end angle=\n2,radius=52.7];
   % arrows of Delta rho_0 and Delta rho_1

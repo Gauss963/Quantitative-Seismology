@@ -1,0 +1,39 @@
+% Box 6.2: three circuits around a branch point. Circles and the points A, B computed.
+% scan: 209 117 385 393 507
+% The branch cuts are ragged lines: a small zigzag along the path (no extra TikZ library needed).
+\pgfdeclaredecoration{branchcut}{up}{%
+  \state{up}[width=\pgfdecorationsegmentlength,next state=down]{\pgfpathlineto{\pgfpoint{.5\pgfdecorationsegmentlength}{\pgfdecorationsegmentamplitude}}}%
+  \state{down}[width=\pgfdecorationsegmentlength,next state=up]{\pgfpathlineto{\pgfpoint{.5\pgfdecorationsegmentlength}{-\pgfdecorationsegmentamplitude}}}%
+  \state{final}{\pgfpathlineto{\pgfpointdecoratedpathlast}}}%
+\begin{tikzpicture}[scan,dot/.append style={minimum size=1.3mm},circuit/.style={line width=1.1pt,line cap=butt},broken/.style={circuit,dash pattern=on 8pt off 1.8pt},
+    cut/.style={line width=.9pt,decorate,decoration={branchcut,segment length=1.1pt,amplitude=.28pt}},
+    tip/.style={line width=1.1pt,line cap=butt,-{Latex[length=2.8mm,width=2mm]}}]
+  % angles: A at -33.5, B at -104.7 (on the cut), clockwise as y points down; path A -> B -> round -> A
+  \foreach \xc/\n in {38/1,135.4/2} {
+    \draw[cut] (\xc-17.4,4) -- (\xc,70.5);
+    \coordinate (A) at ($(\xc,70.5)+(-33.5:33.2)$); \coordinate (B) at ($(\xc,70.5)+(-104.7:33.2)$);
+    \draw[circuit] (A) arc[start angle=-33.5,end angle=-104.7,radius=33.2];
+    \ifnum\n=1 \draw[circuit] (B) arc[start angle=-104.7,end angle=-393.5,radius=33.2];
+    \else \draw[broken] (B) arc[start angle=-104.7,end angle=-393.5,radius=33.2];\fi
+    \foreach \a in {-210,-312} \draw[tip] ($(\xc,70.5)+(\a+12:33.2)$) -- ($(\xc,70.5)+(\a:33.2)$);
+    \node[dot] at (A) {}; \node[dot] at (B) {};
+    \node at ($(A)+(5,-5.5)$) {$A$};
+    \node at ($(B)+(6,-6.5)$) {$B$};
+    \node at (\xc+.5,115) {$\Gamma_{\n}$};}
+  \draw[tip] ($(38,70.5)+(-56:33.2)$) -- ($(38,70.5)+(-68:33.2)$);
+  % the third circuit goes round twice; traced from the scan
+  \coordinate (A) at (266.4,53); \coordinate (B) at (231.4,40.7); \coordinate (C) at (228.8,31);
+  \draw[cut] (221.8,4.2) -- (C) -- (B) -- (238.2,65.4);
+  \draw[circuit] plot[smooth,tension=.55] coordinates {(A) (262.4,47.9) (258.4,44.7) (253.4,41.6) (247.6,39.8) (241.4,39) (236.6,39.3) (B)};
+  \draw[broken] plot[smooth,tension=.55] coordinates {(B) (223.1,45.4) (217.2,52.4) (214.2,61) (213.8,68) (215.3,73.8) (218.6,79.6) (223,83.9) (229.1,87.1) (237.5,88.6) (247.2,86.4) (254.4,81.8) (259.6,74.3) (261.9,64) (260.8,54.4) (257.6,46.2) (253.2,40.3) (246.6,35.1) (238,31.8) (C)};
+  \draw[circuit] plot[smooth,tension=.55] coordinates {(C) (220.6,33.1) (210.2,39.6) (203.1,48.4) (199,59.1) (198.1,68.5) (200.6,80.4) (206.6,90.8) (214,97.8) (224.4,102.9) (235.5,104.7) (247.4,102.8) (257.4,97.4) (266.2,88.6) (270.7,77.6) (271.4,67.9) (269.4,58.8) (A)};
+  \draw[tip] (201,81.6) -- (204,87);
+  \draw[tip] (255,99.1) -- (262.6,92.9);
+  \draw[tip] (221.5,83.1) -- (227,86.4);
+  \draw[tip] (261,70) -- (262,62);
+  \foreach \p in {A,B,C} \node[dot] at (\p) {};
+  \node at ($(A)+(3.5,-6)$) {$A$};
+  \node at ($(B)+(7,4.3)$) {$B$};
+  \node at ($(C)+(5,-6.3)$) {$C$};
+  \node at (236.7,115.3) {$\Gamma_3$};
+\end{tikzpicture}%

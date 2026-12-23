@@ -1,0 +1,1434 @@
+% Quantitative Seismology, 2nd ed. -- Chapter 6 (book pages 189--248, source PDF 201--260)
+% Source PDF 201
+\chapter{Reflection and Refraction of Spherical Waves; Lamb's Problem}\label{ch:6}
+\origpage{189}%
+The elementary theory needed to explain seismic data usually falls into one or the other of two categories: one studies either the asymptotic approximations for the waves that propagate in realistic models of the Earth, or the exact form of waves that propagate in highly idealized media. Thus the first category includes geometric ray theory (Chapter~\chr{4}), and the second includes all of our work in Chapter~\chr{5} on plane waves and homogeneous half-spaces. As we develop more sophisticated methods, these two categories gradually merge, in the sense that we shall aim to calculate quite accurately the waves that propagate in fairly realistic Earth models.
+
+The present chapter is mainly a contribution to the second category of theoretical development referred to above, for we shall be concerned with the calculation of waves emanating from a point source in a medium consisting of only two homogeneous half-spaces. In 1904, Horace Lamb gave the exact solution for a problem of this type, in which the source acted as an impulse applied normal to a point on the free surface of a solid half-space. However, since his paper contained so much more, the term ``Lamb's problem'' has come to refer to more general source/medium geometries with a single interface, in which one is principally interested in the exact calculation (in the time domain) of waves emanating from an impulsive line source or point source.
+
+We introduce this subject by expressing the spherical wave emanating from a point source as a superposition of plane waves (the Weyl integral) and then as a superposition of conical waves (the Sommerfeld integral). When the spherical wave interacts with a plane boundary between two different half-spaces, the resulting wave systems can naturally be divided into three major types: (i)~waves that are directly reflected from or transmitted through the boundary; (ii)~waves that travel from source to receiver via a path involving refraction along the boundary at a body-wave speed (head waves); and (iii)~waves of Rayleigh or Stoneley type, with amplitude decaying exponentially with distance from the interface. These results are derived by manipulation of integration paths in the complex ray-parameter plane. After giving a general outline of the three major wave types, using the frequency domain, we develop exact methods of solution based on the work of Cagniard and de~Hoop. These methods employ the Laplace transform of time, although final solutions are stated in the time domain. The basic division into three different wave types is again
+% Source PDF 202
+\origpage{190}%
+apparent, together with minor contributions from a leaking mode (another type of interface wave).
+
+At the outset, we must emphasize that the best way to solve Lamb's problem is via Laplace transformation and the inversion methods of Cagniard. The discussion of integration paths in the complex ray-parameter plane is then relatively simple; and the actual inversion of the Laplace transform, to obtain pulse shapes in the time domain, is made trivial. A self-contained description of these methods is given here in Sections~\sr{6.4} and~\sr{6.5}. We introduce this material, however, with a Fourier transform. In part, this is an acknowledgment to the vast literature on the subject, including books by Ewing \emph{et~al.}\ (1957), Brekhovskikh (1960), and \v{C}erven\'y and Ravindra (1971), and many hundreds of papers. But the major reason for developing Fourier-transform methods in connection with Lamb's problem is to prepare the ground for Chapter~\chr{9}, which gives practical methods for calculating seismograms in realistic structures. We shall find there that the reflectivity method for layered media and powerful solution methods for problems of grazing incidence are based on numerical work with the Fourier transform rather than analytic inversion of the Laplace transform.
+
+\section{Spherical Waves as a Superposition of Plane Waves and Conical Waves}\label{sec:6.1}
+
+Consider an inhomogeneous wave equation with source at the origin and time dependence $\exp(-i\omega t)$:
+\begin{equation}
+\pdd{\phi}{t}-c^2\nabla^2\phi=4\pi c^2\delta(\vect x)\exp(-i\omega t). \eqn{6.1}
+\end{equation}
+The solution of this equation (in an infinite homogeneous space) is obtained from \er{4.4} as
+\begin{equation}
+\phi(\vect x,t)=\frac1R\exp\left[i\omega\left(\frac Rc-t\right)\right], \eqn{6.2}
+\end{equation}
+where $R=\sqrt{x^2+y^2+z^2}$.
+
+Equation \er{6.1} can also be solved by recognizing the time dependence of $\phi(\vect x,t)$ as the steady oscillation $\exp(-i\omega t)$ and then using Fourier-transform methods to derive the spatial dependence. From transformation of \er{6.1} we find that
+\[
+\phi(\vect k,t)=[4\pi c^2/(k^2c^2-\omega^2)]\exp(-i\omega t),
+\]
+where $k^2=k_x^2+k_y^2+k_z^2$. Then from \er{6.2} and the triple inverse transform of $\phi(\vect k,t)$,
+\begin{equation}
+\frac1R\exp\left[i\omega\left(\frac Rc-t\right)\right]=\frac{\exp(-i\omega t)}{2\pi^2}\iiint_{-\infty}^{\infty}\frac{\exp(i\vect k\cdot\vect x)}{k^2-\dfrac{\omega^2}{c^2}}dk_x\,dk_y\,dk_z. \eqn{6.3}
+\end{equation}
+The left-hand side of \er{6.3} is a spherical wave propagating from the origin with speed $c$. Its amplitude is a function only of radial distance and has no directional variation. The right-hand side of \er{6.3} is a superposition of plane waves $\exp[i(\vect k\cdot\vect x-\omega t)]$ over the entire range of $k_x$, $k_y$, $k_z$, weighted by $[2\pi^2(k^2-\omega^2/c^2)]^{-1}$. It therefore appears that we have
+% Source PDF 203
+\origpage{191}%
+already accomplished our aim of representing the spherical wave by superposing plane waves. However, a closer look at the plane waves in \er{6.3} shows that they have arbitrary velocity ($=\omega/k$), from $-\infty$ to $\infty$, so that they do not yet have the form of plane waves in a medium with given velocity $c$.
+
+In order to obtain the Weyl integral (see Box~\br{6.1}), we must carry out an integration with respect to one of the wavenumber components. We shall do this for $k_z$, so that the integrals that remain will be over horizontal wavenumbers.
+
+The integration over $k_z$ in \er{6.3} is simple if we extend $k_z$ to complex values and apply residue theory. For given $k_x$ and $k_y$, the integrand has poles at $k_z=\pm\sqrt{(\omega^2/c^2)-k_x^2-k_y^2}$, and the only difficulty is that (for a certain range of values of $k_x$ and $k_y$) these poles lie on the real $k_z$-axis, interfering with the integration path (see Fig.~\fr{6.1}a). For convenience, we introduce a small attenuation by making $1/c$ complex. As we have seen in Chapter~\chr{5} (equations \er{5.92}, \er{5.94}), the proper way of doing this is to regard $1/c$ as the sum of a certain reference value, plus a small complex correction that has a \emph{positive} imaginary part. Thus $\operatorname{Im}\{1/c\}=\eps$ and $\eps>0$ (for $\omega>0$). The immediate result is to change the pole locations into the first and third quadrants (see Fig.~\fr{6.1}b), removing the interference with the integration path.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-01}
+  \figcaption{6.1}{Pole locations in the complex $k_z$-plane for different real values of $k_x$, $k_y$, and fixed $\omega>0$. (\textbf{a}) Elastic medium. (\textbf{b}) Attenuating medium.}
+\end{figure}
+
+We define the location of the pole in the first quadrant as
+\[
+k_z=i\gamma=+\sqrt{\omega^2/c^2-k_x^2-k_y^2}.
+\]
+Then the position of the other pole (third quadrant) is
+\[
+k_z=-i\gamma=-\sqrt{\omega^2/c^2-k_x^2-k_y^2}.
+\]
+In both cases, we find that $\operatorname{Re}\{\gamma\}$ is positive and $\operatorname{Im}\{\gamma\}$ is negative.
+
+% Source PDF 204
+\origpage{192}%
+The residue evaluation is now straightforward. For $z>0$ the factor $\exp(ik_zz)$ suppresses the integrand in \er{6.3} if it is taken around a sufficiently large semicircle in the upper half-plane (see Fig.~\fr{6.2}a). Adding this semicircle to the integration path along the real axis, we have a closed path going in the positive direction around a pole at $k_z=i\gamma$ in the first quadrant, so that
+\[
+\phi=2\pi i\times\text{residue}=\frac{\exp(-i\omega t)}{2\pi}\iint_{-\infty}^{\infty}\frac{\exp(ik_xx+ik_yy-\gamma z)}{\gamma}dk_x\,dk_y.
+\]
+For $z<0$, we add a sufficiently large semicircle in the lower half-plane (Fig.~\fr{6.2}b) to obtain a closed path in the negative (i.e., clockwise) direction, which picks up a pole at $k_z=-i\gamma$ in the third quadrant:
+\[
+\phi=-2\pi i\times\text{residue}=\frac{\exp(-i\omega t)}{2\pi}\iint_{-\infty}^{\infty}\frac{\exp(ik_xx+ik_yy+\gamma z)}{\gamma}dk_x\,dk_y.
+\]
+Combining these results for $z>0$ and $z<0$, we obtain the Weyl integral
+\begin{equation}
+\frac1R\exp\left(i\omega\frac Rc\right)=\frac1{2\pi}\iint_{-\infty}^{\infty}\frac{\exp(ik_xx+ik_yy-\gamma|z|)}{\gamma}dk_x\,dk_y, \eqn{6.4}
+\end{equation}
+where $\gamma=\sqrt{k_x^2+k_y^2-\omega^2/c^2}$ and the sign of $\gamma$ is chosen so that $\operatorname{Re}\gamma>0$. In the limiting case of zero attenuation, this becomes $\operatorname{Re}\gamma\geq0$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-02}
+  \figcaption{6.2}{Paths of integration in the complex $k_z$-plane for obtaining the Weyl integral. (\textbf{a}) The path when $z>0$. (\textbf{b}) $z<0$.}
+\end{figure}
+
+In the above expression, the plane waves in the integrand do satisfy the wave equation with velocity $c$, so that the spherical wave is indeed represented by a superposition of such plane waves. Note that for some parts of the $(k_x,k_y)$ integration, the plane waves are inhomogeneous. This occurs for $\omega^2/c^2<k_x^2+k_y^2$, so that $\gamma$ becomes positive real
+% Source PDF 205
+\origpage{193}%
+and the corresponding inhomogeneous waves propagate parallel to the $xy$-plane, changing amplitude most rapidly in the $z$-direction.
+
+\begin{seisbox}{6.1}{Fundamental significance of Weyl and Sommerfeld integrals}
+The totality of solutions to a wave equation with particular homogeneous boundary conditions is a vector space, and for various coordinate systems one may establish a basis of vectors to span this space. The Weyl integral uses plane waves as a basis, summing them to give the solution for a point source. The Sommerfeld integral is the analogous result for conical waves. Often we refer to the basis vectors as eigenvectors or eigenfunctions, appropriate for a particular coordinate system. Plane waves and conical waves are seen to be eigenfunctions, in the context of studying solutions to the wave equation by the method of separation of variables (e.g., see Chapter~\chr{5}, equations \er{5.9} and \er{5.10}).
+
+These ideas will recur repeatedly in later chapters, where the eigenfunctions may be surface wave modes of vector displacement, where the source may have a complicated radiation pattern, where the coordinate system may involve spherical polars with origin at the center of the Earth, and where a discrete sum over eigenfunctions may be appropriate, rather than the integrations over horizontal wavenumber that we have used here.
+
+The problem of finding the particular integral (or sum) of eigenfunctions appropriate for a particular source is then the problem of finding the coefficient of each (suitably normalized) eigenfunction in the expansion. This coefficient is a measure of the degree to which a particular eigenfunction has been excited.
+
+A property common to all these source expansions, true for the Weyl integral as well as the more complicated expressions for surface waves and normal modes described in Chapters~\chr{7} and~\chr{8}, is that the integrand (or each term in the sum) can be factored into a vertical eigenfunction evaluated at the source, a vertical eigenfunction evaluated at the receiver, and a transverse wavefunction that is dependent on the horizontal separation of source and receiver. (In our case, e.g., \er{6.4} and \er{6.9}, vertical eigenfunctions at source and receiver are waves traveling in opposite directions, so that only the difference phase appears, proportional to the vertical separation.) The independent variable describing different terms in the integral is essentially the horizontal slowness, and a function of this variable provides a weighting factor for the integrand.
+\end{seisbox}
+
+As suggested above, a different wavenumber component could have been used for the integration instead of $k_z$. If we had used $k_x$, we should find inhomogeneous waves propagating parallel to the $yz$-plane, equally representing the spherical wave. We chose to work with the depth component of wavenumber, for then the result \er{6.4} is appropriate for analyzing boundary conditions on horizontal surfaces.
+
+To obtain the Sommerfeld integral (see Box~\br{6.1}), we change integration variables from $(k_x,k_y)$ to $(k_r,\phi')$ via
+\begin{equation}
+k_x=k_r\cos\phi',\qquad k_y=k_r\sin\phi'. \eqn{6.5}
+\end{equation}
+Thus $i\gamma=\sqrt{\omega^2/c^2-k_r^2}$, and the area element $dk_x\,dk_y$ is replaced by the element $k_rdk_r\,d\phi'$, with the whole horizontal wavenumber plane ($-\infty<k_x<\infty$; $-\infty<k_y<\infty$) being covered by the ranges $0\leq k_r<\infty$, $0\leq\phi'<2\pi$. The integral \er{6.4} becomes
+% Source PDF 206
+\origpage{194}%
+\begin{equation}
+\frac1R\exp\left(i\omega\frac Rc\right)=\frac1{2\pi}\int_0^\infty dk_r\int_0^{2\pi}d\phi'\frac{k_r}{\gamma}\exp[ik_rr\,\cos(\phi-\phi')-\gamma|z|], \eqn{6.6}
+\end{equation}
+where we have introduced $(r,\phi)$ as the polar coordinates related to $(x,y)$ via $x=r\cos\phi$, $y=r\sin\phi$. We often call $r$ the \emph{offset} or the \emph{horizontal range}, or simply the \emph{range}, and $\phi$ is the azimuthal coordinate of cylindrical or spherical polars. Since $z$ is measured downward, note that $\phi$ increases clockwise when the horizontal plane is viewed from above.
+
+{\emergencystretch=6em The integral over $\phi'$ in \er{6.6} can be given explicitly, using the relation $2\pi J_0(k_rr)=\int_0^{2\pi}\exp(ik_rr\cos\Phi)\,d\Phi$ to obtain the Sommerfeld integral
+\begin{equation}
+\frac1R\exp\left(i\omega\frac Rc\right)=\int_0^\infty\frac{k_rJ_0(k_rr)\exp(-\gamma|z|)}{\gamma}\,dk_r \eqn{6.7}
+\end{equation}}%
+where $i\gamma=\sqrt{\omega^2/c^2-k_r^2}$ and $\operatorname{Re}\{\gamma\}>0$. The integrand here is a new kind of fundamental wave, the conical wave (with symmetry about a vertical axis). The dependence on $r$ and on $z$ appears via separate factors.
+
+In Chapter~\chr{5}, we found it convenient to analyze plane waves by choosing a $y$-axis normal to the direction of propagation, and then identifying $k_x$ with ray parameter $p$ via $k_x=\omega\sin i/c=\omega p$ (e.g., equation \er{5.16}). Now, however, for a point source, the system of plane waves \emph{departing from the source} involves all possible horizontal directions of propagation, as shown directly in \er{6.6} by the integration over $\phi'$. The relation between horizontal wavenumber and ray parameter therefore becomes
+\[
+k_x=\omega\sin i\cos\phi'/c=\omega p\cos\phi',\qquad k_y=\omega\sin i\sin\phi'/c=\omega p\sin\phi'.
+\]
+By comparison with \er{6.5} we see that
+\begin{equation}
+k_r=\omega p. \eqn{6.8}
+\end{equation}
+Hence, from \er{6.7}, we can express the spherical wave as an integral over all ray parameters in the form
+\begin{equation}
+\frac1R\exp\left(i\omega\frac Rc\right)=i\omega\int_0^\infty\frac p\xi J_0(\omega pr)\,\exp(i\omega\xi|z|)\,dp. \eqn{6.9}
+\end{equation}
+Here we have taken $i\gamma=\omega\xi$. Recall too that $\operatorname{Re}\{\gamma\}>0$. Hence
+\begin{equation}
+\xi=\sqrt{\frac1{c^2}-p^2}, \eqn{6.10}
+\end{equation}
+and we must choose the branch $\operatorname{Im}\{\xi\}>0$, which becomes $\operatorname{Im}\{\xi\}\geq0$ for perfectly elastic media. With this definition of the square root, the vertical wave function in \er{6.9} can readily be identified with the formulas of Chapter~\chr{5}: it is $\exp[i\omega(c^{-1}\cos i)|z|]$, with $(c^{-1}\cos i)=\sqrt{c^{-2}-p^2}=\xi$ being positive imaginary if $1/c<p$. Note that $\xi$ is the vertical slowness (compare with \er{5.65}) and $i\gamma$ the corresponding vertical wavenumber, whereas $p$ is the horizontal slowness.
+
+% Source PDF 207
+\origpage{195}%
+In terms of slownesses $s_x$, $s_y$, $\xi$ related to wavenumber components by $k_x=\omega s_x$, $k_y=\omega s_y$, $\omega\xi=i\gamma$, the Weyl integral \er{6.4} can be written as
+\begin{equation}
+\frac1R\exp\left[i\omega\left(\frac Rc-t\right)\right]=\frac{i\omega}{2\pi}\iint_{-\infty}^{\infty}\frac{\exp[i\omega(s_xx+s_yy+\xi|z|-t)]}{\xi}ds_x\,ds_y, \eqn{6.11}
+\end{equation}
+in which the integrand is particularly easy to recognize as a plane wave. The horizontal slowness is $\sqrt{s_x^2+s_y^2}=p$, and $\xi$ is given by \er{6.10}.
+
+For a solid medium, we shall use $\xi$ for the $P$-wave vertical slowness so that $\xi^2+p^2=1/\alpha^2$. For $S$-waves, we shall use $\eta$ as the vertical slowness (as in \er{5.65}) and $i\nu$ for the vertical wavenumber. Thus $\eta^2+p^2=1/\beta^2$. Because this chapter is predominantly about body waves and nondispersive surface waves, it is convenient in practice to work with slownesses $p$, $\xi$, $\eta$. Therefore, we shall consistently work here with \er{6.9} rather than \er{6.7}. For the surface waves described in Chapter~\chr{7}, when strong dispersion can be present and the vertical wavenumber is imaginary, we shall revert to using variables such as $k_r$, $\gamma$, and $\nu$.
+
+\section{Reflection of Spherical Waves at a Plane Boundary: Acoustic Waves}\label{sec:6.2}
+
+In this section and the next, we shall examine the basic phenomena that arise when a curved wavefront is incident upon the boundary between two different media. For this initial work we shall use waves at fixed frequency, since so many of the observations in seismology can be physically interpreted as a synthesis (the inverse Fourier transform) of such waves. In later work, to obtain exact wave solutions in the time domain, we shall turn to a method that is more conveniently developed via the Laplace transform.
+
+The first problem we shall solve (see Fig.~\fr{6.3}) involves acoustic waves in a body consisting of two different homogeneous semi-infinite liquids in contact along the plane $z=0$. The source is in medium~1 (density $\rho_1$, velocity $\alpha_1$) at depth $z_0<0$, and we shall also take the observation point $(x,y,z)$ in medium~1. The source--receiver distance is given by
+\[
+R=\sqrt{x^2+y^2+(z-z_0)^2},
+\]
+and we shall assume that the source generates waves of pressure $P$ in the form
+\[
+P=P^{\mathrm{inc}}\equiv A\frac1R\exp\left[i\omega\left(\frac R{\alpha_1}-t\right)\right]
+\]
+for some constant $A$.
+
+% Source PDF 208
+\origpage{196}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-03}
+  \figcaption{6.3}{Configuration of source and receiver in a fluid half-space $z<0$ with density $\rho_1$ and velocity $\alpha_1$. A different fluid half-space $(\rho_2,\alpha_2)$ occupies $z>0$, and pressure and vertical displacement are continuous across the interface. It is because of the complexity of wavefront systems that we shall usually use rays alone.}
+\end{figure}
+
+Using the results of Section~\sr{6.1}, we shall express $P^{\mathrm{inc}}$ as a superposition of conical waves. Then we apply the theory of Chapter~\chr{5} to find reflected and transmitted plane waves, which must again be superposed. Thus
+\begin{equation}
+\begin{aligned}
+P^{\mathrm{inc}}&=\frac AR\exp\left[i\omega\left(\frac R{\alpha_1}-t\right)\right]\\
+&=i\omega\exp(-i\omega t)\int_0^\infty\frac{Ap}{\xi_1}J_0(\omega pr)\exp(i\omega\xi_1|z-z_0|)\,dp
+\end{aligned} \eqn{6.12}
+\end{equation}
+where $\xi_1=\alpha_1^{-1}\cos i_1=\sqrt{\alpha_1^{-2}-p^2}$ is positive imaginary if $1/\alpha_1<p$. Seeing the integrand here as an azimuthal integral over plane waves (compare with equation \er{6.6}), it is natural to attempt a solution for the reflection and transmission fields as
+\begin{equation}
+P^{\mathrm{refl}}=i\omega\exp(-i\omega t)\int_0^\infty\frac{Bp}{\xi_1}J_0(\omega pr)\exp[-i\omega\xi_1(z+z_0)]\,dp\quad\text{in $z<0$} \eqn{6.13}
+\end{equation}
+and
+\begin{equation}
+P^{\mathrm{trans}}=i\omega\exp(-i\omega t)\int_0^\infty\frac{Cp}{\xi_1}J_0(\omega pr)\exp(-i\omega\xi_1z_0+i\omega\xi_2z)\,dp\quad\text{in $z>0$.} \eqn{6.14}
+\end{equation}
+
+% Source PDF 209
+\origpage{197}%
+\begin{seisbox}{6.2}{Determining the branch cuts of \texorpdfstring{$\sqrt{\alpha^{-2}-p^2}=\xi$}{the vertical slowness} in the complex p-plane, so that \texorpdfstring{$\operatorname{Im}\xi\geq0$}{its imaginary part is not negative} for a whole plane.}
+We wish to make $\xi$ a single-valued analytic function of $p$, and the ambiguity of sign for a square root requires us to consider two $p$-planes (Riemann sheets) to describe $\xi$ completely. We speak of a \emph{top sheet} and a \emph{bottom sheet}, according as $\operatorname{Im}\xi>0$ and $\operatorname{Im}\xi<0$, connected along lines (branch cuts) determined by $\operatorname{Im}\xi=0$. Clearly the cuts include points where $\xi=0$ (branch points), and these are $p=\pm1/\alpha$. We shall need to understand how to take closed paths around a branch point in such a way that $\xi$ varies smoothly with $p$ for the whole path.
+
+Since branch cuts are determined by $\operatorname{Im}\xi=0$, it follows that $\alpha^{-2}-p^2$ is real and nonnegative on the cut itself, and hence that
+\begin{equation}
+1/\alpha^2-(\operatorname{Re}p)^2+(\operatorname{Im}p)^2-2i(\operatorname{Re}p)(\operatorname{Im}p)\geq0. \beqn{6.2}{1}
+\end{equation}
+But since $\operatorname{Im}\,(1/\alpha^2)$ is (small and) positive, the requirement that the left-hand side of \ber{6.2}{1} is real implies
+\[
+(\operatorname{Re}p)(\operatorname{Im}p)=\eps\qquad\text{for some }\eps=\half\operatorname{Im}\,(1/\alpha^2)>0,\qquad\text{with }\eps\to0
+\]
+in the limiting case of perfect elasticity. Hence the branch cuts lie on a hyperbola in the first and third quadrants. A further restriction, from \ber{6.2}{1}, is that $(\operatorname{Im}p)^2\geq(\operatorname{Re}p)^2-\operatorname{Re}\,(1/\alpha^2)$, limiting the branch cuts to positions shown schematically in Figure~\fr{6.4}.
+
+In order to see how the devices of branch cuts and Riemann sheets make a single-valued analytic function out of what ordinarily is considered a double-valued function $\xi=\xi(p)$, consider the three circuits shown below:
+\begin{center}\input{figures/figB6-02}\end{center}
+Starting from point $A$, the closed circuit $\Gamma_1$ is drawn entirely on the same sheet: $\xi$ is single valued, but is discontinuous on crossing the branch cut at $B$. For the circuit $\Gamma_2$, $\xi$ is analytic at $B$, requiring $\Gamma_2$ to go on to a different sheet (broken line); but then $\Gamma_2$ does not return $\xi$ to the same value at $A$ as it had initially. Finally, $\Gamma_3$ shows a path going \emph{twice} around the branch point, with $\xi$ varying analytically all the way and returning to its original value at $A$.
+\end{seisbox}
+
+% Source PDF 210
+\origpage{198}%
+Continuity of pressure across $z=0$ requires that $A+B=C$. From Box~\br{5.4}, continuity of vertical displacement across $z=0$ leads to continuity of $(1/\rho)\partial P/\partial z$. Hence $(\xi_1/\rho_1)(A-B)=(\xi_2/\rho_2)C$, and we now have two equations determining plane-wave reflection/transmission coefficients, solved as
+\begin{equation}
+\frac BA=-\frac{\rho_1\xi_2-\rho_2\xi_1}{\rho_1\xi_2+\rho_2\xi_1}=-\frac{\rho_1\dfrac{\cos i_2}{\alpha_2}-\rho_2\dfrac{\cos i_1}{\alpha_1}}{\rho_1\dfrac{\cos i_2}{\alpha_2}+\rho_2\dfrac{\cos i_1}{\alpha_1}} \eqn{6.15}
+\end{equation}
+and
+\[
+\frac CA=\frac{2\rho_2\xi_1}{\rho_1\xi_2+\rho_2\xi_1}=\frac{2\rho_2\dfrac{\cos i_1}{\alpha_1}}{\rho_1\dfrac{\cos i_2}{\alpha_2}+\rho_2\dfrac{\cos i_1}{\alpha_1}}.
+\]
+Note also that $\alpha_2^{-1}\cos i_2=\xi_2=\sqrt{\alpha_2^{-2}-p^2}$ is positive imaginary if $1/\alpha_2<p$, to ensure exponential decay of \er{6.14} with depth.
+
+In the remainder of this section, we shall concentrate on an approximate evaluation of the reflected wave \er{6.13}, using the standard method of saddle-point integration and beginning with the case that $\alpha_1>\alpha_2$.
+
+The first step is to rewrite \er{6.13} using the Hankel function $H_0^{(1)}$ instead of $J_0$. Since $J_0(x)=\half[H_0^{(1)}(x)+H_0^{(2)}(x)]$ and $H_0^{(2)}(x)=-H_0^{(1)}(-x)$, we find
+\begin{equation}
+P^{\mathrm{refl}}=\frac{i\omega}2\exp(-i\omega t)\intt\frac{Bp}{\xi_1}H_0^{(1)}(\omega pr)\exp[-i\omega\xi_1(z+z_0)]\,dp \eqn{6.16}
+\end{equation}
+(using the fact that $B$ is even in $p$).
+
+Secondly, let us assume that the range $r$ is many wavelengths, so that $pr$ is large and we can approximate $H_0^{(1)}(\omega pr)$ by its asymptotic expansion
+\begin{equation}
+H_0^{(1)}(\omega pr)=\sqrt{\frac2{\pi\omega pr}}\exp[i(\omega pr-\pi/4)]\left[1-\frac i{8\omega pr}+O\left(\frac1{\omega^2p^2r^2}\right)\right]. \eqn{6.17}
+\end{equation}
+(The above expansion is inaccurate for $p$-values near zero, but we shall later distort the integration path in a way that avoids $p=0$. It would be more correct to substitute from \er{6.17} after the distortion.) The approximate result is now
+\begin{equation}
+P^{\mathrm{refl}}=\sqrt{\frac\omega{2\pi r}}\exp[-i(\omega t-\pi/4)]\intt\frac{B\sqrt p}{\xi_1}\exp[i\omega(pr-\xi_1z-\xi_1z_0)]\,dp, \eqn{6.18}
+\end{equation}
+in which terms of order $1/\omega$ have been neglected in the integrand; and $B=B(p)$, involving both $\xi_1$ and $\xi_2$, is given in \er{6.15}.
+
+The location of branch cuts for $\xi_1$ and $\xi_2$ is described in Box~\br{6.2}, and the cuts for $P^{\mathrm{refl}}$ are shown in Figure~\fr{6.4}. Our goal now is to distort the path of integration in such a way that
+% Source PDF 211
+\origpage{199}%
+only a limited range of $p$-values makes any significant contribution, and then to evaluate the integral itself. To this end, we use standard methods of saddle-point analysis to obtain an asymptotic approximation to $P^{\mathrm{refl}}$, valid for sufficiently large frequencies.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-04}
+  \figcaption{6.4}{Branch cuts for $\xi_1$, $\xi_2$, and $\sqrt p$ in the complex $p$-plane. The cuts are given by $\operatorname{Im}\xi_1=0$, $\operatorname{Im}\xi_2=0$; and $\operatorname{Re}\sqrt p=0$ (this being the cut assumed in \er{6.17}; in fact, it is directly a branch cut for $H_0^{(1)}(\omega pr)$). The integration path for $P^{\mathrm{refl}}$ (see \er{6.18}) lies on the negative real axis just above three cuts, and lies on the positive real axis just below two cuts.}
+\end{figure}
+
+Following the notation of Box~\br{6.3}, with $x=\omega$, $\zeta=p$, we see that
+\begin{equation}
+\begin{aligned}
+f(p)&=i(pr+\xi_1|z+z_0|)\qquad\note{recall $z<0$, $z_0<0$},\\
+f'(p)&=i(r-p|z+z_0|/\xi_1),\\
+f''(p)&=-i|z+z_0|/(\alpha_1^2\xi_1^3),
+\end{aligned} \eqn{6.19}
+\end{equation}
+indicating a saddle point $p=p_{\mathrm s}$ such that $r\xi_1=p|z+z_0|$. In terms of an angle, $p_{\mathrm s}=\alpha_1^{-1}\sin i_{\mathrm s}$. Then $\xi_1=\alpha_1^{-1}\cos i_{\mathrm s}$, so that $r\cos i_{\mathrm s}=|z+z_0|\sin i_{\mathrm s}$. From Figure~\fr{6.5} it is now apparent that the saddle occurs precisely for that value of $p$ which gives the reflected ray between source and receiver. Following through with the approximation \ber{6.3}{1} of Box~\br{6.3}, a little algebra and trigonometry give the asymptotic result
+\begin{equation}
+P^{\mathrm{refl}}\sim\frac{B(p_{\mathrm s})}{R_0}\exp\left[i\omega\left(\frac{R_0}{\alpha_1}-t\right)\right]\qquad\text{as }\omega\to\infty, \eqn{6.20}
+\end{equation}
+% Source PDF 212
+\origpage{200}%
+provided only that the real path of integration in \er{6.18} can be deformed onto the steepest descents path over $p=p_{\mathrm s}$, without picking up any further contributions from singularities or branch cuts of the integrand. The saddle itself lies on two branch cuts, so that at first sight it does not seem possible to use the steepest descents path. Indeed, it is not possible if the path is confined only to the Riemann sheet with $\operatorname{Im}\xi_1\geq0$, $\operatorname{Im}\xi_2\geq0$. But, by using (in the first quadrant) the sheet with $\operatorname{Im}\xi_1<0$, $\operatorname{Im}\xi_2<0$, the path $\Gamma$ shown in Figure~\fr{6.6} is obtained with the following properties:
+\begin{romanlist}
+\item the quantity $i(pr+\xi_1|z+z_0|)$ is an analytic function, taking the value $iR_0/\alpha_1$ at the saddle point;
+\item elsewhere on $\Gamma$, $i(pr+\xi_1|z+z_0|)-iR_0/\alpha_1$ is a negative real number;
+\item the asymptotes of $\Gamma$ are lines, as shown in Figure~\fr{6.6}, making angles $i_{\mathrm s}$ with the negative and positive real $p$-axis.
+\end{romanlist}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-05}
+  \figcaption{6.5}{Geometry for the ray reflected at the interface between source and receiver. It has the special ray parameter $p_{\mathrm s}=\alpha_1^{-1}\sin i_{\mathrm s}$. $R_0$ is the distance between image source (at $z=-z_0$) and receiver. Note the trigonometrical relationships $r=R_0p_{\mathrm s}\alpha_1$, $pr+\alpha_1^{-1}\cos i_{\mathrm s}|z+z_0|=R_0/\alpha_1$, and $r\cos i_{\mathrm s}=|z+z_0|\sin i_{\mathrm s}$.}
+\end{figure}
+
+\begin{seisbox}{6.3}{The evaluation of \texorpdfstring{$I(x)=\int_CF(\zeta)\exp[xf(\zeta)]\,d\zeta$}{I(x)} by the method of steepest descents}
+We presume the reader has some acquaintance with this method (see, e.g., Jeffreys and Jeffreys, 1972). Our purpose here is to state notation and review the main concepts. $F$ and $f$ are complex functions of $\zeta$, and $x$ is large and positive.
+
+To begin, suppose $f(\zeta)$ has a saddle point at $\zeta=\zeta_0$. Where $f$ is analytic, contours of $\operatorname{Re}f=\text{constant}$ and contours of $\operatorname{Im}f=\text{constant}$ are orthogonal to each other. Near $\zeta_0$, these contours are hyperbolas, as shown in the figure here. (The angle $\chi$ is shown having a value about $-30^\circ$. In general, it can lie anywhere in the range $-\pi/2\leq\chi\leq\pi/2$.)
+
+The designations ``valley'' and ``ridge'' and the directions of rising and falling describe topography of the surface with height given by $\operatorname{Re}f$, evaluated near $\zeta_0$. The integrand for $I(x)$ is primarily controlled (in magnitude) by $\exp(x\operatorname{Re}f)$; therefore, since $x$ is large and positive, the terms ``valley'' and ``ridge'' apply \emph{a~fortiori} to this integrand. By taking the integration path up one valley, across the ridge at its lowest point, and down the opposite valley, one often achieves the desirable goal of minimizing the range of integration that is significant for evaluation of $I(x)$. Details of how contour $C$ is deformed---in order to cross the saddle from valley to valley---will depend on singularities and branch cuts of the integrand and on the end points of $C$. We shall assume that $C$ has been deformed to the path of ascent and descent as described above, the path making an angle $\chi$ with the positive real $\zeta$-axis. Making a Taylor series expansion of $f(\zeta)$ about $\zeta_0$, it is easy to show that $f''(\zeta_0)e^{2i\chi}$ is real and negative if the integrand is to behave like a gaussian function near $\zeta_0$. If $f''$ has phase $\phi$, then $\chi=\half(\pi-\phi)$ or $\half(-\pi-\phi)$. By ignoring $O[(\zeta-\zeta_0)^3]$ in the expansion for $f(\zeta)$, one finds that the contribution to $I(x)$ from the saddle is asymptotically
+\begin{equation}
+\sqrt{\left|\frac{2\pi}{xf''(\zeta_0)}\right|}F(\zeta_0)e^{i\chi}\exp[xf(\zeta_0)]\qquad\text{as}\qquad x\to\infty. \beqn{6.3}{1}
+\end{equation}
+
+This formula, however, is only of passing interest in seismology, since we shall find that it gives nothing more than the answer we would obtain by using geometrical ray theory. More important are the numerical methods of integrating over the saddle \emph{without} making crude approximations to $f(\zeta)$. Often we shall follow the ``valleys'' of $\operatorname{Re}f$ out to some distance from the saddle itself (see, e.g., Fig.~\fr{6.6}), in which case the trend of the valleys may not be orthogonal to the trend of the ridges at the saddle itself.
+\begin{center}\input{figures/figB6-03}\end{center}
+\end{seisbox}
+
+\noindent These three properties arise from the solution of $i(pr+\xi_1|z+z_0|)=-X^2+iR_0/\alpha_1$ for $p$ as a function of the real number $X$. We shall give further details of such solutions later
+% Source PDF 213
+\origpage{201}%
+(in the legend of Fig.~\fr{6.12}c, and also for related paths in the context of Cagniard theory). The remaining point to make here is that when $\alpha_1>\alpha_2$, there is no difficulty in deforming from the real-axis path of \er{6.18} to the path $\Gamma$ of Figure~\fr{6.6}. Connecting arcs $C_1$ and $C_2$ are required in the first and second quadrants, but on these the integrand vanishes exponentially. At point $B$, the path $\Gamma$ must leave the top Riemann sheet if it is to avoid discontinuities in the integrand. On reaching the top of the saddle, $\Gamma$ reappears on the top sheet, where it remains for the rest of the path. Having satisfied ourselves that branch cuts and singularities make no contribution, we return to a discussion of the asymptotic solution \er{6.20}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-06}
+  \figcaption{6.6}{The steepest descents path $\Gamma$ in the complex ray-parameter plane for obtaining $P^{\mathrm{refl}}$ (see \er{6.18}), when $\alpha_1>\alpha_2$. We have indicated the path $\Gamma$ for its whole length, using the rule that $\omega f(p)-\omega f(p_{\mathrm s})$ is negative real, so that $\exp[\omega f(p)]$ decays exponentially away from the saddle point. Near the saddle point itself, ridges and valleys are as shown in Box~\br{6.3}, with $\chi=-\pi/4$. The dotted path is on a lower Riemann sheet, for which $\operatorname{Im}\xi_1$ and $\operatorname{Im}\xi_2$ are negative. $p_0=1/(\alpha_1\sin i_{\mathrm s})$; see also Figure~\fr{6.12}.}
+\end{figure}
+
+We note first that the geometrical spreading factor for the reflected wave would be just $1/R_0$, and its travel time would be $R_0/\alpha_1$. The expectation from geometrical ray theory would then be that $P^{\mathrm{refl}}\sim A(1/R_0)\exp[i\omega(R_0/\alpha_1-t)]$ multiplied by a factor representing the ratio of reflected/incident pressures for the interface. We have obtained such ratios in
+% Source PDF 214
+\origpage{202}%
+Chapter~\chr{5} for plane waves, but here the incident wave has a spherical wavefront. Nevertheless, the plane-wave reflection coefficient $B/A$ given in \er{6.15} will be adequate if the radius of curvature is sufficiently large, provided that $B=B(p)$ is evaluated at the ray-parameter value $p_{\mathrm s}$ (corresponding to the actual angle of reflection, $i_{\mathrm s}$). It is satisfying that we have now given a physical interpretation of the solution \er{6.20} in terms of geometrical ray theory and plane-wave reflection coefficients. We shall find that such explanations are still available as we advance our theoretical methods to handle ever more realistic Earth models. However, if these were all we could achieve with integrations in the complex ray-parameter plane, the effort would hardly be worthwhile. Going over the derivation of \er{6.20}, we see that several different approximations were made, beginning with the neglect of higher-order terms in \er{6.17} and continuing in Box~\br{6.3} with the approximation of $f(p)$ by $f(p_{\mathrm s})+\half(p-p_{\mathrm s})^2f''(p_{\mathrm s})$. This last approximation is particularly poor, since it is valid only in the vicinity of the saddle, yet is applied for the whole $p$-plane. As we shall find later in this chapter and also in Chapter~\chr{9}, modern methods of quantitative seismology often make the approximation \er{6.17}, keeping only the first term, and then finding a numerical way to obtain the steepest descents path $\Gamma$, evaluating $f(p)$ exactly on this path.
+
+By keeping additional terms in the approximations used to derive \er{6.20}, it can formally be shown for $\alpha_1>\alpha_2$ that
+\begin{equation}
+P^{\mathrm{refl}}=\frac{B(p_{\mathrm s})}{R_0}\left[1+\sum_{n=1}^\infty a_n\left(\frac i\omega\right)^n\right]\exp\left[i\omega\left(\frac{R_0}{\alpha_1}-t\right)\right] \eqn{6.21}
+\end{equation}
+as $\omega\to\infty$, in which the constants $a_1,a_2,\ldots$ depend on source--receiver geometry. In the time domain, $P^{\mathrm{refl}}$ becomes
+% Source PDF 215
+\origpage{203}%
+\begin{equation}
+\frac{B(p_{\mathrm s})}{R_0}\left\{\delta\left(t-\frac{R_0}{\alpha_1}\right)+H\left(t-\frac{R_0}{\alpha_1}\right)\left[a_1+a_2\left(t-\frac{R_0}{\alpha_1}\right)+a_3\left(t-\frac{R_0}{\alpha_1}\right)^2+\cdots\right]\right\}\ednotemark \eqn{6.22}
+\end{equation}
+\ednotetext{As printed. The factor $(i/\omega)^n$ of \er{6.21} is an $n$-fold integration with respect to time, so that with the same constants $a_n$ the term in $a_3$ would be $\half a_3(t-R_0/\alpha_1)^2$, and in general $a_n(t-R_0/\alpha_1)^{n-1}/(n-1)!$.}%
+as $t\to R_0/\alpha_1$, so that the reflected wave has a longer tail than the incident wave in the time domain ($P^{\mathrm{inc}}=(A/R)\delta(t-R/\alpha_1)$). The equivalent expressions in \er{6.21} and \er{6.22} are \emph{wavefront expansions}. As we indicated in Chapter~\chr{4} (following \er{4.83}), their use in seismology is limited, although the first term can be of interest in giving geometrical ray theory.
+
+To continue our analysis of acoustic waves in two different half-spaces, we next discuss the case $\alpha_1<\alpha_2$, which permits head waves (see Box~\br{6.4}) to exist. Equation \er{6.18} is still valid, and the branch cuts are as we found them in Figure~\fr{6.4} but with $1/\alpha_1$ now to the right of $1/\alpha_2$. As before, there is a saddle point $p_{\mathrm s}=\alpha_1^{-1}\sin i_{\mathrm s}$, which must lie between 0 and $1/\alpha_1$, but now there is the possibility that $p_{\mathrm s}$ lies to the right of $1/\alpha_2$. In Figure~\fr{6.7}, a critical angle $i_{\mathrm c}=\sin^{-1}(\alpha_1/\alpha_2)$ is defined, and the spatial regions corresponding to $p_{\mathrm s}=\alpha_1^{-1}\sin i_{\mathrm s}<1/\alpha_2$ and $p_{\mathrm s}=\alpha_1^{-1}\sin i_{\mathrm s}>1/\alpha_2$, are identified.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-07}
+  \figcaption{6.7}{For receivers in the light gray region, the reflected ray has angle of incidence $i_{\mathrm s}<i_{\mathrm c}$, as shown. We define $i_{\mathrm c}=\sin^{-1}(\alpha_1/\alpha_2)$, so that, by Snell's law, rays incident at this angle emerge in the lower half-space with $i_2=\pi/2$, i.e., in the horizontal direction. Receivers in the dark gray region would have $i_{\mathrm s}>i_{\mathrm c}$, so that $p_{\mathrm s}=\alpha_1^{-1}\sin i_{\mathrm s}>1/\alpha_2$. Then plane waves in the lower medium with this ray parameter would be inhomogeneous waves. It is for receivers in the dark gray region that head waves may be observed.}
+\end{figure}
+
+First, we shall consider the case of a receiver in the light gray region of Figure~\fr{6.7}, i.e., $p_{\mathrm s}<1/\alpha_2$. Then the reflected wave $P^{\mathrm{refl}}$ can be analyzed in detail by exactly the same type of steepest descents path $\Gamma$ as we found earlier. The path is shown in Figure~\fr{6.8}, and again it must be taken on to the sheet $\operatorname{Im}\xi_1<0$, $\operatorname{Im}\xi_2<0$ in the first quadrant. Our discussion above of the geometrical ray solution \er{6.20} is unchanged.
+
+Second, we consider the case of a receiver in the dark gray region of Figure~\fr{6.7}, i.e., $p_{\mathrm s}>1/\alpha_2$. Although $p_{\mathrm s}$ is still a saddle point of $i(pr+\xi_1|z+z_0|)$, the problem now is that the valley of approach in the first quadrant lies on the sheet $\operatorname{Im}\xi_1<0$, $\operatorname{Im}\xi_2>0$. From this sheet, how is it possible to circumvent branch cuts and cross from one sheet to another with a path that begins (as required) in the second quadrant on the sheet $\operatorname{Im}\xi_1>0$, $\operatorname{Im}\xi_2>0$? A solution is shown in detail in Figure~\fr{6.9}.
+
+% Source PDF 216
+\origpage{204}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-08}
+  \figcaption{6.8}{The steepest descents path $\Gamma$ in the complex ray parameter plane for obtaining $P^{\mathrm{refl}}$ (see \er{6.18}), when $\alpha_1<\alpha_2$ but $p_{\mathrm s}<1/\alpha_2$. The path is similar to that of Figure~\fr{6.6}.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-09}
+  \figcaption{6.9}{The integration path $\Gamma$ in the complex ray-parameter plane for obtaining $P^{\mathrm{refl}}$ (see \er{6.18}) when $\alpha_1<\alpha_2$ but $p_{\mathrm s}>1/\alpha_2$. Note that three Riemann sheets are needed as shown at the upper right. Starting at point $A$, there is no contribution from arc $AB$. For $BC$, $C$ to $1/\alpha_2$, and around the cut $\operatorname{Im}\xi_2=0$, the path stays on the top sheet to $D$, which is some point sufficiently far up to give a negligible integrand. Crossing the cut at $D$, the path must descend to $\operatorname{Im}\xi_1>0$, $\operatorname{Im}\xi_2<0$ in order to keep the integrand analytic. From $E$ to the saddle point and on to $G$ is exactly the path of steepest descents; at $F$, the path crosses to $\operatorname{Im}\xi_1<0$, $\operatorname{Im}\xi_2>0$, and crosses back to the top sheet at saddle. A large arc $GH$ contributes nothing.}
+\end{figure}
+
+% Source PDF 217
+\origpage{205}%
+\begin{seisbox}{6.4}{Outstanding features of head waves}
+\begin{enumerate}[label=\arabic*.,leftmargin=3.4em,itemsep=.6ex,topsep=0pt,parsep=0pt,listparindent=1.5em]
+\item Amplitude attenuates with distance as $r^{-1/2}L^{-3/2}$, which will be approximately $r^{-2}$ for $r\gg|z+z_0|$, so that the attenuation is much stronger than for the incident spherical wave $P^{\mathrm{inc}}$ or for the wide-angle reflection.
+\item The factor $i/\omega$ corresponds to an integration in the time domain, making the wave form smoother, with a more emergent onset and longer tail as compared to the waveform of $P^{\mathrm{inc}}$.
+\item Near the critical distance at which head waves formally can exist, $L$ is small (see Fig.~\fr{6.10}), and our approximate formula \er{6.26} blows up as $L\to0$, i.e., as $i_1\to i_{\mathrm c}$ from above. A corresponding failure can be shown for the reflection formula \er{6.21}, in that $a_1\to\infty$ as $i_1\to i_{\mathrm c}$ from below, so that our asymptotic formulas will fail completely at the critical distance. Different asymptotic formulas can be developed that apply specifically in the critical range $i_1\sim i_{\mathrm c}$ (Brekhovskikh, 1960, para.~22), but for practical purposes it is imperative to develop numerical methods applicable for all distance ranges.
+\end{enumerate}
+\vspace{2ex}
+
+Head waves are also known in the seismological literature as ``conical waves'' or ``lateral waves,'' and their propagation path was first recognized by Mohorovi\v{c}i\'c during his studies of the arrival time of certain waves from a European earthquake of 1909. These waves, which we now call $P_n$, are refracted along the top of the mantle. They have a linear relationship between arrival time and horizontal range, unlike the travel-time curve for a reflected or direct arrival, as shown in Figures A and B. At sufficient distance, the head wave is the first-arriving wave (see receiver $A_4$), but this is offset by the amplitude decay noted above in item~1. Jeffreys (1926) originated the theory of head waves as recognizably distinct arrivals. The method we have used in Section~\sr{6.2} has been extended by Berry and West (1966) for an elastic layered medium, and applied by them to interpret the waves $P_g$, $P_n$, $P^*$, $P_MP$, $P_IP$ that had earlier been recorded on the Colorado Plateau by the U.S. Geological Survey. Figure C gives propagation paths for these waves: $P_g$, $P^*$ and $P_n$ are head waves; $P_IP$ and $P_MP$ are reflections. Observations are shown in Figure D, and there is general agreement with amplitudes calculated for a particular crustal model, shown in Figure E. [Figures D and E here are taken from Berry and West (1966), copyright by American Geophysical Union.] The low amplitude of head waves makes them difficult to detect, except when they arrive ahead of \emph{all} reflected waves. The major discrepancy is in reflected wave amplitudes, which are observed to be much smaller than those calculated. The effect is attributed by Berry and West to roughness of the Conrad and Moho discontinuities.
+
+A better flat-layered approximation to Earth's crustal structure and upper mantle may require consideration of layers in which there are velocity gradients, rather than homogeneous layers as described here. Any velocity gradient, whether positive or negative, will destroy the pure head wave, since the refracted wave on the faster side of the interface cannot continue to propagate horizontally unless the material is homogeneous. A seismic wave with essentially the travel-time curve of $P_n$ is often still observed (a straight line), even when there is a velocity gradient in the mantle just below the Moho, but this ``$P_n$'' wave may have an amplitude very different from that predicted by our theory here for head waves at an interface between homogeneous layers. We return to this subject in Chapter~\chr{9}.
+
+% Source PDF 218
+\origpage{206}%
+\begin{center}\input{figures/figB6-04ab}\end{center}
+
+\begin{center}\input{figures/figB6-04c}\end{center}
+
+% Source PDF 219
+\origpage{207}%
+\begin{center}\input{figures/figB6-04de}\end{center}
+\ednotetext{As printed in Figure E. A surface layer of 2 km above rock with 6.2 km/s must have a much smaller velocity; the decimal point seems to be lost, and 3.0 km/s is probably meant.}
+\end{seisbox}
+
+In considering the complicated path of integration shown in Figure~\fr{6.9}, note that the integrand is exponentially small, and hence negligible, for all points except those near the real axis. Integration over the saddle again gives a term that is approximately
+\begin{equation}
+\frac{B(p_{\mathrm s})}{R_0}\exp\left[i\omega\left(\frac{R_0}{\alpha_1}-t\right)\right], \eqn{6.23}
+\end{equation}
+although now the reflection coefficient has a phase shift due to inhomogeneous waves in the lower medium associated with $1/\alpha_2<p_{\mathrm s}$. For reasons that are apparent in Figure~\fr{6.7}, the wave approximated by \er{6.23} is known in seismology as a \emph{wide-angle reflection} (note $i_{\mathrm s}>i_{\mathrm c}$). Because of the phase shift in $B(p_{\mathrm s})$, the reflected pulse shape is distorted in a fashion described in Section~\sr{5.3} and Box~\br{5.6}.
+
+The other contribution from path $\Gamma$ of Figure~\fr{6.9} comes from integration around the branch cut of $\xi_2$. On the positive real axis just below this cut, $\xi_2$ is positive real, equal to
+% Source PDF 220
+\origpage{208}%
+$\alpha_2^{-1}\cos i_2$; just above the cut, $\xi_2=-\alpha_2^{-1}\cos i_2$. It follows from \er{6.18} and \er{6.15} that this contribution is
+\begin{equation}
+\begin{aligned}
+A\sqrt{\frac\omega{2\pi r}}&\exp[-i(\omega t-\pi/4)]\left(\int_{i\infty}^0+\int_0^{1/\alpha_2}\right)\frac{\alpha_1\sqrt p}{\cos i_1}\exp[\omega f(p)]\\
+&\times\left[\frac{-\rho_1\alpha_1\cos i_2+\rho_2\alpha_2\cos i_1}{+\rho_1\alpha_1\cos i_2+\rho_2\alpha_2\cos i_1}-\frac{+\rho_1\alpha_1\cos i_2+\rho_2\alpha_2\cos i_1}{-\rho_1\alpha_1\cos i_2+\rho_2\alpha_2\cos i_1}\right]\,dp,
+\end{aligned} \eqn{6.24}
+\end{equation}
+where the exponent function $f(p)$ is given in \er{6.19}. Between $p=0$ and $p=1/\alpha_2$, $f(p)$ is imaginary, so that the integrand in \er{6.24} has rapid oscillations. The main contributions come from $p$-values for which $\operatorname{Im}\{f'(p)\}$ is smallest, and from \er{6.19} one finds this smallest value occurs right at $p=1/\alpha_2$. Hence, to obtain an approximation for the branch-cut integral \er{6.24}, we can make a Taylor expansion that is valid near the right-hand end of the branch cut, namely
+\[
+f(p)=f(1/\alpha_2)+(p-1/\alpha_2)f'(1/\alpha_2).
+\]
+We evaluate $\cos i_1$ and $\sqrt p$ at $p=1/\alpha_2$, and take $\cos i_2=\sqrt{2\alpha_2(1/\alpha_2-p)}$. From \er{6.19} and the trigonometry of Figure~\fr{6.10}, we find $f(1/\alpha_2)=it_{\mathrm h}$, where $t_{\mathrm h}=|z+z_0|/(\alpha_1\cos i_{\mathrm c})+L/\alpha_2$ is the arrival time of head waves and $f'(1/\alpha_2)=iL$. The approximation for \er{6.24} then becomes
+\begin{equation}
+-4A\sqrt{\frac\omega{\pi r}}\frac{\exp[i\omega(t_{\mathrm h}-t)]e^{i\pi/4}\rho_1\alpha_1^2}{(1-\alpha_1^2/\alpha_2^2)\rho_2\alpha_2}\int_0^{1/\alpha_2}\sqrt{\frac1{\alpha_2}-p}\,\exp\left[i\omega L\left(p-\frac1{\alpha_2}\right)\right]\,dp. \eqn{6.25}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-10}
+  \figcaption{6.10}{Head waves have a travel time $t_{\mathrm h}$ corresponding to a leg of length $|z_0|\sec i_{\mathrm c}$ in the upper medium, a leg of length $L$ in the lower medium (traveling horizontally), and a leg of length $|z|\sec i_{\mathrm c}$ back in the upper medium. Thus
+  \[
+  t_{\mathrm h}=(\alpha_1^{-1}\sec i_{\mathrm c})|z+z_0|+\alpha_2^{-1}L,
+  \]
+  which can be shown to equal $r/\alpha_2+(\alpha_1^{-1}\cos i_{\mathrm c})|z+z_0|$. Distance $L$ is clearly $r-|z+z_0|\tan i_{\mathrm c}$.}
+\end{figure}
+
+% Source PDF 221
+\origpage{209}%
+\noindent Putting $(p-1/\alpha_2)=iy^2$ and using $\int_0^\infty y^2e^{-\alpha y^2}\,dy=(1/4)\sqrt\pi/\alpha^{3/2}$, we finally get the asymptotic approximation
+\begin{equation}
+\frac{2i}\omega A\frac{\rho_1\alpha_1^2}{\rho_2\alpha_2(1-\alpha_1^2/\alpha_2^2)}\frac1{\sqrt r\,L^{3/2}}\exp[i\omega(t_{\mathrm h}-t)]\qquad\text{as }\omega\to\infty. \eqn{6.26}
+\end{equation}
+
+Identification of the whole branch-cut integral \er{6.24} as head waves (see Box~\br{6.4}) is made on the basis of the approximate result we have just obtained. Again, we emphasize that numerical methods (without approximating the integrand) give more accurate results.
+
+\section{Spherical Waves in an Elastic Half-Space: The Rayleigh Pole}\label{sec:6.3}
+
+In Section~\sr{5.2}, we saw that a free surface can lead to very strong interactions between $P$ and $S$ plane waves. For example, at some angles of incidence for an incident $P$-wave, the reflected system consists entirely of $S$-waves (see Fig.~\fr{5.6}). With spherical waves now recognized as an integral over plane waves, it may thus be expected that a detailed discussion of elastic waves from a point source in a half-space will require a careful study of coupling between $P$ and $S$ at the boundary.
+
+This problem was first solved by Lamb (1904), and subsequently re-examined by many others. We shall here follow Lapwood (1949) in decomposing the elastic wave field into several component waves, each with a simple physical interpretation. In particular, we shall study the generation of Rayleigh waves, which are the dominant part of seismograms written at a distant observation point on the free surface. Later we shall solve the problem by Cagniard--de Hoop methods, giving the exact solution for the total field.
+
+We assume that a homogeneous, isotropic, elastic body, with body-wave velocities $\alpha$ and $\beta$ and density $\rho$, occupies the half-space $z>0$. A point source is located at $z=h$, $x=y=0$. We shall work through a $P$--$SV$ problem (see Box~\br{6.5}) that has been simplified in that axial symmetry is imposed about the vertical line through the source. In this sense the problem is two-dimensional, with solutions dependent only on $(r,z)$, where $r=\sqrt{x^2+y^2}$. We shall use both Cartesian and cylindrical coordinates, $(x,y,z)$ and $(r,\phi,z)$, sharing the same depth direction. Thus displacement is represented as
+\[
+\vect u=\nabla\phi+\nabla\times\nabla\times(0,0,\psi),
+\]
+with $P$-potential $\phi$ satisfying
+\begin{equation}
+\ddot\phi=\frac{\Phi}{\rho}+\alpha^2\nabla^2\phi, \eqn{6.27}
+\end{equation}
+and $SV$-potential $\psi$ satisfying
+\[
+\ddot\psi=\frac{\Psi}{\rho}+\beta^2\nabla^2\psi,
+\]
+% Source PDF 222
+\origpage{210}%
+where $\Phi$ and $\Psi$ are potentials for the body force $\vect f$ via
+\begin{equation}
+\vect f=\rho\ddot{\vect u}-(\lambda+2\mu)\nabla(\nabla\cdot\vect u)+\mu\nabla\times(\nabla\times\vect u)=\nabla\Phi+\nabla\times\nabla\times(0,0,\Psi). \eqn{6.28}
+\end{equation}
+
+\begin{seisbox}{6.5}{Independence of \textup{P--SV} and $SH$ motions for piecewise homogeneous media in which the material discontinuities are horizontal}
+A piecewise homogeneous medium is one composed of different regions, each of which is homogeneous. We have already seen in Chapter~\chr{5} that a horizontal plane interface between two homogeneous media leads to coupling between $P$ and $SV$ plane waves, and that $SH$ waves propagate independently. Here, we generalize this result.
+
+Beginning with Lam\'e's theorem (Section~\sr{4.1}), we note that wave equations
+\begin{equation}
+\ddot\phi=\Phi/\rho+\alpha^2\nabla^2\phi,\qquad \ddot{\bg\psi}=\bg\Psi/\rho+\beta^2\nabla^2\bg\psi \beqn{6.5}{1}
+\end{equation}
+are satisfied by potentials related to displacement $\vect u$ and body force $\vect f$ via
+\[
+\vect u=\nabla\phi+\nabla\times\bg\psi,\qquad \vect f=\nabla\Phi+\nabla\times\bg\Psi,\quad\text{with}\qquad \nabla\cdot\bg\psi=0,\qquad \nabla\cdot\bg\Psi=0.
+\]
+The wave equations \ber{6.5}{1} are equivalent to three scalar equations
+\begin{equation}
+\begin{gathered}
+\ddot\phi=\Phi/\rho+\alpha^2\nabla^2\phi,\\
+\frac{d^2}{dt^2}(\nabla\times\bg\psi)_z=\frac1\rho(\nabla\times\bg\Psi)_z+\beta^2\nabla^2[(\nabla\times\bg\psi)_z],\\
+\ddot\psi_z=\Psi_z/\rho+\beta^2\nabla^2\psi_z.
+\end{gathered} \beqn{6.5}{2}
+\end{equation}
+
+In the absence of body forces.\ it is clear from \ber{6.5}{2} that any motion can be decomposed into three kinds of motion; namely, those in which two out of the three functions $\phi$, $(\nabla\times\bg\psi)_z$, $\psi_z$, vanish everywhere.
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em,parsep=0pt,listparindent=1.5em]
+\item Motions of the first kind, with $(\nabla\times\bg\psi)_z$ and $\psi_z$ being zero, are clearly $P$-waves. They are characterized by nonzero $\nabla\cdot\vect u$, but $\nabla\times\vect u=\vect 0$.
+\item Motions of the second kind involve $\phi=0$ and $\psi_z=0$. Since also $\nabla\cdot\bg\psi=0$, we know $\partial\psi_x/\partial x+\partial\psi_y/\partial y=0$. This is the condition for existence of some function $M$ such that $\psi_x=\partial M/\partial y$, $\psi_y=-\partial M/\partial x$, i.e., $\bg\psi=\nabla\times(0,0,M)$. We can choose to write $M$ as the scalar $\psi$. Then
+\[
+\vect u=\nabla\times\nabla\times(0,0,\psi)=\left(\frac{\partial^2\psi}{\partial z\,\partial x},\frac{\partial^2\psi}{\partial z\,\partial y},-\pdd{\psi}{x}-\pdd{\psi}{y}\right).
+\]
+For these motions, $\nabla\cdot\vect u$ and $(\nabla\times\vect u)_z$ are zero, hence $SV$ waves fall into this category.
+\item Motions of the third kind involve $\phi=0$ and $(\nabla\times\bg\psi)_z=0$. Then $\nabla\cdot\vect u=0$ and $u_z=0$, so that displacement here is like $\bg\psi$ in item 2: there exists a function $\chi$ such that $\vect u=\nabla\times(0,0,\chi)$. This motion is clearly like $SH$, being characterized by $(\nabla\times\vect u)_z\ne0$, $u_z=0$, $\nabla\cdot\vect u=0$.
+
+Similarly, the three types of body force in \ber{6.5}{2} can each be described by a scalar potential, and $\vect f=\nabla\Phi+\nabla\times\nabla\times(0,0,\Psi)+\nabla\times(0,0,\mathrm X)$, with $P$-, $SV$-, $SH$-wave equations being, respectively,
+\begin{equation}
+\ddot\phi=\Phi/\rho+\alpha^2\nabla^2\phi,\qquad \ddot\psi=\Psi/\rho+\beta^2\nabla^2\psi,\qquad \ddot\chi=\mathrm X/\rho+\beta^2\nabla^2\chi. \beqn{6.5}{3}
+\end{equation}
+\end{enumerate}
+
+% Source PDF 223
+\origpage{211}%
+For a horizontal discontinuity in material properties, the three scalar conditions of continuity of components of $\vect u$ can be differentiated in horizontal directions. The three conditions are then equivalent to continuity of
+\[
+\pd{u_y}{x}-\pd{u_x}{y},\qquad \pd{u_x}{x}+\pd{u_y}{y},\qquad u_z,
+\]
+i.e., continuity of
+\begin{equation}
+(\nabla\times\vect u)_z,\qquad \nabla\cdot\vect u-\partial u_z/\partial z,\qquad u_z. \beqn{6.5}{4}
+\end{equation}
+
+Similarly, continuity of traction implies continuity of
+\begin{equation}
+\mu\pop z[(\nabla\times\vect u)_z],\qquad \mu\left[\pop z\nabla\cdot\vect u-2\pdd{u_z}{z}+\nabla^2u_z\right],\qquad \lambda\nabla\cdot\vect u+2\mu\pd{u_z}{z}. \beqn{6.5}{5}
+\end{equation}
+
+For an $SH$-wave, with $(\nabla\times\vect u)_z\ne0$ but $u_z=0$ and $\nabla\cdot\vect u=0$, it follows that four of the six continuity conditions in \ber{6.5}{4} and \ber{6.5}{5} are satisfied trivially, and that $u_z$ and $\nabla\cdot\vect u$ remain zero after interaction with the boundary, so that $SH$-waves remain $SH$.
+
+Similarly, for an incident wave with $(\nabla\times\vect u)_z=0$ but with nonzero $u_z$ and $\nabla\cdot\vect u$, there is no coupling to $SH$ at a boundary. However, the coupling between $u_z$ and $\nabla\cdot\vect u$ implies that $P$ and $SV$ are coupled.
+
+In media whose density and Lam\'e parameters are depth-dependent, there is again decoupling between $SH$ and $P+SV$ motions: the coupling between $P$ and $SV$ is directly apparent in the wave equations, which do not separate into the form \ber{6.5}{2}. Instead, one finds two equations, each involving $\phi$ and $(\nabla\times\bg\psi)_z$.
+\end{seisbox}
+
+We shall consider a point source of $P$-waves, as shown in Figure~\fr{6.11}. (The figure also describes a simple point source of $SV$. Point sources that are more relevant for seismology are described in terms of cylindrical coordinates in the next chapter. A line source of $SV$ is described in Section~\sr{6.4}.) Thus we take here
+\begin{equation}
+\Phi=A4\pi\rho\alpha^2\,\delta(x)\,\delta(y)\,\delta(z-h)\exp(-i\omega t);\qquad \Psi=0. \eqn{6.29}
+\end{equation}
+Via the wave equation \er{6.27} for potential, this source generates a spherical wave
+\begin{equation}
+\phi^{\mathrm{inc}}(\vect x,t)=\frac AR\exp\left[i\omega\left(\frac R\alpha-t\right)\right]\qquad\text{with}\qquad R=\sqrt{x^2+y^2+(z-h)^2}, \eqn{6.30}
+\end{equation}
+% Source PDF 224
+\origpage{212}%
+which then is incident on the free surface at $z=0$. The total potentials are
+\begin{equation}
+\begin{aligned}
+\phi={}&Ai\omega\exp(-i\omega t)\int_0^\infty\frac p\xi J_0(\omega pr)\exp[i\omega\xi|z-h|]\,dp\qquad\note{incident wave}\\
+&+Ai\omega\exp(-i\omega t)\int_0^\infty\Pu\Pd\frac p\xi J_0(\omega pr)\exp[i\omega\xi(z+h)]\,dp\\
+&\hspace{14.5em}\note{generalized $\Pu\Pd$ reflection},
+\end{aligned} \eqn{6.31}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+\psi={}&Ai\omega\exp(-i\omega t)\int_0^\infty\left(\frac1{i\omega p}\frac\beta\alpha\Pu\Sd\right)\frac p\xi J_0(\omega pr)\exp[i\omega(\xi h+\eta z)]\,dp\\
+&\hspace{14.5em}\note{generalized $\Pu\Sd$ reflection}
+\end{aligned} \eqn{6.32}
+\end{equation}
+(see Box~\br{6.6}), in which $\Pu\Pd$ and $\Pu\Sd$ are the $p$-dependent coefficients described for the free surface in Chapter~\chr{5} (equations \er{5.27} and \er{5.28}).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-11}
+  \figcaption{6.11}{Two different point sources are shown at depth $h$ in an elastic half-space. \textbf{(a)} The $P$-wave source, leading to the spherical wave $\phi^{\mathrm{inc}}=(A/R)\exp i\omega(R/\alpha-t)$, where $R$ is the straight-line source--receiver distance. This source is a simple model of an explosion. \textbf{(b)} The $SV$-wave source, leading to $\psi^{\mathrm{inc}}=(A/R)\exp i\omega(R/\beta-t)$. \textbf{(c)} To visualize this $SV$ source, consider a small torus (doughnut) with its axis vertical and an axisymmetric motion in which particles of the torus ``roll,'' as shown by the arrows, so that particle motions are confined to vertical planes. It is clear that $SV$-waves are radiated by such a torus, and it can be shown that a source of this type, in the limit as the torus tends to a point, does have a spherically symmetric $\psi^{\mathrm{inc}}$ as given above.}
+\end{figure}
+
+We focus attention on the generalized $\Pu\Pd$ reflection in \er{6.31}, showing how it separates out into three different types of $P$-waves as range $r$ is increased.
+
+First we split $J_0$ into its traveling-wave components to obtain the generalized $\Pu\Pd$ reflection:
+\begin{equation}
+\begin{aligned}
+&\frac{Ai\omega}2\exp(-i\omega t)\intt\Pu\Pd\frac p\xi H_0^{(1)}(\omega pr)\exp\,[i\omega\xi(z+h)]\;dp\\
+&\qquad\sim A\sqrt{\frac{\omega}{2\pi r}}e^{-i(\omega t-\pi/4)}\intt\Pu\Pd\frac{\sqrt p}\xi\exp\,\bigl[i\omega(pr+\xi z+\xi h)\bigr]\;dp
+\end{aligned} \eqn{6.33}
+\end{equation}
+as $\omega\to\infty$ (compare with the derivation of \er{6.16} and \er{6.18}). Recall that $\operatorname{Im}\xi\ge0$, $\operatorname{Im}\eta\ge0$.
+
+% Source PDF 225
+\origpage{213}%
+\begin{seisbox}{6.6}{On cylindrical coordinates}
+Formulas \er{6.31} and \er{6.32} can be obtained using the theory of plane waves in Cartesian coordinates, the Weyl integral \er{6.4}, and subsequent conversion to cylindrical coordinates, parallel to our derivation of \er{6.9}. Much quicker, however, is the following method due to Lamb (1904), using cylindrical geometry throughout.
+
+Axisymmetric solutions of the homogeneous wave equations for potentials are
+\[
+J_0(\omega pr)\exp(\pm i\omega\xi z-i\omega t)\quad\text{for }\phi\quad\text{and}\quad J_0(\omega pr)\exp(\pm i\omega\eta z-i\omega t)\quad\text{for }\psi,
+\]
+where $\xi=\sqrt{\alpha^{-2}-p^2}$ and $\eta=\sqrt{\beta^{-2}-p^2}$. Suppose an incident upgoing $P$-wave and its reflections are expressed by the total fields
+\begin{align*}
+\phi&=J_0(\omega pr)[Ae^{-i\omega\xi z}+Be^{i\omega\xi z}]\exp(-i\omega t),\\
+\psi&=J_0(\omega pr)Ce^{i\omega\eta z}\exp(-i\omega t).
+\end{align*}
+Then, from $\vect u=\nabla\phi+\nabla\times\nabla\times(0,0,\psi)$ and $dJ_0(x)/dx=-J_1(x)$, we find
+\begin{align*}
+u_r&=\pd\phi r+\frac{\partial^2\psi}{\partial r\,\partial z}=-\omega pJ_1(\omega pr)[Ae^{-i\omega\xi z}+Be^{i\omega\xi z}+i\omega\eta Ce^{i\omega\eta z}]\exp(-i\omega t),\\
+u_z&=\pd\phi z-\frac1r\pop r\left(r\pd\psi r\right)=J_0(\omega pr)[-i\omega\xi Ae^{-i\omega\xi z}+i\omega\xi Be^{i\omega\xi z}+\omega^2p^2Ce^{i\omega\eta z}]\exp(-i\omega t).
+\end{align*}
+From Section~\sr{2.6}, with axisymmetry,
+\begin{equation}
+\begin{aligned}
+\tau_{zr}&=2\mu e_{zr}=\mu\left(\pd{u_r}z+\pd{u_z}r\right)\\
+&=i\omega^2J_1(\omega pr)[2\rho\beta^2p\xi(A-B)+\rho(1-2\beta^2p^2)(-i\omega pC)]\exp(-i\omega t)\qquad\text{on }z=0,
+\end{aligned} \beqn{6.6}{1}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+\tau_{zz}&=\lambda\operatorname{div}\vect u+2\mu\pd{u_z}z=-\frac{\lambda\omega^2}{\alpha^2}\phi+2\mu\pd{u_z}z\\
+&=-\omega^2J_0(\omega pr)[\rho(1-2\beta^2p^2)(A+B)+2\rho\beta^2p\eta(-i\omega pC)]\exp(-i\omega t)\qquad\text{on }z=0.
+\end{aligned} \beqn{6.6}{2}
+\end{equation}
+Equating \ber{6.6}{1} and \ber{6.6}{2} above to zero (the free-surface boundary conditions), we find equations that differ from those obtained in our study of plane waves only in the substitution of $-i\omega pC$ for the $C$ appearing in \er{5.23} and \er{5.24}. It follows that
+\begin{equation}
+B=A\Pu\Pd\quad\text{and}\quad C=\frac A{i\omega p}\frac\beta\alpha\Pu\Sd. \beqn{6.6}{3}
+\end{equation}
+where $\Pu\Pd$ and $\Pu\Sd$ are the reflection/conversion coefficients for displacement given in \er{5.27} and \er{5.28}. Formulas \er{6.31} and \er{6.32} follow immediately from the Sommerfeld integral for the incident wave and from superposition of reflections.
+\end{seisbox}
+
+Second, we inspect the branch cuts and steepest descents paths of the exponent in \er{6.33}. On the top Riemann sheet ($\operatorname{Im}\xi\ge0$, $\operatorname{Im}\eta\ge0$), as shown in Figure~\fr{6.12}, there is a saddle point at $p_{\mathrm s}=\alpha^{-1}\sin i_{\mathrm s}$ and a pole where $p=1/c_{\mathrm R}$ ($c_{\mathrm R}$ being the Rayleigh wave speed and a zero of the denominator of $\Pu\Pd$). If we compare the steepest descents path $\Gamma$
+% Source PDF 226
+\origpage{214}%
+of Figure~\fr{6.12}c with the singularities of Figure~\fr{6.12}b, we see that there is little interference from singularities, provided the reflection angle is small. This is the case in Figure~\fr{6.12}d, and the saddle point contribution alone is important. However, if $i_{\mathrm s}$ becomes large (i.e., if $r\gg z+h$), a strong interference takes place, as shown in Figure~\fr{6.12}e, leading to three identifiable contributions: (i) from $\Gamma_\alpha$, the main contribution is still from the saddle point, and can be interpreted as the surface $P$ reflection shown in Figure~\fr{6.12}a; (ii) from $\Gamma_\beta$, the main contribution comes from the vicinity of the branch point $p=1/\beta$. This propagation path is identifiable as an inhomogeneous $P$-wave decaying upward from the source to the free surface, followed by horizontal propagation along the free surface as an $SV$-wave and ending as an inhomogeneous $P$-wave decaying downward from free surface to receiver. It is called the \emph{surface S-wave.} Finally, (iii) from $\Gamma_{\mathrm R}$, the $P$-wave component of the Rayleigh wave is obtained, with amplitude given simply by the residue of the integrand \er{6.33}. Since
+\[
+\Pu\Pd\sim-\left(\frac1{p-1/c_{\mathrm R}}\right)\frac{8\sqrt{c_{\mathrm R}^{-2}-\alpha^{-2}}\sqrt{c_{\mathrm R}^{-2}-\beta^{-2}}}{c_{\mathrm R}^2\mathsf R'(1/c_{\mathrm R})}
+\]
+as $p\to1/c_{\mathrm R}$, where $\mathsf R(p)=4p^2\xi\eta+(1/\beta^2-2p^2)^2$ and $\mathsf R'=d\mathsf R/dp$, we find from \er{6.33} that the Rayleigh wave has $P$-wave component
+\begin{equation}
+\begin{aligned}
+\phi_{\mathrm R}\sim{}&-8A\sqrt{\frac{2\pi\omega}{rc_{\mathrm R}}}\sqrt{\frac1{c_{\mathrm R}^2}-\frac1{\beta^2}}\,\frac{e^{i\pi/4}}{c_{\mathrm R}^2\mathsf R'(1/c_{\mathrm R})}\\
+&\hspace{4em}\times\exp\left[i\omega\left(\frac r{c_{\mathrm R}}-t\right)\right]\exp\left[-\omega\sqrt{\frac1{c_{\mathrm R}^2}-\frac1{\alpha^2}}(z+h)\right]
+\end{aligned} \eqn{6.34}
+\end{equation}
+as $\omega\to\infty$. An estimate of the distance range at which this residue is \emph{not} picked up is given by seeing when the steepest descents path $\Gamma$ (Fig.~\fr{6.12}c) still lies below the Rayleigh pole. Roughly, this occurs where
+\[
+\frac1{\alpha\sin i_{\mathrm s}}>\frac1{c_{\mathrm R}},
+\]
+or, equivalently, for
+\begin{equation}
+\tan i_{\mathrm s}=\frac r{z+h}<\frac{c_{\mathrm R}}{\sqrt{\alpha^2-c_{\mathrm R}^2}}. \eqn{6.35}
+\end{equation}
+The inequality \er{6.35} was first obtained by Nakano, and interpreted as the distance range for which Rayleigh waves have not yet built up. If
+\[
+\frac r{z+h}\gg\frac{c_{\mathrm R}}{\sqrt{\alpha^2-c_{\mathrm R}^2}}\sim0.6,
+\]
+then the pole contribution is well isolated from branch cuts and the steepest descents path, and \er{6.34} will be significant.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-12}
+  \figcaption{6.12}{Diagrams for interpretation of the generalized reflection for a point source in an elastic half-space. \textbf{(a)} The source--receiver geometry and a reflected $P$-wave defining the reflection angle $i_{\mathrm s}$. \textbf{(b)} Branch cuts for $\xi$ and $\eta$ in the complex $p$-plane, together with a pole at $p=1/c_{\mathrm R}$. (\emph{Note:} For attenuating media, the branch cuts and pole on the positive real axis move up into the first quadrant.) \textbf{(c)} The steepest descents path $\Gamma$ for the exponent in \er{6.33}, this being the path such that $pr+\xi z+\xi h=R_0/\alpha+\text{positive imaginary quantity}=R_0/\alpha+iX^2$. One may solve for $p$ to find
+  \[
+  R_0^2p=r(iX^2+R_0/\alpha)\,\pm\,\sqrt{X^4-2iX^2R_0/\alpha}\;(z+h)
+  \]
+  on $\Gamma$, crossing the real axis at $p=p_{\mathrm s}=\alpha^{-1}\sin i_{\mathrm s}$ and also at $p_0=1/(\alpha\sin i_{\mathrm s})$. \textbf{(d)} For small $i_{\mathrm s}$, $p_{\mathrm s}$ is just to the right of the origin and the steepest descents path can be taken as in Fig.~\fr{6.8} for a small part of the first quadrant. \textbf{(e)} For large $i_{\mathrm s}$, $p_{\mathrm s}$ and $p_0$ are slightly to the left and the right of $1/\alpha$, and the integration path can be thought of as a sum of two branch-cut integrals, $\Gamma_\alpha$ and $\Gamma_\beta$, plus a circuit $\Gamma_{\mathrm R}$ picking up the residue from the Rayleigh pole.}
+\end{figure}
+
+% Source PDF 227
+\origpage{215}%
+We can analyze the $SV$-wave \er{6.32} along similar lines, generalizing $\Pu\Sd$ and finding that an ordinary downgoing $S$-wave is reflected from the incident spherical $P$-wave. Also present, at sufficient range, is a wave with horizontal slowness $1/\beta$. Known as the \emph{secondary S-wave,} this leaves the source as an inhomogeneous $P$-wave, decaying upward and then propagating horizontally as $S$ to the receiver. A Rayleigh pole is again present, and the residue gives
+\begin{equation}
+\begin{aligned}
+\psi_{\mathrm R}\sim{}&4A\sqrt{\frac{2\pi\omega}{rc_{\mathrm R}}}\,\frac{e^{i\pi/4}}{\omega\mathsf R'(1/c_{\mathrm R})}\left(\frac1{\beta^2}-\frac2{c_{\mathrm R}^2}\right)\\
+&\hspace{2em}\times\exp\left[i\omega\left(\frac r{c_{\mathrm R}}-t\right)\right]\exp\left[-\omega\sqrt{\frac1{c_{\mathrm R}^2}-\frac1{\alpha^2}}\,h-\omega\sqrt{\frac1{c_{\mathrm R}^2}-\frac1{\beta^2}}\,z\right]
+\end{aligned} \eqn{6.36}
+\end{equation}
+as $\omega\to\infty$.
+
+Corresponding displacements can be calculated from
+\[
+u=u_r=\pd\phi r+\frac{\partial^2\psi}{\partial r\,\partial z},\qquad w=u_z=\pd\phi z-\frac1r\pop r\left(\frac{r\partial\psi}{\partial r}\right).
+\]
+(We adhere to the common convention of $u$ for horizontal displacement, though now meaning the radial component rather than the horizontal Cartesian component in the $x$-direction.) The Rayleigh wave displacement at the surface ($z=0$) is then
+\begin{equation}
+\begin{aligned}
+u_{\mathrm R}&\sim-2iFe^{i\pi/4}\left[\frac2{c_{\mathrm R}}\sqrt{\frac1{c_{\mathrm R}^2}-\frac1{\beta^2}}\right]\exp\left[i\omega\left(\frac r{c_{\mathrm R}}-t\right)\right]\exp\left[-\omega\sqrt{\frac1{c_{\mathrm R}^2}-\frac1{\alpha^2}}\,h\right],\\[1ex]
+w_{\mathrm R}&\sim-2Fe^{i\pi/4}\left[\frac2{c_{\mathrm R}^2}-\frac1{\beta^2}\right]\exp\left[i\omega\left(\frac r{c_{\mathrm R}}-t\right)\right]\exp\left[-\omega\sqrt{\frac1{c_{\mathrm R}^2}-\frac1{\alpha^2}}\,h\right],
+\end{aligned} \eqn{6.37}
+\end{equation}
+where
+\[
+F=A\sqrt{\frac{2\pi\omega}{rc_{\mathrm R}}}\,\frac\omega{\beta^2\mathsf R'(1/c_{\mathrm R})}.
+\]
+
+Although the pole at $p=1/c_{\mathrm R}$ is a predominant feature of half-space problems, we shall find in the next section that other zeros of the Rayleigh function, occurring on different Riemann sheets, can also be significant. The main properties of Rayleigh waves are summarized in Box~\br{6.7}.
+
+In our analysis of spherical waves incident on plane boundaries, we have now seen two phenomena, head waves and Rayleigh waves, that are not manifested when the incident wavefront is plane. Our asymptotic formulas that evaluate these phenomena have enabled us quickly to assess many of their properties, but now we turn to an alternative approach that, for Lamb's problem, can be made exact.
+
+% Source PDF 228 (Figure 6.12) and 229 (its caption, Box 6.7)
+\origpage{216}%
+\origpage{217}%
+\begin{seisbox}{6.7}{Outstanding features of Rayleigh waves from a buried point source}
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em,parsep=0pt,listparindent=1.5em]
+\item Attenuation behaves like $r^{-1/2}$ with distance, as compared with body waves ($\sim r^{-1}$) and head waves ($r^{-2}$), so that Rayleigh waves must dominate the ground motion at sufficient range. Note that the ratio between horizontal and vertical motions in the \emph{cylindrical} Rayleigh wave \er{6.37} is just that found for a \emph{plane} Rayleigh wave in Problem~\pr{5.4}b.
+\item Phase delay is given by $\omega r/c_{\mathrm R}$, and is independent of depth $h$, so that the travel time curve is a straight line.
+\item Amplitude is an exponentially decaying function of $h$ and $\omega$:
+\[
+\exp[-\omega\sqrt{c_{\mathrm R}^{-2}-\alpha^{-2}}\,h]\sim\exp[-\sqrt{0.9}\,\omega h/\beta].
+\]
+For an $S$-wave source, this becomes
+\[
+\exp[-\omega\sqrt{c_{\mathrm R}^{-2}-\beta^{-2}}\,h]\sim\exp[-\sqrt{0.2}\,\omega h/\beta].
+\]
+\item Particle motion is retrograde elliptical ($w$ has a phase shift of $-\pi/2$ with respect to $u$, and hence a phase advance of $+\pi/2$; see Box~\br{5.5}), and the ellipticity is the same as for the free Rayleigh waves described in Section~\sr{5.3}.
+\item From items 2 and 3 above, the slope of the phase spectrum is a function of range but not of depth, and the shape of the amplitude spectrum is a function of depth but not of range. Therefore, the amplitude and phase are independent of each other. This is a common feature of what we generally call \emph{normal modes,} to be investigated in more detail for a layered medium in Chapter~\chr{7}. This independence, of course, violates causality (see Box~\br{5.8}), hence it is meaningless to speak of the ``first motion'' of Rayleigh waves or individual normal modes.
+\end{enumerate}
+\end{seisbox}
+
+% Source PDF 230
+\origpage{218}%
+\section{Cagniard--De Hoop Methods for Line Sources}\label{sec:6.4}
+
+The time-dependence of sources we have considered so far in this chapter has been $\exp(-i\omega t)$, and we have been seeking a way to express the response (i.e., some physical variable, evaluated at a receiver) in the form $\tilde r(\omega)\exp(-i\omega t)$. Written in input--output form,
+\[
+\exp(-i\omega t)\to\text{Elastic medium}\to\tilde r(\omega)\exp(-i\omega t).
+\]
+For many purposes, the goal is to find the response $r(t)$ to an input $\delta(t)$. Then
+\[
+\delta(t)=\frac1{2\pi}\intt\exp(-i\omega t)d\omega\to\text{Elastic medium}\to\frac1{2\pi}\intt\tilde r(\omega)\exp(-i\omega t)d\omega=r(t),
+\]
+and we see that $r(t)$ is the inverse Fourier transform of $\tilde r(\omega)$. The physical causality requires $r(t)=0$ for $t<0$, and note that so far we have been looking at details of the Fourier transform of $r(t)$ primarily for real positive $\omega$. Knowing $r(t)$, we can express the response to an arbitrary input $x(t)$ by the convolution
+\begin{equation}
+x(t)=\intt x(t-\tau)\delta(\tau)\,d\tau\to\text{Elastic medium}\to\int_0^\infty x(t-\tau)r(\tau)\,d\tau. \eqn{6.38}
+\end{equation}
+(Integration can be restricted to positive $\tau$, because $r$ is causal.)
+
+Using Cagniard's method, we shall work with the Laplace transform of $r(t)$:
+\begin{equation}
+\overline r(s)=\int_0^\infty r(t)e^{-st}\,dt\qquad\note{in which $s$ is \emph{real} and \emph{positive}}. \eqn{6.39}
+\end{equation}
+Supposing that an explicit solution for $\overline r(s)$ can be found, the use of Cagniard's method entails manipulation of the expression for $\overline r(s)$ until it is in the form of \er{6.39}. Then, whatever appears as the integrand factor $r(t)$ can be identified as the impulse response in the time domain. (The contribution of de Hoop was to simplify the methods of manipulation. It should be noted that Cagniard attributes his method to Carson. It was developed also by Smirnov and Sobolev; Pekeris; Sauter; Garvin; and Gilbert.) Once the impulse response is known, the problem is regarded as solved, because the response to an arbitrary input can be obtained by convolution.
+
+It is not obvious, however, that the impulse response $r(t)$ is uniquely determined by the above procedure from $\overline r(s)$ known only for real positive $s$. After all, the inverse transform of \er{6.39} is
+\[
+r(t)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}\overline r(s)e^{st}\,ds
+\]
+(in which the line of integration lies to the right of all singularities of $\overline r(s)$), requiring the analysis of $\overline r(s)$ for complex $s$. Fortunately for us, Cagniard (1962, Chapter~3) proved that identifying $r(t)$ from the integrand of $\overline r(s)$ written in the form \er{6.39} does indeed uniquely determine the required impulse response under fairly minor constraints on the
+% Source PDF 231
+\origpage{219}%
+differentiability and boundedness of $r(t)$. This is known as Lerch's lemma (or theorem). The proof is intricate and long, and is omitted here.
+
+It is clear that $\overline r(s)$ can be obtained from formal substitution of $\omega=is$ in the expressions for $\tilde r(\omega)$ in our Sections \sr{6.1}--\sr{6.3}. It is convenient, however, to derive $\overline r(s)$ directly from Laplace transformation of the output when the source is $\delta(t)$. For example, in two-dimensional problems involving propagation normal to the Cartesian $y$-direction, we seek to obtain the functional form of $r=r(x,z,t)$. With an input $\delta(t)$, we shall find it convenient to take a spatial Fourier transform over $x$ and a Laplace transform over $t$, obtaining an algebraic expression for the double transform $\tilde{\overline r}=\tilde{\overline r}(k_x,z,s)$. The inverse Fourier transform is then
+\[
+\overline r(x,z,s)=\frac1{2\pi}\intt\tilde{\overline r}(k_x,z,s)\exp(ik_xx)\,dk_x.
+\]
+Since $k_x$ here is the horizontal component of wavenumber, we extract a factor $is$ and identify $k_x/(is)=p$ as the ray parameter. Then
+\begin{equation}
+\overline r(x,z,s)=-\frac{is}{2\pi}\int_{-i\infty}^{i\infty}\tilde{\overline r}(isp,z,s)e^{-spx}\,dp. \eqn{6.40}
+\end{equation}
+Regarding $p$ here as a dummy variable of integration, it remains to manipulate \er{6.40} into the form of the integral in \er{6.39}. The resulting integrand then permits $r(x,z,t)$ to be recognized immediately, without ever having to carry out an integration.
+
+The surprising and most important feature of Cagniard's method is that by obtaining and then manipulating an explicit expression $\tilde{\overline r}$ for the doubly transformed solution, we can end up with the solution $r(x,z,t)$ where we want it, namely in the space--time domain, \emph{without actually having to carry out either one of the two inverse transform integrals.}
+
+Note that $s$ appears in the integral \er{6.39} in only one position, as a factor of the exponent. The manipulation of \er{6.40} often leads to a form
+\begin{equation}
+\overline r=s^n\int_0^\infty g(t)e^{-st}\,dt, \eqn{6.41}
+\end{equation}
+in which case the impulse response can be calculated from
+\[
+r(t)=\frac{d^n}{dt^n}g(t)
+\]
+in which $g(t)$ is known explicitly. Alternatively, taking as input a delta function that has been integrated $n$ times, the response is directly recognized as $g(t)$.
+
+In the remainder of this section we shall investigate the above method for line sources of $SH$-waves, and for a line source of $P$-$SV$ waves in an elastic half-space. We shall find the medium response can be given exactly by algebraic expressions. Extension of the method to point sources is given in the next section, and we conclude the chapter with some overall comparisons between the Cagniard--de Hoop approach, and the Fourier transform methods discussed in Section \sr{6.1}--\sr{6.3}.
+
+We begin with a simple $SH$ problem. Using Cartesians $(x,y,z)$, we suppose that a line source in an infinite elastic medium acts along the $y$-axis and consists of a body force acting
+% Source PDF 232
+\origpage{220}%
+impulsively in the $y$-direction. Thus the body force is
+\[
+\vect f=(0,A\,\delta(x)\,\delta(z)\,\delta(t),0),
+\]
+where $A$ is a constant having the dimensions of impulse per unit length. Only the $y$-component of displacement is excited by this source, so that displacement $\vect u$ is $(0,v(x,z,t),0)$. The equation for $v$ is
+\begin{equation}
+\rho\ddot v=A\,\delta(x)\,\delta(z)\,\delta(t)+\mu\nabla^2v, \eqn{6.42}
+\end{equation}
+and both $v$ and $\dot v$ are zero for $t<0$.
+
+To solve for $v$ at later times, the simplest method is to take the point-source solution of Box~\br{4.1} and integrate for sources all along the $y$-axis:
+\[
+v(x,z,t)=\frac1{4\pi\beta^2}\intt\frac A\rho\frac1{R_3}\delta\left(t-\frac{R_3}\beta\right)dy,
+\]
+where $R_3=\sqrt{x^2+y^2+z^2}$. Since $dy/R_3=dR_3/y$ and $R_3$ is even in $y$,
+\begin{equation}
+v(x,z,t)=\frac A{2\pi\rho\beta^2}\int_R^\infty\frac1y\delta\left(t-\frac{R_3}\beta\right)dR_3=\left\{\begin{aligned}
+&0&&\text{for }t<\frac R\beta,\\
+&\frac A{2\pi\rho\beta^2}\frac1{\sqrt{t^2-\dfrac{R^2}{\beta^2}}}\quad&&\text{for }t>\frac R\beta,
+\end{aligned}\right. \eqn{6.43}
+\end{equation}
+where $R=\sqrt{x^2+z^2}$ is the distance function for two-dimensional problems.
+
+Let us now derive \er{6.43} again, using the Cagniard--de Hoop approach.
+
+Taking the double transform
+\[
+\intt\exp(-ik_xx)dx\int_0^\infty e^{-st}\,dt,
+\]
+we find
+\begin{equation}
+\pdd{}zv(k_x,z,s)=-\frac A{\rho\beta^2}\delta(z)+n^2v(k_x,z,s),\qquad\text{where }n^2=k_x^2+\frac{s^2}{\beta^2}. \eqn{6.44}
+\end{equation}
+Thus everywhere except at $z=0$, we know $\partial^2v/\partial z^2=n^2v$, with solutions
+\[
+v(k_x,z,s)=ae^{nz}+be^{-nz}\qquad\note{fixing the choice of root by $n>0$}
+\]
+for some constants $a$ and $b$. Considering separately the two regions $z\gtrless0$ and requiring $v$ to be bounded as $z\to\pm\infty$, we see that $a=0$ for $z>0$ and $b=0$ for $z<0$. But \er{6.44} implies
+% Source PDF 233
+\origpage{221}%
+that $v$ is continuous across $z=0$, and $\partial v/\partial z$ has a step jump down of amount $A/\rho\beta^2$. It follows that $v\propto e^{-n|z|}$, and knowing the magnitude of the step in $\partial v/\partial z$ we finally find
+\begin{equation}
+v(k_x,z,s)=\frac A{2\rho\beta^2n}e^{-n|z|}. \eqn{6.45}
+\end{equation}
+(Alternatively, we can obtain \er{6.45} by transforming the $z$-dependence in \er{6.44} and using poles in the $k_z$ plane, just as we did in deriving the Weyl integral, \er{6.4}.) In \er{6.45}, we have obtained the necessary explicit form of the double-transformed solution, needed as part of the Cagniard method.
+
+The Laplace transform of the space--time solution we seek is now
+\begin{equation}
+v(x,z,s)=\frac A{4\pi\rho\beta^2}\intt\frac{\exp(ik_xx-n|z|)}ndk_x \eqn{6.46}
+\end{equation}
+with $\operatorname{Re}n=\operatorname{Re}(\sqrt{k_x^2+s^2/\beta^2})>0$, generalized from the previous $n>0$ to allow discussion of complex values. Observe in \er{6.46} that $k_x$ is a dummy variable of integration, and write it instead as $k_x=isp$. Then
+\begin{equation}
+v(x,z,s)=\frac A{4\pi\rho\beta^2}\int_{-i\infty}^{i\infty}\frac{-ie^{-s(px+\eta|z|)}}\eta\,dp \eqn{6.47}
+\end{equation}
+where $\eta=\sqrt{\beta^{-2}-p^2}$, and $\operatorname{Re}\eta>0$.
+
+Already we have isolated $s$ to just one position in the integrand \er{6.47}; we now continue the manipulations to force \er{6.47} into the form of a forward Laplace transform. To this end, we write the real and imaginary parts of $(1/\eta)e^{-s(px+\eta|z|)}$ as $E(p)$ and $O(p)$, respectively, noting that $E$ is even and $O$ is odd for imaginary values of $p$. Then
+\[
+\int_{-i\infty}^{i\infty}-i(E+iO)dp=-2i\int_0^{i\infty}E\,dp=2\operatorname{Im}\left\{\int_0^{i\infty}(E+iO)\,dp\right\},
+\]
+and hence
+\begin{equation}
+v(x,z,s)=\frac A{2\pi\rho\beta^2}\operatorname{Im}\left\{\int_0^{i\infty}\frac{e^{-s(px+\eta|z|)}}\eta dp\right\}. \eqn{6.48}
+\end{equation}
+Titchmarsh (1939) gives a result similar to our derivation of \er{6.48} from \er{6.47}, and calls it ``the principle of reflection.'' The branch cuts for $\eta$ are determined now by $\operatorname{Re}\eta\ge0$, and are shown in Figure~\fr{6.13}. (To analyze Fourier transforms, note that we chose $\operatorname{Im}\eta\ge0$, for which branch cuts were much more complicated, involving parts of the real and imaginary $p$-axes.)
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-13}
+  \figcaption{6.13}{Branch cuts and integration path in the complex $p$-plane for the Laplace transform \er{6.48}.}
+\end{figure}
+
+If we are to force \er{6.48} into the form of a forward Laplace transform, we must investigate the path $C$ in the complex $p$-plane for which the quantity $px+\eta|z|$ is real. It is natural to label this quantity as $t$, so that the exponential in \er{6.48} becomes $e^{-st}$, and then we shall use
+\begin{equation}
+t=px+\eta|z| \eqn{6.49}
+\end{equation}
+% Source PDF 234
+\origpage{222}%
+as an independent variable of integration, instead of $p$. We call the path $C$, given by $p=p(t)$ where $t$ is real and positive, the \emph{Cagniard path.} Our next step is to find how this path is parameterized by real values of $t$ increasing from zero to infinity.
+
+Solving \er{6.49} for $p$ as a function of $t$ merely requires solving a quadratic equation, and one of the roots is
+\begin{equation}
+p=\left\{\begin{aligned}
+&\frac{xt-|z|\sqrt{\dfrac{R^2}{\beta^2}-t^2}}{R^2}\quad&&\text{for }t\le\frac R\beta\\[1ex]
+&\frac{xt+i|z|\sqrt{t^2-\dfrac{R^2}{\beta^2}}}{R^2}\quad&&\text{for }t\ge\frac R\beta.
+\end{aligned}\right. \eqn{6.50}
+\end{equation}
+In Figure~\fr{6.14}, we show the path $p=p(t)$ given by \er{6.50} in the complex $p$-plane for different real values of $t$. We have taken $x>0$. If $x<0$, the mirror image
+\begin{center}\input{figures/sk6-1}\end{center}
+\noindent can be used for $C$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-14}
+  \figcaption{6.14}{\textbf{(a)} The Cagniard path $C$ given by \er{6.50} is shown in the complex $p$-plane, beginning at $t=0$ on the negative real $p$-axis, turning on to a branch of a hyperbola at $t=R/\beta$, and continuing into the first quadrant along a path with asymptote making the angle $j=\tan^{-1}x/|z|$ with the positive imaginary $p$-axis. Note that on the real $p$-axis, $C$ cannot lie on the branch cuts. Also shown is part of a large arc in the first quadrant, connecting the imaginary $p$-axis and $C$. \textbf{(b)} Angle $j$ is identified as the angle of incidence of the ray from source to receiver.}
+\end{figure}
+
+The next stage is to see if the integral \er{6.48} up the positive imaginary $p$-axis can instead be taken over the Cagniard path, on which $t$ increases from zero to infinity. If we can do this, then $v(x,z,s)$ will look like an explicit Laplace transform from whose integrand we can identify our desired solution in the space--time domain. In fact, there is no contribution from the integrand in \er{6.48} along that part of $C$ between $t=0$ and $t=R/\beta$, since the integrand and the small increments $dp$ are purely real. Neither is there a contribution from the large arc $C$ in the first quadrant (see Box~\br{6.8}). Since there are no singularities between $C$ and the positive imaginary $p$-axis, we conclude that
+\begin{equation}
+v(x,z,s)=\frac A{2\pi\rho\beta^2}\operatorname{Im}\left\{\int_C\frac{e^{-s(px+\eta|z|)}}\eta dp\right\}. \eqn{6.51}
+\end{equation}
+
+% Source PDF 235
+\origpage{223}%
+It remains only to convert to using $t$ as the variable of integration. From \er{6.49} and \er{6.50}, one can show that
+\[
+\frac{dp}{dt}=\frac{i\eta}{\sqrt{t^2-R^2/\beta^2}}\qquad\text{on }C,\text{ for }t>R/\beta,
+\]
+which gives
+\begin{equation}
+v(x,z,s)=\frac A{2\pi\rho\beta^2}\int_{R/\beta}^\infty\frac{e^{-st}}{\sqrt{t^2-R^2/\beta^2}}dt. \eqn{6.52}
+\end{equation}
+From this expression we can at last identify the time-domain solution as
+\begin{equation}
+v(x,z,t)=\frac A{2\pi\rho\beta^2}\frac{H(t-R/\beta)}{\sqrt{t^2-R^2/\beta^2}}. \eqnagain{6.43}
+\end{equation}
+
+This concludes our rederivation of the delta-function response. Note that the pulse shape \er{6.43} has the arrival time $t=R/\beta$, which we should expect. There is a singularity in $v$ at $t=R/\beta$, but it is integrable, so that there is no difficulty in obtaining by convolution the response to a body force $\vect f$ with general time dependence.
+
+% Source PDF 236
+\origpage{224}%
+\begin{seisbox}{6.8}{An example of Jordan's Lemma}
+We shall show that
+\[
+\int_{C_1}\frac{e^{-s(px+\eta|z|)}}\eta dp\to0
+\]
+as the radius of large arc $C_1$ (shown in Fig.~\fr{6.14}) tends to $\infty$.
+
+On $C_1$, $p=Le^{i\theta}$ for some large $L$, and $0\le\pi/2-j\le\theta\le\pi/2$. Then $\eta\sim-ip$ (since $\operatorname{Re}\eta>0$), and $\eta\sim L\sin\theta-iL\cos\theta$, hence
+\begin{equation}
+\left|\int_{C_1}\right|\le\int_{\pi/2-j}^{\pi/2}2\exp[-s(L\cos\theta x+L\sin\theta|z|)]\,d\theta \beqn{6.8}{1}
+\end{equation}
+(provided $L$ is large enough; the ``2'' is inserted to ensure correctness of $\le$). If neither $x$ nor $z$ is zero, the exponent here is vanishingly small for all $\theta$. If $x$ is zero, then $j=0$ and the Cagniard path is just the imaginary axis, so there is nothing to prove. But if $z$ is zero, then $j=\pi/2$ and we must check that the integral in \ber{6.8}{1} still tends to zero for large $L$, even though the integrand in \ber{6.8}{1} does not tend to zero as $\theta\to\pi/2$. We use the inequality $1-2\theta/\pi<\cos\theta$ for $0<\theta<\pi/2$. Then from \ber{6.8}{1}, with $|z|=0$,
+\[
+\left|\int_{C_1}\right|\le\int_0^{\pi/2}2e^{-sL(1-2\theta/\pi)x}d\theta=\frac\pi{sLx}(1-e^{-sLx})\to0\qquad\text{as }L\to\infty.
+\]
+
+More generally, it is true that $\int_\Gamma e^{-\lambda p}f(p)dp\to0$ as $L\to\infty$, where $\lambda$ is real and positive, $\Gamma$ is the semicircle $p=Le^{i\theta}$ ($-\pi/2\le\theta\le\pi/2$), and $|f(p)|\to0$ as $|p|\to\infty$ on $\Gamma$. This general result is Jordan's Lemma, often stated for negative imaginary $\lambda$, and with $\Gamma$ as the upper semicircle with $0\le\theta\le\pi$.
+\end{seisbox}
+
+Next we examine a simple $SH$ problem in which head waves can arise. We suppose that a line source given by $\vect f=(0,A\,\delta(x)\,\delta(z-z_0)\,\delta(t),0)$ acts in a homogeneous half-space $z<0$, so that $z_0<0$, with another half-space in $z>0$ and welded contact along $z=0$. Density and shear speed are $\rho_1$ and $\beta_1$ for the upper medium, $\rho_2$ and $\beta_2$ for the lower (see Figure~\fr{6.15}). Taking the double transform $(x,t)\to(k_x,s)$, it follows from \er{6.45} that the incident wave in the upper medium is
+\begin{equation}
+v^{\mathrm{inc}}(k_x,z,s)=\frac A{2\rho_1\beta_1^2s\eta_1}\exp(-s\eta_1|z-z_0|), \eqn{6.53}
+\end{equation}
+where $\eta_1=\sqrt{1/\beta_1^2-p^2}$. Continuity of $v$ and $\tau_{yz}=\mu\,\partial v/\partial z$ across $z=0$ determines reflection and transmission coefficients $\Sd\Su$ and $\Sd\Sd$, and from \er{5.33} these are
+\[
+\Sd\Su=\frac{\mu_1\eta_1-\mu_2\eta_2}{\mu_1\eta_2+\mu_2\eta_2}\ednotemark,\qquad \Sd\Sd=\frac{2\mu_1\eta_1}{\mu_1\eta_1+\mu_2\eta_2}.
+\]
+\ednotetext{The first term in the denominator of $\Sd\Su$ is printed as $\mu_1\eta_2$; it should be $\mu_1\eta_1$, as in $\Sd\Sd$ and in \er{6.56}.}%
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-15}
+  \figcaption{6.15}{\textbf{(a)} Parameters for a line source of $SH$ at $x=0$, $z=z_0<0$, in a medium consisting of two half-spaces in welded contact along $z=0$. $R_0=\sqrt{x^2+(z+z_0)^2}$ is the distance of the receiver from an image source in the lower medium. We presume $\beta_2>\beta_1$, and the critical angle $j_{\mathrm c}=\sin^{-1}(\beta_1/\beta_2)$. The wide-angle reflection has an angle of incidence $j_{\mathrm s}$, and $j_{\mathrm s}>j_{\mathrm c}$. \textbf{(b)} Features of the complex ray-parameter plane for evaluation of the generalized reflection \er{6.56} at a receiver beyond the critical distance, so that $j_{\mathrm s}>j_{\mathrm c}$ (see (a)), and head waves can occur beginning at $t=t_{\mathrm h}$.}
+\end{figure}
+
+The total fields are then
+% Source PDF 237
+\origpage{225}%
+\begin{align}
+\text{in }z<0,\quad v(k_x,z,s)&=\frac A{2\mu_1s\eta_1}\{\exp(-s\eta_1|z-z_0|)+\Sd\Su\exp[-s\eta_1|z+z_0|]\}, \eqn{6.54}\\
+\text{in }z>0,\quad v(k_x,z,s)&=\frac A{2\mu_1s\eta_1}\Sd\Sd\exp[-s(\eta_2z+\eta_1|z_0|)]. \eqn{6.55}
+\end{align}
+These are the algebraic expressions needed to start the Cagniard--de Hoop inversion. We have already examined the first term in \er{6.54}. We shall now examine the second term, which we can call $v^{\mathrm{refl}}$, giving the generalized reflection response in the upper medium. Following the steps that led to \er{6.48}, we know that
+\begin{equation}
+v^{\mathrm{refl}}(x,z,s)=\frac A{2\pi\rho_1\beta_1^2}\operatorname{Im}\left\{\int_0^{i\infty}\frac1{\eta_1}\left(\frac{\mu_1\eta_1-\mu_2\eta_2}{\mu_1\eta_1+\mu_2\eta_2}\right)\exp[-s(px+\eta_1|z+z_0|)]\,dp\right\} \eqn{6.56}
+\end{equation}
+involving branches defined by $\operatorname{Re}\eta_1\ge0$, $\operatorname{Re}\eta_2\ge0$.
+
+The Cagniard path $C$ for the reflection is a solution $p=p(t)$ of
+\begin{equation}
+t=px+\eta_1|z+z_0|, \eqn{6.57}
+\end{equation}
+% Source PDF 238
+\origpage{226}%
+that is,
+\begin{alignat}{2}
+\smash{\raisebox{-5.6ex}{$p=\left\{\rule[-9.6ex]{0pt}{19.4ex}\right.$}}\;&\frac{xt-|z+z_0|\sqrt{\dfrac{R_0^2}{\beta_1^2}-t^2}}{R_0^2}&\quad&t\le\frac{R_0}{\beta_1} \eqn{6.57a}\\
+&\frac{xt+i|z+z_0|\sqrt{t^2-\dfrac{R_0^2}{\beta_1^2}}}{R_0^2}&\quad&t\ge\frac{R_0}{\beta_1} \eqn{6.57b}
+\end{alignat}
+where $R_0=\sqrt{x^2+(z+z_0)^2}$ is the distance between receiver and image source (see Fig.~\fr{6.15}b). It is interesting to compare this Cagniard path with the steepest descents path of integration for \er{6.56}. To find this latter path, we adopt the terminology of Box~\br{6.3} with $x=s$, $\zeta=p$, and $f=-(px+\eta_1|z+z_0|)$. A saddle point $p=p_{\mathrm s}$ must be such that $f'(p_{\mathrm s})=0$, i.e., $x\cos j_{\mathrm s}=|z+z_0|\sin j_{\mathrm s}$, where $p_{\mathrm s}=\beta_1^{-1}\sin j_{\mathrm s}$, so that $p_{\mathrm s}$ is just the ray parameter for the reflected ray between source and receiver, having $j_{\mathrm s}$ as the angle of incidence in the upper medium (Fig.~\fr{6.15}a). Note that some close parallels with Section~\sr{6.2} are beginning to emerge (see \er{6.19}). In that section, we analyzed a $P$-wave problem, used a Fourier transform, and considered a point source. Yet here we find essentially the same saddle-point position. A difference now is that the steepest descents path is perpendicular to the real $p$-axis; i.e., angle $\chi=\pi/2$ (see Box~\br{6.3}), whereas previously we found $\chi=-\pi/4$. In fact, where the Cagniard path lies on the real axis \er{6.57a}, it lies on a ``ridge'' of the integrand, the ridge descending to a saddle point at $p_{\mathrm s}=x/(R_0\beta_1)=\beta_1^{-1}\sin j_{\mathrm s}$ as $t$ increases to $R_0/\beta_1$. There the Cagniard path turns through $\pi/2$ and follows a ``valley'' of the integrand, which is the ordinary steepest descents path for $t$ increasing from $R_0/\beta_1$ (see \er{6.57b}).
+
+If the receiver is in a position such that $x/R_0<\beta_1/\beta_2$, then the point of departure of the Cagniard path from the real $p$-axis lies to the left of branch cuts emanating from $p=1/\beta_1$ and $p=1/\beta_2$. (The inequality implies that $x$ is less than the critical distance at which head waves begin to be observable.) No interference with the branch cuts can occur, and since
+\[
+dp/dt=i\eta_1\big/\!\sqrt{t^2-R_0^2/\beta_1^2}\qquad\text{on }C\text{ (for }t>R_0/\beta_1),
+\]
+it follows that
+\begin{equation}
+v^{\mathrm{refl}}(x,z,t)=\frac A{2\pi\rho_1\beta_1^2}\operatorname{Re}\left\{\frac{\mu_1\eta_1-\mu_2\eta_2}{\mu_1\eta_1+\mu_2\eta_2}\right\}\frac{H(t-R_0/\beta_1)}{\sqrt{t^2-R_0^2/\beta_1^2}}. \eqn{6.58}
+\end{equation}
+(There is no contribution for $t<R_0/\beta_1$, since then $p(t)$ is real (see \er{6.57a}), and the integrand \er{6.56} has zero imaginary part.) This algebraic formula \er{6.58} is exact, and is evaluated for $t>R_0/\beta_1$ by first using \er{6.57b} to obtain a corresponding point on the Cagniard path, then finding $\eta_i=\sqrt{\beta_i^{-2}-p^2}$ ($i=1,2$); and finally, substituting into \er{6.58}. This an example of what we can naturally call a \emph{narrow-angle} reflection.
+
+If the receiver is beyond the critical distance, so that $\beta_1/\beta_2<x/R_0<1$ and we expect a \emph{wide-angle} reflection (see discussion of \er{6.23}), then the Cagniard path departs from the real $p$-axis at a point $p=p_{\mathrm s}$ between $1/\beta_2$ and $1/\beta_1$, as shown in Figure~\fr{6.15}b. The deformation
+% Source PDF 239
+\origpage{227}%
+from the positive imaginary $p$-axis \er{6.56} to the Cagniard path proceeds just as before, but now there can be a contribution from that part of the path which lies on the real $p$-axis. This is the head-wave contribution, which arises in the evaluation of \er{6.56} along the Cagniard path for real $p$-values between $1/\beta_2$ and $\beta_1^{-1}\sin j_{\mathrm s}$; then $\eta_2$ is pure imaginary, so that the integrand has a nonzero imaginary part. Corresponding values of time are found from \er{6.57}:
+\[
+\text{at }p=1/\beta_2,\qquad t=t_{\mathrm h}=x/\beta_2+|z+z_0|\sqrt{\beta_1^{-2}-\beta_2^{-2}},
+\]
+$t_{\mathrm h}$ being the arrival time at $(x,z)$ of head waves from $(0,z_0)$;
+\[
+\text{at }p=\beta_1^{-1}\sin j_s,\qquad t=R_0/\beta_1,
+\]
+the arrival time of the wide-angle reflection. Between times $t_{\mathrm h}$ and $R_0/\beta_1$, $\eta_2$ is a negative pure imaginary quantity. It follows that an exact formula for the generalized reflection is
+\begin{equation}
+\begin{aligned}
+v^{\mathrm{refl}}(x,z,t)={}&\frac A{2\pi\rho_1\beta_1^2}\operatorname{Im}\left\{\frac{\mu_1\eta_1-\mu_2\eta_2}{\mu_1\eta_1+\mu_2\eta_2}\right\}\frac{H(t-t_{\mathrm h})-H(t-R_0/\beta_1)}{\sqrt{R_0^2/\beta_1^2-t^2}}\\
+&+\frac A{2\pi\rho_1\beta_1^2}\operatorname{Re}\left\{\frac{\mu_1\eta_1-\mu_2\eta_2}{\mu_1\eta_1+\mu_2\eta_2}\right\}\frac{H(t-R_0/\beta_1)}{\sqrt{t^2-R_0^2/\beta_1^2}}.
+\end{aligned} \eqn{6.59}
+\end{equation}
+The last term here evaluates the shape of the wide-angle reflection at time $t>R_0/\beta_1$. However, there is a phase shift, because associated waves in the lower medium are inhomogeneous ($p>1/\beta_2$). As we showed in Box~\br{5.6} and in Section~\sr{6.2}, the pulse shape of the wide-angle reflection is a linear sum of the incident pulse shape and its Hilbert transform. The latter involves motions often called the head-wave term. In this sense, one can speak of the wide-angle reflection as ``emerging from the tail of the head wave.'' Note, however, that the attempt to separate the head-wave and reflection contributions will fail whenever there is a breakdown of the approximate (asymptotic) theory for each contribution (e.g., \er{6.26}, if the receiver is near the critical distance, so that $L$ is very small). Although this is a breakdown of terminology, \er{6.59} continues to give the exact total effect of ``head wave'' plus ``reflection'' even when $L$ is small.
+
+The final problem we shall consider in this section on the exact impulse response for two-dimensional problems is that of a line source of $P$--$SV$ waves in a half-space taken as the region $z<0$,$\ednotemark$ with a free surface at $z=0$ so that a Rayleigh wave is generated.%
+\ednotetext{Printed $z<0$; but the source below is at depth $h$, and formulas \er{6.64} and Box~\br{6.9} (``for $0\le z\le h$'') are those for a half-space $z>0$, as in Section~\sr{6.3} and Figure~\fr{6.16}a.}
+We closely follow Chapman (1972), obtaining exact results that have many points of similarity with Section~\sr{6.3} above. One new idea is introduced: the concept of a ``leaking mode,'' associated with zeros of the Rayleigh function lying in the Riemann sheet $\{\operatorname{Re}\xi<0;\operatorname{Re}\eta>0\}$.
+
+We shall consider $P$--$SV$ motions with displacement only in the $x$- and $z$-directions. Then, from an argument given in Section~\sr{5.1}, it is sufficient to work with scalar potentials $\phi$ and $\psi$ related to displacement via
+\begin{equation}
+\vect u=\nabla\phi+\nabla\times(0,\psi,0)=(\partial\phi/\partial x-\partial\psi/\partial z,0,\partial\phi/\partial z+\partial\psi/\partial x). \eqn{6.60}
+\end{equation}
+% Source PDF 240
+\origpage{228}%
+The source of such motions is a body force $\vect f$, which (without loss of generality) is given by $\vect f=\nabla\Phi+\nabla\times(0,\Psi,0)$. From Lam\'e's theorem, potentials satisfy
+\begin{equation}
+\ddot\phi=\alpha^2\nabla^2\phi+\Phi/\rho\qquad\text{and}\qquad\ddot\psi=\beta^2\nabla^2\psi+\Psi/\rho, \eqn{6.61}
+\end{equation}
+and to specialize to a line source at depth $h$, we take
+\begin{equation}
+\begin{aligned}
+\Phi(x,z,t)&=L_0(t)\,\delta(x)\,\delta(z-h)\qquad\note{$P$-wave source},\\
+\Psi(x,z,t)&=M_0(t)\,\delta(x)\,\delta(z-h)\qquad\note{$SV$-wave source}.
+\end{aligned} \eqn{6.62}
+\end{equation}
+
+Each of these two sources generates a wave incident on the free surface, and after the transformation $(x,t)\to(k_x,s)$ we see by comparison with \er{6.53} that the incident waves have potentials
+\begin{equation}
+\phi^{\mathrm{inc}}(k_x,z,s)=\frac{L_0(s)}{2\rho\alpha^2s\xi}e^{-s\xi|z-h|},\qquad \psi^{\mathrm{inc}}(k_x,z,s)=\frac{M_0(s)e^{-s\xi|z-h|}}{2\rho\beta^2s\eta}\ednotemark. \eqn{6.63}
+\end{equation}
+\ednotetext{The exponent in $\psi^{\mathrm{inc}}$ is printed with $\xi$; it should be $-s\eta|z-h|$, as in \er{6.64}.}%
+As usual, we have here used $\xi=(\alpha^{-2}-p^2)^{1/2}$, $\eta=(\beta^{-2}-p^2)^{1/2}$ and chosen the roots $\operatorname{Re}\xi>0$, $\operatorname{Re}\eta>0$ to satisfy radiation conditions. When waves \er{6.63} reach the free surface, they will generate $P$ and $S$ reflections with amplitude determined by satisfaction of boundary conditions $\tau_{zx}=\tau_{zz}=0$ on $z=0$. By transforming to the $(k_x,z,s)$ domain, we have essentially reduced the calculation of reflections to a problem in plane-wave theory, so that the total potentials are just
+\begin{equation}
+\begin{aligned}
+\phi(k_x,z,s)={}&\frac{L_0(s)}{2\rho\alpha^2s\xi}\{\exp(-s\xi|z-h|)+\Pu\Pd\exp[-s\xi(z+h)]\}\\
+&+\frac{M_0(s)}{2\rho\beta^2s\eta}\cdot\frac\alpha\beta\Su\Pd\exp[-s(\xi z+\eta h)],\\
+\psi(k_x,z,s)={}&-\frac{L_0(s)}{2\rho\alpha^2s\xi}\cdot\frac\beta\alpha\Pu\Sd\exp[-s(\eta z+\xi h)]\\
+&+\frac{M_0(s)}{2\rho\beta^2s\eta}\{\exp(-s\eta|z-h|)-\Su\Sd\exp[-s\eta(z+h)]\},
+\end{aligned} \eqn{6.64}
+\end{equation}
+where reflection/conversion coefficients (see \er{5.27}--\er{5.28}; \er{5.31}--\er{5.32}) are
+\begin{equation}
+\begin{aligned}
+\Pu\Pd&=\frac{4p^2\xi\eta-(\beta^{-2}-2p^2)^2}{\mathsf R(p)},\qquad&\Su\Pd&=\frac{4\beta p\eta(\beta^{-2}-2p^2)/\alpha}{\mathsf R(p)},\\
+\Pu\Sd&=\frac{4\alpha p\xi(\beta^{-2}-2p^2)/\beta}{\mathsf R(p)},&\Su\Sd&=\frac{-4p^2\xi\eta+(\beta^{-2}-2p^2)^2}{\mathsf R(p)},
+\end{aligned} \eqn{6.65}
+\end{equation}
+and
+\begin{equation}
+\mathsf R(p)=4p^2\xi\eta+(\beta^{-2}-2p^2)^2 \eqn{6.66}
+\end{equation}
+is the Rayleigh function.
+
+% Source PDF 241
+\origpage{229}%
+\begin{seisbox}{6.9}{On writing down the multitransformed solution, \er{6.64}}
+The only difficulty that prevents one from immediately writing down the formulas \er{6.64} concerns the detail of our sign convention and normalization of reflection/conversion coefficients. Beginning in Chapter~\chr{5}, we adopted the convention of writing these coefficients for displacement-amplitude ratios, with a positive sign for motion in the increasing $x$-direction (see Fig.~\fr{5.5}). Since \er{6.64} is for potentials, minus signs are introduced for $\Pu\Sd$ and $\Su\Sd$; and factors $\alpha/\beta$ and $\beta/\alpha$ for $\Su\Pd$ and $\Pu\Sd$, respectively.
+
+In practice, one does not carry out the inversion of potentials to the time domain and then use \er{6.60} for displacement components. Rather, one obtains the transformed displacement components equivalent to \er{6.64}, inverting these directly to the time domain. Using $\vect u=(u,0,w)$ and recognizing that operation $\partial/\partial x$ becomes multiplication by $(-sp)$ in the transformed domain, it follows from \er{6.60} that, for ${0\le z\le h}$,
+\begin{equation}
+\begin{aligned}
+\begin{pmatrix}u(k_x,z,s)\\w(k_x,z,s)\end{pmatrix}={}&\frac{L_0(s)}{2\rho\alpha^2\xi}\left[\begin{pmatrix}-p\\\xi\end{pmatrix}\exp[s\xi(z-h)]+\Pu\Pd\begin{pmatrix}-p\\-\xi\end{pmatrix}\exp[-s\xi(z+h)]\right]\\
+&+\frac{M_0(s)}{2\rho\beta^2\eta}\frac\alpha\beta\Su\Pd\begin{pmatrix}-p\\-\xi\end{pmatrix}\exp[-s(\xi z+\eta h)]\\
+&+\frac{L_0(s)}{2\rho\alpha^2\xi}\frac\beta\alpha\Pu\Sd\begin{pmatrix}-\eta\\p\end{pmatrix}\exp[-s(\eta z+\xi h)]\\
+&+\frac{M_0(s)}{2\rho\beta^2\eta}\left[\begin{pmatrix}-\eta\\-p\end{pmatrix}\exp[s\eta(z-h)]+\Su\Sd\begin{pmatrix}-\eta\\p\end{pmatrix}\exp[-s\eta(z+h)]\right].
+\end{aligned} \beqn{6.9}{1}
+\end{equation}
+Since the vectors
+\[
+\begin{pmatrix}-p\\\xi\end{pmatrix}\quad\text{and}\quad\begin{pmatrix}-\eta\\-p\end{pmatrix}
+\]
+have amplitude $1/\alpha$ and $1/\beta$, respectively, a factor $\alpha/\beta$ precedes $\Su\Pd$ (and $\beta/\alpha$ precedes $\Pu\Sd$) in order for conversion coefficients to retain their standard definition in terms of displacement-amplitude ratios.
+\end{seisbox}
+
+In the remainder of this section, to establish some general methods and obtain specific results, we shall restrict ourselves to the inversion of just one wave to the time domain. (A total of six waves is indicated by \er{6.64}, but two of these are incident waves, which are trivial to evaluate.) We choose to evaluate the generalized $\Su\Sd$ reflection in the case that $M_0(t)=M_0H(t)$ (i.e., a step of constant height $M_0$ for which the Laplace transform is $M_0/s$). From the last term in \ber{6.9}{1} of Box~\br{6.9}, the horizontal component of displacement in this wave is $u_{SS}$, where
+\begin{equation}
+u_{SS}(k_x,z,s)=-\frac{M_0}{2\rho\beta^2s}\Su\Sd\exp[-s\eta(z+h)]. \eqn{6.67}
+\end{equation}
+
+% Source PDF 242
+\origpage{230}%
+Since $\Su\Sd$ is even in $p$, the inverse $k_x$-transform can be written as
+\begin{equation}
+u_{SS}(x,z,s)=-\frac{M_0}{2\pi\rho\beta^2}\operatorname{Im}\left\{\int_0^{i\infty}\Su\Sd(p)\exp[-spx-s\eta(z+h)]\,dp\right\} \eqn{6.68}
+\end{equation}
+(recall that $k_x=isp$). Defining a Cagniard path by $t=px+\eta(z+h)$, i.e.,
+\begin{equation}
+p(t)=\left\{\begin{aligned}
+&\frac{xt-(z+h)\sqrt{\dfrac{R_0^2}{\beta^2}-t^2}}{R_0^2}\qquad&&t\le\frac{R_0}\beta\\[1ex]
+&\frac{xt+i(z+h)\sqrt{t^2-\dfrac{R_0^2}{\beta^2}}}{R_0^2}\qquad&&t\ge\frac{R_0}\beta,
+\end{aligned}\right. \eqn{6.69}
+\end{equation}
+with $R_0=\sqrt{x^2+(z+h)^2}$ as the distance between receiver and image source, we obtain
+\[
+u_{SS}(x,z,s)=-\frac{M_0}{2\pi\rho\beta^2}\operatorname{Im}\left\{\int_0^{i\infty}\Su\Sd(p)e^{-st}\frac{dp}{dt}dt\right\}\ednotemark,
+\]
+\ednotetext{The upper limit of the integral over $t$ is printed as $i\infty$, as in \er{6.68}; the variable of integration is now the real time $t$, so that the limit should be $\infty$.}%
+and hence the exact solution in the time domain is
+\begin{equation}
+\begin{aligned}
+u_{SS}(x,z,t)&=-\frac{M_0}{2\pi\rho\beta^2}\operatorname{Im}\left\{\Su\Sd(p)\frac{dp}{dt}\right\}\\
+&=\frac{M_0}{2\pi\rho\beta^2}\operatorname{Im}\left\{\frac{4p^2\xi\eta-(\beta^{-2}-2p^2)^2}{4p^2\xi\eta+(\beta^{-2}-2p^2)^2}\frac{dp}{dt}\right\}\Bigg|_{p=p(t)}.
+\end{aligned} \eqn{6.70}
+\end{equation}
+In this expression,
+\[
+\frac{dp}{dt}=\left\{\begin{aligned}
+&\frac\eta{\sqrt{\dfrac{R_0^2}{\beta^2}-t^2}}\qquad&&0<t<\frac{R_0}\beta,\\[1ex]
+&\frac{i\eta}{\sqrt{t^2-\dfrac{R_0^2}{\beta^2}}}\qquad&&\frac{R_0}\beta<t,
+\end{aligned}\right.
+\]
+so that an integrable singularity is present in \er{6.70} at the ray arrival time of reflected waves, $t=R_0/\beta$.
+
+Despite the simplicity of the exact solution \er{6.70} it is worthwhile to go further, since insight is acquired by identifying various features in the associated complex $p$-plane (Fig.~\fr{6.16}b) and the approximate properties of waves that are controlled by these features. Thus, the first arrival at the receiver (if it is sufficiently distant from the source) is a head wave, having ray parameter $1/\alpha$ and arrival time $t_{\mathrm h}=x/\alpha+(z+h)\sqrt{\beta^{-2}-\alpha^{-2}}$. Its pulse shape is determined by evaluation of \er{6.70} in the vicinity of $t=t_{\mathrm h}$, $p=1/\alpha$, values for which the Cagniard path lies on a branch cut beginning at $p=1/\alpha$. Another major arrival is the reflection associated with a saddle point of \er{6.68}. This occurs on the Cagniard path
+% Source PDF 243
+\origpage{231}%
+at $t=R_0/\beta$ and has properties similar to those we investigated in \er{6.58} and \er{6.59}. The two new phenomena that occur are due to poles of the integrand in \er{6.68}, i.e., zeros of the Rayleigh function
+\[
+\mathsf R(p)=4p^2\xi\eta+(\beta^{-2}-2p^2)^2.
+\]
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-16}
+  \figcaption{6.16}{The generalized $\Su\Sd$ reflection for a line source buried in a homogeneous half-space. \textbf{(a)} The source--receiver geometry in the case $j_{\mathrm s}>j_{\mathrm c}$, showing both reflection and head-wave paths. \textbf{(b)} The complex $p$-plane, with Cagniard path on the Riemann sheet $\{\operatorname{Re}\xi>0;\operatorname{Re}\eta>0\}$. The Rayleigh pole at $p=1/c_{\mathrm R}$ now lies on two branch cuts.}
+\end{figure}
+
+From Section~\sr{5.3}, we know that $\mathsf R(p)$ has zeros at $p=\pm1/c_{\mathrm R}$ near $p=\pm1/\beta$ on the sheet ${\{\operatorname{Re}\xi\ge0;\operatorname{Re}\eta\ge0\}}$, where $\xi$ and $\eta$ are in fact pure imaginary. $\mathsf R(p)=0$ also has zeros near $p=\pm1/\alpha$ on the sheet ${\{\operatorname{Re}\xi<0;\operatorname{Re}\eta\ge0\}}$. Such a sheet is often called ``forbidden'' or ``unphysical,'' in the sense that an integrand evaluated at a point on this sheet would tend to infinity as $z\to\infty$, in violation of the radiation condition. However, we shall find that poles of $\Su\Sd$ at zeros of $\mathsf R(p)$ that are on a forbidden sheet can yet make an identifiable contribution on a seismogram.
+
+We shall assess first the effect of the Rayleigh pole at $p=1/c_{\mathrm R}$. As the source--receiver distance increases, the angle $j_{\mathrm s}$ increases (Fig.~\fr{6.16}a) and the Cagniard-path asymptote becomes closer to the real $p$-axis (Fig.~\fr{6.16}b).$\ednotemark$\ednotetext{In Figure~\fr{6.16}b the first branch point is labeled with a numerator 1 only; the label should read $1/\alpha$.} The Cagniard path itself therefore passes closer to the Rayleigh pole. If one were to contour the magnitude of $\Su\Sd(p)$ in the vicinity of $p=1/c_{\mathrm R}$, as shown in Figure~\fr{6.17}, it is apparent that the large values of $\Su\Sd(p)$ in the vicinity of the pole would lead to an identifiable Rayleigh wave, provided the Cagniard path lies sufficiently close to $p=1/c_{\mathrm R}$. To get an estimate of when the Rayleigh pulse is well developed, we can see if, at its ``arrival time'' $x/c_{\mathrm R}$, the Cagniard path lies closer to the Rayleigh pole than does the next-nearest feature of $\Su\Sd$ and $dp/dt$ that might influence $u_{SS}$ in \er{6.70}. Since this next-nearest feature is a branch point at $p=1/\beta$, it follows that the Rayleigh wave is likely to be well developed if
+\begin{equation}
+\left|p\left(\frac x{c_{\mathrm R}}\right)\right|\ednotemark<\frac1{c_{\mathrm R}}-\frac1\beta \eqn{6.71}
+\end{equation}
+\ednotetext{The left-hand side is printed so; it should be the distance to the pole, $|p(x/c_{\mathrm R})-1/c_{\mathrm R}|$, which is what the text describes and what leads to \er{6.72}.}%
+% Source PDF 244
+\origpage{232}%
+since then the $p$-value gives a point on the Cagniard path whose distance to the pole is less than the distance from the pole to the branch point, and the effect of the pole will be likely to dominate for that point on $C$. In this inequality, we can evaluate $p$ at time $x/c_{\mathrm R}$ from \er{6.69} and find that a completely equivalent inequality is the geometrical relation
+\begin{equation}
+\tan j_{\mathrm s}>\sqrt{\frac{2c_{\mathrm R}}{\beta-c_{\mathrm R}}}. \eqn{6.72}
+\end{equation}
+In practice, this result appears to be rather better than Nakano's inequality \er{6.35}, which we developed for a $P$-wave source (the inequality there being reversed, since it designated the range for which Rayleigh waves had \emph{not} developed). Since $c_{\mathrm R}\sim0.92\beta$ for many rocks, we conclude from \er{6.72} that the range must be at least five times greater than the source $+$ receiver depths in order for the Rayleigh pulse to be developed as an identifiable feature in the seismogram.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-17}
+  \figcaption{6.17}{The magnitude of $\Su\Sd(p)$ is contoured in the complex $p$-plane for values near the Rayleigh pole. Then $\Sd\Su(p)\propto(p-1/c_{\mathrm R})^{-1}$, so that contours are essentially a system of concentric circles centered on the pole. The numbers shown are in the ratio $1:\frac12:\frac13:\frac14:\frac15:\ldots$, which is appropriate for equal increments of radius. For a large value of $j_{\mathrm s}$ (see Fig.~\fr{6.16}ab), the Cagniard path $C$ is shown cutting across the contours close to the pole: associated values of $u_{SS}$ given by \er{6.70} will clearly be large at these times. Such values constitute the Rayleigh-wave pulse shape (i.e., its shear wave component). There is another contribution from generalized $\Su\Pd$, giving the $P$-wave component.}
+\end{figure}
+
+Gilbert and Laster (1962) labeled the pole at $p=1/c_{\mathrm R}$ the $\overline S$-pole, and the associated Rayleigh wave as the $\overline S$-pulse. This label was chosen because, in general terms, the Rayleigh wave is a phenomenon of diffraction associated with a nearby $S$-wave wavefront, which interacts with the free surface. Similarly, there is an effect associated with poles of $\mathsf R(p)$ which usually lie near $p=1/\alpha$, moving away from this branch point only for values of Poisson's ratio greater than about 0.4. These poles, called $\overline P$-poles by Gilbert and Laster, do not lie on the physical Riemann sheet. Introducing the notation of Phinney (1961), we designate the physical sheet $\{\operatorname{Re}\xi>0;\operatorname{Re}\eta>0\}$ as the $(++)$ sheet, and similarly for the three unphysical sheets: $(+-)$; $(-+)$, and $(--)$. Whereas the Rayleigh pole ($\overline S$) lies on the $(++)$ sheet, $\overline P$-poles lie on the $(-+)$ sheet.
+
+% Source PDF 245
+\origpage{233}%
+It might reasonably be thought that poles of $\Su\Sd(p)$ lying on unphysical sheets cannot influence the generalized reflection $u_{SS}$ in \er{6.70}, since the Cagniard path lies entirely on the $(++)$ sheet. Shown schematically in Figure~\fr{6.18}, however, is a system of contours of $\Su\Sd$ in the vicinity of a $\overline P$-pole. Since we are interested in values of $\Su\Sd$ in the first quadrant of the $(++)$ sheet (this is the region in which our Cagniard path lies), it is just this sheet that is contoured for the first quadrant in Figure~\fr{6.18}. Analytic continuation of $\Su\Sd$ into the fourth quadrant (i.e., across the real $p$-axis for $1/\alpha<p$) then requires going on to a different Riemann sheet, the fourth quadrant of the $(-+)$ sheet, and in this region there \emph{is} a pole of $\Su\Sd$. The pole shown is in fact in the appropriate location for a Poisson's ratio of around 0.4, and the important point is that contours associated with this pole do appear on the physical sheet. For a receiver at sufficient range, so that the Cagniard path lies on or close to the real $p$-axis, these solid-line contours of Figure~\fr{6.18} will be crossed in the evaluation of \er{6.70}, and a rather broad pulse shape will be the result. This is the $\overline P$-pulse described in detail by Gilbert, Laster, Backus, and Schell (1962). It occurs for ray parameters lying between $1/\alpha$ and $1/\beta$, and its place in the seismogram is between the head-wave arrival and the wide-angle reflection. An example is shown in Figure~\fr{6.19}a.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-18}
+  \figcaption{6.18}{Contours showing the magnitude of $\Su\Sd(p)$ in the vicinity of a $\overline P$-pole $p=p_0$ lying on an ``unphysical'' Riemann sheet. This is the $(-+)$ sheet, and $\mathsf R(p_0)=0$, where still $\mathsf R(p)=4p^2\xi\eta+(\beta^{-2}-2p^2)^2$. Although the contours close to $p_0$ are concentric circles lying entirely in the fourth quadrant of the $(-+)$ sheet, contours with larger radius must run into the branch cut running to the right from $p=1/\alpha$. Such contours will then extend on to the first quadrant of the \emph{physical} Riemann sheet, since this is the way $\Su\Sd(p)$ is kept analytic across a branch cut (see Box~\br{6.2}). On the $(-+)$ sheet, contours are shown as broken lines. The extension of contours onto the $(++)$ sheet is shown by solid lines. Note that the Cagniard path lies on the real $p$-axis for part of the segment between $1/\alpha$ and $1/\beta$.}
+\end{figure}
+
+Values of Poisson's ratio up around 0.4 are abnormal. For values decreasing from 0.4 to around 0.263 (which is physically more plausible), $\overline P$-poles migrate to the real $p$-axis just to the left of $p=1/\alpha$ (but still on the $(-+)$ sheet). As Poisson's ratio decreases still further, from 0.263 to zero, $\overline P$-poles remain on the real $p$-axis, one pole actually tending to the branch point itself, at $p=1/\alpha$ (see Problem~\pr{6.4}). The presence of a pole near that point of the Cagniard path at which head waves originate (also at $p=1/\alpha$, but on the $(++)$ sheet) has the effect of distorting the head-wave arrival from its usual shape. In Figure~\fr{6.19}b, we show an example of $u_{SS}$ for an ordinary value of Poisson's ratio (0.25), and in Figure~\fr{6.19}c we show the theoretical seismogram for a very low Poisson's ratio (0.1).
+
+% Source PDF 246
+\origpage{234}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-19}
+  \figcaption{6.19}{The horizontal component of the generalized $\Su\Sd$ reflection given by \er{6.70} is shown as a function of time for three different values of Poisson's ratio. We use dimensionless time, $t\alpha/R_0$, where $R_0$ is the distance between receiver and image source: $(h,x,z)=(1,20,0.1)$ units. Since the head wave is traveling at the $P$-wave speed for most of its path, it arrives just after $t\alpha/R_0=1$. Time scales have been chosen so that head-wave and reflection times are aligned on the three traces. To bring out the detailed pulse shapes between head-wave and reflection arrival times, a tenfold increase in amplitude scale is also used for this part of the seismogram (shown in gray). \textbf{(a)} Poisson's ratio $=\frac49$. There is a $\overline P$ pole away from the real $p$-axis, of the type shown in Figure~\fr{6.18}, leading to a $\overline P$-wave between the head-wave arrival time and the wide-angle reflection. \textbf{(b)} Poisson's ratio $=\frac14$. The head-wave and the wide-angle reflection are clearly separated pulses. \textbf{(c)} Poisson's ratio $=\frac1{10}$. A $\overline P$-pole lies on the real $p$-axis, close to the branch point $p=1/\alpha$, although not on the $(++)$ sheet. Its principal effect is to influence the shape of the head wave, giving here an impulsive arrival. There is an integrable singularity at the reflection arrival time, but there is insignificant area under this part of the pulse for all three cases shown, since $x\gg h+z$.}
+\end{figure}
+
+% Source PDF 247
+\origpage{235}%
+The $\overline P$-pulse is a simple example of a \emph{leaking mode.} The adjective ``leaking'' is appropriate, because, for that part of the Cagniard path which is influenced by the $\overline P$-pole, $\eta$ is either purely real or, for times just after the reflection arrival, has only a small imaginary part. This implies that energy is radiated downward, away from the free surface, as $SV$ motion. Such a radiation leakage of energy does not occur for $\overline S$, for which both $\xi$ and $\eta$ are imaginary. We shall look further at leaking modes in Chapter~\chr{7}.
+
+\section{Cagniard--De Hoop Methods for Point Sources}\label{sec:6.5}
+
+The attractive feature of Cagniard--de Hoop analysis for two-dimensional problems (line sources) was found above to be that exact algebraic solutions are possible. For three-dimensional problems, we shall find here that exact solutions in the time domain cannot usually be stated as algebraic expressions, but rather as single integrals. It is common to manipulate these integrals so that they are carried out over a finite segment of the Cagniard path itself. For many three-dimensional problems of practical interest, an adequate approximate form of solution can be found (see \er{6.95}, \er{6.96}), in which the integral is readily computed because it is a convolution.
+
+We begin again with a simple $SH$ problem, using both Cartesian coordinates $(x,y,z)$ and related cylindrical coordinates $(r,\phi,z)$. We suppose that a point source in an infinite elastic medium acts as a point torque at the origin, so that the body force is
+\begin{equation}
+\vect f=\nabla\times(0,0,\mathrm X) \eqn{6.73}
+\end{equation}
+in which the body-force potential $\mathrm X$ is axisymmetric, so that $\mathrm X=\mathrm X(r,z,t)$, independent of $\phi$. Only the azimuthal component of displacement $\vect u$ is excited by this source, and it is independent of $\phi$. Thus, in cylindrical coordinates,
+\begin{equation}
+\vect u=\nabla\times(0,0,\chi)=(0,-\partial\chi/\partial r,0), \eqn{6.74}
+\end{equation}
+and the equation of motion reduces to
+\begin{equation}
+\rho\ddot\chi=\mathrm X+\mu\nabla^2\chi. \eqn{6.75}
+\end{equation}
+For a point source at the origin, with a step-like time dependence,
+\begin{equation}
+\mathrm X=N_0H(t)\,\delta(x)\,\delta(y)\,\delta(z)=N_0H(t)\frac{\delta(r)}{2\pi r}\delta(z) \eqn{6.76}
+\end{equation}
+for some constant $N_0$, and from \er{4.4} it is clear that the solution for $SH$-potential $\chi$ is exactly
+\begin{equation}
+\chi(x,y,z,t)=\frac{N_0}{4\pi\rho\beta^2}\,\frac{H(t-R/\beta)}{R}, \eqn{6.77}
+\end{equation}
+using $R=|\vect x|$.
+
+Let us now derive this result again, using instead the Cagniard--de Hoop approach for three-dimensional problems.
+
+% Source PDF 248
+\origpage{236}%
+We start by taking the triple transform
+\[
+\intt\exp(-ik_xx)\,dx\intt\exp(-ik_yy)\,dy\intt\exp(-st)\,dt
+\]
+operating on \er{6.75} and \er{6.76}:
+\[
+\pdd{}{z}\chi(k_x,k_y,z,s)=-\frac{N_0}{\rho\beta^2s}\delta(z)+n^2\chi(k_x,k_y,z,s),
+\]
+where $n^2=k_x^2+k_y^2+s^2/\beta^2$. Comparing with \er{6.44} and \er{6.45}, it follows that
+\begin{equation}
+\chi(k_x,k_y,z,s)=\frac{N_0}{2\rho\beta^2sn}e^{-n|z|}, \eqn{6.78}
+\end{equation}
+choosing the root of $n^2$ for which $\operatorname{Re}n>0$.
+
+The Laplace transform of the desired solution is given by two inverse Fourier transform of \er{6.78}:
+\begin{equation}
+\chi(\vect x,s)=\frac{N_0}{8\pi^2\rho\beta^2s}\intt dk_x\intt dk_y\frac{\exp(ik_xx+ik_yy-n|z|)}{n}, \eqn{6.79}
+\end{equation}
+and our goal is to rearrange this into the form of a forward Laplace transform, from which the integrand can be recognized as $\chi$ in the time domain.
+
+To this end, we investigate the $(k_x,k_y)$-plane by using new variables $(w,q)$ defined by
+\begin{equation}
+k_x=s(w\cos\phi-q\sin\phi),\qquad k_y=s(w\sin\phi+q\cos\phi). \eqn{6.80}
+\end{equation}
+This is the de Hoop transformation (de Hoop, 1960): it involves the azimuthal coordinate $\phi$, and consists of a rotation and stretch of the whole horizontal-wavenumber plane. Since $x=r\cos\phi$, $y=r\sin\phi$, and the area element $dk_x\,dk_y$ is replaced by $s^2dw\,dq$, we find from \er{6.79} that
+\begin{equation}
+\chi(\vect x,s)=\frac{N_0}{8\pi^2\rho\beta^2}\intt dw\intt dq\frac{\exp(iswr-s\eta|z|)}{\eta}, \eqn{6.81}
+\end{equation}
+where $\eta=\sqrt{\beta^{-2}+q^2+w^2}$ and $\operatorname{Re}\eta>0$.
+
+One standard method of inverting \er{6.81} to the time domain is to convert the $q$-integral to a forward Laplace transform of the $w$-integral. This approach is often taken in the applied mechanics literature, and is used for a solution quoted in our Chapter~\chr{11} (see equations \er{11.31} and \er{11.32}, in which an extra factor $1/\alpha$ has been removed from $q$ and $w$ to make these variables dimensionless). The resulting solution for $\chi(\vect x,t)$ is an integral over a finite range of $w$-values.
+
+Another method of inverting \er{6.81} is to exploit the similarities with line-source problems. To bring the integrand \er{6.81} into a form familiar in the two-dimensional case (e.g., see \er{6.47}), we change the $w$-variable via $p=-iw$, giving
+% Source PDF 249
+\origpage{237}%
+\begin{equation}
+\chi(\vect x,s)=\frac{N_0}{2\pi^2\rho\beta^2}\int_0^\infty dq\operatorname{Im}\left[\int_0^{i\infty}\frac{\exp(-s(pr+\eta|z|))}{\eta}dp\right], \eqn{6.82}
+\end{equation}
+where $\eta=\sqrt{\beta^{-2}+q^2-p^2}$. (To obtain \er{6.82} from \er{6.81}, we also used half-ranges of integration and properties of evenness in $q$; and evenness and oddness in $w$ for the real and imaginary parts of the integrand.)
+
+Strong similarities are now apparent between the integrands of \er{6.48} and \er{6.82}. Note here that the horizontal variable is $r$, rather than $x$, and $1/\beta^2+q^2$ replaces $1/\beta^2$ in the definition of $\eta$. Previously, we found that
+\[
+\operatorname{Im}\left[\int_0^{i\infty}\frac{\exp(-s(px+\eta|z|))}{\eta}dp\right]\qquad\left(\text{with }\eta=\sqrt{\beta^{-2}-p^2}\right)
+\]
+is the Laplace transform of
+\[
+\frac{H\left(t-\dfrac{\sqrt{x^2+z^2}}{\beta}\right)}{\sqrt{t^2-\dfrac{x^2+z^2}{\beta^2}}},
+\]
+and this enables us now to write \er{6.82} as
+\begin{equation}
+\chi(\vect x,s)=\frac{N_0}{2\pi^2\rho\beta^2}\int_0^\infty dq\int_0^\infty\frac{H[t-R\sqrt{\beta^{-2}+q^2}]}{\sqrt{t^2-R^2(\beta^{-2}+q^2)}}e^{-st}\,dt. \eqn{6.83}
+\end{equation}
+Here we are using $R=\sqrt{x^2+y^2+z^2}=\sqrt{r^2+z^2}$ as the three-dimensional distance function. If we integrate with respect to $q$ first, and then with respect to $t$, we find
+\begin{equation}
+\chi(\vect x,s)=\frac{N_0}{2\pi^2\rho\beta^2}\int_0^\infty dt\,e^{-st}\left\{H\left(t-\frac R\beta\right)\int_0^{\sqrt{t^2/R^2-1/\beta^2}}\frac{dq}{\sqrt{t^2-R^2(\beta^{-2}+q^2)}}\right\} \eqn{6.84}
+\end{equation}
+(as explained in Fig.~\fr{6.20}). But now from this integrand we can recognize the required solution as
+\begin{equation}
+\chi(\vect x,t)=\frac{N_0}{2\pi^2\rho\beta^2}H\left(t-\frac R\beta\right)\int_0^{\sqrt{t^2/R^2-1/\beta^2}}\frac{dq}{\sqrt{t^2-R^2(\beta^{-2}+q^2)}}. \eqn{6.85}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-20}
+  \figcaption{6.20}{Diagrams to explain equivalent integrations in the $t-q$ plane. (\textbf{a}) The $t$-integration at fixed $q$ is conducted first, as in \er{6.83}, with the lower limit as a function of $q$. (\textbf{b}) The $q$-integration at fixed $t$ is conducted first, as in \er{6.84}, with the upper limit as a function of $t$.}
+\end{figure}
+
+This is essentially the method of de Hoop (1960), and we list the following comments on \er{6.85}:
+\begin{romanlist}
+\item The solution has the typical form for point-source problems, in that the exact solution is a single finite integral.
+% Source PDF 250
+\origpage{238}%
+\item In our particular case, the integral in \er{6.85} is easy to evaluate analytically. The substitution $q=\sqrt{t^2/R^2-1/\beta^2}\,\sin\theta$ immediately gives $\pi/(2R)$ for the integral, and solution \er{6.77} is recovered.
+\item Going back to \er{6.84}, we find $\chi(\vect x,s)=(N_0e^{-sR/\beta})/(4\pi\rho\beta^2sR)$. For a general time dependence $N_0(t)$, rather than the step function we have so far assumed,
+\[
+\chi(\vect x,s)=\frac{N_0(s)}{4\pi\rho\beta^2R}e^{-sR/\beta}\qquad\text{and}\qquad\chi(\vect x,t)=\frac{N_0(t-R/\beta)}{4\pi\rho\beta^2R}.
+\]
+The physical displacement, from \er{6.74}, is
+\[
+u_\phi=-\left[\pop{r}\,\frac{N_0(t-R/\beta)}{4\pi\rho\beta^2R}\right].
+\]
+\item When an interface is present, with its attendant head waves and interface waves, the above method is changed only in that the $t$-integral of \er{6.83} is more complicated (again, it can be written down from prior study of the corresponding two-dimensional problem).
+\end{romanlist}
+
+Although the above method of solution is a brilliantly conceived and successful approach, it does not fully exploit the properties of ray parameter and of integration in the complex ray-parameter plane, which educated our intuition in Section~\sr{6.4}. Therefore, modern
+% Source PDF 251
+\origpage{239}%
+methods of solving Lamb's problem for a point source have often taken the approach initiated by Strick (1959), and later extended by Helmberger (1968) and Gilbert and Helmberger (1972), in which the complex ray-parameter plane again plays a central role. These methods require familiarity with the Hankel transform and related results for modified Bessel functions, which are reviewed in Box~\br{6.10}. By way of illustration, we again turn to the problem \er{6.75}--\er{6.76}, operating this time with the double transform $\int_0^\infty rI_0(\lambda r)\,dr\int_0^\infty e^{-st}\,dt$ to find
+\[
+\pdd{}{z}\chi(\lambda,z,s)=\frac{-N_0}{2\pi\rho\beta^2s}\delta(z)+\left(\frac{s^2}{\beta^2}-\lambda^2\right)\chi(\lambda,z,s).
+\]
+The doubly transformed solution is therefore (compare \er{6.45} and \er{6.44})
+\begin{equation}
+\chi(\lambda,z,s)=\frac{N_0}{4\pi\rho\beta^2s^2\eta}e^{-s\eta|z|}, \eqn{6.86}
+\end{equation}
+where $\eta=\sqrt{1/\beta^2-\lambda^2/s^2}$ and $\operatorname{Re}\eta>0$. Using $\lambda=sp$ (a factorization we have now done several times in one form or another) and the inverse transform (Box~\br{6.10}, equation \ber{6.10}{4}), we see that
+\begin{equation}
+\chi(r,z,s)=\frac{N_0}{4\pi^2\rho\beta^2i}\int_{-i\infty}^{i\infty}\frac p\eta K_0(spr)e^{-s\eta|z|}\,dp, \eqn{6.87}
+\end{equation}
+in which $\eta=(\beta^{-2}-p^2)^{1/2}$ and $s,r,\eta$ are all real and positive.
+
+Noting that $K_0(\zeta^*)=[K_0(\zeta)]^*$ where * denotes taking a complex conjugate, we can see that \er{6.87} gives
+\begin{equation}
+\chi(\vect x,s)=\frac{N_0}{2\pi^2\rho\beta^2}\operatorname{Im}\left\{\int_0^{i\infty}\frac p\eta K_0(spr)e^{-s\eta|z|}\,dp\right\}. \eqn{6.88}
+\end{equation}
+In view of the asymptotic result
+\begin{equation}
+K_0(spr)=\sqrt{\frac{\pi}{2spr}}\,e^{-spr}\left(1+O\left(\frac{1}{spr}\right)\right) \eqn{6.89}
+\end{equation}
+for large argument, \er{6.88} bears a very strong similarity to the line-source formula \er{6.48}. Both integrands involve the complex ray-parameter plane, but now $r$ replaces $x$ as the horizontal variable. We define
+\[
+t'=pr+\eta|z|
+\]
+and then solve for a Cagniard path $p=p(t')$ in the first quadrant (see Fig.~\fr{6.21}). Deforming the path of integration in \er{6.88} to the Cagniard path gives
+\begin{equation}
+\chi(\vect x,s)=\frac{N_0}{2\pi^2\rho\beta^2}\operatorname{Im}\int_{p(t')}\frac p\eta K_0(spr)e^{-s\eta|z|}\,dp, \eqn{6.90}
+\end{equation}
+and at last we are in a position to invert to the time domain.
+
+% Source PDF 252
+\origpage{240}%
+\begin{seisbox}{6.10}{Horizontal transforms for functions symmetric about a vertical axis}
+Consider a function $f=f(x,y)$ in which the dependence is really only on $\sqrt{x^2+y^2}=r$. The transformed function,
+\[
+f(k_x,k_y)=\iint_{-\infty}^{\infty}f(x,y)\exp[-i(k_xx+k_yy)]\,dx\,dy,
+\]
+may be evaluated in terms of $k_r$, and $\phi'$, just as we did in \er{6.5} to develop the Sommerfeld integral. Following the method that led to \er{6.7}, we find now that
+\[
+f(k_x,k_y)=2\pi\int_0^\infty rf(r)J_0(k_rr)\,dr,
+\]
+which is a function only of $k_r$, and not $\phi'$. It is conventional to use $f(r)=f(x,y)$, but $f(k_r)=f(k_x,k_y)/2\pi$. We then find from the above and a similar treatment of the inverse transform that
+\begin{equation}
+\left.\begin{aligned}
+f(k_r)&=\int_0^\infty rf(r)J_0(k_rr)\,dr\\
+f(r)&=\int_0^\infty k_rf(k_r)J_0(k_rr)\,dk_r
+\end{aligned}\right\}\quad
+\begin{tabular}{@{}l@{}}which is the Hankel transform\\pair of order zero.\end{tabular} \beqn{6.10}{1}
+\end{equation}
+More generally it can be shown that there is a Hankel transform pair of order $n$:
+\begin{equation}
+\left.\begin{aligned}
+f^{(n)}(k_r)&=\int_0^\infty rf(r)J_n(k_rr)\,dr\\
+f(r)&=\int_0^\infty k_rf^{(n)}(k_r)J_n(k_rr)\,dk_r.
+\end{aligned}\right\} \beqn{6.10}{2}
+\end{equation}
+(We use the superscript $(n)$ when it is necessary to emphasize the order of the Bessel function used in the transform. The proof of \ber{6.10}{2} entails showing that if the general result is true for some integer $n\geq0$, it is true for the integer $n+1$. But it is true for $n=0$, and hence must be true in general.)
+
+The order of Hankel transform to choose in any particular wave problem is the one for which, in the wave equation under discussion, operations with the variable $r$ are reduced to scalar multiplication in the transform domain. For example, the derivatives in \er{6.75} are written
+\[
+\rho\ddot\chi=\mathrm X+\mu\left[\frac1r\pop{r}\left(\frac{r\,\partial\chi}{\partial r}\right)+\pdd{\chi}{z}\right].
+\]
+Here it is appropriate to use the zero-order Hankel transform, since
+\[
+\int_0^\infty r\left[\frac1r\pop{r}\left(\frac{r\,\partial\chi}{\partial r}\right)\right]J_0(k_rr)\,dr=-k_r^2\chi(k_r,z,t).
+\]
+% Source PDF 253
+\origpage{241}%
+(This equality follows from integrating by parts twice, then using the differential equation satisfied by $J_0$.) However, the wave equation satisfied by $u_\phi=-\partial\chi/\partial r$ is
+\begin{equation}
+\rho\ddot u_\phi=f_\phi+\mu(\nabla^2\vect u)_\phi=f_\phi+\mu\left(\nabla^2u_\phi-\frac{u_\phi}{r^2}\right), \beqn{6.10}{3}
+\end{equation}
+and the extra last term here indicates that the zero-order Hankel transform would be unsuccessful. Instead, the first-order transform is the one that reduces all operations with $r$ and $\partial/\partial r$ in \ber{6.10}{3} to scalar multiplication in the $k_r$-domain. In $P$--$SV$ problems with a point source on $r=0$, use of the zero-order transform is appropriate for $u_z$ and $\tau_{zz}$. The first-order transform is needed for $u_r$ and $\tau_{zr}$. These results are apparent from Box~\br{6.6}, which treats waves in the wavenumber--frequency domain.
+
+In solving two-dimensional problems via the Cagniard--de Hoop method, we made early use of a relation $k_x=isp$ between horizontal wavenumber and ray parameter (see \er{6.40}). For point-source problems, this relation clearly becomes $k_r=isp$ (compare with \er{6.8} for the Fourier time transform), hence it will be important to examine \ber{6.10}{2} for pure imaginary values of $k_r$. We shall use $k_r=i\lambda$ and then \ber{6.10}{2} can be rewritten as
+\begin{equation}
+\left.\begin{aligned}
+f^{(n)}(\lambda)&=\int_0^\infty rf(r)I_n(\lambda r)\,dr\\
+f(r)&=\tfrac{1}{\pi i}\int_{-i\infty}^{i\infty}\lambda f^{(n)}(\lambda)K_n(\lambda r)\,d\lambda.
+\end{aligned}\right\} \beqn{6.10}{4}
+\end{equation}
+Here, $I_n$ and $K_n$ are modified Bessel functions. The transform pair \ber{6.10}{4} bears the same relationship to \ber{6.10}{2} as the Laplace transform does to the Fourier transform.
+\end{seisbox}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-21}
+  \figcaption{6.21}{The complex ray-parameter plane and features for the evaluation of \er{6.90}--\er{6.92}. Note the similarity to Figure~\fr{6.14}.}
+\end{figure}
+
+% Source PDF 254
+\origpage{242}%
+From tables, we know that $K_0(s\sigma_1)$ is the Laplace transform of
+\[
+H(t-\sigma_1)\Big/\sqrt{t^2-\sigma_1^2},
+\]
+and hence $K_0(s\sigma_1)\,e^{-s\sigma_2}$ is the Laplace transform of
+\[
+H(t-\sigma_1-\sigma_2)\Big/\sqrt{(t-\sigma_2)^2-\sigma_1^2}.
+\]
+Therefore, \er{6.90} implies
+\begin{equation}
+\chi(\vect x,t)=\frac{N_0}{2\pi^2\rho\beta^2}\operatorname{Im}\int_{p(t')}\frac p\eta\,\frac{H(t-pr-\eta|z|)}{\sqrt{(t-\eta|z|)^2-p^2r^2}}dp. \eqn{6.91}
+\end{equation}
+The contribution to this integral comes only from values $R/\beta<t'<t$ (at the lower limit, the integrand begins to have an imaginary part: the upper limit is the cutoff from the step function), so that
+\begin{equation}
+\chi(\vect x,t)=\frac{N_0}{2\pi^2\rho\beta^2}\operatorname{Im}\int_{R/\beta}^t\frac p\eta\,\frac{1}{\sqrt{t-t'}\sqrt{t-t'+2pr}}\,\frac{dp}{dt'}dt', \eqn{6.92}
+\end{equation}
+in which
+\begin{gather*}
+p=p(t')=\frac{rt'+i|z|\sqrt{t'^2-R^2/\beta^2}}{R^2},\\
+\frac{dp}{dt'}=\frac{i\eta}{\sqrt{t'^2-R^2/\beta^2}},\qquad\text{and}\qquad\eta=\sqrt{\frac{1}{\beta^2}-p^2}\qquad\text{with }\operatorname{Re}\eta>0.
+\end{gather*}
+
+Although it is not obvious that the imaginary part of the integral in \er{6.92} reduces to $\pi/(2R)$, the integral is simple to evaluate numerically after taking account of integrable singularities at both upper and lower limits. So the result is \er{6.77} again.
+
+Once the derivation of \er{6.92} has been mastered, almost all the features of practical Cagniard--de Hoop applications are relatively simple. Thus, suppose two half-spaces are in welded contact along $z=0$, as shown in Figure~\fr{6.15}, with a \emph{point} source of $SH$-waves acting at $z_0<0$ in the upper medium. The $SH$-potential in the upper medium is just the incident wave
+\[
+\chi^{\mathrm{inc}}(\vect x,t)=\frac{N_0}{4\pi\rho_1\beta_1^2}\,\frac{H(t-R/\beta_1)}{R}
+\]
+using $R=\sqrt{r^2+(z-z_0)^2}$ (see \er{6.77}), together with a generalized reflection potential. By analogy with the line-source problem and \er{6.92}, the reflection is exactly
+\begin{equation}
+\chi^{\mathrm{refl}}(\vect x,t)=\frac{N_0}{2\pi^2\rho_1\beta_1^2}\operatorname{Im}\int_0^t\frac{p}{\eta_1}\left[\frac{\mu_1\eta_1-\mu_2\eta_2}{\mu_1\eta_1+\mu_2\eta_2}\right]\frac{1}{\sqrt{t-t'}\sqrt{t-t'+2pr}}\,\frac{dp}{dt'}dt' \eqn{6.93}
+\end{equation}
+% Source PDF 255
+\origpage{243}%
+in which $p(t')$ is given by \er{6.57}, but now of course with $r$ in place of $x$ and $t'$ in place of $t$. The integral in \er{6.93} is extended down to zero to pick up possible head waves in the case that $\beta_2>\beta_1$.
+
+We have made no approximations in deriving \er{6.93}, but for many practical purposes an important approximation can often be made that vastly reduces the computational effort, with little sacrifice in accuracy. Thus, suppose $|pr|\gg t-t'$ throughout the range of integration. Then we can make the approximation
+\begin{equation}
+\sqrt{t-t'+2pr}\sim\sqrt{2pr} \eqn{6.94}
+\end{equation}
+and recognize \er{6.92} and \er{6.93} as convolutions of a function of time with $1/\sqrt t$. That is, if we wish to calculate $\chi^{\mathrm{refl}}$ from \er{6.93} for the whole interval $0\leq t\leq T$, we first calculate the function
+\begin{equation}
+\psi(t)=\frac{1}{2\pi^2\rho_1\beta_1^2}\operatorname{Im}\left\{\frac{p(t)}{\eta_1}\left[\frac{\mu_1\eta_1-\mu_2\eta_2}{\mu_1\eta_1+\mu_2\eta_2}\right]\frac{1}{\sqrt{2pr}}\,\frac{dp}{dt}\right\} \eqn{6.95}
+\end{equation}
+for $0\leq t\leq T$. Then
+\begin{equation}
+\chi(\vect x,t)=N_0\int_0^t\frac{\psi(t')}{\sqrt{t-t'}}dt'=N_0\psi(t)*\frac{1}{\sqrt t}, \eqn{6.96}
+\end{equation}
+and the theoretical seismogram for $0\leq t\leq T$ can be generated in just one convolution operation---a very efficient and fast computational process. By comparison, the exact result \er{6.93} requires a different numerical integration for each single point in the desired time series.
+
+Note that the approximation \er{6.94} is good for large ranges, but fails even then for sufficiently long times. It is equivalent to using $\sqrt{\pi/(2spr)}e^{-spr}$ for $K_0(spr)$ in \er{6.88}, and hence is the same approximation we made at \er{6.18} in Section~\sr{6.2} for a point-source problem discussed in the frequency domain. Further terms can be kept in the expansion for $K_0$, and are equivalent to approximating $1/\sqrt{t-t'+2pr}$ by the binomial expansion
+\[
+\sqrt{\frac{1}{2pr}}\left[1-\frac{t-t'}{4pr}+\frac{3}{32}\left(\frac{t-t'}{pr}\right)^2+\cdots\right].
+\]
+Provided $|2pr|>t-t'$, these further terms may be expected to give improved accuracy, though the effort is rarely worthwhile. Since they depend on $t$ only via factors of type $(t-t')^n$, they too yield simple convolutions (Helmberger and Harkrider, 1978).
+
+The solutions \er{6.92} and \er{6.93} are for the case of a step-function time dependence of the force. Other time dependences can clearly be obtained by convolution, but there is one time dependence that in effect ``cancels out'' the convolution \er{6.96}. Suppose, for example, that
+\[
+X(r,z,t)=N_0(t)\frac{\delta(r)}{2\pi r}\delta(z)\qquad\text{with}\qquad N_0(t)=\frac{H(t)}{\pi\sqrt t}.
+\]
+% Source PDF 256
+\origpage{244}%
+Then it is an elementary exercise in convolutions to show that
+\[
+\chi(\vect x,t)=\frac{d\psi}{dt}*\frac{1}{\sqrt t}*\frac{1}{\pi\sqrt t}=\psi(t),
+\]
+and in this sense we can actually get a useful \emph{algebraic} expression for the seismogram, given by \er{6.95}.
+
+The approximation \er{6.94} and the resulting convolution \er{6.96} are now very much a part of modern seismology, as we shall find in Chapter~\chr{9} when looking at the effects of multiple layering.
+
+\section{Summary of Main Results and Comparison between Different Methods}\label{sec:6.6}
+
+We have described two methods for solving problems of a spherical wave interacting with a plane boundary. The first method (Sections \sr{6.1}--\sr{6.3}) uses the Fourier transform of time dependence, and leads to solutions for displacement, pressure, etc.\ as a function of frequency. The second method (Sections \sr{6.4}--\sr{6.5}) uses a Laplace transform, but (by manipulations due to Cagniard, de Hoop, and others) leads to solutions directly in the time domain. In this section we list some similarities and differences between the two methods and briefly discuss their merits and disadvantages.
+
+First, we list the similarities. Both the Fourier method and the Cagniard method entail integrations in the complex ray-parameter plane: ray paths in the physical problem correspond to saddle points in the integrand under consideration; head waves correspond to branch cuts; interface waves (e.g., Rayleigh, Stoneley) correspond to poles; and leaking modes (e.g., $\overline P$) correspond to poles on Riemann sheets other than that on which the radiation condition is satisfied.
+
+Second, there are several superficial differences. (i) To obtain results in the time domain via the Fourier method, a numerical inverse transform is required. But, in practice, the Cagniard solution must be convolved with a source function and with the instrument response, and these operations are essentially equivalent to numerical Fourier transformations. (ii) We characterized the Cagniard methods as being exact, whereas early in the development of the Fourier method, we made an approximation to certain Hankel functions (see \er{6.16}--\er{6.18}). In practice, an equivalent approximation \er{6.94} is often made in the Cagniard approach. (iii) Branch cuts in the Cagniard method were chosen to make $\{\operatorname{Re}\xi\geq0;\operatorname{Re}\eta\geq0\}$, and it was found possible to keep the path of integration on this same physical Riemann sheet, without crossing branch cuts. However, we developed the Fourier theory with branch cuts fixed by $\{\operatorname{Im}\xi\geq0;\operatorname{Im}\eta\geq0\}$, in which case we found it necessary to develop complicated paths of integration (e.g., Fig.~\fr{6.9}) that had segments on nonphysical sheets. Many authors have taken this approach, and a correct discussion of the effect of leaking modes can be highly involved. Fortunately, the choice of branch cuts is quite flexible in the Fourier method, and a path of integration can in fact be chosen that does lie close to the steepest descents path, yet also stays on the same Riemann sheet. The main constraint, the radiation condition, requires that the integrand (e.g., \er{6.33}) tend to zero as $|z|\to0\ednotemark$%
+\ednotetext{So printed; the radiation condition concerns the limit $|z|\to\infty$.}
+only for values of $p$ on the original path of integration. Thus, in \er{6.33}, we really require $\operatorname{Im}\xi\geq0$ only for $p$-values on the real $p$-axis, and do \emph{not} need to use branch cuts
+% Source PDF 257
+\origpage{245}%
+for which $\operatorname{Im}\xi\geq0$ on the whole plane. In Figure~\fr{6.22} are shown some different choices for branch cuts, which enable one to take integration paths that are more successful for numerical applications of the Fourier method.
+
+\begin{figure}[!tp]
+  \centering\input{figures/fig6-22}
+  \figcaption{6.22}{Various branch cuts and integration paths in the complex $p$-plane, showing the flexibility of choice. (a)--(d) are relevant to the problem solved in Section~\sr{6.2} of a point source of pressure in a medium consisting of two fluid half-spaces. (\textbf{a}) Branch cuts are chosen so that $\operatorname{Im}\xi_1>0$, $\operatorname{Im}\xi_2>0$ for the whole plane. $\Gamma$ lies on the real axis, just above cuts in the third quadrant, and below cuts in the first. Compare with Figure~\fr{6.4}. (\textbf{b}) For the same problem, we have changed branch cuts to $\operatorname{Re}\xi_1>0$, $\operatorname{Re}\xi_2>0$. The solution is unchanged, because $\Gamma$ is unchanged and the value of an integrand (e.g., \er{6.18}) at any point on $\Gamma$ is unchanged from (a). (\textbf{c}) $\Gamma$ is distorted from the position shown in (b) to lie on a steepest descents path in a case where head waves are possible. The path around the cut is now much simpler than that shown in Figure~\fr{6.9}, although there is still a problem in that the steepest descents path runs into the cuts at $p=1/(\alpha_1\sin i_{\mathrm s})$, hence $\Gamma$ is subsequently drawn below the cut. (\textbf{d}) For cuts like those shown here, there is no difficulty in keeping $\Gamma$ everywhere on the steepest descents path (except around the branch point at $p=1/\alpha_2$). To see that these cuts are possible, note that they can be moved from the position shown in (a) \emph{before} $\Gamma$ is distorted from the real axis. In subsequent distortion of $\Gamma$ to the path shown here, $\operatorname{Im}\xi_1$ and $\operatorname{Im}\xi_2$ do become negative in the first quadrant to the left of the cuts shown. This is allowed because no singularities are present between this part of $\Gamma$ and a path (shown as a broken line) on which $\operatorname{Im}\xi_1$ and $\operatorname{Im}\xi_2$ are positive. (\textbf{e}) This shows the $p$-plane for a solid half-space problem, e.g., for evaluating the generalized $\Pu\Pd$ reflection (see Fig.~\fr{6.12} for comparison). Branch cuts are drawn upward into the first quadrant, and a path $\Gamma$ favorable for computations is made up from straight-line segments and a semicircle around $p=1/c_{\mathrm R}$. Branch cuts of this type have properties similar to the lines of poles found in Chapter~\chr{9} in generating theoretical seismograms when the Earth's spherical geometry is taken into account.}
+\end{figure}
+
+Finally, we point out some of the differences between our two methods in order to show the appropriateness of each for certain circumstances. (i) The Cagniard path must be found exactly for each generalized ray, but the path of integration in the Fourier method need only approximately follow a steepest descents path: as we shall see in Chapter~\chr{9}, two or three straight-line segments are often adequate. This difference between the two methods is particularly important when theoretical seismograms are required for a large suite of source depths or source--receiver distances. Then, in the Fourier method, the same integration path can be used several times to generate different seismograms by changing only one factor (e.g., $e^{i\omega pr}$, to look at different ranges). The various Cagniard paths we have described have all been obtained by solving a quadratic equation, but in practice the equation to be solved is often of higher order. For example, the $\Su\Pd$ reflection \er{6.64} entails solving $t=px+\eta z+\xi h$, which is a quartic in $p$. Fortunately, as Helmberger (1968) has shown, there is no difficulty in determining a numerical solution, even for multilayered media. (ii) The success of the Cagniard method depends on a certain property of the Laplace transform of the required solution---namely, that it can be written as a function of $s$ times a factor in the form $\int_0^\infty g(t)e^{-st}\,dt$ (see \er{6.41}). Unfortunately, this property is quite easily destroyed. For example, if attenuation is introduced, then, as we saw in Chapter~\chr{5}, the body-wave velocity becomes frequency dependent. The Laplace transform of the response takes a form $\int_0^\infty g(s,t)e^{-st}\,dt$, and it is not possible to factor $g$ in a way that permits the time-domain solution to be identified directly. The same difficulty arises for media in which elastic properties vary continuously with depth, but with occasional discontinuities, as we shall see in Chapter~\chr{9}. (If WKBJ theory---see Box~\br{9.6}---can be applied to obtain the depth-dependence of the solution in the transform domain, then Cagniard--de Hoop methods may be suitable for the inversion back to time and space: see Verweij and de Hoop, 1990.)
+
+In summary, it is clear that the Cagniard--de Hoop solution has great advantages for solving Lamb's problem with a point source or a line source. The impulse response is obtained directly and with a minimum of computational effort. The Fourier method also has merit, giving some complementary insight in that the behavior of different frequency components is studied directly and being more flexible than the Cagniard method in applications beyond Lamb's problem.
+
+\furtherreading
+\begin{reading}
+\book{Brekhovskikh, L. M. \emph{Waves in Layered Media.} New York: Academic Press, 1960.}
+\book{\v{C}erven\'y, V., and R. Ravindra. \emph{Theory of Seismic Head Waves.} University of Toronto Press, 1971.}
+\book{Chapman, C. H. Lamb's problem and comments on the paper `On leaking modes' by Usha Gupta. \emph{Pure and Applied Geophysics}, \textbf{94}, 233--247, 1972.}
+\book{de Hoop, A. T. Modification of Cagniard's method for solving seismic pulse problems. \emph{Applied Science Research}, \textbf{B8}, 349--356, 1960.}
+% Source PDF 258
+\origpage{246}%
+% Source PDF 259
+\origpage{247}%
+\book{Gilbert, F., and L. Knopoff. The directivity problem for a buried line source. \emph{Geophysics}, \textbf{26}, 626--634, 1961.}
+\book{Johnson, L. R. Green's function for Lamb's problem. \emph{Geophysical Journal of the Royal Astronomical Society}, \textbf{37}, 99--131, 1974.}
+\book{Lamb, H. On the propagation of tremors over the surface of an elastic solid. \emph{Philosophical Transactions of the Royal Society of London}, \textbf{A203}, 1--42, 1904.}
+\book{Lapwood, E. R. The disturbance due to a line source in a semi-infinite elastic medium. \emph{Philosophical Transactions of the Royal Society of London}, \textbf{A242}, 63--100, 1949.}
+\book{Pekeris, C. L. The seismic buried pulse. \emph{Proceedings of the National Academy of Sciences}, \textbf{41}, 629--639, 1955.}
+\book{Richards, P. G. Elementary solutions to Lamb's problem for a point source and their relevance to three-dimensional studies of spontaneous crack propagation. \emph{Bulletin of the Seismological Society of America}, \textbf{69}, 947--956, 1979.}
+\book{Verweij, M. D. Reflection of transient acoustic waves by a continuously layered halfspace with depth-dependent attenuation. \emph{Journal of Computational Acoustics}, \textbf{5}, 265--276, 1997.}
+\book{Wilson, C. R. The Abel-Fourier method of Hankel transformation: Applications to seismic data. \emph{Geophysical Prospecting}, \textbf{34}, 545--568, 1986.}
+\end{reading}
+
+\problems
+\begin{problemlist}
+\problem{6.1} When head waves can occur in the solution \er{6.93}, arriving at time $t_{\mathrm h}$, show that \er{6.94} is equivalent to requiring
+\[
+\frac{r}{\beta_2}\gg t-t_{\mathrm h}.
+\]
+% Source PDF 260
+\origpage{248}%
+When $\beta_2<\beta_1$, show that \er{6.94} is equivalent to requiring
+\[
+\frac{r^2}{R_0\beta_1}\gg t-\frac{R_0}{\beta_1}.
+\]
+The above constraints on the applicability of our convolution solution \er{6.96} might at first sight make it seem that \er{6.96} is nothing more than a wavefront approximation (e.g., \er{6.22}). In fact, \er{6.96} is much more powerful than a wavefront approximation. Show briefly that this is so by considering expressions for the seismograms at distances near critical, where the head wave and wide-angle reflection are superimposed.
+\problem{6.2} Use a body-force equivalent like \er{3.8} of Chapter~\chr{3} to show that the discontinuity in $\partial v/\partial z$, used to obtain \er{6.45}, is physically due to a discontinuity in stress.
+\problem{6.3} Show from \er{6.14} that the transmitted wave in Figure~\fr{6.3} is given approximately by
+\[
+P^{\mathrm{trans}}=\sqrt{\frac{\omega}{2\pi r}}e^{-i(\omega t-\pi/4)}\intt\frac{C(p)\sqrt p}{\xi_1}\exp[i\omega(pr+\xi_1|z_0|+\xi_2z)]\,dp.
+\]
+Find an equation for the value of $p$ at which this integrand is stationary, and show that the stationary point is given by the horizontal slowness corresponding to the transmitted ray from source to receiver.
+\problem{6.4} Show that the zero crossings of $\Pu\Pd$ and $\Su\Sd$ in Figure~\fr{5.6} occur precisely at values of $p$ for which the Rayleigh function has zeros on nonphysical Riemann sheets. (It is the right-most zero crossing of Fig.~\fr{5.6}, near $p=1/\alpha$, that can affect the head-wave arrival contained in expression \er{6.70}, evaluated in Fig.~\fr{6.18}.)
+\problem{6.5} Give an algebraic solution for the classical Lamb problem with a line source. That is, give the surface displacements $(u,w)$ when a line source along the $y$-axis acts on the surface of an elastic half-space, so that there is an impulse $I$ (per unit length) applied downward at the origin $(x=0,t=0)$ on the free surface $z=0$. Obtain a simple approximation for the shape of the Rayleigh wave.
+\problem{6.6} In setting up $P$--$SV$ problems with the method of potentials, note that in general the $SV$-displacement is represented by $\nabla\times\nabla\times(0,0,\psi)$. See Box~\br{6.5}. Reconcile this with a conclusion reached in Section~\sr{5.1}, in which the $SV$-displacement was represented by $\nabla\times(0,\psi,0)$ for plane waves. (By a synthesis from such waves, $\nabla\times(0,\psi,0)$ is appropriate for $SV$ in all problems with fields independent of the $y$-coordinate.)
+\problem{6.7} In Figure~\fr{6.9}, is the result of integrating along the total path $\Gamma$ (as shown) any different from using the path $A\to B\to C\to{}$(around $1/\alpha_2$)${}\to F'\to{}$(saddle)${}\to G\to H$? (That is, omitting $F'\to D\to E\to F'$.)
+\problem{6.8} Show that the motion $u_{SS}$ obtained in \er{6.70}, and illustrated in Figure~\fr{6.19}, diverges to infinity as $t\to\infty$. Show (without developing full algebraic details) that this behavior is cancelled out by a similar divergent expression arising from the $P$-wave component of particle motion (generalized $\Su\Pd$).
+\end{problemlist}

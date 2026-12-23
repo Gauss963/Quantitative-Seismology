@@ -757,7 +757,9 @@ Consider the case of a liquid layer lying between the depths $z_{f-1}<z<z_f$ in 
 \input{figures/figB7-6}
 \end{center}
 
-In the case of a liquid layer overlying a solid medium, the unknown component of $\vect r(z_0)$ will be only $r_1(z_0)$ to start with, and therefore the steps to be taken are identical to the preceding case in which overlying solid layers are eliminated. In the case of a liquid half-space, the condition of vanishing $r_3(z_n)$ will replace that of vanishing $\Su_{n+1}$.
+In the case of a liquid layer overlying a solid medium, the unknown component of $\vect r(z_0)$ will be only $r_1(z_0)\ednotemark$%
+\ednotetext{Read $r_2(z_0)$: in a liquid the horizontal displacement $r_1$ is proportional to the pressure and so vanishes at the free surface.}
+to start with, and therefore the steps to be taken are identical to the preceding case in which overlying solid layers are eliminated. In the case of a liquid half-space, the condition of vanishing $r_3(z_n)$ will replace that of vanishing $\Su_{n+1}$.
 
 Although, as we have shown above, a mix of solid and fluid layers can still be handled by matrix methods, the necessary matrices are not easily obtained simply by taking the limit for solid/solid layers as the rigidity for one layer tends to zero, because the underlying $4\times4$ system becomes singular. Gilbert (1998) has given two approximate methods that remove the singularity.
 \end{seisbox}
@@ -1044,7 +1046,7 @@ where \er{7.76} was used in simplifying the denominator on the right-hand side. 
 \origpage{288}%
 strain energy. By rewriting \er{7.78} in terms of $\delta(\lambda+\tfrac23\mu)$ and $\delta\mu$, we would find weight functions proportional to dilatational- and shear-strain energies (see Problem~\pr{2.9}; note that $\lambda+\tfrac23\mu$ is the bulk modulus).
 
-\subsection{Rayleigh–Ritz method}\label{sec:7.3.3}
+\subsection{Rayleigh--Ritz method}\label{sec:7.3.3}
 
 The variational principle, such as given in \er{7.67} and \er{7.73} for Love and Rayleigh waves, is used in the Rayleigh--Ritz method to find eigenvalues and eigenfunctions. In this approach, we approximate the eigenfunction by a linear combination of basis functions $\phi_i(z)$,
 \begin{equation}
@@ -2059,7 +2061,7 @@ P^{\mathrm{total}}={}&4A\frac{\alpha_1^2}{Ht}\sum_n\left|\frac{\sin(\omega_nh/\a
 &\times\left(\frac{\alpha_2\rho_2-\alpha_1\rho_1}{\alpha_2\rho_2+\alpha_1\rho_1}\right)^{-\alpha_1t/2H\,\ednotemark}\cos\left[\frac{\alpha_1}{H}(n-\half)\pi t+\psi\right],
 \end{aligned} \eqn{7.183}
 \end{equation}
-\ednotetext{In \er{7.183} the last factor of the denominator should be $\omega_n''$, as in the formula above, and the exponent should be $+\alpha_1t/2H$: with the sign as printed (compare \er{7.172}) the oscillation would grow with time instead of being damped.}%
+\ednotetext{In \er{7.183} the last factor of the denominator should be $\omega_n''$, as in the formula above, and the exponent should be $+\alpha_1t/2H$: with the sign as printed (compare \er{7.172}) the oscillation would grow with time instead of being damped. Moreover, with $\psi$ the phase angle as defined below, $+\psi$ should be $-\psi$, here and in \er{7.187}.}%
 where $\psi$ is the phase angle of the quantity inside the absolute value symbol.
 
 The above formula shows a damped oscillation, with period $4H/\left[(2n-1)\alpha_1\right]$. The lowest order mode $(n=1)$ has wavelength equal to four times the layer thickness $H$: a quarter-wavelength oscillator. The damping is such that the corresponding temporal $Q$ (Box~\br{5.7}) is given by
@@ -2147,7 +2149,7 @@ Rosenbaum (1960) gives some numerical results. For example, Figure~\fr{7.20} sho
 \item For a surface wave to exist, show that $\psi$ and $X\omega/c$ can differ only by an integer multiple of $2\pi$. From this requirement, obtain the dispersion relation \er{7.6}.
 \item Why is it that Love waves cannot exist if $\beta_1>\beta_2$?
 \end{parts}
-\problem{7.2} Show that the propagator matrix for $SH$-waves in a homogeneous layer is given by a matrix multiplication of \er{7.50} (evaluated at $z=z_0$) substituted in \er{7.49}. Obtain the corresponding result for $P$--$SV$ waves from \er{7.55} and \er{7.56}. (In essence, this is the way in which Thomson and Haskell originally obtained the propagator, rather than from \er{7.41}.)
+\problem{7.2} Show that the propagator matrix for $SH$-waves in a homogeneous layer is given by a matrix multiplication of \er{7.50} (evaluated at $z=z_0$) substituted in \er{7.49}. Obtain the corresponding result for $P$-$SV$ waves from \er{7.55} and \er{7.56}. (In essence, this is the way in which Thomson and Haskell originally obtained the propagator, rather than from \er{7.41}.)
 % Source PDF 338
 \origpage{326}%
 \problem{7.3} Generalize the idea expressed in the previous question by relating both $\vect f(z_l)$ and $\vect f(z_{l-1})$ to $\vect w_l$ and then showing that
@@ -2224,9 +2226,10 @@ With this background:
 \end{align*}
 where the vectors $\vect G^{\mathrm L}$ and $\vect G^{\mathrm R}$ are given by
 \begin{align*}
-\vect G^{\mathrm L}(\vect x;h,\omega)&=\sum_n\frac{ik_nl_1(h)}{8cUI_1}\sqrt{\frac{2}{\pi k_nr}}\exp\left[i\left(k_nr-\frac\pi4\right)\right]l_1(z)\,\hat{\bg\phi}\qquad\text{and}\\
+\vect G^{\mathrm L}(\vect x;h,\omega)&=\sum_n\frac{ik_nl_1(h)}{8cUI_1}\sqrt{\frac{2}{\pi k_nr}}\exp\left[i\left(k_nr-\frac\pi4\right)\right]\ednotemark l_1(z)\,\hat{\bg\phi}\qquad\text{and}\\
 \vect G^{\mathrm R}(\vect x;h,\omega)&=\sum_n\frac{k_nr_1(h)}{8cUI_1}\sqrt{\frac{2}{\pi k_nr}}\exp\left[i\left(k_nr-\frac\pi4\right)\right][r_1(z)\,\uv r+ir_2(z)\,\uv z],
 \end{align*}
+\ednotetext{In $\vect G^{\mathrm L}$ the phase should be $k_nr+\pi/4$, according to \er{7.149}; the factor $i$ is already written in front.}%
 and the radiation pattern coefficients $(U_1,U_2,U_3)$ are given by
 \begin{align*}
 U_1&=\half(M_{xx}+M_{yy})-(1-2\beta^2/\alpha^2)M_{zz},\\

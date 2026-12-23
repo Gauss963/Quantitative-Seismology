@@ -1,0 +1,47 @@
+% Box 6.4, Figures A and B: rays of direct, reflected and head waves, and their travel times.
+% (As in the book, the direct ray to A_3 is not drawn.) The points of reflection are computed; the reflected-wave curve in B is traced from the scan.
+% scan: 218 100 104 376 382
+\begin{tikzpicture}[scan,ray/.style={line width=1.9pt},thin line/.style={line width=.8pt},guide/.style={line width=.9pt,dash pattern=on 7pt off 2.5pt},
+    declare function={refl(\x)=53.6+(\x-53.6)*41.2/95.9;}]
+  \coordinate (S) at (53.6,52);
+  \draw[axis,line width=.9pt] (40.5,38.5) -- (271.5,38.5);
+  \draw[line width=.9pt] (40.5,93.2) -- (270.5,93.2);
+  \draw[line width=.9pt] (53.6,38.5) -- (53.6,93.2);
+  \draw[line width=2.1pt] (88.2,93.4) -- (200.6,93.4);
+  \foreach \x/\n in {80.8/1,134.3/2,193.8/3,242.2/4} {
+    \ifnum\n=3 \else \draw[ray] (S) -- (\x,38.7);\fi
+    \draw[ray] (S) -- ({refl(\x)},93.2) -- (\x,38.7);
+    \draw[thin line] (\x+.8,38.5) -- (\x+.8,45.6);
+    \node at (\x,30.5) {$A_\n$};}
+  \draw[ray] (152,93.2) -- (193.8,38.7) (200.6,93.2) -- (242.2,38.7);
+  \draw[thin line] (88.2,61.5) -- (88.2,93.2);
+  \draw[thin line] (88.2,77.5) arc[start angle=-90,end angle={-90-atan2(34.6,41.2)},radius=15.7];
+  \node[inner sep=0pt] at (79.6,74.7) {$i_{\mathrm c}$};
+  \draw[line width=1pt] (74.5,22.8) .. controls (74.8,18) and (77,16) .. (81,16) -- (159.5,16) .. controls (161.8,16) and (162.3,15) .. (162.8,13.2)
+    .. controls (163.3,15) and (163.8,16) .. (166,16) -- (242.5,16) .. controls (246.5,16) and (249,18.3) .. (249.4,23.2);
+  \node at (160,6) {Receivers};
+  \node at (269,30.5) {$r$};
+  \node[anchor=east,inner sep=0pt] at (49.5,50.5) {Source};
+  \node at (30,86) {$\alpha_1$};
+  \node at (30,101.5) {$\alpha_2$};
+  \node at (6.5,102) {\textbf{A}};
+  % travel times
+  \coordinate (O) at (53.6,259.3);
+  \draw[axis,line width=.9pt] (O) -- (53.6,127.5);
+  \draw[axis,line width=.9pt] (O) -- (271.5,259.3);
+  \foreach \x/\n in {80.3/1,134.5/2,194/3,241.7/4} {
+    \draw[line width=.9pt] (\x,251.8) -- (\x,259.3);
+    \node at (\x,269.5) {$A_\n$};}
+  \draw[guide] (O) -- (270.7,124.3);
+  \draw[guide] (O) -- (270.7,195.6);
+  \draw[ray] plot[domain=0:190.4,samples=60] ({53.6+\x},{259.3-13.66*sqrt(1+(\x/21.7)^2)});
+  \draw[ray] plot[smooth,tension=.55] coordinates {(53.6,202.2) (64.9,202) (74.9,201.2) (95.4,197.8) (109.4,194.1) (133.6,186.5) (155.9,177.2) (184.5,164) (212.6,150.6) (242.3,136)};
+  \draw[ray] (133.6,186.5) -- (155.9,179) -- (197.5,165) -- (267,139.2);
+  \node at (45,133) {$T$};
+  \node at (269,269.5) {$r$};
+  \node[anchor=east,inner sep=0pt] at (261,115.5) {Slope $\dfrac{1}{\alpha_1}$};
+  \node[inner sep=0pt] at (254.5,156.5) {Head wave};
+  \node[inner sep=0pt] at (255,172) {$\left(\text{Slope }\dfrac{1}{\alpha_2}\right)$};
+  \node[anchor=east,inner sep=0pt] at (270.5,214.5) {Slope $\dfrac{1}{\alpha_2}$};
+  \node at (6.5,270) {\textbf{B}};
+\end{tikzpicture}%

@@ -2,10 +2,10 @@
 % below the path (in the book they are overprinted by it).
 % scan: 214 68 75 437 266
 % The branch cuts are ragged lines: a small zigzag along the path (no extra TikZ library needed).
-\pgfdeclaredecoration{branchcut}{up}{
-  \state{up}[width=\pgfdecorationsegmentlength,next state=down]{\pgfpathlineto{\pgfpoint{.5\pgfdecorationsegmentlength}{\pgfdecorationsegmentamplitude}}}
-  \state{down}[width=\pgfdecorationsegmentlength,next state=up]{\pgfpathlineto{\pgfpoint{.5\pgfdecorationsegmentlength}{-\pgfdecorationsegmentamplitude}}}
-  \state{final}{\pgfpathlineto{\pgfpointdecoratedpathlast}}}
+\pgfdeclaredecoration{branchcut}{up}{%
+  \state{up}[width=\pgfdecorationsegmentlength,next state=down]{\pgfpathlineto{\pgfpoint{.5\pgfdecorationsegmentlength}{\pgfdecorationsegmentamplitude}}}%
+  \state{down}[width=\pgfdecorationsegmentlength,next state=up]{\pgfpathlineto{\pgfpoint{.5\pgfdecorationsegmentlength}{-\pgfdecorationsegmentamplitude}}}%
+  \state{final}{\pgfpathlineto{\pgfpointdecoratedpathlast}}}%
 \begin{tikzpicture}[scan,path line/.style={line width=2pt,line cap=butt},asymptote/.style={line width=1.3pt,line cap=butt},
     fine/.style={line width=.5pt},tick/.style={line width=.7pt},
     cut/.style={line width=.5pt,decorate,decoration={branchcut,segment length=.95pt,amplitude=.5pt}},
@@ -20,7 +20,7 @@
   % asymptotes and arcs
   \draw[asymptote] (12.3,72.2) -- (200.5,130.6) -- (339.5,88.8);
   \draw[tip] plot[smooth,tension=.5] coordinates {(6.1,130) (6.5,122.9) (8.1,108.1) (10.3,97) (12.6,89.5)};
-  \draw[path line] (12.3,90.8) -- (13.5,85.5) -- (15.4,79.8);
+  \draw[path line] (11.6,93) -- (12.4,89.8) -- (13.5,85.5) -- (15.4,79.8);
   \draw[path line] plot[smooth,tension=.5] coordinates {(356.8,81) (359.5,92.1) (360.9,101.6) (362.4,114.4) (363.3,129.6)};
   \draw[tip] (359.3,91) -- (361.4,105.5);
   % the path Gamma
@@ -31,7 +31,7 @@
   \draw[tip] (234,113.2) -- (247.3,108.6);
   \draw[fine] plot[smooth,tension=.6] coordinates {(135.1,120.7) (137,125.3) (140.2,129.4) (144,132.1) (148,134)};
   \draw[fine] plot[smooth,tension=.6] coordinates {(130.2,124.8) (133.7,128.3) (136.4,132.2) (138,136) (138.8,140)};
-  \node at (97,7) {Im $p$};
+  \node at (94.5,7) {Im $p$};
   \node at (347,140) {Re $p$};
   \node[rotate=-17.2,inner sep=0pt] at (62.5,78.6) {$p-p_0\propto-|z+z_0|+ir$};
   \node[rotate=16.7,inner sep=0pt] at (297,110) {$p-p_0\propto|z+z_0|+ir$};

@@ -1,12 +1,12 @@
 % Fig. 6.4: branch cuts and the path of integration (heavy). Traced from the scan.
 % scan: 211 70 75 282 226
 % The branch cuts are ragged lines: a small zigzag along the path (no extra TikZ library needed).
-\pgfdeclaredecoration{branchcut}{up}{
-  \state{up}[width=\pgfdecorationsegmentlength,next state=down]{\pgfpathlineto{\pgfpoint{.5\pgfdecorationsegmentlength}{\pgfdecorationsegmentamplitude}}}
-  \state{down}[width=\pgfdecorationsegmentlength,next state=up]{\pgfpathlineto{\pgfpoint{.5\pgfdecorationsegmentlength}{-\pgfdecorationsegmentamplitude}}}
-  \state{final}{\pgfpathlineto{\pgfpointdecoratedpathlast}}}
+\pgfdeclaredecoration{branchcut}{up}{%
+  \state{up}[width=\pgfdecorationsegmentlength,next state=down]{\pgfpathlineto{\pgfpoint{.5\pgfdecorationsegmentlength}{\pgfdecorationsegmentamplitude}}}%
+  \state{down}[width=\pgfdecorationsegmentlength,next state=up]{\pgfpathlineto{\pgfpoint{.5\pgfdecorationsegmentlength}{-\pgfdecorationsegmentamplitude}}}%
+  \state{final}{\pgfpathlineto{\pgfpointdecoratedpathlast}}}%
 \begin{tikzpicture}[scan,path line/.style={line width=1.9pt,line cap=butt,line join=miter},tick/.style={line width=.8pt,line cap=butt},
-    cut/.style={line width=.7pt,line join=round,decorate,decoration={branchcut,segment length=1pt,amplitude=.38pt}},
+    cut/.style={line width=.8pt,line join=round,decorate,decoration={branchcut,segment length=1pt,amplitude=.38pt}},
     tip/.style={path line,-{Latex[length=2.6mm,width=2.7mm]}}]
   \draw[axis] (105.3,143) -- (105.3,3.5);
   \draw[axis] (5,70) -- (205,70);

@@ -1,0 +1,26 @@
+% Box 6.4, Figure C: propagation paths in a crust of two layers under a surface layer
+% scan: 218 100 398 376 558
+\begin{tikzpicture}[scan,ray/.style={line width=2pt},level/.style={line width=1pt}]
+  \foreach \y in {17.4,30.8,88.6,142.7} \draw[level] (52.3,\y) -- (271.5,\y);
+  \coordinate (S) at (62.8,17.4); \coordinate (R) at (203.2,17.4);
+  \draw[line width=.9pt] (61.8,17.4) -- (61.8,142.7);
+  \draw[ray] (S) -- (71.5,30.8) -- (193.8,30.8) -- (R);
+  \draw[ray] (S) -- (68.7,30.8) -- (133.6,88.6) -- (197,30.8) -- (R);
+  \draw[ray] (S) -- (67.2,30.8) -- (90.6,88.6) -- (175.8,88.6) -- (199,30.8) -- (R);
+  \draw[ray] (S) -- (66,30.8) -- (83.2,88.6) -- (133.6,142.7) -- (182.8,88.6) -- (199.8,30.8) -- (R);
+  \draw[ray] (S) -- (64,30.8) -- (70.9,88.6) -- (97.6,142.7) -- (169.8,142.7) -- (195.8,88.6) -- (202.2,30.8) -- (R);
+  \fill (S) -- (71.5,30.8) -- (64,30.8) -- cycle  (R) -- (193.8,30.8) -- (202.2,30.8) -- cycle;
+  \node at (60.5,8) {Shot};
+  \node at (203,8) {Receiver};
+  \node[anchor=east,inner sep=0pt] at (271.5,24.3) {Surface layer};
+  \node at (249,81.5) {Conrad};
+  \node[anchor=east,inner sep=0pt] at (271.5,95.8) {discontinuity};
+  \node[anchor=east,inner sep=0pt] at (271.5,136) {Mohorovi\v{c}i\'c};
+  \node[anchor=east,inner sep=0pt] at (271.5,149.7) {discontinuity};
+  \node at (147.3,37.6) {$P_g$};
+  \node at (144.5,66.5) {$P_IP$};
+  \node at (147.3,95.8) {$P^*$};
+  \node at (142.5,114.5) {$P_MP$};
+  \node at (147.3,150.2) {$P_n$};
+  \node at (7.5,151) {\textbf{C}};
+\end{tikzpicture}%

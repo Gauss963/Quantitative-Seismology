@@ -1,7 +1,7 @@
 % Fig. 6.3: direct, reflected and transmitted wavefronts. The direct wavefronts are circles about the source, the
 % reflected ones circles about the image source; both meet on the interface. Transmitted wavefronts traced from the scan.
 % scan: 208 78 78 428 316
-\begin{tikzpicture}[scan,front/.style={line width=.9pt},ray/.style={line width=1.9pt},
+\begin{tikzpicture}[scan,font=\footnotesize,front/.style={line width=.9pt},ray/.style={line width=1.9pt},
     tip/.style={ray,line cap=butt,-{Latex[length=3.2mm,width=2.2mm]}}]
   % direct wavefronts
   \draw[front] (132.46,107.25) arc[start angle=172,end angle=-157,radius=16.2];
@@ -26,10 +26,10 @@
   \draw[front] (23.7,169.2) arc[start angle=-151.2,end angle=-28.8,radius=142.41];
   \draw[front] (21.5,139.31) arc[start angle=-142.12,end angle=-25.35,radius=160.9];
   \draw[front] (21.5,111.97) arc[start angle=-135.13,end angle=-22.72,radius=179.2];
-  \draw[front] (21.5,86.53) arc[start angle=-129.94,end angle=-44.62,radius=197.82];
-  \draw[front] (297.4,107.96) arc[start angle=-41.18,end angle=-31.26,radius=197.82];
-  \draw[front] (326.5,151.89) arc[start angle=-25.87,end angle=-20.41,radius=197.82];
-  \draw[front] (21.5,66.01) arc[start angle=-126.44,end angle=-39.99,radius=213.8];
+  \draw[front] (21.5,86.96) arc[start angle=-129.87,end angle=-44.71,radius=198.1];
+  \draw[front] (297.6,108.56) arc[start angle=-41.18,end angle=-31.51,radius=198.1];
+  \draw[front] (328.6,156.48) arc[start angle=-24.62,end angle=-20.63,radius=198.1];
+  \draw[front] (21.5,66.01) arc[start angle=-126.44,end angle=-41.15,radius=213.8];
   % transmitted wavefronts, symmetric about the z-axis
   \draw[front] plot[smooth,tension=.55] coordinates {(121,169.2) (134.5,171.2) (148.5,172) (162.5,171.2) (176,169.2)};
   \draw[front] plot[smooth,tension=.55] coordinates {(89.3,169.2) (95.5,171.6) (107.1,174.7) (117.9,176.9) (131.9,178.4) (148.5,179.1) (165.1,178.4) (179.1,176.9) (189.9,174.7) (201.5,171.6) (207.7,169.2)};
@@ -39,7 +39,7 @@
   \draw[front] plot[smooth,tension=.55] coordinates {(21.4,179.6) (30.9,184.6) (46.8,191.6) (65.4,197.8) (82.9,202.2) (104,205.9) (125.6,208.4) (148.5,209.1) (171.4,208.4) (184.9,207.1) (209.1,203.4) (222.6,200.1) (241,195.2) (260.7,188.1) (272.1,182.9) (281.6,177.8) (290.7,172) (293.9,169.2)};
   \draw[front] plot[smooth,tension=.55] coordinates {(241.6,205.6) (253.9,201.8) (266.8,196.6) (282.3,189.1) (302.7,177.4) (311,171.7) (313.8,169.2)};
   \draw[front] plot[smooth,tension=.55] coordinates {(272.9,205.6) (286.1,199.6) (305.3,189.1)};
-  \draw[front] (321,179.2) -- (333.9,169.2);
+  \draw[front] (323.5,177.4) -- (333.9,169.2);
   % axis, interface, rays
   \draw[axis] (148.5,4.3) -- (148.5,228);
   \draw[line width=1.2pt] (4.8,169.2) -- (344.8,169.2);
@@ -50,12 +50,12 @@
   \draw[tip] (S) -- ($(S)!.54!(O)$);
   \draw[tip] (O) -- ($(O)!.55!(R)$);
   \node[dot] at (S) {}; \node[dot] at (R) {};
-  \node at (132.5,102.8) {Source};
+  \node at (133.6,102.8) {Source};
   \node[anchor=west,inner sep=0pt] at (275.5,104.3) {Receiver $(x,y,z)$};
   \node[anchor=west,inner sep=0pt] at (258,25.3) {Direct wavefronts};
   \node[anchor=west,inner sep=0pt,align=left] at (308,145.2) {Reflected\\[-2pt]wavefronts};
   \node[anchor=west,inner sep=0pt,align=left] at (307.5,186.5) {Transmitted\\[-2pt]wavefronts};
-  \node at (11.5,162) {$\rho_1\alpha_1$};
-  \node at (11.5,175) {$\rho_2\alpha_2$};
+  \node at (9.8,162) {$\rho_1\alpha_1$};
+  \node at (9.8,175) {$\rho_2\alpha_2$};
   \node at (148.5,234) {$z$};
 \end{tikzpicture}%

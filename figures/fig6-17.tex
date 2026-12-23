@@ -1,0 +1,19 @@
+% Fig. 6.17: contours of the magnitude of SS(p) around the Rayleigh pole: concentric circles, radius increasing in equal steps.
+% scan: 244 140 75 370 210
+\begin{tikzpicture}[scan,ln/.style={line width=.9pt},ar/.style={line width=.9pt,-{Latex[length=2.5mm,width=1.5mm]}}]
+  \begin{scope}[shift={(113.4,68.9)}]
+    \foreach \r/\g/\t in {11.95/33/100,23.9/16/50,35.85/10.6/33,47.8/7.8/25,59.75/6.2/20} {
+      \ifdim\r pt<13pt
+        \draw[ln] (0,0) +({-90+\g}:\r) arc[start angle={-90+\g},end angle={90-19},radius=\r] (0,0) +({90+19}:\r) arc[start angle={90+19},end angle={270-\g},radius=\r];
+      \else
+        \draw[ln] (0,0) +({-90+\g}:\r) arc[start angle={-90+\g},end angle={270-\g},radius=\r];\fi
+      \node[inner sep=0pt] at (0,-\r) {\footnotesize$\t$};}
+  \end{scope}
+  \draw[black!50,line width=1.4pt,-{Latex[length=2.7mm,width=2mm]}] (7,52.3) -- (217.5,52.3);
+  \draw[ar] (7,68.9) -- (217,68.9);
+  \draw[ln] (29.2,65.3) -- (29.2,72.5) (113.4,65.3) -- (113.4,71.8);
+  \node at (190,42.5) {$C$};
+  \node at (29.2,83) {$\dfrac1\beta$};
+  \node[inner sep=0pt,font=\footnotesize] at (113.8,81.9) {$\dfrac1{c_{\mathrm R}}$};
+  \node at (213,77.5) {$\operatorname{Re}p$};
+\end{tikzpicture}%

@@ -1,0 +1,30 @@
+% Fig. 6.4: branch cuts and the path of integration (heavy). Traced from the scan.
+% scan: 211 70 75 282 226
+% The branch cuts are ragged lines: a small zigzag along the path (no extra TikZ library needed).
+\pgfdeclaredecoration{branchcut}{up}{
+  \state{up}[width=\pgfdecorationsegmentlength,next state=down]{\pgfpathlineto{\pgfpoint{.5\pgfdecorationsegmentlength}{\pgfdecorationsegmentamplitude}}}
+  \state{down}[width=\pgfdecorationsegmentlength,next state=up]{\pgfpathlineto{\pgfpoint{.5\pgfdecorationsegmentlength}{-\pgfdecorationsegmentamplitude}}}
+  \state{final}{\pgfpathlineto{\pgfpointdecoratedpathlast}}}
+\begin{tikzpicture}[scan,path line/.style={line width=1.9pt,line cap=butt,line join=miter},tick/.style={line width=.8pt,line cap=butt},
+    cut/.style={line width=.7pt,line join=round,decorate,decoration={branchcut,segment length=1pt,amplitude=.38pt}},
+    tip/.style={path line,-{Latex[length=2.6mm,width=2.7mm]}}]
+  \draw[axis] (105.3,143) -- (105.3,3.5);
+  \draw[axis] (5,70) -- (205,70);
+  % cuts of xi_1 and xi_2 in the first quadrant
+  \draw[cut] plot coordinates {(107.6,7) (107.8,64.5) (109.3,66.2) (150.8,66.2)};
+  \draw[cut] plot coordinates {(110.8,6.5) (110.9,35) (111,61.8) (112.5,63.2) (140,63.3) (160,63.2) (168.5,63.9) (173.4,65.3) (176.7,67.3)};
+  % ... and in the third; the cut of sqrt(p) lies on the negative real axis
+  \draw[cut] plot coordinates {(60,72.6) (101.7,72.6) (103.1,74) (103.6,145.8)};
+  \draw[cut] plot coordinates {(34.2,71.4) (36,74) (40,75.2) (60,75.3) (98.9,75.4) (100.2,76.6) (100.4,110) (100.7,145.5)};
+  \draw[cut,line width=.9pt] (5,70.7) -- (105.3,70.7);
+  \draw[tick] (34.2,66.5) -- (34.2,75.3) (60,66.5) -- (60,75) (150.8,66.2) -- (150.8,72.4) (176.7,67.3) -- (176.7,72.4);
+  \draw[path line] (5.4,67) -- (103,67) -- (109.2,72.6) -- (207.6,72.6);
+  \draw[tip] (30,67) -- (46.5,67);
+  \draw[tip] (180,72.6) -- (193,72.6);
+  \node at (90,8.5) {Im $p$};
+  \node at (201,81) {Re $p$};
+  \node at (34.2,88) {$\dfrac{-1}{\alpha_2}$};
+  \node at (60,88) {$\dfrac{-1}{\alpha_1}$};
+  \node at (150.8,87.5) {$\dfrac{1}{\alpha_1}$};
+  \node at (176.7,87.5) {$\dfrac{1}{\alpha_2}$};
+\end{tikzpicture}%

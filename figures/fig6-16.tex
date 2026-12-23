@@ -1,0 +1,39 @@
+% Fig. 6.16: the generalized SS reflection of a buried line source: (a) geometry, (b) complex p-plane. Curve C traced from the scan.
+% The label "1" at the first branch point stands as in the book (its denominator alpha is missing there).
+% scan: 243 70 75 300 270
+\begin{tikzpicture}[scan,cut/.style={line width=.6pt,line join=miter},ln/.style={line width=.8pt},ray/.style={line width=2.2pt},path/.style={black!42,line width=1.8pt},
+    asym/.style={line width=.8pt,dash pattern=on 4.5pt off 1.8pt},tip/.style={line width=.7pt,-{Latex[length=1.8mm,width=1.3mm]}}]
+  % (a)
+  \draw[line width=.8pt,-{Latex[length=2.6mm,width=1.8mm]}] (15.5,12.1) -- (214.5,12.1);
+  \draw[ln] (39.8,12.1) -- (39.8,47.9) (60,12.1) -- (60,34) (131.2,12.1) -- (131.2,37);
+  \draw[ray] (39.8,47.4) -- (60,12.6) -- (184.3,12.6) -- (199.8,39.3) -- (131.2,12.6) -- cycle;
+  \node at (33,29.5) {$h$};
+  \node[font=\footnotesize] at (56.3,28.8) {$j_{\mathrm c}$};
+  \node at (126.3,22.5) {$j_{\mathrm s}$};
+  \node at (206,7) {$x$};
+  \node at (201,25) {$z$};
+  \node at (38,55.5) {$SV$-wave source};
+  \node at (201,55.5) {Receiver};
+  \node at (11.5,71) {\textbf{(a)}};
+  % (b)
+  \draw[path] (101.6,157.5) -- (133.4,157.5) plot[smooth,tension=.55] coordinates {(133.4,157.5) (133.4,154) (133.8,150.4) (135.3,147) (138.6,144.1) (146.1,140.9) (156,137.5) (168.1,133.9) (184.4,129.4) (199.8,125.8)};
+  \draw[path] (40.1,160.2) -- (101.6,160.2);
+  \fill[black!42] (150.3,139.4) -- (145.3,144.4) -- (145.5,141.2) -- (143.2,138.9) -- cycle;
+  \fill[black!42] (77,160.2) -- (69.6,163.1) -- (71,160.2) -- (69.6,157.3) -- cycle;
+  \draw[ln] (15.5,160.2) -- (101.6,160.2) (40.1,104.5) -- (40.1,177);
+  \draw[ln] (101.6,157) -- (101.6,164) (142.2,157) -- (142.2,164.3);
+  \draw[cut] plot[variable=\i,samples at={0,...,31}] ({101.6+1.3097*\i},{160.4+0.8*(-1)^\i});
+  \draw[cut] plot[variable=\i,samples at={0,...,71}] ({142.2+1.0042*\i},{160.4+1*(-1)^\i});
+  \draw[cut] plot[variable=\i,samples at={0,...,55}] ({142.2+1.2964*\i},{160.4-1*(-1)^\i});
+  \fill (154,160.4) circle[radius=2.1pt];
+  \draw[asym] (40.1,160.2) -- (199.2,124.3);
+  \draw[tip] (40.1,147.8) arc[start angle=-90,end angle=-12.7,radius=12.4];
+  \node at (29,104.5) {$\operatorname{Im}p$};
+  \node at (51.5,144) {$j_{\mathrm s}$};
+  \node at (181.5,140) {$C$};
+  \node at (101.4,170.7) {$1$};
+  \node at (141.6,177.3) {$\dfrac1\beta$};
+  \node at (155.3,177.3) {$\dfrac1{c_{\mathrm R}}$};
+  \node at (206.5,171) {$\operatorname{Re}p$};
+  \node at (11,185) {\textbf{(b)}};
+\end{tikzpicture}%

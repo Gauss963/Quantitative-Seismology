@@ -1,0 +1,30 @@
+% Fig. 6.1: pole locations in the complex k_z-plane, elastic (a) and anelastic (b). Curves traced from the scan.
+% scan: 203 95 78 420 226
+\begin{tikzpicture}[scan,pole/.style={line width=2pt,line cap=butt},thin line/.style={line width=.7pt},
+    big/.style={-{Latex[length=3.4mm,width=2.2mm]}}]
+  \draw[axis] (6.6,71) -- (150,71);
+  \draw[pole] (23.5,71) -- (124.5,71);
+  \draw[pole,big] (77.6,137.8) -- (77.6,4.8);
+  \draw[thin line] (57,51) -- (77.6,42);
+  \draw[thin line] (54.7,56.5) -- (54.5,71);
+  \node at (60,8.5) {Im $k_z$};
+  \node at (141.5,78.5) {Re $k_z$};
+  \node at (34,51.5) {Pole locations};
+  \node at (22,82) {$-\dfrac{\omega}{c}$};
+  \node at (123.5,82) {$\dfrac{\omega}{c}$};
+  \node at (98.5,135) {Elastic};
+  \node at (8,140.5) {(\textbf{a})};
+  \draw[axis] (248.2,137.8) -- (248.2,4.8);
+  \draw[axis] (177.8,70.5) -- (316.5,70.5);
+  \draw[pole,big] plot[smooth,tension=.5] coordinates {(300.4,64.9) (291,64.4) (282.1,63.5) (272.9,61.8) (266.2,59.6) (262.7,57.2) (259.7,53.4) (257.6,47.6) (256.4,41.1) (255.4,27) (254.5,14) (254.2,4.8)};
+  \draw[pole] plot[smooth,tension=.5] coordinates {(193.4,76.1) (200,76.2) (209.9,77) (224.9,79) (230.4,81) (234.7,84.3) (236.9,87.6) (238.5,92) (240.2,100.4) (241.4,109.6) (242.4,122) (243.2,137.8)};
+  \draw[thin line] (232.4,51.2) -- (256.3,40.6);
+  \draw[thin line] (229.7,56) -- (225.3,79.1);
+  \node at (231.5,8.5) {Im $k_z$};
+  \node at (310,78.5) {Re $k_z$};
+  \node at (209.5,51.3) {Pole locations};
+  \node at (192.5,88) {$-\dfrac{\omega}{c}$};
+  \node at (300,53) {$\dfrac{\omega}{c}$};
+  \node at (270,135) {Anelastic};
+  \node at (178,140.5) {(\textbf{b})};
+\end{tikzpicture}%

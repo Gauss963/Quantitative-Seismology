@@ -1,0 +1,1712 @@
+% Quantitative Seismology, 2nd ed. -- Chapter 5 (book pages 119--187, source PDF 132--200)
+% Quantitative Seismology, 2nd ed. -- Chapter 5, first part (book pages 119--139, source PDF 132--152)
+% Source PDF 132
+\chapter{Plane Waves in Homogeneous Media and Their Reflection and Transmission at a Plane Boundary}\label{ch:5}
+\chaptermark{Plane Waves in Homogeneous Media}
+\origpage{119}%
+So far, we have investigated the details of seismic wave generation by various point sources in a homogeneous, infinite, isotropic, elastic medium, and we have begun to look at transmission problems by developing geometrical ray theory for smoothly varying inhomogeneous media. We now continue to develop the theory of wave transmission, looking at basic problems involving a discontinuity of elastic properties in the medium within which waves are propagating. We analyze here only the simplest type of discontinuity, in which two homogeneous isotropic elastic media are in welded contact on a plane boundary. Details of the seismic source are avoided by considering only the case of a plane wave incident on the boundary.
+
+The first analysis of such problems is due to George Green (1839); it appeared in the same classic paper that introduced a strain--energy function. Green was attempting to explain reflection and refraction of light in terms of elastic waves, and his work is similar in some detail to a modern analysis of $P$, $SV$, and $SH$ plane waves. He did not, however, complete all the algebra necessary for the case in which the two half-spaces have entirely different elastic constants (moduli) and densities. This generalization was obtained by Knott (in 1899), using potentials, and independently by Zoeppritz (in 1907).
+
+The assumption of an \emph{incident plane wave} may be quite good in practice for investigating waves at great distances from their source (see Fig.~\fr{5.1}a). But if the reflection and refraction take place near the source (Fig.~\fr{5.1}b), phenomena are observed that cannot be explained directly by Knott's theory. An outstanding example is the $P_n$-wave, discovered by Mohorovi\v{c}i\'{c} in 1909. Although this wave is of a type that can propagate in a medium composed of two welded homogeneous half-spaces (see Box~\br{6.4}), it involves a point source radiating \emph{spherical waves}. We mention this point in order to bring out an important indirect application of Knott's theory: a method of studying spherical waves is to decompose them into a sum (or integral) of plane waves, then to apply Knott's theory to each plane wave, and finally to synthesize the required result by superimposing the results for each plane wave.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-01}
+  \figcaption{5.1}{(\textbf{a}) If the point $P$ on some boundary within the Earth is sufficiently far from the localized source of waves under study, then wavefronts arriving at $P$ may effectively be treated as incoming plane waves. (\textbf{b}) If $Q$ is sufficiently close to the source, then curvature of the wavefronts at $Q$ may have to be taken into account (see Chapter~\chr{6}). Note that by ``sufficiently far'' and ``sufficiently close'' we refer to the number of wavelengths between the point of interest ($P$ or $Q$) and the source. Thus, even for the source/receiver geometry in (b), it may be possible to use plane wave theory for the very high frequencies.}
+\end{figure}
+
+In this chapter, we shall summarize the basic properties of plane waves, which are required in many of the following chapters. After showing how to set up $P$, $SV$, $SH$ problems with three scalar potentials, we obtain specific formulas for reflection/\allowbreak conversion/\allowbreak transmission coefficients, and relate these to unitary scattering matrices. We describe inhomogeneous waves and the associated phase shift of scattering coefficients.
+
+% Source PDF 133
+\origpage{120}%
+The Earth is an imperfect elastic medium, in the sense that small particle motions initiated by a propagating wave lead to irreversible loss of energy from the wave due to a wide variety of dissipative mechanisms. From the point of view of the effect on the propagating wave, such attenuation is summarized conveniently by the parameter $Q$. We continue the chapter with a brief description of the effect on the pulse shape of propagation in an attenuating medium like the Earth, in which $Q$ is nearly constant over the frequency range of observed seismic waves. Finally, we outline the basic theory for plane-wave propagation in anisotropic media.
+
+\section{Basic Properties of Plane Waves in Elastic Media}\label{sec:5.1}
+
+A physical quantity (such as particle acceleration or a stress component) propagates as a \emph{plane wave} in direction $\vect l$ with speed $c$ if
+\begin{romanlist}
+\item at a fixed time, the quantity is spatially unchanged over each plane normal to the unit vector $\vect l$, and if
+\item the plane associated with a particular value of the quantity moves with speed $c$ in direction $\vect l$.
+\end{romanlist}
+
+% Source PDF 134
+\origpage{121}%
+It follows that physical quantities propagating with these two properties must have a functional dependence on space and time only via the combination $t-(\vect l\cdot\vect x)/c$. We call $\vect l/c$ the \emph{slowness vector} $\vect s$. An advantage of using slowness (rather than velocity) to summarize the speed and direction of propagation of a wave is that slownesses may be added vectorially (but velocities, in this context, may not). Thus, using Cartesian coordinates $(x,y,z)$, the slowness of a given wave is the vectorial sum of its components $s_x,s_y,s_z$ along each coordinate direction: $\vect s=s_x\uv x+s_y\uv y+s_z\uv z$ and the slowness in direction $\vect n$ is simply $\vect s\cdot\vect n$. In contrast, the velocity with which a plane wave advances in a particular direction is, in general, faster than its velocity in the direction of propagation (see Fig.~\fr{5.2}).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-02}
+  \figcaption{5.2}{For a quantity propagating with speed $c$ in the $\vect l$ direction, the heavy oblique line marks a plane on which values of the quantity are all equal. Conventionally in seismology we take positive $z$ as the depth direction and define the $x$-axis to be the direction that lies along the horizontal component of $\vect l$. We often use the angle $i$, between the $z$-axis and direction $\vect l$, to specify the direction of wave propagation. Then the apparent speed of propagation along the $x$-axis is $c/\!\sin i$, which exceeds $c$ if $0\le i<90^\circ$. This apparent speed is often measured in seismology by using instruments arrayed over part of the Earth's surface. Its reciprocal is the horizontal slowness, or ray parameter.}
+\end{figure}
+
+\begin{seisbox}{5.1}{Notation}
+The advantage of using subscripts to denote vector and tensor components is considerably reduced if one is interested in the detailed properties of a particular component. In this chapter, we shall often use the notation $\vect u=(u,v,w)$ for the three Cartesian components of displacement, with $\vect x=(x,y,z)$ as the coordinates. We shall find that $P$- and $SV$-waves are coupled by boundary conditions on horizontal planes and that $P$ and $SV$ plane waves can each be analyzed in terms of displacement components $u=u(x,z,t)$, $w=w(x,z,t)$. $SH$ plane waves involve $v=v(x,z,t)$, and they do not couple to $P$ or $SV$.
+
+Where the subscript notation is still convenient (equations \er{5.1}, \er{5.2}, \er{5.5}), we retain it with the obvious interpretations, e.g., $e_{23}=\half(\partial u_2/\partial x_3+\partial u_3/\partial x_2)=\half(\partial v/\partial z+\partial w/\partial y)=e_{yz}$.
+\end{seisbox}
+
+% Source PDF 135
+\origpage{122}%
+The two basic types of plane waves in a homogeneous isotropic medium are easily distinguished by substituting the general form $\vect u=\vect u(t-\vect s\cdot\vect x)$ for displacement into the elastic displacement equation,
+\begin{equation}
+\rho\ddot u_i=(\lambda+\mu)u_{j,ji}+\mu u_{i,jj}, \eqn{5.1}
+\end{equation}
+to give
+\begin{equation}
+\Bigl[\rho\delta_{ik}-(\lambda+\mu)s_is_k-\mu s_js_j\delta_{ik}\Bigr]\,\ddot u_k=0. \eqn{5.2}
+\end{equation}
+Forming the vector product and scalar product of \er{5.2} with $\vect s$, and using $s^2=1/c^2$, we obtain
+\begin{equation}
+\left(\rho-\frac{\mu}{c^2}\right)\ddot{\vect u}\times\vect s=\vect 0,\qquad
+\left(\rho-\frac{\lambda+2\mu}{c^2}\right)\ddot{\vect u}\cdot\vect s=0. \eqn{5.3}
+\end{equation}
+
+Therefore, either [$\ddot{\vect u}\times\vect s=\vect 0$ and $c^2=(\lambda+2\mu)/\rho$], or [$\ddot{\vect u}\cdot\vect s=0$ and $c^2=\mu/\rho$]. It follows that the plane wave is \emph{either} a $P$-wave, with longitudinal motion (parallel to $\vect s$) and speed $\sqrt{(\lambda+2\mu)/\rho}=\alpha$, \emph{or} an $S$-wave with transverse motion and speed $\sqrt{\mu/\rho}=\beta$. Our analysis here is similar to that of equations \er{4.48}--\er{4.51}, the difference being now that we do not have to make approximations. The longitudinal or transverse nature of $P$ or $S$ motion is exact, at all frequencies, for plane waves in homogeneous isotropic media.
+
+To describe the energy associated with elastic motion, we developed in Chapter~\chr{2} the concept of an elastic strain-energy density. The strain energy of a medium is its capacity to do work by virtue of its configuration, and in \er{2.32} we found the strain-energy density to be $\half\tau_{ij}e_{ij}$. For a plane wave $u_i=u_i(t-\vect s\cdot\vect x)$, the strain tensor is $e_{ij}=-\half[\dot u_is_j+\dot u_js_i]$, and from the stress--strain relations for an isotropic medium \er{2.49} it is easy to show that
+\begin{equation}
+\half\tau_{ij}e_{ij}=\half[(\lambda+\mu)(\vect s\cdot\dot{\vect u})^2+\mu(\dot{\vect u}\cdot\dot{\vect u})(\vect s\cdot\vect s)]. \eqn{5.4}
+\end{equation}
+In the case of either a $P$-wave (for which $\vect s$ is parallel to $\dot{\vect u}$, and $|\vect s|=\alpha^{-1}$) or an $S$-wave ($\vect s$ perpendicular to $\dot{\vect u}$, and $|\vect s|=\beta^{-1}$), it follows from \er{5.4} that
+\begin{equation}
+\half\tau_{ij}e_{ij}=\half\rho\dot u^2, \eqn{5.5}
+\end{equation}
+i.e., that the strain-energy density equals the kinetic-energy density. The quantities in \er{5.5} are all real, and the energy densities depend on $t$ and $\vect x$ only via the combination $t-\vect s\cdot\vect x$. Hence the speed of energy propagation is no different from the speed with which a pulse shape in particle displacement is propagated: either $\alpha$ for $P$-waves or $\beta$ for $S$-waves.
+
+It follows that the flux rate of energy transmission in a plane wave (i.e., the amount of energy transmitted per unit time across unit area normal to the direction of propagation) is $\rho\alpha\dot u^2$ for $P$-waves and $\rho\beta\dot u^2$ for $S$-waves. We have proved this result only for plane waves in homogeneous media, and it is a ``local'' property, depending on material properties and on the planar nature of the wave only at the point at which the flux rate is evaluated. We can therefore expect that flux rates are still given approximately by $\rho\dot u^2$ times the propagation velocity for the case of slightly curved wavefronts in a medium with some spatial fluctuation
+% Source PDF 136
+\origpage{123}%
+in material properties. It follows that there is a physical interpretation of the results of geometrical ray theory for displacement amplitude, which we obtained in Chapter~\chr{4}. Thus, for $P$-waves spreading from a point source in an inhomogeneous medium, \er{4.62} indicates (for a particular ray) that $\sqrt{\rho(\vect x)\alpha(\vect x)}\,\dot u^P$ is dependent on receiver position $\vect x$ only via the geometrical factor $1/\scr R^P(\vect x,\bg\xi)$ and the travel time $T^P(\vect x,\bg\xi)$. Hence the flux rate is controlled only by the ray geometry. Referring to Figure~\fr{5.3}, the rate at which energy crosses $\delta A_1$ is equal to $\rho(\vect x_1)\alpha(\vect x_1)\dot u^2\,\delta A_1$. But since $\delta A_1\propto[\scr R^P(\vect x_1,\bg\xi)]^2$, it follows from \er{4.62} that the rate at which energy crosses $\delta A_1$ at time $T_1$ is equal to the rate at which it crosses $\delta A_2$ at time $T_2$ ($T_2-T_1$ being the time taken for the wave to advance from $\vect x_1$ to $\vect x_2$). In this sense we learn from geometrical ray theory that propagating seismic energy is confined within ray tubes. This is only an approximation, becoming accurate at sufficiently high frequencies.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-03}
+  \figcaption{5.3}{Parameters for a ray tube originating on a point source at $\bg\xi$. The cross-sectional areas of the tube at $\vect x_1$ and $\vect x_2$ are given by $\delta A_i=\delta\Omega\,\scr R^2(\vect x_i,\bg\xi)$($i=1,2$), where $\delta\Omega$ is the solid angle at the source. According to geometrical ray theory, the energy crossing $\delta A_1$ in unit time is the same as the energy crossing $\delta A_2$ in unit time, after allowing for the time delay in propagation between $\vect x_1$ and $\vect x_2$.}
+\end{figure}
+
+\subsection{Potentials for plane waves}\label{sec:5.1.1}
+
+We saw in Chapter~\chr{4} that potentials for elastic displacement can be used to separate $P$- and $S$-components, and that this is useful because wave equations for the separate potentials are much simpler (involving only one wave speed) than the wave equation for elastic displacement. The advantages of using potentials ($\phi$ and $\bg\psi$) appear to be offset by the fact that $\phi$ and $\bg\psi$ involve \emph{four} unknown functions, whereas the physical quantity we are often interested in, elastic displacement, is a vector with only \emph{three} unknown components. The extra unknown is constrained by an extra equation, usually $\nabla\cdot\bg\psi=0$. In homogeneous isotropic media we find we can work with only three scalar potential functions, corresponding separately to the $P$-, $SV$-, and $SH$-components of motion.
+
+We shall prove this general result in Box~\br{6.5}, but our present interest is in plane waves, and for these there is a special form for the two scalar $S$-wave potentials. Thus an $S$-wave in general has displacement $\nabla\times\bg\psi$. If the wave is a plane wave and Cartesian coordinates are chosen as in Figure~\fr{5.2}, with the $x$-axis taken in the direction of the horizontal slowness component, then $\bg\psi$ depends only on $x$, $z$, and $t$. It follows from the constraint $\nabla\cdot\bg\psi=0$ that
+\begin{equation}
+\pd{\psi_x}{x}+\pd{\psi_z}{z}=0. \eqn{5.6}
+\end{equation}
+% Source PDF 137
+\origpage{124}%
+\emph{If the wave is polarized purely as SV}, then the $y$-component of displacement is zero, and
+\begin{equation}
+\pd{\psi_x}{z}-\pd{\psi_z}{x}=0. \eqn{5.7}
+\end{equation}
+In the context of the theory of functions of a complex variable, \er{5.6} and \er{5.7} are Cauchy--Riemann equations. It follows that $\psi_z+i\psi_x$ is an analytic function of the variable $x+iz$. By Liouville's theorem, a function that is everywhere analytic and bounded is constant. For a plane wave, $\psi_z+i\psi_x$ is certainly bounded. Furthermore, if the $SV$-wave is given by $\nabla\times\bg\psi$ only in a restricted depth range, one can conceptually extend this displacement to all depths, so that $\psi_z+i\psi_x$ is analytic everywhere. It follows that $\psi_z+i\psi_x$ is a constant; and since only gradients of $\psi_x$ and $\psi_z$ are of any physical concern, the constant can be taken as zero. We therefore conclude that the most general plane $SV$-wave, propagating in a vertical plane containing the $x$-axis, can be expressed in terms of the potential $\bg\psi=(0,\psi,0)$ with displacement $\nabla\times\bg\psi=(-\partial\psi/\partial z,0,\partial\psi/\partial x)$. The vector wave equation reduces to the scalar form $\beta^2\nabla^2\psi=\ddot\psi$.
+
+For a plane $SH$-wave the use of a vector potential is unnecessary, since the horizontal displacement component is itself a satisfactory scalar function with which to work. For coordinates chosen as in Figure~\fr{5.2}, the displacement $\vect u=(u,v,w)$ reduces for $SH$ to $\vect u=(0,v,0)$, with $v=v(x,z,t)$ for a plane wave. Already the constraint $\nabla\cdot\vect u=0$ for a shear wave is satisfied, and it is easy to show that the elastic displacement equation reduces to $\beta^2\nabla^2v=\ddot v$.
+
+For $P$-waves, displacement is $\nabla\phi$ with $\phi$ satisfying $\alpha^2\nabla^2\phi=\ddot\phi$. The special case of a plane $P$-wave propagating as in Figure~\fr{5.2} leads to a zero component of displacement in the $y$-direction, and $\phi=\phi(x,z,t)$ (independent of the $y$-coordinate). Thus the $P$-wave displacement may be analyzed via $(\partial\phi/\partial x,0,\partial\phi/\partial z)$.
+
+\subsection{Separation of variables; steady-state plane waves}\label{sec:5.1.2}
+
+We shall show briefly that solving the wave equation
+\begin{equation}
+\alpha^2\nabla^2\phi=\ddot\phi \eqn{5.8}
+\end{equation}
+by the method of separation of variables in a Cartesian coordinate system is equivalent to analyzing a type of plane-wave solution.
+
+Thus we shall seek solutions of \er{5.8} in the form $X(x)Y(y)Z(z)T(t)$, each factor being a function of only one variable. It follows from \er{5.8} that
+\begin{equation}
+\frac{\alpha^2}{X}\frac{d^2X}{dx^2}+\frac{\alpha^2}{Y}\frac{d^2Y}{dy^2}+\frac{\alpha^2}{Z}\frac{d^2Z}{dz^2}=\frac1T\frac{d^2T}{dt^2} \eqn{5.9}
+\end{equation}
+implying that $(1/T)\,d^2T/dt^2$ is constant (differentiate \er{5.9} with respect to $t$ in order to see this). For example,
+\[
+\frac{d^2T}{dt^2}+\omega^2T=0,\qquad\text{and thus}\qquad T\propto\exp(\pm i\omega t).
+\]
+
+\begin{seisbox}{5.2}{The sign convention for Fourier transforms used in solving wave-propagation problems}
+% Source PDF 138
+\origpage{125}%
+Using a Cartesian coordinate system in which $z$ increases with depth, we shall often carry out Fourier transforms of the two horizontal variables, $x$ transforming to $k_x$, and $y$ to $k_y$. Our convention for spatial transforms here is
+\[
+f(x)\rightarrow f(k_x)=\intt f(x)e^{-ik_xx}dx,
+\]
+and similarly for functions of $y$. Note that we shall usually avoid special symbols (such as $\tilde f$ or $\bar f$ or $F$) to denote that $f$ has been transformed. Whenever it is not clear from the context whether $f$ denotes $f(x)$ or the transformed function, we shall write $f$ with its specific argument, $f(x)$ or $f(k_x)$.
+
+We shall also be transforming the time dependence, either with a Laplace transform from $t$ to $s$ and the convention
+\[
+f(t)\rightarrow f(s)=\int_0^\infty f(t)e^{-st}dt
+\]
+or with a Fourier transform from $t$ to $\omega$. Although these transforms are essentially the same, if the transform variable assumes complex values, it is still useful to distinguish between them, since some methods of analysis work with real $\omega$, so that Fourier transformation is appropriate, whereas some methods work with real $s$ (i.e., imaginary $\omega$), in which case the Laplace transform is more convenient.
+
+For Fourier transformation of time dependence, our sign convention for the exponent is
+\[
+f(t)\rightarrow f(\omega)=\intt f(t)\exp(+i\omega t)\,dt.
+\]
+Note that this differs from the convention adopted above in this Box for spatial Fourier transformations. Of course, one would like to avoid using a mixed convention, but there are three good reasons why it is appropriate in solving wave-propagation problems relevant to seismology.
+
+First, it permits a convenient interpretation of the inverse Fourier transforms. If $f(x,y,z,t)$ is some propagating physical variable of interest, it is often possible to obtain the triply transformed function $f(k_x,k_y,z,\omega)$. Then the required solution is
+\[
+f(x,y,z,t)=\frac{1}{8\pi^3}\intt dk_x\intt dk_y\intt d\omega\,f(k_x,k_y,z,\omega)\exp[i(k_xx+k_yy-\omega t)].
+\]
+For our choice of sign convention, this integrand can be interpreted in the case of positive $k_x$, $k_y$, and $\omega$, as a wave propagating in the directions of \emph{increasing} $x$ and $y$.
+
+Second, if $f(x,y,z,t)$ satisfies a wave equation of type $c^2\nabla^2f=\ddot f$, then $f(k_x,k_y,z,\omega)$ satisfies
+\[
+\pdd fz=\left(k_x^2+k_y^2-\frac{\omega^2}{c^2}\right)f.
+\]
+% Source PDF 139
+\origpage{126}%
+If the medium is homogeneous (i.e., $c$ is constant), then
+\begin{equation*}
+f(k_x,k_y,z,\omega)\propto e^{\pm i\omega\xi z}, \beqn{5.2}{1}
+\end{equation*}
+where $\omega\xi=(\omega^2/c^2-k_x^2-k_y^2)^{1/2}$. The choice of sign in \ber{5.2}{1} indicates whether $f$ is a downgoing wave ($+$) or an upcoming wave ($-$). However, if $\omega^2/c^2<k_x^2+k_y^2$, we shall find almost always that we wish to work with the \emph{positive} imaginary value of $\omega\xi$, for then the wave $e^{+i\omega\xi z}$ attenuates correctly with depth ($z\rightarrow\infty$) if $\omega>0$, and the wave $e^{-i\omega\xi z}$ attenuates correctly with height ($z\rightarrow-\infty$).
+
+Third, anticipating our need in later chapters to use Hankel functions, we use what physicists have almost universally adopted, i.e., the convention that Hankel functions of type 1 represent outgoing waves and those of type 2 represent incoming waves. As propagating (steady-state) waves, these must then be associated with the factor $e^{-i\omega t}$. Integration (with respect to $\omega$) over terms with this factor constitutes the inverse Fourier transform back to the time domain, and hence our sign convention is indeed correct for the standard Hankel function convention.
+\end{seisbox}
+
+\noindent Similarly,
+\begin{alignat*}{3}
+\frac{d^2X}{dx^2}+k_x^2X&=0,\qquad&&\text{and}\qquad&X&\propto\exp(\pm ik_xx)\\[1ex]
+\frac{d^2Y}{dy^2}+k_y^2Y&=0,\qquad&&\text{and}\qquad&Y&\propto\exp(\pm ik_yy)
+\end{alignat*}
+for some constants $k_x,k_y$. The $z$-dependence, however, is constrained in that
+\[
+\frac{d^2Z}{dz^2}+k_z^2Z=0\qquad\text{(with solutions $Z\propto\exp(\pm ik_zz)$)}
+\]
+where the separation constant is given by
+\begin{equation}
+k_z^2=\frac{\omega^2}{\alpha^2}-k_x^2-k_y^2, \eqn{5.10}
+\end{equation}
+so that the solution is characterized by only three independent numbers $(\omega,k_x,k_y)$, not four.
+
+Separated solutions are therefore of the type
+\[
+\exp[i(\vect k\cdot\vect x-\omega t)],
+\]
+in which $\vect k=(k_x,k_y,k_z)$, and $|\vect k|=|\omega/\alpha|$. Clearly, this is a plane wave with a particularly simple time dependence, a steady oscillation at a fixed frequency $\omega$. The vector $\vect k$, of three separation constraints, is known as the \emph{wavenumber vector}, and it is just $\omega$ times the slowness.
+
+% Source PDF 140
+\origpage{127}%
+General solutions of \er{5.8} are obtained by superposition of the separated solutions, and
+\begin{equation}
+\begin{aligned}
+\phi(x,y,z,t)={}&\intt d\omega\intt dk_x\intt dk_y\,\Phi(k_x,k_y,\omega)\\
+&\times\exp\left\{i\left[k_xx+k_yy+\sqrt{\frac{\omega^2}{\alpha^2}-k_x^2-k_y^2}\;z-\omega t\right]\right\}.
+\end{aligned} \eqn{5.11}
+\end{equation}
+Here, $\Phi(k_x,k_y,\omega)$ is acting merely as some weighting function, giving the amount of plane wave characterized by $(k_x,k_y,\omega)$ that is present in the superposition for the required solution $\phi(\vect x,t)$.
+
+The result we have obtained in \er{5.11} is essentially the same as that stated by using inverse Fourier transforms in Box~\br{5.2}. Here we have used Cartesian coordinates, but for other coordinate systems it is also true that a solution given by inverse transforms can be thought of as a superposition of separated solutions.
+
+Plane waves are directly of importance in seismology, because body waves from a distant source will often behave locally like plane waves. Representation \er{5.11} also indicates the indirect importance of steady-state plane waves, showing that they are a basis for synthesizing more general solutions. The details of this synthesis have been extensively studied, and they form the subject of Chapter~\chr{6} and parts of \chr{7} and \chr{9}. Since these details determine the properties of plane waves that we shall need to develop, it is useful to list here the following comments on representation \er{5.11}.
+\begin{romanlist}
+\item Because of the dependence on $k_x,k_y$, it will be important to study plane waves as a function of their horizontal wavenumber---or, often more conveniently, as a function of their horizontal slowness.
+\item Part of the process of solving a wave-propagation problem via \er{5.11} will be the determination of the function $\Phi(k_x,k_y,\omega)$ that is appropriate for the particular source under study. In the context of an integration over elements $d\omega\,dk_x\,dk_y$, $\Phi$ can be thought of as a \emph{density function} in $(\omega,k_x,k_y)$ space. In the context of Fourier transform theory, it is related to the \emph{triple transform} of $\phi$ with respect to $t$, $x$, and $y$. In the context of superposition, it is the \emph{excitation function}, indicating how much of a particular plane wave is excited by the source under study.
+\item It is often useful to study waves propagating in only two spatial dimensions, $x$ and $z$, in which case the $y$-dependence and the $k_y$ integral are absent in \er{5.11}.
+\item A decision must be made as to the sign of a square root appearing in the integrand in \er{5.11}. Also, if the horizontal wavenumber is great enough, the square root of a negative number must be taken, and exponential growth or decay will occur in the $z$-direction. We take up this subject in Section~\sr{5.3}.
+\item Once the various factors appearing in the integrand of \er{5.11} have all been obtained, a method is required for evaluating the triple integral. We shall find that many different methods are in use, and that they often involve making approximations. In a few cases, the integrals can be inverted exactly to give a closed-form expression for $\phi$. For the elastic media that are studied in problems relevant to seismology, it often
+% Source PDF 141
+\origpage{128}%
+occurs that a part of the evaluation of the integrals must be carried out numerically. The most fruitful methods of this type all emphasize manipulations of the integral over horizontal slowness.
+\end{romanlist}
+
+\noindent With this justification for a thorough analysis of plane waves, we return to the main theme of the chapter.
+
+\section{Elementary Formulas for Reflection/Conversion/Transmission Coefficients}\label{sec:5.2}
+
+We have seen that steady-state plane wave solutions to equations of type $\alpha^2\nabla^2\phi=\ddot\phi$ in a homogeneous medium take the form $A\exp[i\omega(\vect s\cdot\vect x-t)]$, where $A$ is the amplitude, and $(\partial\phi/\partial x,0,\partial\phi/\partial z)$ is the associated $P$-wave displacement for propagation in a direction normal to the $y$-axis. In this section, we shall study the effect of the boundary between two half-spaces that are in contact along the plane $z=0$. If the half-spaces consist of a solid, a fluid, or a vacuum, then there are five nontrivial cases to consider: solid/solid, solid/fluid, solid/vacuum, fluid/fluid, and fluid/vacuum.
+
+\subsection{Boundary conditions}\label{sec:5.2.1}
+
+Consideration of basic physical principles governing displacement and traction, in the vicinity of the boundary between two different half-spaces, results in a number of different constraints on elastic wave solutions. These constraints are called \emph{boundary conditions}. In practice they are used to determine features such as the ratio between a signal that is reflected from an interface, and the incident signal. This particular ratio, called a \emph{reflection coefficient}, in turn can be regarded as a direct consequence of the underlying boundary condition, and different boundary conditions lead to different values for the reflection coefficient.
+
+In practice, two different boundary conditions are commonly considered in seismology: those concerning displacement (often called kinematic boundary conditions) and those concerning traction, or stress components (dynamic boundary conditions).
+
+For two solids in welded contact, the kinematic condition is that all three components of displacement must be continuous through the boundary. There would also be continuity of displacement across the boundary between a solid half-space and a viscous fluid half-space. For a solid half-space in contact with a fluid half-space where the fluid is completely inviscid, slip can occur parallel to the boundary, but the normal component of displacement must be continuous (unless cavitation occurs or the fluid moves into interstices in the solid). For typical wavelengths and periods of seismic waves (kilometers, seconds), it appears that the two fluids of principal importance in seismology, namely the oceans and the Earth's outer core, do behave in an inviscid fashion. That is, their viscosity is so low as to confine kinematic viscous drag in the fluid to only a negligible fraction of a wavelength away from solid/fluid interfaces such as the sea floor or the core--mantle boundary. Under these circumstances, the tangential component of displacement can effectively be discontinuous, and the only candidate for a kinematic boundary condition is the normal component of displacement. The strong compressive stresses prevailing in the Earth's interior will not permit cavitation to occur (since this would entail shock propagation with a
+% Source PDF 142
+\origpage{129}%
+stress discontinuity many orders of magnitude greater than the strength of rocks). Moreover, any significant diffusion of fluid into solid would require a time far greater than the period of seismic waves. It is therefore appropriate in seismology to take the kinematic boundary condition for a solid/fluid interface as continuity of normal displacement only.
+
+\begin{seisbox}{5.3}{The distinction between kinematics and dynamics}
+Kinematics is the branch of mechanics that deals purely with motion, without analyzing the underlying forces that cause or participate in the motion. Dynamics is the branch of mechanics that deals directly with force systems, and with the energy balance that governs motion. From these fundamental definitions, two useful conventions have developed for applying the words ``kinematic'' and ``dynamic.''
+
+First, in the analysis of displacements alone, kinematic properties are those that may be derived from the eikonal equation \er{4.41}, whereas dynamic properties are those related to displacement amplitudes. Thus the existence of particular wavefronts and ray paths is part of the kinematics of the problem in hand. As an example of a dynamic problem, we might ask if a certain approximation is adequate for the displacements observed at a given receiver at some given distance from a localized source.
+
+Second, in those problems for which we have a direct interest in both the displacement and the associated system of stresses, then kinematic properties are properties of the displacement field and dynamic properties are related to the stresses. For example, if the relative displacement between opposite faces of a fault surface is known as a function of space and time, we say that we have a kinematic description of the fault motion. If the stresses (i.e., traction components) are known on the fault surface, we have a dynamic description. As another example, one refers to boundary conditions as being kinematic or dynamic, in the sense developed in the present section.
+\end{seisbox}
+
+The dynamic boundary condition is continuity of traction across the interface. This result can be proved along the lines of our discussion of Figure~\fr{2.4}. The tractions acting across a small thin disc, with its two flat faces in different media, are equal in magnitude but opposite in direction (see \er{2.7}). Reversing the direction of one of the outward normals of the disc, the traction $\vect T(\vect n)$ is the same for each face of the disc, and hence is continuous through the interface (see also Problem~\pr{2.8}). Since traction is a vector, this appears to give three scalar constraints. One or two of these, however, may be satisfied trivially, since a propagating plane wave does not necessarily excite all three components of traction. Note that these traction components, for our choice of the interface as a plane normal to the $z$-axis, are the stress tensor components $\tau_{zx}$, $\tau_{zy}$, $\tau_{zz}$. At an interface with a vacuum, these three stress components are all zero, and this is effectively the case also for the surface of the Earth or the oceans, since the elastic moduli for the atmosphere are several orders of magnitude less than the elastic moduli of rock or the bulk modulus of sea water. (Exceptions can occur for air-coupled surface waves, as described in Appendix~1.) The case $(\tau_{zx},\tau_{zy},\tau_{zz})=(0,0,0)$ on $z=0$ is referred to as the ``free-surface boundary condition'' on $z=0$, and this is the first reflection problem we shall examine in detail.
+
+% Source PDF 143
+\subsection{Reflection of plane \wave{P}-waves and \wave{SV}-waves at a free surface}\label{sec:5.2.2}
+\origpage{130}%
+Suppose a plane $P$-wave is traveling with horizontal slowness in the direction of increasing $x$ (see Fig.~\fr{5.4}). Then, for some potential $\phi$, the $P$-wave displacement is given by $\vect u=(\partial\phi/\partial x,0,\partial\phi/\partial z)$ and the associated traction by
+\begin{equation}
+\vect T(\vect u,\uv z)=(\tau_{zx},\tau_{yz},\tau_{zz})=\left(2\mu\frac{\partial^2\phi}{\partial z\partial x},0,\lambda\nabla^2\phi+2\mu\pdd\phi z\right). \eqn{5.12}
+\end{equation}
+For completeness, it is convenient to give here the corresponding results for $SV$- and $SH$-waves: for $SV$, there is a scalar potential $\psi$, the $SV$-displacement is $\vect u=(-\partial\psi/\partial z,0,\allowbreak\partial\psi/\partial x)$ and the traction is
+\begin{equation}
+\vect T(\vect u,\uv z)=(\tau_{zx},\tau_{yz},\tau_{zz})=\left(\mu\left(\pdd\psi x-\pdd\psi z\right),0,2\mu\frac{\partial^2\psi}{\partial z\,\partial x}\right); \eqn{5.13}
+\end{equation}
+for $SH$ only one displacement component is needed, so the $SH$-displacement is $\vect u=(0,v,0)$ and the traction is
+\begin{equation}
+\vect T(\vect u,\uv z)=(\tau_{zx},\tau_{yz},\tau_{zz})=\left(0,\mu\pd vz,0\right). \eqn{5.14}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-04}
+  \figcaption{5.4}{The wave system and coordinates for analysis of the reflected waves set up by a plane $P$-wave incident on the free surface of a solid elastic half-space. Portions of plane waves are shown as heavy line segments, and associated sets of arrows show the direction of particle motion. Angles $i$ and $j$ are defined in terms of the ray trajectories, orthogonal to the plane fronts of $P$ and $SV$, respectively. Reflection angle $i^*$ equals incident angle $i$.}
+\end{figure}
+
+In terms of the incidence angle $i$ (see Fig.~\fr{5.4}), the slowness of the incident $P$-wave is
+\[
+\vect s=\left(\frac{\sin i}{\alpha},0,\frac{-\cos i}{\alpha}\right).
+\]
+% Source PDF 144
+\origpage{131}%
+Since no $\tau_{yz}$ component is excited by this wave (see \er{5.12}), no $SH$-component is excited (see \er{5.14}), and the only candidates for reflected waves are $P$ and $SV$, with respective slownesses
+\[
+\left(\frac{\sin i^*}{\alpha},0,\frac{\cos i^*}{\alpha}\right),\left(\frac{\sin j}{\beta},0,\frac{\cos j}{\beta}\right).
+\]
+Thus the total $\phi$ potential is made up from an incident component $\phi^{\text{inc}}$, and reflected component $\phi^{\text{refl}}$, with
+\begin{align}
+\phi&=\phi^{\text{inc}}+\phi^{\text{refl}}, \eqn{5.15}\\[.5ex]
+\phi^{\text{inc}}&=A\exp\left[i\omega\left(\frac{\sin i}{\alpha}x-\frac{\cos i}{\alpha}z-t\right)\right], \eqn{5.16}\\[.5ex]
+\phi^{\text{refl}}&=B\exp\left[i\omega\left(\frac{\sin i^*}{\alpha}x+\frac{\cos i^*}{\alpha}z-t\right)\right]. \eqn{5.17}
+\end{align}
+The amplitudes $A$ and $B$ are constant in each wave, and the total $SV$-wave is given by
+\begin{equation}
+\psi=\psi^{\text{refl}} \eqn{5.18}
+\end{equation}
+where
+\begin{equation}
+\psi^{\text{refl}}=C\exp\left[i\omega\left(\frac{\sin j}{\beta}x+\frac{\cos j}{\beta}z-t\right)\right]. \eqn{5.19}
+\end{equation}
+
+There are no kinematic boundary conditions to concern us, since it is meaningless to speak of displacements above the free surface, and the displacement of the free surface of the solid is not constrained. The nontrivial dynamic boundary conditions are $\tau_{zx}=\tau_{zz}=0$ on $z=0$, and from equations \er{5.12}, \er{5.13}, \er{5.15}--\er{5.19} we find that each of $\tau_{zx}$, $\tau_{zz}$ is a sum of three contributions involving factors of the type
+\[
+\exp\left[i\omega\left(\frac{\sin i}{\alpha}x-t\right)\right]\quad\text{or}\quad
+\exp\left[i\omega\left(\frac{\sin i^*}{\alpha}x-t\right)\right]\quad\text{or}\quad
+\exp\left[i\omega\left(\frac{\sin j}{\beta}x-t\right)\right].
+\]
+The boundary conditions hold on $z=0$ for all $x$ and $t$, so that these factors, which control the horizontal propagation of the wave system, must all be the same, for all $(x,t)$. Hence
+\begin{equation}
+i^*=i\qquad\text{and}\qquad\frac{\sin i}{\alpha}=\frac{\sin j}{\beta}. \eqn{5.20}
+\end{equation}
+The angles of reflected and incident $P$ are equal, but, perhaps even more basic, the horizontal slowness of the incident wave is preserved on reflection, and is preserved also on conversion to $SV$. If there were transmission into an upper half-space, the horizontal slowness component would again be preserved. These results are all consistent with Snell's law, which we have already proved (see \er{4.45a}) for media with smoothly varying depth-dependence of
+% Source PDF 145
+\origpage{132}%
+velocity. We are developing here the important concept that the whole system of waves, set up by reflection and transmission of plane waves in plane-layered media, is characterized by the value of their common horizontal slowness. Often we shall call this value the \emph{ray parameter}, although the name is inadequate since $(\sin i)/\alpha=(\sin j)/\beta=p$ is a parameter of a whole system of rays, not just of one ray.
+
+\begin{seisbox}{5.4}{Impedance}
+The impedance that a given medium presents to a given motion is a measure of the amount of resistance to particle motion. Specifically, impedance in elasticity is a ratio of stress to particle velocity, so that for a given applied stress, the particle velocity is inversely proportional to impedance.
+
+Impedance properties of different wave types can vary considerably, as we now discuss by looking at specific examples.
+
+First, consider an $SH$-wave with displacement $v=v_0\exp\{i\omega[px+(\beta^{-1}\cos j)z-t]\}$. Then, for horizontal planes ($z=\text{constant}$), the tangential stress is $\tau_{yz}=i\mu\omega(\beta^{-1}\cos j)v$ and the tangential particle velocity is $\dot v=-i\omega v$, so that the impedance is $\tau_{yz}/\dot v=-\mu(\beta^{-1}\cos j)=-\rho\beta\cos j$. For the Earth's crust, representative values of density and shear velocity are $\rho=2.8$~g/cm$^3$ and $\beta=3.5$~km/s, so that the impedance is of order $10^6$ cgs units. A stress wave with amplitude 100 bars ($=10^8$ cgs units) therefore corresponds to a ground velocity of about 100~cm/s. For $SH$ waves, however, note that impedance $\tau_{yz}/\dot v\rightarrow0$ as $j\rightarrow\pi/2$ (grazing incidence).
+
+Second, consider an acoustic wave (i.e., a $P$-wave in a fluid) in which the pressure is given by $P=P_0\exp\{i\omega[px+(\alpha^{-1}\cos i)z-t]\}$. Then, since $\rho\ddot{\vect u}=-\nabla P$, the vertical particle velocity is given by $-i\omega\rho\dot u_z=-\partial P/\partial z$, and the impedance is $P/\dot u_z=(\rho\alpha)/\!\cos i$. Note now that the impedance approaches infinity as $i\rightarrow\pi/2$ (grazing incidence), in contrast to the behavior of $SH$-waves.
+\end{seisbox}
+
+Simplifying the equations \er{5.12}, \er{5.13} giving physical variables as a function of potentials $\phi$ and $\psi$ and writing them now in terms of $p$, $\phi$, $\psi$, $\partial\phi/\partial z$, and $\partial\psi/\partial z$, we find
+\begin{align}
+&\text{for $P$}\,\left\{\begin{alignedat}{2}
+&\text{displacement}&&=\left(i\omega p\phi,0,\pd\phi z\right)\\
+&\text{traction}&&=\left(2\rho\beta^2i\omega p\pd\phi z,0,-\rho(1-2\beta^2p^2)\omega^2\phi\right)
+\end{alignedat}\right. \eqn{5.21}\\[1ex]
+&\text{for $SV$}\,\left\{\begin{alignedat}{2}
+&\text{displacement}&&=\left(-\pd\psi z,0,i\omega p\psi\right)\\
+&\text{traction}&&=\left(\rho(1-2\beta^2p^2)\omega^2\psi,0,2\rho\beta^2i\omega p\pd\psi z\right).
+\end{alignedat}\right. \eqn{5.22}
+\end{align}
+Our immediate goal is to obtain formulas for the ratios $B/A$ and $C/A$, giving the amplitude of the potentials for reflected and converted waves as a fraction of the amplitude of the potential for the incident wave. The two equations to determine these ratios are
+% Source PDF 146
+\origpage{133}%
+\[
+\left.\begin{alignedat}{2}
+\tau_{zx}&=2\rho\beta^2i\omega p\left(\pd{\phi^{\text{inc}}}{z}+\pd{\phi^{\text{refl}}}{z}\right)+\rho(1-2\beta^2p^2)\omega^2\psi^{\text{refl}}&&=0\\
+\tau_{zz}&=-\rho(1-2\beta^2p^2)\omega^2(\phi^{\text{inc}}+\phi^{\text{refl}})+2\rho\beta^2i\omega p\pd{\psi^{\text{refl}}}{z}&&=0
+\end{alignedat}\right\}\quad\text{on }z=0.
+\]
+Substituting from \er{5.16}, \er{5.17}, \er{5.19}, these become
+\begin{gather}
+2\rho\beta^2p\frac{\cos i}{\alpha}(A-B)+\rho(1-2\beta^2p^2)C=0 \eqn{5.23}\\[1ex]
+\rho(1-2\beta^2p^2)(A+B)+2\rho\beta^2p\frac{\cos j}{\beta}C=0 \eqn{5.24}
+\end{gather}
+with solutions
+\begin{align}
+\frac BA&=\frac{4\beta^4p^2\dfrac{\cos i}{\alpha}\dfrac{\cos j}{\beta}-(1-2\beta^2p^2)^2\rule[-13pt]{0pt}{0pt}}
+{\rule{0pt}{19pt}4\beta^4p^2\dfrac{\cos i}{\alpha}\dfrac{\cos j}{\beta}+(1-2\beta^2p^2)^2} \eqn{5.25}\\[1ex]
+\frac CA&=\frac{-4\beta^2p\dfrac{\cos i}{\alpha}(1-2\beta^2p^2)\rule[-13pt]{0pt}{0pt}}
+{\rule{0pt}{19pt}4\beta^4p^2\dfrac{\cos i}{\alpha}\dfrac{\cos j}{\beta}+(1-2\beta^2p^2)^2}. \eqn{5.26}
+\end{align}
+Using trigonometrical identities and relations between elastic moduli, a large number of different but equivalent forms have been derived for the above two expressions. Note, for example, that $(1-2\beta^2p^2)$ is $\cos2j$. We have chosen to work with $p$, $\alpha^{-1}\cos i$, and $\beta^{-1}\cos j$ because these are the components of the slowness vector and in Chapter~\chr{9} we shall show that the reflection coefficients \er{5.25} and \er{5.26} can then be easily generalized, using horizontal and vertical slownesses, to study media that are vertically heterogeneous.
+
+We have called the ratios $B/A$ and $C/A$ ``reflection coefficients,'' but actually these ratios are amplitude ratios only for potentials. In practice, we are usually interested in amplitude ratios for displacements (and, occasionally, for energy). For a propagating steady-state $P$-wave, the displacement amplitude is $\omega\times(\text{potential amplitude})/\alpha$, and similarly for $SV$ displacement the amplitude is $\omega\times(\text{potential amplitude})/\beta$. \er{5.25} and \er{5.26} may be adapted to give displacement reflection coefficients, though we still need to establish a sign convention for reflection coefficients. Our choice is described in Figure~\fr{5.5}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-05}
+  \figcaption{5.5}{Notation and sign convention for coefficients of reflection and transmission due to $P$ or $SV$ incidence on a free surface. A motion is taken as positive if its component to the right (i.e., in the horizontal direction of propagation) has the same phase as the propagation factor, $\exp[i\omega(px-t)]$.}
+\end{figure}
+
+Many, many different notations have been proposed for reflection/\allowbreak conversion/\allowbreak transmission coefficients. Fortunately, the problems one needs to solve turn out usually to require only a small number (one or two) of particular coefficients. In these cases, a comprehensive notation is unnecessary, since it may be clear from its context that a symbol such as $RPP$ or $PP$ is a reflection coefficient, with no ambiguity as to which particular combination of reflected wave/incident wave is intended. Such is the case in the present problem of a solid half-space with a free surface; only one type of incident $P$-wave is present, and only one $P$-wave is derived from it. Nevertheless, we shall shortly have to deal with the solid/solid interface, for which $P$-waves (and $S$-waves) can be incident from above and below. Each of the four possible types of incident $P$--$SV$ waves ($P$ or $SV$, from above or below) can
+% Source PDF 147
+\origpage{134}%
+generate all four types of outgoing $P$--$SV$ waves, hence 16 coefficients are involved for a complete analysis of just this one interface. In the present problem, therefore, it will be convenient to adopt a notation that can easily be extended to more complicated interfaces. We shall take $\Pu\Pd$ as the $P\rightarrow P$ reflection coefficient for Figure~\fr{5.5}a and $\Pu\Sd$ as the $P\rightarrow S$ conversion coefficient. In Figure~\fr{5.5}b, the $S\rightarrow P$ conversion is given by $\Su\Pd$, and $S\rightarrow S$ reflection by $\Su\Sd$. This use of acute and grave accents indicates directly the intended sequence of incident wave $\rightarrow$ derived wave, since all waves are moving from left to right. Thus an acute accent (e.g., $\Pu$) indicates an upcoming wave, and a grave accent (e.g., $\Sd$) a downgoing wave. Combining this notation with the sign convention of Figure~\fr{5.5}, we specify in Table~\tr{5.1} the exact vector form of motions corresponding to the two possible types of incident wave.
+
+\begin{table}[htbp]
+  % Source PDF 148
+  \origpage{135}%
+  \tabcaption{5.1}{Explicit expressions for the vector displacements involved in $P$--$SV$ plane-wave problems of the type shown in Figure~\fr{5.5}. In this Table we use $S$ to denote the amplitude of the incident wave. This amplitude can be thought of in two ways: either as the displacement amplitude of a steady-state wave; or as the amplitude of the Fourier transform of particle velocity, in the case that the incident wave is a step $S$ in displacement.}
+  \centering\footnotesize
+  \newcommand{\pwave}[3]{\exp\biggl[i\omega\biggl(\dfrac{\sin #1}{#2}x#3\dfrac{\cos #1}{#2}z-t\biggr)\biggr]}
+  \newcommand{\scattered}[2]{$\left\{\begin{array}{@{}w{l}{47pt}@{}w{l}{186pt}@{}}#1\\[11pt]#2\end{array}\right.$}
+  \begin{tabular}{@{}w{l}{37pt}@{}w{l}{171pt}@{}l@{}}
+    \tabrule
+    \multicolumn{2}{@{}c@{}}{\textit{Incident wave}} & \makebox[241pt]{\textit{Scattered waves}}\\[2pt]
+    \makebox[31pt]{Type} & \makebox[167pt]{Displacement} & \hspace*{8pt}\makebox[42pt]{Type}\hspace*{5pt}\makebox[186pt]{Displacement}\\
+    \midrule
+    \begin{tabular}{@{}l@{}}Upgoing\\$P$\end{tabular} & $S(\sin i,0,-\cos i)\pwave i\alpha-$ &
+      \scattered{\begin{tabular}{@{}l@{}}Downgoing\\$P$\end{tabular}&S(\sin i,0,\cos i)\Pu\Pd\pwave i\alpha+}
+        {\begin{tabular}{@{}l@{}}Downgoing\\$SV$\end{tabular}&S(\cos j,0,-\sin j)\Pu\Sd\pwave j\beta+}\\[30pt]
+    \begin{tabular}{@{}l@{}}Upgoing\\$SV$\end{tabular} & $S(\cos j,0,\sin j)\pwave j\beta-$ &
+      \scattered{\begin{tabular}{@{}l@{}}Downgoing\\$P$\end{tabular}&S(\sin i,0,\cos i)\Su\Pd\pwave i\alpha+}
+        {\begin{tabular}{@{}l@{}}Downgoing\\$SV$\end{tabular}&S(\cos j,0,-\sin j)\Su\Sd\pwave j\beta+}\\[25pt]
+    \tabrule
+  \end{tabular}
+\end{table}
+
+Our notation with grave and acute accents has been introduced for displacement amplitude ratios. It can also be applied for particle-velocity amplitude ratios and for particle-acceleration amplitude ratios (since these incident and scattered waves are scaled by the same power of frequency). However, \emph{coefficients are different} for ratios of potentials, or energy fluxes. Where such different ratios are needed (e.g., Box~\br{6.6}, and equation \er{5.43}), we shall retain accented symbols for displacement amplitude ratios, and multiply by appropriate scaling corrections.
+
+It follows from Table~\tr{5.1} and equations \er{5.25}--\er{5.26} that
+\begin{align}
+\Pu\Pd&=\frac{-\left(\dfrac{1}{\beta^2}-2p^2\right)^2+4p^2\dfrac{\cos i}{\alpha}\dfrac{\cos j}{\beta}\rule[-13pt]{0pt}{0pt}}
+{+\left(\dfrac{1}{\beta^2}-2p^2\right)^2+4p^2\dfrac{\cos i}{\alpha}\dfrac{\cos j}{\beta}}, \eqn{5.27}\\[1ex]
+\Pu\Sd&=\frac{4\dfrac{\alpha}{\beta}p\dfrac{\cos i}{\alpha}\left(\dfrac{1}{\beta^2}-2p^2\right)\rule[-13pt]{0pt}{0pt}}
+{\left(\dfrac{1}{\beta^2}-2p^2\right)^2+4p^2\dfrac{\cos i}{\alpha}\dfrac{\cos j}{\beta}}. \eqn{5.28}
+\end{align}
+
+In the case of an $SV$-wave incident on the free surface, we can expect a reflected $P$-wave ($\Su\Pd$) and a reflected $SV$-wave ($\Su\Sd$). For the vector displacements in Table~\tr{5.1},
+% Source PDF 149
+\origpage{136}%
+we find that the condition $\tau_{zx}=0$ on $z=0$ reduces to the equation
+\begin{equation}
+-2p\alpha\beta\frac{\cos i}{\alpha}\Su\Pd+(1-2\beta^2p^2)(1-\Su\Sd)=0, \eqn{5.29}
+\end{equation}
+and the condition $\tau_{zz}=0$ on $z=0$ reduces to
+\begin{equation}
+-(1-2\beta^2p^2)\Su\Pd+\frac{2\beta^3p}{\alpha}\frac{\cos j}{\beta}(1+\Su\Sd)=0. \eqn{5.30}
+\end{equation}
+Solving \er{5.29} and \er{5.30}, we obtain
+\begin{align}
+\Su\Pd&=\frac{4\dfrac{\beta}{\alpha}p\dfrac{\cos j}{\beta}\left(\dfrac{1}{\beta^2}-2p^2\right)\rule[-13pt]{0pt}{0pt}}
+{\left(\dfrac{1}{\beta^2}-2p^2\right)^2+4p^2\dfrac{\cos i}{\alpha}\dfrac{\cos j}{\beta}}, \eqn{5.31}\\[1ex]
+\Su\Sd&=\frac{\left(\dfrac{1}{\beta^2}-2p^2\right)^2-4p^2\dfrac{\cos i}{\alpha}\dfrac{\cos j}{\beta}\rule[-13pt]{0pt}{0pt}}
+{\left(\dfrac{1}{\beta^2}-2p^2\right)^2+4p^2\dfrac{\cos i}{\alpha}\dfrac{\cos j}{\beta}}. \eqn{5.32}
+\end{align}
+
+In this simple example of reflection from the free surface of a solid half-space, we have now obtained specific formulas for each component of the matrix
+\[
+\begin{pmatrix}\Pu\Pd&\Su\Pd\\ \Pu\Sd&\Su\Sd\end{pmatrix}.
+\]
+This matrix, summarizing all possible reflection coefficients for the problem at hand, is an example of a \emph{scattering matrix}. Each of its components is plotted against slowness in Figure~\fr{5.6}, and even for this very simple interface, the components are found to vary quite strongly. Only the range $0\le p\le1/\alpha$ is shown. For slowness in the range 0.14 to 0.195 s/km, note that the reflected motion is almost all opposite in type from the incident motion. That is, incident $P$ is converted almost totally to reflected $SV$, and incident $SV$ to reflected $P$. Far more complicated behavior can occur in other interface problems (solid/fluid, etc.), and seismologists often have to analyze this behavior in great detail in order to interpret a particular piece of data. For convenience, therefore, we shall give the coefficient formulas for two other interfaces of importance in seismology. Unfortunately, there is a long history of published misprints in these formulas (see Hales and Roberts, 1974, or Young and Braile, 1976, for a review). In order for an individual to have confidence in his or her evaluation of a particular coefficient, we conclude Section~\sr{5.2.5} with a useful check to verify that the formulas have been correctly transcribed.
+
+\begin{figure}[htbp]
+  % Source PDF 150
+  \origpage{137}%
+  \centering\input{figures/fig5-06}
+  \figcaption{5.6}{The four possible $P$--$SV$ reflection/conversion coefficients (displacement amplitude ratios) for a free surface are shown against horizontal slowness $p$. See Figure~\fr{5.5}. In this case, $\alpha=5$~km/s and $\beta=3$~km/s, and we restrict $p$ to lie in the range $0\le p\le1/\alpha$ so that incidence angle $i$ is always real. For $i=90^\circ$, $\Su\Pd$ is quite large (${\sim}\,4.1$). The left panel shows the whole range of $p$. The right panel shows an expanded view of the range just less than $p=1/\alpha$.}
+\end{figure}
+
+\subsection{Reflection and transmission of \wave{SH}-waves}\label{sec:5.2.3}
+
+To consider the scattering of a plane $SH$-wave at the interface between two solid half-spaces we use the notation of Figure~\fr{5.7} and Table~\tr{5.2}. Stress components $\tau_{zx}$ and $\tau_{zz}$
+% Source PDF 152
+\origpage{139}%
+are not excited by any of the incident/\allowbreak reflected/\allowbreak transmitted $SH$ displacements, so that the only nontrivial dynamic boundary condition is continuity of $\tau_{yz}$ across $z=0$. The $y$-component of displacement is also continuous, and we find from \er{5.14} that the elements of the scattering matrix
+\[
+\begin{pmatrix}\Sd\Su&\Su\Su\\ \Sd\Sd&\Su\Sd\end{pmatrix}
+\]
+are
+\begin{equation}
+\begin{alignedat}{2}
+\Sd\Su&=\frac{\rho_1\beta_1\cos j_1-\rho_2\beta_2\cos j_2}{\Delta},&\quad\Su\Su&=\frac{2\rho_2\beta_2\cos j_2}{\Delta},\\
+\Sd\Sd&=\frac{2\rho_1\beta_1\cos j_1}{\Delta},&\Su\Sd&=-\Sd\Su,
+\end{alignedat} \eqn{5.33}
+\end{equation}
+where
+\[
+\Delta=\rho_1\beta_1\cos j_1+\rho_2\beta_2\cos j_2.
+\]
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-07}
+  \figcaption{5.7}{Notation for the four possible reflection/transmission coefficients arising for problems of incident $SH$-waves.}
+\end{figure}
+
+\begin{table}[htbp]
+  % Source PDF 151
+  \origpage{138}%
+  \tabcaption{5.2}{Vector displacements for the $SH$ plane wave problems shown in Figure~\fr{5.7}.}
+  \centering\footnotesize
+  \newcommand{\pwave}[2]{\exp\biggl[i\omega\biggl(px#1\dfrac{\cos j_#2}{\beta_#2}z-t\biggr)\biggr]}
+  \newcommand{\scattered}[2]{$\left\{\begin{array}{@{}w{l}{65pt}@{}w{l}{146pt}@{}}#1\\[11pt]#2\end{array}\right.$}
+  \begin{tabular}{@{}w{l}{65pt}@{}w{l}{148pt}@{}l@{}}
+    \tabrule
+    \multicolumn{2}{@{}c@{}}{\textit{Incident wave}} & \makebox[220pt]{\textit{Scattered waves}}\\[2pt]
+    \makebox[56pt]{Type} & \makebox[130pt]{Displacement} & \hspace*{9pt}\makebox[56pt]{Type}\hspace*{9pt}\makebox[130pt]{Displacement}\\
+    \midrule
+    Downgoing $SH$ & $(0,S,0)\pwave+1$ &
+      \scattered{\text{Upgoing $SH$}&(0,S,0)\Sd\Su\pwave-1}{\text{Downgoing $SH$}&(0,S,0)\Sd\Sd\pwave+2}\\[30pt]
+    Upgoing $SH$ & $(0,S,0)\pwave-2$ &
+      \scattered{\text{Upgoing $SH$}&(0,S,0)\Su\Su\pwave-1}{\text{Downgoing $SH$}&(0,S,0)\Su\Sd\pwave+2}\\[25pt]
+    \tabrule
+  \end{tabular}
+\end{table}
+
+\subsection{Reflection and transmission of \wave{P}--\wave{SV} across a solid--solid interface}\label{sec:5.2.4}
+
+The scattering matrix now is
+\[
+\begin{pmatrix}
+\Pd\Pu&\Sd\Pu&\Pu\Pu&\Su\Pu\\
+\Pd\Su&\Sd\Su&\Pu\Su&\Su\Su\\
+\Pd\Pd&\Sd\Pd&\Pu\Pd&\Su\Pd\\
+\Pd\Sd&\Sd\Sd&\Pu\Sd&\Su\Sd
+\end{pmatrix},
+\]
+and it may be obtained from continuity of the $x$- and $z$-components of both displacement and traction. Each column of the scattering matrix represents the four waves scattered away from the interface by a particular type of incident wave. Hence, to evaluate all columns, it appears that we must set up four systems of four equations in four unknowns to solve for scattered waves from all the different incident waves shown in Figure~\fr{5.8} and described in Table~\tr{5.3}. Unless some care is taken to use all available symmetries in the problem, a complete statement of all 16 coefficients can involve extensive algebraic manipulation. This manipulation is minimized in the method we now describe, which is based on the work of Nafe (1957).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-08}
+  \figcaption{5.8}{Notation for the sixteen possible reflection/transmission coefficients arising for problems of $P$--$SV$ waves at the welded interface between two different solid half-spaces. Short arrows show the direction of particle motion.}
+\end{figure}
+
+We shall assume that all four possible incident waves are present together and have the same horizontal slowness, as shown in Figure~\fr{5.9}, with respective displacement amplitudes $\Pd_1$, $\Sd_1$, $\Pu_2$, $\Su_2$. Subscripts are now necessary in order to identify the medium in which the wave is traveling. The four scattered waves have displacement amplitudes $\Pu_1$, $\Su_1$, $\Pd_2$, $\Sd_2$.
+% Source PDF 153
+\origpage{140}%
+From continuity of $u_x$, $u_z$, $\tau_{zx}$, $\tau_{zz}$, we obtain the four equations
+\begin{equation}
+\begin{aligned}
+&\sin i_1(\Pd_1+\Pu_1)+\cos j_1(\Sd_1+\Su_1)=\sin i_2(\Pd_2+\Pu_2)+\cos j_2(\Sd_2+\Su_2),\\
+&\cos i_1(\Pd_1-\Pu_1)-\sin j_1(\Sd_1-\Su_1)=\cos i_2(\Pd_2-\Pu_2)-\sin j_2(\Sd_2-\Su_2),\\
+&2\rho_1\beta_1^2p\cos i_1(\Pd_1-\Pu_1)+\rho_1\beta_1(1-2\beta_1^2p^2)(\Sd_1-\Su_1)\\
+&\qquad\qquad=2\rho_2\beta_2^2p\cos i_2(\Pd_2-\Pu_2)+\rho_2\beta_2(1-2\beta_2^2p^2)(\Sd_2-\Su_2),\\
+&\rho_1\alpha_1(1-2\beta_1^2p^2)(\Pd_1+\Pu_1)-2\rho_1\beta_1^2p\cos j_1(\Sd_1+\Su_1)\\
+&\qquad\qquad=\rho_2\alpha_2(1-2\beta_2^2p^2)(\Pd_2+\Pu_2)-2\rho_2\beta_2^2p\cos j_2(\Sd_2+\Su_2),
+\end{aligned} \eqn{5.34}
+\end{equation}
+% Source PDF 154
+\origpage{141}%
+respectively. Rearranging these equations so that scattered waves are all on the left-hand side and incident waves all on the right, we find
+\begin{equation}
+\vect M\begin{pmatrix}\Pu_1\\ \Su_1\\ \Pd_2\\ \Sd_2\end{pmatrix}
+=\vect N\begin{pmatrix}\Pd_1\\ \Sd_1\\ \Pu_2\\ \Su_2\end{pmatrix}, \eqn{5.35}
+\end{equation}
+in which the coefficient matrices are
+\begin{align}
+\vect M&=\begin{pmatrix}
+-\alpha_1p&-{\cos j_1}&\alpha_2p&\cos j_2\\
+\cos i_1&-\beta_1p&\cos i_2&-\beta_2p\\
+2\rho_1\beta_1^2p\cos i_1&\rho_1\beta_1(1-2\beta_1^2p^2)&2\rho_2\beta_2^2p\cos i_2&\rho_2\beta_2(1-2\beta_2^2p^2)\\
+-\rho_1\alpha_1(1-2\beta_1^2p^2)&2\rho_1\beta_1^2p\cos j_1&\rho_2\alpha_2(1-2\beta_2^2p^2)&-2\rho_2\beta_2^2p\cos j_2
+\end{pmatrix}, \eqn{5.36}\\[1.5ex]
+\vect N&=\begin{pmatrix}
+\alpha_1p&\cos j_1&-\alpha_2p&-{\cos j_2}\\
+\cos i_1&-\beta_1p&\cos i_2&-\beta_2p\\
+2\rho_1\beta_1^2p\cos i_1&\rho_1\beta_1(1-2\beta_1^2p^2)&2\rho_2\beta_2^2p\cos i_2&\rho_2\beta_2(1-2\beta_2^2p^2)\\
+\rho_1\alpha_1(1-2\beta_1^2p^2)&-2\rho_1\beta_1^2p\cos j_1&-\rho_2\alpha_2(1-2\beta_2^2p^2)&2\rho_2\beta_2^2p\cos j_2
+\end{pmatrix}. \eqn{5.37}
+\end{align}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-09}
+  \figcaption{5.9}{The complete system of incident and scattered plane $P$--$SV$ waves, in terms of which the scattering matrix can quickly be found. Short arrows show the direction of particle motion; long arrows show the direction of propagation.}
+\end{figure}
+
+\begin{table}[htbp]
+  % Source PDF 155
+  \origpage{142}%
+  % Source PDF 156
+  \origpage{143}% (the second half of the table, with the incident waves from below)
+  \tabcaption{5.3}{Vector displacements for the $P$--$SV$ plane wave problems shown in Figure~\fr{5.8} (solid over solid).}
+  \centering\fontsize{8.1}{10}\selectfont\medmuskip=3mu
+  \newcommand{\pwave}[3]{\exp\biggl[i\omega\biggl(px#1\dfrac{\cos #2}{#3}z-t\biggr)\biggr]}
+  % \scattered{incident wave}: the four waves scattered from it, behind a brace
+  \newcommand{\scattered}[1]{$\left\{\begin{array}{@{\,}l@{\hspace{4pt}}l@{}}
+    \text{Upgoing $P$}&S(\sin i_1,0,-{\cos i_1})#1\Pu\pwave-{i_1}{\alpha_1}\\[13pt]
+    \text{Upgoing $SV$}&S(\cos j_1,0,\sin j_1)#1\Su\pwave-{j_1}{\beta_1}\\[13pt]
+    \text{Downgoing $P$}&S(\sin i_2,0,\cos i_2)#1\Pd\pwave+{i_2}{\alpha_2}\\[13pt]
+    \text{Downgoing $SV$}&S(\cos j_2,0,-{\sin j_2})#1\Sd\pwave+{j_2}{\beta_2}
+  \end{array}\right.$}
+  \setlength{\tabcolsep}{0pt}
+  \begin{tabular}{@{}l@{\hspace{4pt}}l@{\hspace{2pt}}l@{}}
+    \tabrule
+    \multicolumn{2}{c}{\textit{Incident wave}} & \multicolumn{1}{c}{\textit{Scattered waves}}\\[2pt]
+    \multicolumn{1}{c}{Type} & \multicolumn{1}{c}{Displacement} & \makebox[62pt]{Type}\makebox[170pt]{Displacement}\\
+    \midrule
+    Downgoing $P$ & $S(\sin i_1,0,\cos i_1)\pwave+{i_1}{\alpha_1}$ & \scattered\Pd\\[62pt]
+    Downgoing $SV$ & $S(\cos j_1,0,-{\sin j_1})\pwave+{j_1}{\beta_1}$ & \scattered\Sd\\[62pt]
+    Upgoing $P$ & $S(\sin i_2,0,-{\cos i_2})\pwave-{i_2}{\alpha_2}$ & \scattered\Pu\\[62pt]
+    Upgoing $SV$ & $S(\cos j_2,0,\sin j_2)\pwave-{j_2}{\beta_2}$ & \scattered\Su\\
+    \tabrule
+  \end{tabular}
+\end{table}
+
+In the case that $\Pd_1=1$ and $\Sd_1=\Pu_2=\Su_2=0$, the first column of the scattering matrix becomes simply $(\Pu_1,\Su_1,\Pd_2,\Sd_2)^T$, i.e., the first column of $\vect M^{-1}\vect N$. There are similar results for
+% Source PDF 157
+\origpage{144}%
+the other three columns, and it follows that the complete scattering matrix is given directly by
+\begin{equation}
+\begin{pmatrix}
+\Pd\Pu&\Sd\Pu&\Pu\Pu&\Su\Pu\\
+\Pd\Su&\Sd\Su&\Pu\Su&\Su\Su\\
+\Pd\Pd&\Sd\Pd&\Pu\Pd&\Su\Pd\\
+\Pd\Sd&\Sd\Sd&\Pu\Sd&\Su\Sd
+\end{pmatrix}=\vect M^{-1}\vect N. \eqn{5.38}
+\end{equation}
+
+Fortunately, the many similarities between matrices $\vect M$ and $\vect N$ lead to quite simple formulas for each component of the scattering matrix. In detail, these formulas make repeated use of the variables
+\begin{alignat*}{2}
+a&=\rho_2(1-2\beta_2^2p^2)-\rho_1(1-2\beta_1^2p^2),&\quad b&=\rho_2(1-2\beta_2^2p^2)+2\rho_1\beta_1^2p^2,\\
+c&=\rho_1(1-2\beta_1^2p^2)+2\rho_2\beta_2^2p^2,&d&=2(\rho_2\beta_2^2-\rho_1\beta_1^2),
+\end{alignat*}
+and repeated use also of the cosine-dependent terms
+\begingroup\postdisplaypenalty=10000 % keeps the note below on the page of its mark
+\begin{equation}
+\begin{alignedat}{2}
+E&=b\frac{\cos i_1}{\alpha_1}+c\frac{\cos i_2}{\alpha_2},&\qquad F&=b\frac{\cos j_1}{\beta_1}+c\frac{\cos j_2}{\beta_2},\\[1ex]
+G&=a-d\frac{\cos i_1}{\alpha_1}\frac{\cos j_2}{\beta_2},&H&=a-d\frac{\cos i_2}{\alpha_2}\frac{\cos j_1}{\beta_1},\\[1ex]
+\mathsf{D}&=EF+GHp^2\rlap{${}=(\det\vect M)/(\alpha_1\alpha_2\beta_1\beta_2).\ednotemark$}
+\end{alignedat} \eqn{5.39}
+\end{equation}
+\endgroup
+\ednotetext{With $\vect M$ as given in \er{5.36}, $EF+GHp^2=-(\det\vect M)/(\alpha_1\alpha_2\beta_1\beta_2)$: the printed equation lacks a minus sign. The formulas \er{5.40} are correct with $\mathsf{D}=EF+GHp^2$.}%
+The main formulas are
+\begin{align}
+\Pd\Pu&=\left[\left(b\frac{\cos i_1}{\alpha_1}-c\frac{\cos i_2}{\alpha_2}\right)F-\left(a+d\frac{\cos i_1}{\alpha_1}\frac{\cos j_2}{\beta_2}\right)Hp^2\right]\bigg/\mathsf{D},\notag\\
+\Pd\Su&=-2\frac{\cos i_1}{\alpha_1}\left(ab+cd\frac{\cos i_2}{\alpha_2}\frac{\cos j_2}{\beta_2}\right)p\alpha_1/(\beta_1\mathsf{D}),\notag\\
+\Pd\Pd&=2\rho_1\frac{\cos i_1}{\alpha_1}F\alpha_1/(\alpha_2\mathsf{D}),\notag\\
+\Pd\Sd&=2\rho_1\frac{\cos i_1}{\alpha_1}Hp\alpha_1/(\beta_2\mathsf{D}),\notag\\
+\Sd\Pu&=-2\frac{\cos j_1}{\beta_1}\left(ab+cd\frac{\cos i_2}{\alpha_2}\frac{\cos j_2}{\beta_2}\right)p\beta_1/(\alpha_1\mathsf{D}),\notag\\
+\Sd\Su&=-\left[\left(b\frac{\cos j_1}{\beta_1}-c\frac{\cos j_2}{\beta_2}\right)E-\left(a+d\frac{\cos i_2}{\alpha_2}\frac{\cos j_1}{\beta_1}\right)Gp^2\right]\bigg/\mathsf{D},\notag\\
+% Source PDF 158
+\origpage{145}%
+\Sd\Pd&=-2\rho_1\frac{\cos j_1}{\beta_1}Gp\beta_1/(\alpha_2\mathsf{D}),\notag\\
+\Sd\Sd&=2\rho_1\frac{\cos j_1}{\beta_1}E\beta_1/(\beta_2\mathsf{D}),\notag\\
+\Pu\Pu&=2\rho_2\frac{\cos i_2}{\alpha_2}F\alpha_2/(\alpha_1\mathsf{D}),\notag\\
+\Pu\Su&=-2\rho_2\frac{\cos i_2}{\alpha_2}Gp\alpha_2/(\beta_1\mathsf{D}),\notag\\
+\Pu\Pd&=-\left[\left(b\frac{\cos i_1}{\alpha_1}-c\frac{\cos i_2}{\alpha_2}\right)F+\left(a+d\frac{\cos i_2}{\alpha_2}\frac{\cos j_1}{\beta_1}\right)Gp^2\right]\bigg/\mathsf{D},\notag\\
+\Pu\Sd&=2\frac{\cos i_2}{\alpha_2}\left(ac+bd\frac{\cos i_1}{\alpha_1}\frac{\cos j_1}{\beta_1}\right)p\alpha_2/(\beta_2\mathsf{D}),\notag\\
+\Su\Pu&=2\rho_2\frac{\cos j_2}{\beta_2}Hp\beta_2/(\alpha_1\mathsf{D}),\notag\\
+\Su\Su&=2\rho_2\frac{\cos j_2}{\beta_2}E\beta_2/(\beta_1\mathsf{D}),\notag\\
+\Su\Pd&=2\frac{\cos j_2}{\beta_2}\left(ac+bd\frac{\cos i_1}{\alpha_1}\frac{\cos j_1}{\beta_1}\right)p\beta_2/(\alpha_2\mathsf{D}),\notag\\
+\Su\Sd&=\left[\left(b\frac{\cos j_1}{\beta_1}-c\frac{\cos j_2}{\beta_2}\right)E+\left(a+d\frac{\cos i_1}{\alpha_1}\frac{\cos j_2}{\beta_2}\right)Hp^2\right]\bigg/\mathsf{D}. \eqn{5.40}
+\end{align}
+
+For two different solids that meet at a planar interface, but are not in welded contact, then traction is still continuous but by implication sliding can take place. Chaisri and Krebes (2000) consider displacement discontinuities on $z=0$ such that
+\begin{equation}
+\begin{alignedat}{2}
+\tau_{zx1}&=\tau_{zx2},&\qquad u_{x2}-u_{x1}&=c_x\tau_{zx},\\
+\tau_{zz1}&=\tau_{zz2},&u_{z2}-u_{z1}&=c_z\tau_{zz},
+\end{alignedat} \eqn{5.41}
+\end{equation}
+where $c_x$ and $c_z$ are constants and subscripts 1 and 2 refer to the upper and lower media. They obtained 16 coefficients of the same general form as \er{5.40}. But in their more general case (i.e., with $c_x$ and $c_z$ not equal to zero), there is an explicit dependence on frequency, absent in \er{5.40}.
+
+\subsection{Energy flux}\label{sec:5.2.5}
+
+For a steady-state plane wave incident on the boundary between two homogeneous half-spaces, there is no possibility of trapping energy at the interface (otherwise amplitudes
+% Source PDF 159
+\origpage{146}%
+would increase indefinitely). Hence the flux of energy leaving the boundary must equal that in the incident wave.
+
+For a steady-state displacement $P$-wave having amplitude $S$ and propagation factor $\exp[i\omega(\vect s\cdot\vect x-t)]$, the actual (real) displacement amplitude is $S\cos[\omega(\vect s\cdot\vect x-t)]$. Then $\rho\alpha S^2\omega^2\sin^2[\omega(\vect s\cdot\vect x-t)]$ is the rate of energy transmission across unit area of wavefront (see Section~\sr{5.1}). One must multiply this result by $\cos i$ to obtain the energy flux across unit area of a horizontal boundary upon which the wave is incident at angle $i$, since only $\cos i$ of wavefront area is involved. Similarly, for $S$-waves the energy flux is $\rho\beta\cos j\,S^2\omega^2\sin^2[\omega(\vect s\cdot\vect x-t)]$. Since the reflection/transmission coefficients we have found above were for displacements, it follows that the equality of incoming and outgoing energy flux will give, for example,
+\begin{equation}
+\begin{aligned}
+\rho_1\alpha_1\cos i_1&=\rho_1\alpha_1\cos i_1(\Pd\Pu)^2+\rho_1\beta_1\cos j_1(\Pd\Su)^2\\
+&\quad+\rho_2\alpha_2\cos i_2(\Pd\Pd)^2+\rho_2\beta_2\cos j_2(\Pd\Sd)^2
+\end{aligned} \eqn{5.42}
+\end{equation}
+for the scattered wave system shown in Figure~\fr{5.8}a.
+
+Equation \er{5.42} is a constraint on the first column of the scattering matrix for a solid/solid interface. It can be simplified by working with new dependent variables: namely, displacement $\times\sqrt{\text{density}\times\text{wave speed}\times\text{cosine of angle of incidence}}$. In terms of these scaled displacements (which are proportional to the square root of energy flux), the scattering matrix $\vect S$ is a unitary Hermitian matrix. This property can be shown from equations given by Frasier (1970), and has been extensively studied by Kennett \emph{et al.}\ (1978).
+
+For example, the new reflection coefficient corresponding to the previous $\Pu\Sd$ is
+\[
+\frac{\text{displacement amplitude of downgoing $SV$-wave}\times\sqrt{\rho_2\beta_2\cos j_2}}
+{\text{displacement amplitude of incident upgoing $P$-wave}\times\sqrt{\rho_2\alpha_2\cos i_2}}
+\]
+(see Figure~\fr{5.8}c), which is $\Pu\Sd\sqrt{(\beta_2\cos j_2)/(\alpha_2\cos i_2)}$. The complete form of this scattering matrix is
+\begin{equation}
+\vect S=\begin{pmatrix}
+\Pd\Pu&\Sd\Pu\sqrt{\dfrac{\alpha_1\cos i_1}{\beta_1\cos j_1}}&\Pu\Pu\sqrt{\dfrac{\rho_1\alpha_1\cos i_1}{\rho_2\alpha_2\cos i_2}}&\Su\Pu\sqrt{\dfrac{\rho_1\alpha_1\cos i_1}{\rho_2\beta_2\cos j_2}}\\[3ex]
+\Pd\Su\sqrt{\dfrac{\beta_1\cos j_1}{\alpha_1\cos i_1}}&\Sd\Su&\Pu\Su\sqrt{\dfrac{\rho_1\beta_1\cos j_1}{\rho_2\alpha_2\cos i_2}}&\Su\Su\sqrt{\dfrac{\rho_1\beta_1\cos j_1}{\rho_2\beta_2\cos j_2}}\\[3ex]
+\Pd\Pd\sqrt{\dfrac{\rho_2\alpha_2\cos i_2}{\rho_1\alpha_1\cos i_1}}&\Sd\Pd\sqrt{\dfrac{\rho_2\alpha_2\cos i_2}{\rho_1\beta_1\cos j_1}}&\Pu\Pd&\Su\Pd\sqrt{\dfrac{\alpha_2\cos i_2}{\beta_2\cos j_2}}\\[3ex]
+\Pd\Sd\sqrt{\dfrac{\rho_2\beta_2\cos j_2}{\rho_1\alpha_1\cos i_1}}&\Sd\Sd\sqrt{\dfrac{\rho_2\beta_2\cos j_2}{\rho_1\beta_1\cos j_1}}&\Pu\Sd\sqrt{\dfrac{\beta_2\cos j_2}{\alpha_2\cos i_2}}&\Su\Sd
+\end{pmatrix} \eqn{5.43}
+\end{equation}
+% Source PDF 160
+\origpage{147}%
+and
+\begin{equation}
+\vect S=\vect S^H=\vect S^{-1}. \eqn{5.44}
+\end{equation}
+(By $\vect S^H$ we mean the complex conjugate of the transpose of $\vect S$.)
+
+Once the 16 coefficients $\Pd\Pu$, $\Pd\Su$, etc.\ have been obtained from \er{5.38} or \er{5.40}, they can be checked by verifying that $\vect S$ satisfies \er{5.44}. In fact, provided that the slowness is low enough for all the angles $i_1$, $j_1$, $i_2$, $j_2$ to be real, the entries of $\vect S$ (as we have defined them) are all real, so that the transpose of $\vect S$ is also the inverse of $\vect S$. As a specific example, we find that
+\[
+\vect S=\left(\begin{array}{@{\,}rrrr@{\,}}
+0.1065&-0.1766&0.9701&-0.1277\\
+-0.1766&-0.0807&0.1326&0.9720\\
+0.9701&0.1326&-0.0567&0.1950\\
+-0.1277&0.9720&0.1950&0.0309
+\end{array}\right)
+\]
+in the case $(\rho_1,\alpha_1,\beta_1,\rho_2,\alpha_2,\beta_2,p)=(3,6,3.5,4,7,4.2,0.1)$, and this particular matrix does indeed have the properties $\vect S=\vect S^T=\vect S^{-1}$.
+
+A matrix $\vect S$ with complex entries would be obtained if, in forming the 16 coefficients, reference levels $z_1<0$ in the upper half-space and $z_2>0$ in the lower half-space were used. Extra phase factors must then be introduced to account for the shift in vertical reference. In this case, it is the complex conjugate transpose of $\vect S$ (i.e., $\vect S^H$), which is also the inverse of $\vect S$. Finally, we remark that if there is some more complicated transition zone in the range $z_1<z<z_2$ (e.g., a continuous variation of elastic properties or a stack of welded homogeneous layers having different elastic moduli), but with the regions above $z_1$ and below $z_2$ still homogeneous, then a scattering matrix $\vect S$ can still be defined for the whole transition zone, and $\vect S$ is still Hermitian and unitary. These properties are a consequence of energy conservation, reciprocity, and causality.
+
+\subsection{A useful approximation for reflection/transmission coefficients between two similar half-spaces}\label{sec:5.2.6}
+
+If the two half-spaces under consideration have similar properties, then one may expect that transmission coefficients will be large for waves that retain the same mode of propagation (e.g., $\Pd\Pd$, in which the mode of both the incident and the transmitted wave is downgoing $P$), but all other types of scattering coefficient will be small. Thus, if there is a jump in properties amounting to $\Delta\rho=\rho_2-\rho_1$, $\Delta\alpha=\alpha_2-\alpha_1$, $\Delta\beta=\beta_2-\beta_1$, and the ratios $\Delta\rho/\rho$, $\Delta\alpha/\alpha$, $\Delta\beta/\beta$ have magnitudes much less than one (where $\rho$, $\alpha$, $\beta$ are the mean values of density and velocities for the two half-spaces), we may expect that quantities such as $\Sd\Pu$, $\Pu\Sd$ will be small, but that transmissions $\Pd\Pd$ and $\Su\Su$ will be of order one. We shall here derive the first-order effect of small jumps in density and velocities for the $P$-$SV$ problem of two solid half-spaces, since the resulting approximate formulas \er{5.46} are often remarkably accurate. They give some insight into the separate contributions made by $\Delta\rho$, $\Delta\alpha$, $\Delta\beta$. Chapman (1976a), Stolt and Weglein (1985), and many others have shown that these formulas are important in the analysis of waves in inhomogeneous media.
+
+% Source PDF 161
+\origpage{148}%
+We shall assume that all angles $i_1$, $i_2$, $j_1$, $j_2$ are real and that none of these angles is near 90$^\circ$. Then from Snell's law relating $i_1$ and $i_2$, $j_1$ and $j_2$, it follows that
+\begin{equation}
+\Delta i=i_2-i_1=\tan i(\Delta\alpha/\alpha),\qquad\Delta j=j_2-j_1=\tan j(\Delta\beta/\beta) \eqn{5.45}
+\end{equation}
+(correct to first order in the velocity jumps). After expanding the terms defined in \er{5.39}, correct to first order in the jumps $\Delta\rho$, $\Delta\alpha$, $\Delta\beta$, we can substitute into \er{5.40}, finding that
+\begin{align}
+\Pd\Pu&=\half(1-4\beta^2p^2)\frac{\Delta\rho}{\rho}+\frac{1}{2\cos^2i}\frac{\Delta\alpha}{\alpha}-4\beta^2p^2\frac{\Delta\beta}{\beta},\notag\\
+\Pd\Su&=\frac{-p\alpha}{2\cos j}\left[\left(1-2\beta^2p^2+2\beta^2\frac{\cos i}{\alpha}\frac{\cos j}{\beta}\right)\frac{\Delta\rho}{\rho}-4\beta^2\left(p^2-\frac{\cos i}{\alpha}\frac{\cos j}{\beta}\right)\frac{\Delta\beta}{\beta}\right],\notag\\
+\Pd\Pd&=1-\half\frac{\Delta\rho}{\rho}+\left(\frac{1}{2\cos^2i}-1\right)\frac{\Delta\alpha}{\alpha},\notag\\
+\Pd\Sd&=\frac{p\alpha}{2\cos j}\left[\left(1-2\beta^2p^2-2\beta^2\frac{\cos i}{\alpha}\frac{\cos j}{\beta}\right)\frac{\Delta\rho}{\rho}-4\beta^2\left(p^2+\frac{\cos i}{\alpha}\frac{\cos j}{\beta}\right)\frac{\Delta\beta}{\beta}\right],\notag\\
+\Sd\Pu&=\frac{\cos j}{\alpha}\frac{\beta}{\cos i}\Pd\Su, \eqn{5.46}\\
+\Sd\Su&=-\half(1-4\beta^2p^2)\frac{\Delta\rho}{\rho}-\left(\frac{1}{2\cos^2j}-4\beta^2p^2\right)\frac{\Delta\beta}{\beta},\notag\\
+\Sd\Pd&=\frac{-{\cos j}}{\alpha}\frac{\beta}{\cos i}\Pd\Sd,\notag\\
+\Sd\Sd&=1-\half\frac{\Delta\rho}{\rho}+\left(\frac{1}{2\cos^2j}-1\right)\frac{\Delta\beta}{\beta}.\notag
+\end{align}
+The remaining eight coefficients are easily deduced from the eight given above, merely by making a change in sign in the jumps $\Delta\rho$, $\Delta\alpha$, $\Delta\beta$. A generalization of \er{5.46} to handle weakly anisotropic media is given by Vavry\v{c}uk and P\v{s}en\v{c}\'{\i}k (1998).
+
+There is a tendency for the coefficients of $\Delta\beta/\beta$ in \er{5.46} to be larger than the coefficients of $\Delta\rho/\rho$ and $\Delta\alpha/\alpha$, implying that fluctuations in shear velocity are relatively more efficient in scattering elastic waves. It is interesting that all of the conversions between $P$ and $S$ ($\Pd\Sd$, $\Su\Pd$, etc.) are insensitive to first-order changes in the $P$-wave speed.
+
+The approximate formulas \er{5.46} will fail if angles $i$ (or $j$) are near 90$^\circ$, since then only a small jump in velocity can lead to a large change in $i$ (or $j$). It can even happen that the wave undergoes total internal reflection. Uses of the first-order approximations \er{5.46} are given by Bortfeld (1961) and Richards and Frasier (1976). The approximations are important for interpreting ``amplitude variation with offset'' (known as AVO in geophysical exploration), i.e., the variability of reflection amplitudes with source--receiver distance, as noted in Problem~\pr{5.8} and discussed by Russell (1993). Chapman (1976a), in a major study of the waves set up by a point source in media with depth-dependent properties, showed how to handle the singularities in \er{5.46} at $i=90^\circ$ and $j=90^\circ$.
+
+% Source PDF 162
+\origpage{149}%
+\subsection{Frequency independence of plane-wave reflection/transmission coefficients}\label{sec:5.2.7}
+
+So far in this section, we have analyzed only steady-state plane waves with frequency $\omega$ (see Tables~\tr{5.1}--\tr{5.3}), so that reflection and transmission coefficients have been obtained in the frequency domain. But in formulas for the coefficients (e.g., \er{5.27}, \er{5.33}, \er{5.40}), there does not appear to be any frequency dependence. We phrase this cautiously, using the word ``appear,'' because in Section~\sr{5.3} we shall find that there can be a type of frequency dependence (involving sign-dependent phase shifts) in the coefficients we have obtained. However, the coefficients \emph{are} frequency independent when the angles of incidence (referred to above variously as $i$, $j$, $j_1$, $j_2$, $i_1$, $i_2$) are all real. In this case, $p^{-1}$, the horizontal phase velocity, is greater than propagation speeds $\alpha$ and $\beta$ of $P$- and $S$-waves. The reflection/transmission coefficients are then all real, and the fact that they are independent of frequency means that waves leaving the boundary must have the same pulse shape (but with different amplitudes) as the incident wave. This is a very special property, and it is not true in general if the boundary is not plane or if the waves are not plane waves. One of the important phenomena we shall describe later is the way in which the pulse shape of a reflected or transmitted wave can differ from that of an incident wave when the incident wavefront is curved (Chapter~\chr{6}) or if the boundary is slightly curved (Chapter~\chr{9}).
+
+\section{Inhomogeneous Waves, Phase Shifts, and Interface Waves}\label{sec:5.3}
+
+For the plane waves we have described so far, it has been implied that the direction $\vect l$ of propagation is a vector (parallel to slowness $\vect s$) that has real Cartesian components. In this section, we investigate the consequences of allowing the components of $\vect l$ (or $\vect s$) in the depth direction to be imaginary. We shall find that waves of this type are possible, and that their amplitude grows or decays exponentially with depth. They are examples of inhomogeneous waves (formally defined, following \er{5.98}), and again we shall use their horizontal slowness $p$ as an independent variable to study their properties.
+
+Previously, we found for $P$-waves that
+\[
+\vect s=(\alpha^{-1}\sin i,0,\pm\alpha^{-1}\cos i)=(p,0,\pm\sqrt{1/\alpha^2-p^2}).
+\]
+If the depth component of $\vect s$ is imaginary, then $p>1/\alpha$. That is, the horizontal phase velocity, $p^{-1}$, is less than the propagation speed of $P$-waves. The quantity we have previously called ``$\sin i$'', equal to $\alpha p$, is still real but is now greater than unity, so that angle $i$ is no longer real. If $p$ is even greater, so that $p>1/\beta>1/\alpha$, then the associated $S$-wave is also an inhomogeneous wave, its slowness $\vect s$ being $(p,0,\pm\sqrt{1/\beta^2-p^2})$. Previously, we studied steady-state plane waves with phase factor $\exp[i\omega(\vect s\cdot\vect x-t)]$, it being understood that the actual fluctuation of the wave, in space and time, is given by the real part of this phase factor, i.e., $\cos[\omega(\vect s\cdot\vect x-t)]$. Now, however, with imaginary $s_z$, the actual fluctuation of the wave is expressed by a factor like $\exp(i\omega s_zz)\cos[\omega(px-t)]$, in which the real quantity $\exp(i\omega s_zz)$ gives exponential growth or decay with depth, according as $\omega s_z$ is negative or positive imaginary. Previously, we found that the requirement of satisfying a wave
+% Source PDF 163
+\origpage{150}%
+equation reduced to the requirement that $s^2=1/c^2$, where $c=\alpha=\sqrt{(\lambda+2\mu)/\rho}$ for $P$-waves and $c=\beta=\sqrt{\mu/\rho}$ for $S$. This requirement still holds for inhomogeneous waves, and since now $p=s_x>1/c$ and $s^2=s_x^2+s_z^2=1/c^2$, we see that the wave equation provides the fundamental reason for having an imaginary vertical slowness component when the horizontal component of slowness is sufficiently large.
+
+Before going into further detail, let us step back and see that the physically distinctive features of inhomogeneous waves are (i) that their phase velocity is slower than the underlying body-wave speed, and (ii) that they have amplitudes that grow or decay exponentially in directions of constant phase. These two properties are linked, because the wave equation shows that exponentially growing amplitudes are associated with low phase velocities, and \emph{vice versa}. The slower the phase (below the body-wave velocity), the greater the exponential rate of change of amplitude with distance. For an inhomogeneous wave in an elastic isotropic medium, the surfaces of constant phase are perpendicular to surfaces of constant amplitude.
+
+As an example of the need for considering inhomogeneous waves in seismology, consider again the problem shown in Figure~\fr{5.5}b of a plane $SV$-wave incident upon a free surface. We obtained formulas in \er{5.31} and \er{5.32} for conversion coefficient $\Su\Pd$ and reflection coefficient $\Su\Sd$ and showed values of these in Figure~\fr{5.6} as functions of $p$ in the range $0\leq p\leq1/\alpha$. But what happens when $1/\alpha<p$? If $p$ becomes so great that $1/\beta<p$, then even the $SV$-wave is inhomogeneous and it is not clear what we mean by an ``incident wave.'' However in the range $1/\alpha<p<1/\beta$, the $SV$-wave does have a real angle of incidence $j=\sin^{-1}(\beta p)$. In this range, we must regard $\cos j$ as real and positive, but $\alpha^{-1}\cos i=\sqrt{1/\alpha^2-p^2}$ is pure imaginary. Since the entry in Table~\tr{5.1} involving $\Su\Pd$ gives the $P$-wave displacement as
+\begin{equation}
+S(\sin i,0,\cos i)\,\Su\Pd\exp\left(i\omega\frac{\cos i}{\alpha}z\right)\exp\left[i\omega\left(\frac{\sin i}{\alpha}x-t\right)\right], \eqn{5.47}
+\end{equation}
+and since we cannot allow the $P$-wave to grow exponentially with depth, it follows that
+\begin{equation}
+\frac{\cos i}{\alpha}=\pm i\sqrt{p^2-\frac{1}{\alpha^2}},\qquad\text{according as $\omega\gtrless0$.} \eqn{5.48}
+\end{equation}
+Thus, for positive frequencies, we find that \er{5.47} becomes
+\begin{equation}
+S\left(\alpha p,0,i\sqrt{\alpha^2p^2-1}\right)\,\Su\Pd\,\exp\left(-\omega\sqrt{p^2-\frac{1}{\alpha^2}}\;z\right)\exp\left[i\omega\left(px-t\right)\right]. \eqn{5.49}
+\end{equation}
+The steps taken in \er{5.29}--\er{5.32} to derive $\Su\Pd$ and $\Su\Sd$ are unchanged, provided we interpret ``$\cos i$'' as an imaginary quantity given by \er{5.48}, so that now the coefficients $\Su\Pd$ and $\Su\Sd$ are no longer real. Consequently, when the real part is taken of the vector components in \er{5.49} to obtain the physical displacement, we find there is a phase shift of amount $\phi$, where $\phi={}$phase ($\Su\Pd$) for the horizontal component and $\phi=\pi/2+{}$phase ($\Su\Pd$) for the vertical. At fixed $p$, the phase shift is the same for all positive frequencies, and it is easy to see that the shift is in the opposite direction for all negative frequencies.
+
+% Source PDF 164
+\origpage{151}%
+\begin{seisbox}{5.5}{Phase shifts: phase delay and phase advance}
+Phase shifts in a propagating wave are caused by a variety of mechanisms. Thus, in the phase factor $\exp[i\omega(\vect s\cdot\vect x-t)]$, we can define a phase shift due to propagation as $\phi(\omega)=\omega\vect s\cdot\vect x$. Such a shift is termed a \emph{phase delay}, since it is the equivalent of evaluating the basic time variation $\exp(-i\omega t)$ at a time delayed by $\vect s\cdot\vect x$, i.e., as $\exp[-i\omega(t-\vect s\cdot\vect x)]$.
+
+Another example of a phase shift occurs in equation \er{5.49}, showing that the downward vertical component of motion in an inhomogeneous $P$-wave has a phase that is $\pi/2$ greater than the phase of the horizontal component in the direction of propagation. This too is an example of phase delay: the maximum downward displacement is delayed a time $\pi/(2\omega)$ with respect to the maximum horizontal component (in the direction of propagation). The time delay is a quarter of a period, leading to prograde particle motion (see Problem~\pr{5.4}).
+
+In contrast, the phase shift occurring in $\Su\Sd$, due to an $SV$-wave incident on a free surface at angle $j$ greater than $\sin^{-1}(\beta/\alpha)$, is a \emph{phase advance}. This can be seen from \er{5.32} with $\cos i$ having a positive imaginary part, so that the phase of $\Su\Sd$ is negative (see also Fig.~\fr{5.10}), corresponding to an evaluation of $\exp(-i\omega t)$ at an \emph{earlier} time.
+
+Our overall point here is that the sign of a phase shift can depend on the sign of frequency (see \er{5.48}) and on our convention of signs in the Fourier time transform, but the designations ``phase delay'' and ``phase advance'' are more fundamental, and give a better indication of the physical significance of the phenomenon causing the phase shift. Thus, in Section~\sr{5.5}, we shall discuss the phase delay due to attenuation, and in Chapter~\chr{9} we shall find that a phase advance occurs when a body wave touches a caustic.
+\end{seisbox}
+
+Although the derived $P$-wave \er{5.49} is an inhomogeneous wave, the reflected $S$-wave does not decay with depth. From Table~\tr{5.1}, with $\cos j$ real and equal to $\sqrt{1-\beta^2p^2}$, the reflected $S$-wave displacement is
+\begin{equation}
+S\left(\sqrt{1-\beta^2p^2},0,-\beta p\right)\,\Su\Sd\,\exp\left[i\omega\left(px+\sqrt{\frac{1}{\beta^2}-p^2}\;z-t\right)\right]. \eqn{5.50}
+\end{equation}
+But because of the phase shift in $\Su\Sd$, it is no longer true that the pulse shape of the reflected $S$-wave is the same as that of the incident wave. From the argument in Box~\br{5.6}, the reflected pulse shape is a linear combination of the incident shape and its Hilbert transform.
+
+In Figure~\fr{5.10}, we show $\Su\Pd$ and $\Su\Sd$ as functions of $p$ in the range $0\leq p\leq1/\beta$, giving both amplitude and phase.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-10}
+  \figcaption{5.10}{The amplitude and phase of two reflection coefficients are shown as a function of $p$, the horizontal slowness. The coefficients are $\Su\Pd$ and $\Su\Sd$ for an $SV$-wave incident on the free surface, and we have taken $\alpha=5$~km/s, $\beta=3$~km/s, so that these coefficients have already been shown in Figure~\fr{5.6} for the range $0\leq p\leq1/\alpha$. Here we extend the range to $0\leq p\leq1/\beta$, so that an inhomogeneous $P$-wave is present for the range $1/\alpha<p\leq1/\beta$. We have chosen to emphasize phase advance rather than phase shift, since the former is independent of the sign of frequency and independent of our Fourier sign convention. The phases actually plotted are those of $\Su\Pd$ and $\Su\Sd$ as determined by \er{5.31} and \er{5.32}. Note that zeros in the coefficients are now associated with jumps of amount $\pi$ in phase.}
+\end{figure}
+
+As another example of the need for using inhomogeneous waves, consider the reflection and transmission of $SH$-waves, as described in Figure~\fr{5.7} and equations \er{5.33}. Inhomogeneous waves will be present in the upper medium if $1/\beta_1<p$, and then this wave attenuates away from the interface, provided that we again choose
+\begin{equation}
+\frac{\cos j_1}{\beta_1}=+i\sqrt{p^2-\frac{1}{\beta_1^2}}\qquad\text{(in the case $\omega>0$),} \eqn{5.51}
+\end{equation}
+% Source PDF 166 (the text below Box 5.6, whose first part fills folio 152)
+\origpage{153}%
+for then $\exp[-i\omega(\beta^{-1}\cos j)z]\rightarrow0$ as $z\rightarrow-\infty$, when $1/\beta<p$. The phenomenon of \emph{total internal reflection} can occur if the lower medium (velocity $\beta_2$) has slower $S$-waves than the upper medium (i.e., $\beta_2<\beta_1$), and an $SH$-wave is incident upward from below. For slowness in the range $1/\beta_1<p<1/\beta_2$, the incident wave is an ordinary traveling plane wave, and the scattered waves are still correctly given by Table~\tr{5.2} and formulas \er{5.33}, provided that $\cos j_1$ is interpreted by \er{5.51}. In particular, note that $|\Su\Sd|=1$, but there is a phase shift in the reflection. (See J.A. Hudson (1962) for an analysis of energy flux in this problem.) Since the behavior for $p$ in the range $0\leq p<1/\beta_1$ is so different, it is natural to refer to $p=1/\beta_1$ as a \emph{critical value} and $j_2=\sin^{-1}(\beta_2/\beta_1)$ as the \emph{critical angle of incidence}. We shall refer to a wave whose slowness components are all real as a \emph{homogeneous} wave, so that in this $SH$ example, the transmitted wave is homogeneous or inhomogeneous according as $p$ is less than or greater than a critical value.
+
+% Source PDF 165
+\origpage{152}%
+\begin{seisbox}{5.6}{The Hilbert transform and the frequency-independent phase advance}
+If the Fourier components of a function $f=f(t)$ are all advanced in phase by $\pi/2$, then the resulting phase-distorted function in the time domain is
+\begin{equation}
+\begin{aligned}
+&\frac{1}{2\pi}\intt f(\omega)\exp\left[-i\omega\left(t+\left|\frac{\pi}{2\omega}\right|\right)\right]d\omega\\
+&\qquad=\frac{1}{2\pi}\intt f(\omega)\exp\left(-i\frac{\pi}{2}\operatorname{sgn}(\omega)\right)\exp(-i\omega t)\,d\omega\\
+&\qquad=\frac{1}{2\pi}\intt(-i\operatorname{sgn}(\omega))f(\omega)\exp(-i\omega t)\,d\omega
+\end{aligned} \beqn{5.6}{1}
+\end{equation}
+where $\operatorname{sgn}(\omega)=\pm1$ according as $\omega\gtrless0$. Substituting $f(\omega)=\intt f(\tau)\exp(i\omega\tau)\,d\tau$ in \ber{5.6}{1}, we obtain the equivalent formula
+\begin{equation}
+\frac{1}{\pi}\int_0^\infty d\omega\intt f(\tau)\sin[\omega(\tau-t)]\,d\tau, \beqn{5.6}{2}
+\end{equation}
+sometimes called the \emph{allied function} of $f(t)$. Integrating over $\omega$ in \ber{5.6}{2}, one finds also the form
+\begin{equation}
+\frac{1}{\pi}\intt\frac{f(\tau)}{\tau-t}\,d\tau, \beqn{5.6}{3}
+\end{equation}
+in which the singularity at $\tau=t$ is handled by taking the principal value of the integral, i.e., by cancelling out the singular contributions from $\tau$ just greater and just less than $t$.
+
+The form \ber{5.6}{3} is one common definition of the Hilbert transform of $f(t)$, which we symbolize by $\scr H[f(t)]$. It can also be seen as a convolution (denoted by $*$), so that the final equivalent form for the distorted signal is
+\begin{equation}
+f(t)*(-1/\pi t). \beqn{5.6}{4}
+\end{equation}
+We shall loosely refer to any one of the versions \ber{5.6}{1}--\ber{5.6}{4} as the Hilbert transform of $f(t)$. In practice, when this transform is to be computed, the original form \ber{5.6}{1} is the most straightforward: one Fourier transform gives $f(\omega)$, and the $\pi/2$ phase advance reduces to an interchange of real and imaginary parts of $f(\omega)$ (with a sign change in the resulting imaginary part). An inverse Fourier transform then returns the required $\scr H[f(t)]$.
+
+Note that
+\[
+\scr H[f(t)]=\frac{1}{\pi}\int_0^\infty d\omega\intt f(\tau)\sin[\omega(\tau-t)]\,d\tau,
+\]
+whereas
+\[
+f(t)=\frac{1}{\pi}\int_0^\infty d\omega\intt f(\tau)\cos[\omega(\tau-t)]\,d\tau.
+\]
+If the Hilbert transform pair, $f(t)$ and $\scr H[f(t)]$, is itself Hilbert-transformed, the resulting pair is $\scr H[f(t)]$ and $-f(t)$. This polarity reversal is simply a result of two $\pi/2$ phase advances.
+
+% (continued on PDF 166)
+Arons and Yennie (1950) pointed out that if a function $f(t)$ undergoes a phase advance $\eps$, then the resulting function may be calculated from a linear combination of $f(t)$ and its Hilbert transform. The large class of seismological examples of such phase shifts includes all plane waves that are supercritically reflected or transmitted at a discontinuity such as the Earth's free surface, ocean bottom, crust--mantle boundary, or core--mantle boundary. Choy and Richards (1975) pointed out several examples in seismograms of $SH$-waves and $SV$-waves. Constants in the linear combination may be derived as follows:
+\begin{equation}
+\begin{aligned}
+&\frac{1}{2\pi}\intt f(\omega)\exp[-i\eps\operatorname{sgn}(\omega)]\exp(-i\omega t)\,d\omega\\
+&\qquad=\frac{1}{2\pi}\intt f(\omega)[\cos\eps-i\operatorname{sgn}(\omega)\sin\eps]\exp(-i\omega t)\,d\omega\\
+&\qquad=\cos\eps\,f(t)+\sin\eps\,\scr H[f(t)].
+\end{aligned} \beqn{5.6}{5}
+\end{equation}
+
+The most important Hilbert transform is that of the Dirac delta function $\delta(t)$, which is $(-1/\pi t)$. A box function that is unity for $0<t<T$ and zero elsewhere has the Hilbert transform $(-1/\pi)(\log|t|-\log|t-T|)$. If $t\ll T$, the box function approaches the Heaviside function $H(t)$, and its Hilbert transform approaches $(-1/\pi)\log|t/T|$.
+
+Note that a Hilbert-transformed function has the same Fourier amplitude spectrum as the original function.
+\end{seisbox}
+
+As a general rule, \emph{all} the reflection/transmission coefficients associated with a particular interface will become complex if \emph{at least one} of the waves set up at the interface by an incident wave is an inhomogeneous wave. So far, we have looked at examples in which the incident wave is homogeneous, in which case at least one of the scattered waves must also be a homogeneous wave; the overall picture is still one of energy propagating toward the boundary, then interacting with the other half-space and finally propagating away from the interface.
+
+The next possibility we must consider is that \emph{all} the plane waves interacting with the boundary are inhomogeneous waves. Thus, for inhomogeneous plane $P$- and $SV$-waves at the free surface of a half-space (Fig.~\fr{5.5}, Table~\tr{5.1}), we consider slowness in the range
+% Source PDF 167
+\origpage{154}%
+$1/\alpha<1/\beta<p$. In this case, we have a very different overall picture from that considered so far, since now the energy is no longer transmitted toward the boundary and scattered from it. Rather, it can be channelled only along the boundary itself. For a half-space we cannot permit unbounded waves, so that the only permissible wave types are those which exponentially decay with distance from the surface:
+\begin{equation}
+\Pd\left(\alpha p,0,i\sqrt{\alpha^2p^2-1}\right)\exp\left(-\omega\sqrt{p^2-\frac{1}{\alpha^2}}\;z\right)\exp[i\omega(px-t)] \eqn{5.52}
+\end{equation}
+for the inhomogeneous $P$-wave, and
+\begin{equation}
+\Sd\left(i\sqrt{\beta^2p^2-1},0,-\beta p\right)\exp\left(-\omega\sqrt{p^2-\frac{1}{\beta^2}}\;z\right)\exp[i\omega(px-t)] \eqn{5.53}
+\end{equation}
+% Source PDF 168
+\origpage{155}%
+for the inhomogeneous $SV$-wave. In each of \er{5.52} and \er{5.53}, the first factor ($\Pd$ or $\Sd$) gives the displacement amplitude at $z=0$. The second factor is a unit vector (in the sense that $l_x^2+l_z^2=1$ implies $\vect l$ is a unit vector, even though $l_x>1$). The third factor gives the amplitude decay with depth (which is different for $P$- and $S$-waves), and the final factor gives the phase due to horizontal propagation and time. These two waves are coupled by boundary conditions ($\tau_{zx}=\tau_{zz}=0$ on $z=0$), and, just as we found previously for homogeneous waves, the amplitude ratio of these two inhomogeneous waves is determined by these two conditions. The difference this time is that we have not identified a specific incident wave in the coupled system, so that there is one less amplitude ratio to be determined, with no reduction in the number of boundary conditions. The free surface boundary condition requires that
+\begin{equation}
+2p\alpha\beta i\sqrt{p^2-1/\alpha^2}\,\Pd+(1-2\beta^2p^2)\,\Sd=0\qquad\note{from $\tau_{zx}=0$ on $z=0$} \eqn{5.54}
+\end{equation}
+and
+\begin{equation}
+(1-2\beta^2p^2)\,\Pd-2(\beta^3p/\alpha)i\sqrt{p^2-1/\beta^2}\,\Sd=0\qquad\text{(from $\tau_{zz}=0$ on $z=0$).} \eqn{5.55}
+\end{equation}
+Since these are two equations for the same amplitude ratio ($\Sd/\Pd$), the determinant of coefficients must vanish and $p$ must satisfy $\mathsf{R}(p)=0$, where
+\begin{equation}
+\begin{aligned}
+\mathsf{R}(p)&\equiv\left(\frac{1}{\beta^2}-2p^2\right)^2-4p^2\sqrt{p^2-\frac{1}{\alpha^2}}\sqrt{p^2-\frac{1}{\beta^2}}\\
+&=\left(\frac{1}{\beta^2}-2p^2\right)^2+4p^2\frac{\cos i}{\alpha}\frac{\cos j}{\beta}.
+\end{aligned} \eqn{5.56}
+\end{equation}
+This function of $p^2$ has just one zero (for positive imaginary ``cosines''), which is real and positive. Since the corresponding positive value of $p$ is slightly (4--14\%) greater than $1/\beta$ for all elastic solids, it is indeed possible for a coupled pair of inhomogeneous waves, $P$ and $SV$, to propagate along the surface of a half-space. The surface wave is named for Rayleigh, who described its properties in 1886, and $\mathsf{R}(p)$ defined in \er{5.56} is known as the \emph{Rayleigh function}. Note that the Rayleigh function is just the denominator of the plane-wave coefficients given in \er{5.27}, \er{5.28}, \er{5.31}, \er{5.32}. Rayleigh waves are widely observed in seismology, and as a surface wave for a homogeneous half-space we note the following main properties:
+\begin{romanlist}
+\item their propagation speed $c_R$, where $\mathsf{R}(1/c_R)=0$, is a few percent less than the shear-wave speed;
+\item $c_R$ is independent of frequency, hence the wave does not disperse (this property arises physically because there is no intrinsic length scale in a homogeneous half-space, though we shall find in Chapter~\chr{7} that surface waves in media with depth-dependent properties are necessarily dispersed);
+\item the particles move in an elliptical trajectory (see Fig.~\fr{5.11}) that is retrograde at the free surface (this result, developed in Problems~\pr{5.4} and \pr{5.5}, is remarkable in that for each
+% Source PDF 169
+\origpage{156}%
+of the component inhomogeneous waves, $P$ and $SV$, the particle motion is prograde elliptical);
+\item below a certain depth, which depends on frequency, the particle motion in a Rayleigh wave is dominated by the $SV$-component, and hence becomes prograde elliptical.
+\end{romanlist}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-11}
+  \figcaption{5.11}{The sense of particle motion in a Rayleigh wave as a function of depth. The convention for distinguishing between prograde and retrograde motion can be remembered in terms of a ball rolling along the top of the half-space from source to receiver. The sense of rotation of the ball is prograde, which is the direction of motion for inhomogeneous $P$- and $SV$-waves, and also for the Rayleigh wave at sufficient depth. However, the particle motion for the Rayleigh wave at the surface is retrograde.}
+\end{figure}
+
+Once the above theory for Rayleigh waves is thoroughly grasped, the generalization to interface waves ($P-SV$) for two homogeneous half-spaces can be readily obtained. Such a wave is composed of inhomogeneous waves decaying upward in the upper medium and decaying downward in the lower medium, so that particle motions are effectively confined to the vicinity of the interface. In terms of the ``scattered'' waves listed in Table~\tr{5.3}, we therefore make the following interpretations (for positive frequency):
+\begin{equation}
+\begin{alignedat}{2}
+\frac{\cos i_1}{\alpha_1}&\rightarrow+i\sqrt{p^2-\frac{1}{\alpha_1^2}};&\qquad\frac{\cos j_1}{\beta_1}&\rightarrow+i\sqrt{p^2-\frac{1}{\beta_1^2}},\\
+\frac{\cos i_2}{\alpha_2}&\rightarrow+i\sqrt{p^2-\frac{1}{\alpha_2^2}};&\frac{\cos j_2}{\beta_2}&\rightarrow+i\sqrt{p^2-\frac{1}{\beta_2^2}},
+\end{alignedat} \eqn{5.57}
+\end{equation}
+(compare with \er{5.51} and \er{5.48}), and the possible values of horizontal slowness $p$ are determined by the requirement that $\mathsf{D}(p)=0$, where $\mathsf{D}$ is defined in \er{5.39}. Of course, we are interested only in real roots, for which $p$ is greater than the largest of $(1/\alpha_1,1/\beta_1,1/\alpha_2,1/\beta_2)$, so that all the ``cosines'' in \er{5.57} are pure imaginary. It was shown by Scholte (1947) that $\mathsf{D}(p)=0$ always has four roots (i.e., two values of $p^2$, with four roots for $p$), but that these are real and appropriately large only when the ratios $\rho_1/\rho_2$ and $\beta_1/\beta_2$ lie in certain ranges. These waves are named for Stoneley, who discovered their main properties in 1924. As a special case, Stoneley waves can always exist at the interface between a fluid and a solid.
+% Source PDF 170
+\origpage{157}%
+Note that frequency does not enter the definition of $\mathsf{D}$, so Stoneley waves, like Rayleigh waves, are not dispersive (for homogeneous half-spaces).
+
+In this section, we have chosen to emphasize the differences between homogeneous and inhomogeneous waves, although we have unified the theory by studying these waves as a function of their horizontal slowness. In later work, we shall refer to both these wave types as ``plane waves,'' finding that both types are required to synthesize the wave system set up by a localized source. We shall find in Chapter~\chr{6} how the Hilbert transform arises in wide-angle reflections, and in Chapter~\chr{7} how surface waves are associated with poles of reflection coefficients. To prepare for these later chapters, it is helpful now to introduce a systematic matrix method for working with the fundamental (plane wave) solutions.
+
+\section{A Matrix Method for Analyzing Plane Waves in Homogeneous Media}\label{sec:5.4}
+
+For all the plane waves that were considered in Section~\sr{5.3}, the equations of motion and the constitutive relation can be combined in such a way that only first-order depth derivatives of stress and displacement are needed. By this statement, we mean that plane waves in homogeneous media can be studied in terms of an equation of the type
+\begin{equation}
+\frac{d\vect f}{dz}=\vect A\vect f, \eqn{5.58}
+\end{equation}
+in which $\vect f=\vect f(z)$ is a column-vector giving the depth dependence of particle displacement and stress. $\vect A$ is a constant matrix (i.e., independent of $z$), with entries depending on elastic properties of the (homogeneous) medium and on horizontal slowness $p$ and frequency $\omega$.
+
+For example, the $SH$-waves considered in Table~\tr{5.2} are all a result of analyzing the displacement $u_y=v=v(x,z,t)$ in which the dependence on $(x,t)$ is only via a factor $\exp[i\omega(px-t)]$. The equation of motion is $\rho\ddot v=\tau_{yz,z}+\tau_{yx,x}$, and the constitutive relation \er{2.18} becomes merely $\tau_{yz}=\mu\partial v/\partial z$, $\tau_{yx}=\mu\partial v/\partial x$. It follows that such $SH$ problems can be discussed in terms of the vector $\vect f$ given by
+\begin{equation}
+\vect f(z)\exp[i\omega(px-t)]=\begin{pmatrix}v\\ \tau_{yz}\end{pmatrix}, \eqn{5.59}
+\end{equation}
+and the depth dependence of $\vect f$ is given by solving the standard equation \er{5.58} with coefficient matrix
+\begin{equation}
+\vect A=\begin{pmatrix}0&\mu^{-1}\\ \omega^2(\mu p^2-\rho)&0\end{pmatrix}. \eqn{5.60}
+\end{equation}
+
+For acoustic waves (see Box~\br{5.4}), with pressure $P$ and vertical particle displacement $u_z$, we take
+\begin{equation}
+\vect f(z)\exp[i\omega(px-t)]=\begin{pmatrix}u_z\\ P\end{pmatrix}\qquad\text{and}\qquad
+\vect A=\begin{pmatrix}0&\dfrac{p^2}{\rho}-\dfrac{1}{\rho\alpha^2}\\[1.5ex] \rho\omega^2&0\end{pmatrix}. \eqn{5.61}
+\end{equation}
+
+% Source PDF 171
+\origpage{158}%
+For $P$--$SV$ waves, we take
+\begin{equation}
+\begin{aligned}
+&\vect f(z)\exp[i\omega(px-t)]=\begin{pmatrix}u_x\\ u_z\\ \tau_{zx}\\ \tau_{zz}\end{pmatrix}\qquad\text{and}\\[1ex]
+&\qquad\qquad\vect A=\begin{pmatrix}
+0&-i\omega p&\dfrac{1}{\mu}&0\\[1.5ex]
+\dfrac{-i\omega p\lambda}{\lambda+2\mu}&0&0&\dfrac{1}{\lambda+2\mu}\\[2.5ex]
+\dfrac{4\omega^2p^2\mu(\lambda+\mu)}{\lambda+2\mu}-\rho\omega^2&0&0&\dfrac{-i\omega p\lambda}{\lambda+2\mu}\\[2ex]
+0&-\rho\omega^2&-i\omega p&0
+\end{pmatrix}.
+\end{aligned} \eqn{5.62}
+\end{equation}
+
+A great deal is known about the solutions of coupled first-order differential equations like $d\vect f/dz=\vect A\vect f$ (see, e.g., Coddington and Levinson, 1955; Gantmacher, 1959), and we shall make extensive use of this theory in Chapters~\chr{7}--\chr{9} to study wave propagation in inhomogeneous media. Our present discussion, however, concerns homogeneous media, for which $\vect A$ is independent of $z$.
+
+The first property to notice is that, if $\vect v^\alpha$ is an eigenvector of $\vect A$ and $\lambda^\alpha$ is the associated eigenvalue, a solution to \er{5.58} is given by
+\begin{equation}
+\vect f=\vect v^\alpha\exp[\lambda^\alpha(z-z_{\text{ref}})] \eqn{5.63}
+\end{equation}
+(no summation over superscript $\alpha$), where $z_{\text{ref}}$ is a reference level for the exponential.
+
+Now let $\vect F$ be the matrix whose columns consist of different solutions of type \er{5.63}. Thus, if $\vect A$ is an $n\times n$ matrix, we can find $n$ eigenvalues and $n$ linearly independent eigenvectors ($\alpha=1,\ldots,n$), so that $\vect F$ is also an $n\times n$ matrix, with the $\alpha$th column given by $\vect v^\alpha\exp[\lambda^\alpha(z-z_{\text{ref}})]$. It follows that the most general solution $\vect f$ to the equation $d\vect f/dz=\vect A\vect f$ is some linear combination of the columns of $\vect F$, i.e.,
+\begin{equation}
+\vect f=\vect F\vect w, \eqn{5.64}
+\end{equation}
+where $\vect w$ is a vector of constants, weighting the columns of $\vect F$ that appear in solution $\vect f$.
+
+The reason why an analysis of plane waves in terms of such eigenvalues and eigenvectors can be powerful lies in the physical interpretation of \er{5.63} and \er{5.64}. Thus consider the case of $SH$-waves, for which $d\vect f/dz=\vect A\vect f$, with $\vect f$ and $\vect A$ given in \er{5.59} and \er{5.60}. The two eigenvalues of $\vect A$ are $\pm i\omega\sqrt{1/\beta^2-p^2}=\pm i\omega\beta^{-1}\cos j$, which are merely $i$ times the vertical wavenumbers for downward and upward traveling $SH$-waves. The quantity $\beta^{-1}\cos j$ is the vertical slowness for $S$ waves, and we introduce the notation
+\begin{equation}
+\eta=\frac{\cos j}{\beta}=\sqrt{\frac{1}{\beta^2}-p^2}. \eqn{5.65}
+\end{equation}
+% Source PDF 172
+\origpage{159}%
+Corresponding to eigenvalues $\pm i\omega\eta$ are the eigenvectors
+\[
+\begin{pmatrix}1\\ \pm i\omega\mu\eta\end{pmatrix}.
+\]
+Hence, following \er{5.63}, the basic solutions for $SH$ motion are either of type
+\[
+\begin{pmatrix}1\\ i\omega\mu\eta\end{pmatrix}\exp[i\omega\eta(z-z_{\text{ref}})]
+\]
+or of type
+\[
+\begin{pmatrix}1\\ -i\omega\mu\eta\end{pmatrix}\exp[-i\omega\eta(z-z_{\text{ref}})].
+\]
+Clearly, the first of these gives particle displacement and shearing stress for a downgoing $SH$-wave, and the second is for an upgoing wave. The most general type of plane $SH$-wave is a linear combination of these, so that the interpretation of vector $\vect w$ (appearing in \er{5.64}) is that its first component gives the amount of downgoing wave, and its second component gives the amount of upgoing wave, present in the total wave system $\vect f$.
+
+Note that the matrix $\vect F$ for $SH$-waves can be explicitly stated as
+\begin{equation}
+\begin{aligned}
+\vect F&=\begin{pmatrix}1&1\\ i\omega\mu\eta&-i\omega\mu\eta\end{pmatrix}
+\begin{pmatrix}\exp[i\omega\eta(z-z_{\text{ref}})]&0\\ 0&\exp[-i\omega\eta(z-z_{\text{ref}})]\end{pmatrix}\\
+&=\vect E\bg\Lambda,
+\end{aligned} \eqn{5.66}
+\end{equation}
+and $\vect F$ itself has been factored into a matrix $\vect E$, made up from eigenvectors of $\vect A$, times a diagonal matrix $\bg\Lambda$ containing the vertical phase factors, which have been referred to the level $z_{\text{ref}}$. $\vect F$ is known as the \emph{solution matrix}, or (within the context in which it has been most used in seismology) the \emph{layer matrix}. The inverse of $\vect F$ for $SH$-waves is
+\begin{equation}
+\vect F^{-1}=\bg\Lambda^{-1}\vect E^{-1}=\begin{pmatrix}\exp[-i\omega\eta(z-z_{\text{ref}})]&0\\[4ex] 0&\exp[i\omega\eta(z-z_{\text{ref}})]\end{pmatrix}
+\begin{pmatrix}\dfrac12&\dfrac{-i}{2\omega\mu\eta}\\[2.5ex] \dfrac12&\dfrac{i}{2\omega\mu\eta}\end{pmatrix}. \eqn{5.67}
+\end{equation}
+
+For $P$--$SV$ waves, the four eigenvalues of $\vect A$ are $\pm i\omega\xi$, where
+\begin{equation}
+\xi=\frac{\cos i}{\alpha}=\sqrt{\frac{1}{\alpha^2}-p^2}, \eqn{5.68}
+\end{equation}
+% Source PDF 173
+\origpage{160}%
+and $\pm i\omega\eta$, where $\eta$ is given by \er{5.65}. The general solution of $d\vect f/dz=\vect A\vect f$ (with $\vect f$, $\vect A$ given in \er{5.62}) is again $\vect f=\vect F\vect w$, with $\vect F$ factored into $\vect E\bg\Lambda$, and
+\begin{equation}
+\begin{aligned}
+\vect E&=\begin{pmatrix}
+\alpha p&\beta\eta&\alpha p&\beta\eta\\
+\alpha\xi&-\beta p&-\alpha\xi&\beta p\\
+2i\omega\rho\alpha\beta^2p\xi&i\omega\rho\beta(1-2\beta^2p^2)&-2i\omega\rho\alpha\beta^2p\xi&-i\omega\rho\beta(1-2\beta^2p^2)\\
+i\omega\rho\alpha(1-2\beta^2p^2)&-2i\omega\rho\beta^3p\eta&i\omega\rho\alpha(1-2\beta^2p^2)&-2i\omega\rho\beta^3p\eta
+\end{pmatrix},\\[1ex]
+\bg\Lambda&=\begin{pmatrix}
+\exp[i\omega\xi(z-z_{\text{ref}})]&0&0&0\\
+0&\exp[i\omega\eta(z-z_{\text{ref}})]&0&0\\
+0&0&\exp[-i\omega\xi(z-z_{\text{ref}})]&0\\
+0&0&0&\exp[-i\omega\eta(z-z_{\text{ref}})]
+\end{pmatrix}.
+\end{aligned} \eqn{5.69}
+\end{equation}
+Note that components of $\vect f$ are just those physical quantities that are continuous across a welded interface. Thus, for $P-SV$ problems, we have seen that $u_x$, $u_z$, $\tau_{zx}$, $\tau_{zz}$ are continuous across a horizontal boundary ($z=0$, say) between two different half-spaces. Hence, from \er{5.62}, $\vect f$ is continuous, although $\vect A$ is not.
+
+The matrix method we are developing plays a major role in the study of plane waves propagating in a stack of homogeneous layers. As a very simple example, we shall indicate a derivation of formulas \er{5.33} that gives all reflection/transmission coefficients for $SH$-waves incident on the boundary between two half-spaces.
+
+Going back to Figure~\fr{5.7}, we have $\vect f=\vect F_1(z)\vect w_1$ in the upper medium ($z<0$), where $\vect F_1$ is given by \er{5.66} with values of $\rho$, $\beta$, $j$ appropriate to the upper medium, and $\vect w_1$ is a vector giving the amounts of downgoing and upgoing wave in the upper medium. Similarly, in the lower medium ($z>0$), $\vect f=\vect F_2(z)\vect w_2$. Then
+\begin{equation}
+\vect F_1(0)\vect w_1=\vect F_2(0)\vect w_2, \eqn{5.70}
+\end{equation}
+since $\vect f$ is continuous across $z=0$, giving a general relation between the upgoing and downgoing wave systems in the two media, whatever these systems may be.
+
+To solve for $\Sd\Su$, etc., we apply \er{5.70} to the two cases shown in Figure~\fr{5.7}. Thus, for $SH$ incident from above, we have
+\[
+\vect w_1=\begin{pmatrix}1\\ \Sd\Su\end{pmatrix}\qquad\text{and}\qquad\vect w_2=\begin{pmatrix}\Sd\Sd\\ 0\end{pmatrix}.
+\]
+Substitution of these into \er{5.70} gives two scalar equations in the two unknowns $\Sd\Su$ and $\Sd\Sd$. For $SH$ incident from below, we have
+\[
+\vect w_1=\begin{pmatrix}0\\ \Su\Su\end{pmatrix}\qquad\text{and}\qquad\vect w_2=\begin{pmatrix}\Su\Sd\\ 1\end{pmatrix},
+\]
+which again we can substitute into \er{5.70}, to obtain two scalar equations for $\Su\Su$ and $\Su\Sd$.
+
+In practice, it is often worthwhile to normalize the eigenvectors $\vect v^\alpha$ so that the associated particle displacement has unit amplitude. We did this above, for our discussion both of $SH$ and $P-SV$. In order to keep frequency as a common factor for all terms in $\vect E$, some authors
+% Source PDF 174
+\origpage{161}%
+use components of particle velocity and traction to define the solution vector $\vect f$, rather than components of displacement and traction as we have done in \er{5.59} and \er{5.62}.
+
+As we shall find in Chapters~\chr{7} and \chr{9}, a major reason why these matrix methods are important is that they permit computation of the waves that interact with numerous homogeneous layers and with the interfaces between them. Computations are facilitated by the fact that the matrix $\vect F(z)$ has an inverse $\vect F^{-1}=\bg\Lambda^{-1}\vect E^{-1}$ that can be stated in closed form. For example, for $P-SV$ waves the matrix $\vect E$ of \er{5.69} has inverse
+\begin{equation}
+\vect E^{-1}=\begin{pmatrix}
+\dfrac{\beta^2p}{\alpha}&\dfrac{1-2\beta^2p^2}{2\alpha\xi}&\dfrac{-ip}{2\omega\rho\alpha\xi}&\dfrac{-i}{2\omega\rho\alpha}\\[2.5ex]
+\dfrac{1-2\beta^2p^2}{2\beta\eta}&-\beta p&\dfrac{-i}{2\omega\rho\beta}&\dfrac{ip}{2\omega\rho\beta\eta}\\[2.5ex]
+\dfrac{\beta^2p}{\alpha}&\dfrac{-(1-2\beta^2p^2)}{2\alpha\xi}&\dfrac{ip}{2\omega\rho\alpha\xi}&\dfrac{-i}{2\omega\rho\alpha}\\[2.5ex]
+\dfrac{1-2\beta^2p^2}{2\beta\eta}&\beta p&\dfrac{i}{2\omega\rho\beta}&\dfrac{ip}{2\omega\rho\beta\eta}
+\end{pmatrix}. \eqn{5.71}
+\end{equation}
+
+\section{Wave Propagation in an Attenuating Medium: Basic Theory for Plane Waves}\label{sec:5.5}
+
+For the adiabatic wave propagation we have so far been describing, wave motion will continue indefinitely, once it has been initiated by some specific source. Thus the wave motion may be spatially attenuated, as waves spread away from a localized source region, but the total energy of particle motion (i.e., the volume integral of kinetic energy and elastic strain energy throughout the medium) has been held constant. This follows from the discussion in Section~\sr{2.2}. In contrast to such idealized behavior, however, it is common experience that as a wave is propagated through real materials, wave amplitudes attenuate as a result of a variety of processes, which we can summarize macroscopically as ``internal friction.''
+
+To give but two examples: the strains and stresses occurring within a propagating wave can lead to irreversible changes in the crystal defect structures of the medium, and work may also be done on grain boundaries within the medium if adjacent material grains are not elastically bonded. Such media are said to be \emph{anelastic}, since the configuration of material particles is to some extent dependent on the history of applied stress. The gross effect of internal friction is summarized by the dimensionless quantity $Q$, defined in various ways (for slightly anelastic media) in Box~\br{5.7}.
+
+The general subject of wave attenuation by internal friction (sometimes called intrinsic attenuation) is very large, as can be seen from identifying three different aspects:
+\begin{romanlist}
+\item As a branch of materials science, studies are made of the fundamental (microscopic) processes that cause attenuation. The effects of a variety of crystal defects, grain-boundary processes, and some thermoelastic processes have been reviewed by Mason (1958), Jackson and Anderson (1970), and Nowick and Berry (1972).
+\item The frequency dependence of $Q$ is studied as a macroscopic phenomenon in a variety of materials. From observations of the frequency dependence of $Q$ in seismic waves
+% Source PDF 176 (Box 5.7, folios 162 and 163, is printed before this text)
+\origpage{163}%
+(Archambeau \emph{et al.}, 1969; Solomon, 1972, 1973), one may then constrain the possibilities for Earth composition. Solomon used this method to estimate the extent of partial melting in the upper mantle.
+\end{romanlist}
+
+% Source PDF 175
+\origpage{162}%
+\begin{seisbox}{5.7}{Different definitions of $Q$}
+If a volume of material is cycled in stress at a frequency $\omega$, then a dimensionless measure of the internal friction (or the anelasticity) is given by
+\begin{equation}
+\frac{1}{Q(\omega)}=-\frac{\Delta E}{2\pi E}, \beqn{5.7}{1}
+\end{equation}
+where $E$ is the peak strain energy stored in the volume and $-\Delta E$ is the energy lost in each cycle because of imperfections in the elasticity of the material.
+
+The definition is rarely of direct use, since only in special experiments is it possible to drive a material element with stress waves of unchanging amplitude and period. More commonly, one observes either (i) the temporal decay of amplitude in a standing wave at fixed wavenumber or (ii) the spatial decay of amplitude in a propagating wave at fixed frequency. The commonest situation in seismology involves attenuation of a signal composed of a range of frequencies, and we shall make the strong assumption (which must be checked later) that attenuation is a linear phenomenon, in the sense that a wave may be resolved into its Fourier components, each of which can be studied in terms of (i) or (ii), and that subsequent Fourier synthesis gives the correct effect of attenuation on actual seismic signals.
+
+In the case of either (i) or (ii), for a medium with linear stress--strain relation, wave amplitude $A$ is proportional to $E^{1/2}$. (For example, $A$ may represent a maximum particle velocity, or a stress component in the wave. We assume also that $Q\gg1$, so that successive peaks have almost the same strain energy.) Hence
+\begin{equation}
+\frac{1}{Q(\omega)}=-\frac1\pi\frac{\Delta A}{A}, \beqn{5.7}{2}
+\end{equation}
+from which we can obtain the amplitude fluctuations due to attenuation.
+
+Thus, in case (i), we ask: What is $A=A(t)$, given that initially $A=A_0$ and $A$ decreases a fraction $\pi/Q$ at successive times $2\pi/\omega,4\pi/\omega,\ldots,2n\pi/\omega\ldots$? Clearly,
+\[
+A(t)=A_0(1-\pi/Q)^n\qquad\note{for $t=2n\pi/\omega$}.
+\]
+Thus, using the definition $\exp(x)=\operatorname*{limit}\limits_{n\to\infty}\;(1+x/n)^n$,
+\begin{equation}
+A(t)=A_0\left[1-\frac{\omega t}{2Qn}\right]^n\to A_0\exp\left[-\frac{\omega t}{2Q}\right]\qquad\note{for large $n$; i.e., for large times}. \beqn{5.7}{3}
+\end{equation}
+From observations of exponentially decaying values of $A(t)$, we use \ber{5.7}{3} to define the value of a \emph{temporal} $Q$. It is this value that is used in describing the attenuation of the Earth's free oscillations (see Chapter~\chr{8}).
+
+We were forced to obtain the above result \ber{5.7}{3} by using discrete times, since this is the nature of experiments based on case (i). For case (ii), however, the derivation of the form $A=A(x)$ for distance $x$ is easier, since a particular wave peak can be followed along a distance $dx$, and the gradual spatial decay of $A$ can be observed. (We assume here that the direction of maximum attenuation is along the $x$-axis, which is also the direction of propagation.) Then $\Delta A=(dA/dx)\lambda$, where $\lambda$ is the wavelength given in terms of $\omega$ and
+% Source PDF 176 (folio 163)
+phase velocity $c$ by $\lambda=2\pi c/\omega$. Equation \ber{5.7}{2} becomes $dA/dx=-(\omega/2cQ)A$, with the exponentially decaying solution
+\begin{equation}
+A(x)=A_0\exp\left[-\frac{\omega x}{2cQ}\right]. \beqn{5.7}{4}
+\end{equation}
+From observations of exponentially decaying values of $A(x)$, we use \ber{5.7}{4} to define the value of a \emph{spatial} $Q$. Of course, any spatial decay due to geometrical spreading effects must be studied too. In Section~\sr{5.5}, we shall avoid this problem by confining our attention to plane waves propagating in homogeneous media. Such simple problems also avoid the complication of geometric dispersion due to material heterogeneity, which involves differences between $Q$ measured via \ber{5.7}{3} and $Q$ measured by \ber{5.7}{4}. These additional effects of dispersion (which are present even in perfectly elastic media) are taken up in Section~\sr{7.3.4}, in connection with surface waves.
+
+Note that to obtain the effect of attenuation on a wave solution such as $e^{i(kx-\omega t)}$, an experiment to measure temporal $Q$ can be thought of as replacing $\omega$ by a complex-valued frequency, and an experiment to measure spatial $Q$ can be thought of as replacing $k$ by a complex-valued wavenumber. In the first case, $\omega$ acquires an imaginary part, $-i\omega/2Q^{\text{temporal}}$; in the second case, $k$ acquires an imaginary part, $ik/2Q^{\text{spatial}}$.
+\end{seisbox}
+
+\begin{romanlist}[resume]
+\item Many authors have developed macroscopic stress--strain relations to replace Hooke's law, and hence (with $\rho\ddot u_i=\tau_{ij,j}$) have obtained equations of motion for materials with some particular $Q=Q(\omega)$. Critical here is the use of a causality constraint, which leads to the phenomenon of dispersion for an attenuating medium.
+\end{romanlist}
+
+In the remainder of this chapter, we shall cover some of the ground mentioned in (iii), since pulse shapes observed in seismology are certainly influenced by internal friction. The principal result is that, if $Q$ is effectively constant over the range of frequencies observed in seismology, then wave propagation in the attenuating Earth can be studied by considering body-wave velocity ($\alpha$ and/or $\beta$, which we have hitherto regarded as real and independent of frequency) as the complex-valued and frequency-dependent quantity defined in \er{5.94}. But if $Q$ varies significantly with frequency in the seismic range, then \er{5.94} may be inadequate.
+
+\subsection{The necessity for material dispersion in an attenuating medium}\label{sec:5.5.1}
+
+Consider a plane wave having the impulsive shape $\delta(t-x/c)$, propagating with speed $c$ along the positive $x$-direction in a perfectly elastic homogeneous medium. As we have
+% Source PDF 177
+\origpage{164}%
+shown in earlier sections of this chapter, such a wave retains its shape exactly, and all frequency components travel coherently with the same velocity $c$.
+
+Now consider such a wave as the input at $x=0$ to an attenuating medium. Knopoff (1964a) has summarized the experimental measurements of attenuation by concluding that $Q(\omega)\propto\omega^{-1}$ for a variety of fluids, but that $Q$ is approximately constant for the frequency range of observation in solids. It is this type of behavior with which we are most concerned in seismology: $Q$ is taken to be constant, or only weakly dependent on frequency.
+
+Each Fourier component of the impulse,
+\[
+\intt\delta(t-x/c)e^{i\omega t}\,dt=\exp[i\omega x/c],
+\]
+will now be attenuated by a factor $\exp[-\alpha(\omega)x]$, and from equation \ber{5.7}{4} of Box~\br{5.7} we find that this attenuation rate is $\alpha=\omega/(2cQ)$.
+
+At distance $x$, what will be the pulse shape $p(x,t)$ (say) of the attenuated wave? As a first attempt at an answer, let us suppose that no dispersion is present, so that the pulse is a synthesis from its Fourier components, all having the same speed $c$. Then
+\begin{equation}
+p(x,t)=\frac{1}{2\pi}\intt\exp\left[\frac{-\omega x}{2cQ}\right]\exp\left[i\omega\left(\frac xc-t\right)\right]d\omega \eqn{5.72}
+\end{equation}
+(here $x>0$, and $Q$ is interpreted as an odd function of $\omega$ in order to evaluate attenuation for negative frequencies: see Problem~\pr{5.12}). If $Q$ is constant (for $\omega>0$), the integral here is easily shown to be
+\begin{equation}
+p(x,t)=\frac1\pi\left[\frac{\dfrac{x}{2cQ}}{\left(\dfrac{x}{2cQ}\right)^2+\left(\dfrac xc-t\right)^2}\right], \eqn{5.73}
+\end{equation}
+and this pulse shape is plotted against time at fixed distance $x$ in Figure~\fr{5.12}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-12}
+  \figcaption{5.12}{The pulse shape $p(x,t)$ given by \er{5.73} is shown against time at a fixed distance. The rise time $\tau$, defined by extrapolating the tangent to $p(x,t)$ at the point with maximum gradient, can be found in terms of $x,c,Q$ as $\tau=4x/(3\sqrt3cQ)$ for this pulse whereas the experimental rise time is found to be considerably shorter.}
+\end{figure}
+
+Unfortunately, Figure~\fr{5.12} shows this pulse shape to have several unacceptable features. It shows a (small) arrival at positions $x>0$ \emph{even before time} $t=0$, which violates our most elementary notions of causality. It shows a rise time (see figure caption) that is too large (Stacey \emph{et al.}, 1975, report that the measured rate of increase of $\tau$ with distance is
+% Source PDF 178
+\origpage{165}%
+only $(2cQ)^{-1}$, but Fig.~\fr{5.12} and equation \er{5.73} imply about 1.5 times this rate); and the symmetrical shape of the pulse also disagrees with experiments, which show an asymmetric shape having a decay time much greater than the rise time.
+
+In questioning the three assumptions that went into our derivation of this pulse shape \er{5.73}, i.e., linearity, constant $Q$, and no dispersion, it is natural to try to retain the first two and relax the third. (The indirect evidence for retaining linearity is simply that it has led to self-consistent results in so many careful analyses of seismic data. Nowhere is this more clear than in studies of the Earth's normal modes, which are excited to observational levels by hundreds of earthquakes each year, with periods of oscillation that, to a high degree of precision, are found to be unchanged for different sources and different seismographs.) Although we shall shortly drop the assumption of constant $Q$, one of our points here is that we \emph{must} permit some dispersion, since the symmetry of an attenuated impulse is otherwise unavoidable (Problem~\pr{5.12}).
+
+\subsection{Some suggested values for material dispersion in an attenuating medium}\label{sec:5.5.2}
+
+Our first attempts at quantifying material dispersion will invoke the concept of a wavefront for anelastic media. We shall assume that a plane wave $u(x,t)$ propagates in the direction of increasing $x$ and that the wavefront first arrives at position $x=0$ at time $t=0$. Thus
+\begin{equation}
+u(0,t)=0\qquad\text{for}\qquad t<0. \eqn{5.74}
+\end{equation}
+At $x>0$, each Fourier component of $u$ can be factored as
+\[
+u(x,\omega)=u(0,\omega)\exp(iKx),
+\]
+where the complex wavenumber $K$ is now given in terms of phase velocity $c(\omega)$ and attenuation factor $\alpha(\omega)$ by
+\begin{equation}
+K=\frac{\omega}{c(\omega)}+i\alpha(\omega). \eqn{5.75}
+\end{equation}
+With the assumption of linear superposition, the wave at $(x,t)$ is
+\[
+u(x,t)=\frac{1}{2\pi}\intt u(0,\omega)\exp[i(Kx-\omega t)]\,d\omega,
+\]
+which is equivalent to the convolution of $u(0,t)$ with
+\begin{equation}
+p(x,t)=\frac{1}{2\pi}\intt\exp[i(Kx-\omega t)]\,d\omega, \eqn{5.76}
+\end{equation}
+$p(x,t)$ being the attenuated response to an impulse that was described earlier in \er{5.72}. Now, however, we are allowing $c$ to be frequency dependent, and in Box~\br{5.8} we show that
+% Source PDF 179
+\origpage{166}%
+requiring $p(x,t)$ to be zero until an arrival time $x/c_\infty$ implies
+\begin{equation}
+\frac{\omega}{c(\omega)}=\frac{\omega}{c_\infty}+\scr H[\alpha(\omega)]. \eqn{5.77}
+\end{equation}
+Here, $c_\infty$ is the limit of $c(\omega)$ as $\omega\to\infty$, and $\scr H[\alpha(\omega)]$ is the Hilbert transform of the attenuation factor.
+
+It appears at this stage that the problem of finding values of $c(\omega)$ is essentially solved. We merely have to take the Hilbert transform of a constant-$Q$ attenuation factor and then use \er{5.77}. However, from equation \ber{5.7}{4} of Box~\br{5.7}, we require
+\begin{equation}
+\frac{\omega}{c_\infty}+\scr H[\alpha(\omega)]=2Q\alpha(\omega), \eqn{5.78}
+\end{equation}
+and there is no Hilbert transform pair for which this relation is satisfied with constant $Q$. (If it \emph{were} satisfied, we could Hilbert-transform \er{5.78}. But this cannot be done, since the transform for $\omega/c_\infty$ is a divergent integral.) Instead, we must tolerate a frequency-dependent $Q$, satisfying \er{5.78}, but with an attenuation chosen to make $Q$ effectively constant over the seismic frequency range. This approach has been taken by Azimi \emph{et al.}\ (1968), and one of the Hilbert transform pairs they have suggested using is
+\begin{equation}
+\alpha(\omega)=\frac{\alpha_0\omega}{1+\alpha_1\omega},\qquad\scr H[\alpha(\omega)]=\frac{2\alpha_0\omega}{\pi(1-\alpha_1^2\omega^2)}\log\left(\frac{1}{\alpha_1\omega}\right), \eqn{5.79}
+\end{equation}
+in which $\alpha_0,\alpha_1$ are constants and log is the natural logarithm.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-13}
+  \figcaption{5.13}{Comparison of two attenuated pulse shapes $p(x,t)$, each for $x$ fixed at 5~m. In the nondispersive case, $c=5$~km/s and $Q=50$ at all frequencies. In the dispersive case (using Azimi's attenuation law \er{5.79}), with $c(\omega)$ and $Q(\omega)$ given by \er{5.77}--\er{5.79}, $c_\infty=5$~km/s and $(2\alpha_0c_\infty)^{-1}=50$. [After Gladwin and Stacey, 1974.]}
+\end{figure}
+
+In Figure~\fr{5.13}, we show the pulse shape \er{5.76} that results from Azimi's attenuation law \er{5.79}. Note the asymmetry of the pulse and its delay with respect to the nondispersed pulse shape described earlier. Stacey \emph{et al.}\ (1975) found that the rise time for Azimi's pulse shape does change with distance at the rate determined from measurement in a variety of solid materials, so that the dispersion corresponding to \er{5.79} is likely to be a good approximation for our needs in seismology. The presumption behind \er{5.79} is that $1\gg\alpha_1\omega$ for all seismic
+% Source PDF 182 (Box 5.8, folios 167 to 169, is printed before this text)
+\origpage{169}%
+frequencies, so that the departure of attenuation from a law $\alpha(\omega)\propto\omega$ is not apparent until $\omega$ is very large. We can then neglect $\alpha_1^2\omega^2$ in the expression for $\scr H[\alpha(\omega)]$, finding from \er{5.77} that the phase velocity is given effectively by
+\begin{equation}
+\frac{1}{c(\omega)}=\frac{1}{c_\infty}+\frac{2\alpha_0}{\pi}\log\left(\frac{1}{\alpha_1\omega}\right). \eqn{5.80}
+\end{equation}
+
+% Source PDF 180
+\origpage{167}%
+\begin{seisbox}{5.8}{Relations between the amplitude spectrum and phase spectrum of a causal propagating pulse shape}
+We assume that the propagating pulse shape $p(x,t)$ has the Fourier transform $e^{iKx}$ with real and imaginary parts of $K$ given by
+\begin{equation}
+K=\frac{\omega}{c(\omega)}+i\alpha(\omega). \beqn{5.8}{1}
+\end{equation}
+Then if
+\begin{equation}
+p(x,t)=0\qquad\text{for}\qquad t<x/c_\infty, \beqn{5.8}{2}
+\end{equation}
+we shall show that
+\begin{equation}
+\frac{\omega}{c(\omega)}=\frac{\omega}{c_\infty}+\scr H[\alpha(\omega)]. \beqn{5.8}{3}
+\end{equation}
+
+First, we note that the causality described in \ber{5.8}{2} is completely equivalent to the statement that
+\begin{equation}
+\begin{aligned}
+&F(\omega),\text{ defined by }F(\omega)=\exp[i(K-\omega/c_\infty)x],\text{ is analytic}\\
+&\text{in the upper half-plane (i.e., for $\operatorname{Im}\omega\geq0$).}
+\end{aligned} \beqn{5.8}{4}
+\end{equation}
+For, if \ber{5.8}{2} is true, then
+\begin{equation}
+F(\omega)=p(x,\omega)\exp(-i\omega x/c_\infty)=\int_{x/c_\infty}^{\infty}p(x,t)\exp[i\omega(t-x/c_\infty)]\,dt, \beqn{5.8}{5}
+\end{equation}
+which, by Jordan's Lemma (see Box~\br{6.8}), does indeed converge in the upper half-plane. $F$ and all its derivatives exist, hence \ber{5.8}{4} is obtained. On the other hand, if \ber{5.8}{4} is true, we write
+\begin{equation}
+p(x,t)=\frac{1}{2\pi}\intt F(\omega)\exp[-i\omega(t-x/c_\infty)]\,d\omega \beqn{5.8}{6}
+\end{equation}
+and add a semicircular path at infinity in the upper half-plane (from which there is no contribution if $t<x/c_\infty$, since the exponential vanishes). The integrand in \ber{5.8}{6} is then analytic everywhere inside a closed contour, and so \ber{5.8}{2} is obtained.
+
+Second, we show also that $\log F(\omega)$ is analytic in the upper half-plane. To prove this, we need show only that $F(\omega)$ has no zeros for which $\omega$ has a nonnegative imaginary part. Suppose, in fact, that $F(\omega_0)=0$ for $\operatorname{Im}\omega_0\geq0$. Then $F(\omega)=(\omega-\omega_0)^\lambda f(\omega)$ for some $\lambda>0$ and some $f$ with $f(\omega_0)\neq0$. However, if $x$ is increased to $x+\Delta x$, it follows from \ber{5.8}{4} that
+\[
+(\omega-\omega_0)^{\lambda(1+\Delta x/x)}f(\omega)^{1+\Delta x/x}
+\]
+is analytic in the upper half-plane---which is impossible, because in this form it is seen to have a branch point at $\omega_0$.
+
+% Source PDF 181
+\origpage{168}%
+Third, we note a special form of Cauchy's theorem: if $g(z)$ is analytic on and inside a closed circuit $C$, then for a point $x$ \emph{on $C$ itself}, we have
+\begin{equation}
+g(x)=\frac{1}{\pi i}P\int_C\frac{g(z)\,dz}{z-x} \beqn{5.8}{7}
+\end{equation}
+(where $P$ indicates the process of taking Cauchy's principal value).
+
+Finally, we apply \ber{5.8}{7} to the analytic function
+\begin{equation}
+\begin{aligned}
+\log F(\omega)&=\log|F(\omega)|+i\text{ phase }F(\omega)\\
+&=-\alpha(\omega)x+i\omega\left(\frac{1}{c(\omega)}-\frac{1}{c_\infty}\right)x,
+\end{aligned} \beqn{5.8}{8}
+\end{equation}
+using for $C$ the infinite semicircle encompassing the upper half of the complex $\omega$ plane, with diameter as the real $\omega$-axis. We find for a real value of $\omega$ that
+\begin{equation}
+\log F(\omega)=\frac{1}{\pi i}P\intt\frac{\log F(\zeta)\,d\zeta}{\zeta-\omega} \beqn{5.8}{9}
+\end{equation}
+(unless there is a contribution from the arc of the semicircle; see below). Substituting from \ber{5.8}{8} into \ber{5.8}{9}, and separating real and imaginary parts, we find
+\begin{equation}
+\alpha(\omega)=-\frac1\pi P\intt\zeta\left(\frac{1}{c(\zeta)}-\frac{1}{c_\infty}\right)\frac{d\zeta}{\zeta-\omega}=-\scr H\left[\omega\left(\frac{1}{c(\omega)}-\frac{1}{c_\infty}\right)\right] \beqn{5.8}{10}
+\end{equation}
+and
+\begin{equation}
+\omega\left(\frac{1}{c(\omega)}-\frac{1}{c_\infty}\right)=\frac1\pi P\intt\frac{\alpha(\zeta)\,d\zeta}{\zeta-\omega}=\scr H[\alpha(\omega)], \tag*{\ber{5.8}{3} again}
+\end{equation}
+which is the required result. A result equivalent to \ber{5.8}{3} in electromagnetic theory is known as the Kramers--Kr\"onig relation.
+
+It can happen that $\log F(\omega)$ for large $|\omega|$ does not behave in a fashion that permits \ber{5.8}{9} to be valid, because of a contribution from the semicircular arc (see e.g., Problem~\pr{5.14}). However, one can modify the above analysis by applying \ber{5.8}{7} to the function $\log F(\omega)/\omega$. The same infinite semicircle is used, leading now to two semiresidues; at $\zeta=0$ and $\zeta=\omega$,
+\begin{equation}
+\frac{\log F(0)}{-\omega}+\frac{\log F(\omega)}{\omega}=\frac{1}{\pi i}P\intt\frac{\log F(\zeta)}{\zeta(\zeta-\omega)}\,d\zeta. \beqn{5.8}{11}
+\end{equation}
+[There is no contribution from the large arc if, for example,
+\begin{equation}
+\log F(\omega)=O(\log\omega)\qquad\text{as }|\omega|\to\infty. \beqn{5.8}{12}
+\end{equation}
+An $n$th order discontinuity of $p(x,t)$ at the wavefront $t=x/c_\infty$ will lead to $F(\omega)=O(\omega^{-n})$, and hence to \ber{5.8}{12} and \ber{5.8}{11}.]
+
+% Source PDF 182 (folio 169)
+It follows from \ber{5.8}{11} and \ber{5.8}{8} that
+\begin{equation}
+\frac{1}{c(\omega)}=\frac{1}{c_\infty}+\scr H\left[\frac{\alpha(\omega)}{\omega}\right]\qquad\text{and}\qquad\frac{\alpha(\omega)-\alpha(0)}{\omega}=-\scr H\left[\frac{1}{c(\omega)}-\frac{1}{c_\infty}\right]. \beqn{5.8}{13}
+\end{equation}
+This is a simple example of a more general result called a \emph{dispersion relation with one subtraction}, and $\alpha(0)$ is called the \emph{subtraction constant} (Nussenzveig, 1972).
+
+There are circumstances in which it may be known that a function $f(t)$ is such that $f(t)=0$ for $t<0$, and hence that $f(\omega)$ is analytic in the upper half-plane, but nothing else is known about $f(\omega)$. (In the special problem above, a specific formula given in \ber{5.8}{4} is available for the function in the frequency domain.) In the general case, we cannot reject the possibility that $f(\omega)$ has zeros.
+
+Suppose, then, that $f(\omega)$ has zeros at $\omega=\omega_i$ $(i=1,2,\ldots,n)$ in the upper half-plane. We construct a function $f_0(\omega)$ via
+\begin{equation}
+f(\omega)=f_0(\omega)\prod_{i=1}^n\frac{\omega-\omega_i}{\omega-\omega_i^*}. \beqn{5.8}{14}
+\end{equation}
+Since $f_0(\omega)$ has no zeros, its amplitude and phase $\phi_0(\omega)$ are related by
+\begin{equation}
+\phi_0(\omega)=\scr H[\log|f(\omega)|]\ednotemark \beqn{5.8}{15}
+\end{equation}
+\ednotetext{A minus sign is missing. By \ber{5.8}{9} for $f_0$, as in the step from \ber{5.8}{8} to \ber{5.8}{3} where $\log|F|=-\alpha x$, the phase is $\phi_0(\omega)=-\scr H[\log|f(\omega)|]$.}%
+(proved by steps parallel to the derivation of \ber{5.8}{3} above; note that $f$ and $f_0$ have the same amplitude spectra). But, from \ber{5.8}{14}, the phase $\phi(\omega)$ of $f(\omega)$ is related to $\phi_0(\omega)$ by
+\[
+\phi(\omega)=\phi_0(\omega)-\sum_{i=1}^n2\tan^{-1}\left(\frac{\operatorname{Im}\omega_i}{\omega-\operatorname{Re}\omega_i}\right).
+\]
+Now, given the various possible pulse shapes in the time domain that have the same amplitude spectrum $|f(\omega)|$, the pulse shape associated with the phase spectrum $\phi_0(\omega)$ is known as the \emph{minimum-delay} pulse shape, because the group delay due to the zeros,
+\[
+\frac{d}{d\omega}\{\phi(\omega)-\phi_0(\omega)\}=+2\sum_{i=1}^n\frac{\operatorname{Im}\omega_i}{\{(\operatorname{Im}\omega_i)^2+(\omega-\operatorname{Re}\omega_i)^2\}},
+\]
+is always positive (since $\operatorname{Im}\omega_i>0$).
+
+The special pulse shape considered above, in equation \ber{5.8}{6}, which is due to attenuation after propagation a distance $x$, is therefore a minimum-delay pulse shape after the arrival time $x/c_\infty$.
+\end{seisbox}
+
+% Source PDF 183
+\origpage{170}%
+\noindent From \er{5.78} and \er{5.79}, $Q$ has approximately the value $(2c_\infty\alpha_0)^{-1}$, enabling us to obtain from \er{5.80} the ratio of phase velocities at two different seismic frequencies $\omega_1$ and $\omega_2$:
+\begin{equation}
+\frac{c(\omega_1)}{c(\omega_2)}=1+\frac{1}{\pi Q}\log\left(\frac{\omega_1}{\omega_2}\right). \eqn{5.81}
+\end{equation}
+This is an important result, since it appears to be a good approximation for a variety of attenuation laws in which $Q$ is effectively constant over the seismic frequency range (see Problem~\pr{5.13} for other examples). However, specific attenuation laws have been proposed that do have an effectively constant $Q$, but for which the dispersion is \emph{not} given accurately by \er{5.81} (see, e.g., Strick, 1970, and Problem~\pr{5.14}). To see how this can happen, note from \er{5.77} that the phase delay at frequency $\omega$, i.e., $x/c(\omega)$, is $x/c_\infty$ plus an amount $x\omega^{-1}\,\scr H[\alpha(\omega)]$. Thus the phase delay at a \emph{specific} frequency depends on an integral (the Hilbert transform) of the attenuation spectrum over \emph{all} frequencies. If the asymptotic behavior of $\alpha(\omega)$ as $\omega\to0$ and $\omega\to\infty$ is chosen so that the integral converges slowly, a very large phase delay can occur at seismic frequencies. In this circumstance, it is advisable for us to constrain the attenuation factor $\alpha(\omega)$ at very high and very low frequencies by returning to a discussion of the physical nature of anelasticity.
+
+Suppose that a step-function stress $\sigma=\sigma_0H(t)$ is applied to a solid that is initially in a state of zero stress and zero strain. For a linear medium, the resulting strain $\eps(t)$ can be written as
+\begin{equation}
+M_{\mathrm U}\eps(t)=\sigma_0[1+\phi(t)], \eqn{5.82}
+\end{equation}
+where $M_{\mathrm U}$ is an elastic modulus and $\phi(t)$ is known as the \emph{creep function} for this modulus. (We shall discuss \er{5.82} as a relation between scalars, since in this section we are interested only in one-dimensional wave propagation.) For an isotropic elastic medium, $\phi=0$ with $M_{\mathrm U}=\mu$ for transverse waves, and $M_{\mathrm U}=\lambda+2\mu$ for longitudinal waves. For anelastic materials, there is an instantaneous strain $\sigma_0/M_{\mathrm U}$ in response to the applied stress (note that $\phi(t)=0$ for $t\leq0$). This is the reason for our use of a subscript U on the modulus: U stands for \emph{unrelaxed} in the sense that $M_{\mathrm U}$ gives the proportionality between stress and strain as soon as the stress has been applied, before the material has started to relax (via creep) to some new configuration.
+
+The stress--strain relation \er{5.82} is easily generalized to the case of general loading $\sigma=\sigma(t)$, to give
+\[
+M_{\mathrm U}\eps(t)=\left[\sigma(t)+\int_{-\infty}^t\sigma(\tau)\dot\phi(t-\tau)\,d\tau\right],
+\]
+as shown by Boltzmann in 1876. Since $\dot\phi(t)=0$ for $t\leq0$, the above can conveniently be written as a convolution,
+\begin{equation}
+M_{\mathrm U}\eps(t)=\sigma(t)+\sigma(t)*\dot\phi(t). \eqn{5.83}
+\end{equation}
+
+Consider now the situation in which $\sigma$ and $\eps$ are due to a plane wave propagating with fixed frequency $\omega$ in the $x$-direction: $\sigma=\sigma_0\exp i(Kx-\omega t)$, with complex wavenumber $K$
+% Source PDF 184
+\origpage{171}%
+related to the phase velocity $c(\omega)$ and the attenuation factor $\alpha(\omega)$ by \er{5.75}. The stress--strain relation then becomes
+\begin{equation}
+M_{\mathrm U}\eps(t)=\sigma(t)\left[1+\int_0^\infty\dot\phi(\tau)\exp(i\omega\tau)\,d\tau\right] \eqn{5.84}
+\end{equation}
+(using the special form of $\sigma(t)\propto\exp(-i\omega t)$ and $\dot\phi(t)=0$ for $t\leq0$). It follows that stress is proportional to strain via a complex modulus $M(\omega)$, where
+\begin{equation}
+M(\omega)=M_{\mathrm U}\bigg/\left[1+\int_0^\infty\dot\phi(\tau)\exp(i\omega\tau)\,d\tau\right]. \eqn{5.85}
+\end{equation}
+The continuity of $\phi$ at the origin implies that the integral here tends to zero as $\omega\to\infty$, showing that $M(\omega)\to M_{\mathrm U}$ as $\omega\to\infty$.
+
+From the equation of motion $\rho\ddot u=\partial\sigma/\partial x=M\partial^2u/\partial x^2$, we obtain $\rho\omega^2=K^2M(\omega)$, from which follow the relations
+\begingroup\postdisplaypenalty=10000 % keeps the note on the page of the equation
+\begin{equation}
+\begin{aligned}
+\frac{\omega}{c(\omega)}+i\alpha(\omega)&=\omega\sqrt{\frac{\rho}{M(\omega)}}=\frac{\omega}{c_\infty}\left[1+\int_0^\infty\dot\phi(t)\exp(i\omega t)\,dt\right]^{1/2},\\[1ex]
+\frac{1}{Q(\omega)}=\frac{2c(\omega)\alpha(\omega)}{\omega}&=-\frac{\operatorname{Im}M(\omega)}{\operatorname{Re}M(\omega)}=\frac{\operatorname{Im}\bigl\{\int_0^\infty\dot\phi(t)\exp(i\omega t)\,dt\bigr\}}{1+\operatorname{Re}\bigl\{\int_0^\infty\dot\phi(t)\exp(i\omega\tau)\ednotemark\,dt\bigr\}}.
+\end{aligned} \eqn{5.86}
+\end{equation}\endgroup
+\ednotetext{The last exponential is printed with $\tau$; it should be $\exp(i\omega t)$, as in the numerator, since $t$ is the variable of integration.}%
+We have here identified a velocity $c_\infty$ in terms of the unrelaxed modulus via $c_\infty=\sqrt{M_{\mathrm U}/\rho}$, and \er{5.86} is now in a form that permits us to translate various creep laws into laws of attenuation and dispersion.
+
+Thus Lomnitz (1956, 1957) summarized his laboratory observations of creep in rocks by the logarithmic law
+\[
+\phi(t)=\begin{cases}0&t\leq0\\q\log(1+at)&t\geq0\end{cases}
+\]
+in which the fundamental frequency $a$ may be as high as the vibration frequency of a vacancy in the crystal lattice (i.e., of the order of $10^{10}$~Hz; see Savage and O'Neill, 1975). The Fourier transform of $\dot\phi$ is then
+\begin{equation}
+aq\int_0^\infty\frac{\exp(i\omega t)}{1+at}dt\sim-q\left[\gamma+\log\left(\frac\omega a\right)-\frac{i\pi}{2}\right]e^{-i\omega/a} \eqn{5.87}
+\end{equation}
+for $\omega\ll a$, where $\gamma=0.577\ldots$ is Euler's constant. Since $q\ll1$, we find from \er{5.86} and \er{5.87} that
+\begin{equation}
+\frac{\omega}{c(\omega)}+i\alpha(\omega)=\frac{\omega}{c_\infty}\left\{1-\frac q2\left[\gamma+\log\left(\frac\omega a\right)\right]+\frac{i\pi q}{4}\right\} \eqn{5.88}
+\end{equation}
+(correct to first order). The imaginary part of this expression yields
+\[
+q=\frac{2}{\pi Q}\frac{c_\infty}{c(\omega)}\sim\frac{2}{\pi Q}
+\]
+% Source PDF 185
+\origpage{172}%
+for one of Lomnitz' constants. From this result and the real part of \er{5.88}, the frequency dependence of $c$ is found via
+\[
+\frac{1}{c(\omega)}=\frac{1}{c_\infty}\left\{1-\frac{1}{\pi Q}\left[\gamma+\log\left(\frac\omega a\right)\right]\right\},
+\]
+which is in agreement with the relation
+\begin{equation}
+\frac{c(\omega_1)}{c(\omega_2)}=1+\frac{1}{\pi Q}\log\left(\frac{\omega_1}{\omega_2}\right) \eqnagain{5.81}
+\end{equation}
+established above for Azimi's attenuation law.
+
+We have now obtained logarithmic dispersion in the form \er{5.81} for media with almost constant $Q$, via two completely different methods---namely, from an attenuation law \er{5.79}, and from laboratory observations of creep. Further support for logarithmic dispersion is provided, as we show next, by Boltzmann's approach using a creep function that is synthesized from well-understood mechanisms so as to give an effectively constant $Q$ over seismic frequencies (Liu \emph{et al.}, 1976). Thus, from what follows, a physical basis for \er{5.81} is available directly from the observation of constant $Q$.
+
+The assumption made by Liu \emph{et al.}\ is that attenuation is due to a superposition of different relaxation phenomena, each one of which (if it acted alone) would be represented by the stress--strain relation
+\begin{equation}
+\sigma+\tau_\sigma\dot\sigma=M_{\mathrm R}(\eps+\tau_\eps\dot\eps). \eqn{5.89}
+\end{equation}
+(Many of the physical mechanisms proposed to explain attenuation appear to satisfy this relation, which is the stress--strain law for a \emph{standard linear solid}, first studied in detail by Zener, 1948.) Here $\tau_\eps$ is the characteristic relaxation time of strain under an applied step in stress, and $\tau_\sigma$ is the relaxation time for stress corresponding to a step change in strain. $M_{\mathrm R}$ is an elastic modulus, and \er{5.89} can be solved for the response to a step-function load $\sigma(t)=\sigma_0H(t)$ to give
+\begin{equation}
+\eps(t)=\frac{\sigma_0}{M_{\mathrm R}}\left[1-\left(1-\frac{\tau_\sigma}{\tau_\eps}\right)e^{-t/\tau_\eps}\right]. \eqn{5.90}
+\end{equation}
+Comparing this with \er{5.82} and giving special consideration to the instantaneous response at $t=0$, we can identify
+\[
+M_{\mathrm R}=M_{\mathrm U}\frac{\tau_\sigma}{\tau_\eps}
+\]
+and
+\begin{equation}
+\phi(t)=\left(\frac{\tau_\eps}{\tau_\sigma}-1\right)(1-e^{-t/\tau_\eps}). \eqn{5.91}
+\end{equation}
+% Source PDF 186
+\origpage{173}%
+$M_{\mathrm R}$ is known as the \emph{relaxed modulus}, since (from \er{5.90}) it gives the ratio of stress to strain in the limit as $t\to\infty$. The transform
+\[
+\int_0^\infty\dot\phi(t)\exp(i\omega t)\,dt
+\]
+is needed in \er{5.86} to obtain $Q$ values and the dispersion, and it is simple to show from the creep function \er{5.91} that
+\[
+\frac1Q=\frac{\omega(\tau_\eps-\tau_\sigma)}{1+\omega^2\tau_\sigma\tau_\eps}
+\]
+and
+\[
+[c(\omega)]^2=\frac{M_{\mathrm U}}{\rho}\left[1+\left(\frac{M_{\mathrm U}}{M_{\mathrm R}}-1\right)\frac{1}{1+\omega^2\tau_\eps^2}\right]^{-1}.
+\]
+These two quantities are plotted in Figure~\fr{5.14}, and note that attenuation is concentrated near the frequency $(\tau_\sigma\tau_\eps)^{-1/2}$, with $Q^{-1}$ behaving like $\omega$ for frequencies below this central peak and like $\omega^{-1}$ for frequencies above it. Moreover, the phase velocity $c(\omega)$ increases monotonically with frequency, the lower limit at $\omega=0$ being $\sqrt{M_{\mathrm R}/\rho}$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-14}
+  \figcaption{5.14}{The internal friction, $Q^{-1}$, and the square of the phase velocity, $[c(\omega)]^2$, as a function of frequency in a standard linear solid (i.e., a solid with a single relaxation mechanism). [After Liu \emph{et al.}, 1976.]}
+\end{figure}
+
+In order to reproduce the effectively constant $Q$ values observed at seismic frequencies, Liu \emph{et al.}\ (1976) used a discrete superposition of twelve relaxation peaks of the type shown in Figure~\fr{5.14}, all sharing the same relaxed modulus $M_{\mathrm R}$. They chose the 24 available anelastic parameters ($\tau_\eps$ and $\tau_\sigma$ for each mechanism) to give $Q^{-1}$ and phase velocity as shown in Figure~\fr{5.15}. Over the range 0.0001--10 Hz, note that $Q^{-1}$ is effectively constant within 1\% and that phase velocity has a linear dependence on $\log\omega$. Carrying the analysis one stage further, they considered a continuous superposition of relaxations, specified by a density function, and again found the linear dependence of $c(\omega)$ on $\log\omega$ to be like that shown in Figure~\fr{5.15}. In fact, they found the gradient of $c(\omega)$ analytically, and showed that the ratio $c(\omega_1)/c(\omega_2)$ has the now-familiar value from \er{5.81}, namely $1+(\pi Q)^{-1}\log(\omega_1/\omega_2)$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-15}
+  \figcaption{5.15}{Top. Internal friction values. Bottom. Phase velocities obtained (via \er{5.86}) from a superposition of 12 different relaxation peaks. [After Liu \emph{et al.}, 1976.]}
+\end{figure}
+
+This logarithmic dispersion now has ample justification for materials in which $Q$ is observed to be constant, so that it is clear how to solve problems of wave propagation in
+% Source PDF 187
+\origpage{174}%
+anelastic media once the parallel problem for an elastic medium has been solved. We have seen that the propagation factor
+\[
+\exp[i(kx-\omega t)]=\exp[i\omega(x/c-t)]
+\]
+for elastic media is to be replaced by
+\[
+\exp i(Kx-\omega t)=\exp\left[\frac{-\omega x}{2c(\omega)Q(\omega)}\right]\exp\left[i\omega\left(\frac{x}{c(\omega)}-t\right)\right].
+\]
+Although $c$ appears as a frequency-independent constant in the elastic solution, $c=c_e$, that solution will be an analytic function of $c_e$. It then follows by analytic continuation that the anelastic solution is given by replacing $c_e$ via the rule
+\begin{equation}
+\frac{1}{c_e}\to\frac{1}{c(\omega)}\left(1+\frac{i}{2Q(\omega)}\right), \eqn{5.92}
+\end{equation}
+which is equivalent, to first order, to
+\begin{equation}
+c_e\to c(\omega)\left(1-\frac{i}{2Q(\omega)}\right). \eqn{5.93}
+\end{equation}
+
+If $Q$ is effectively constant, then we can expect to be able to use the logarithmic dispersion law \er{5.81} relating values of $c$ at two different frequencies, in order to evaluate the frequency-dependence of $c$ appearing in \er{5.93}. We need here to fix a reference frequency---say, $\omega_0$---against which dispersion can be recognized. For example, a frequency of 1~Hz
+% Source PDF 188
+\origpage{175}%
+corresponds to $\omega_0=2\pi$. Then the elastic wave speed $c_e$ is replaced via the rule
+\begin{equation}
+c_e\to c(\omega_0)\left[1+\frac{1}{\pi Q}\log\left(\frac{\omega}{\omega_0}\right)-\frac{i}{2Q}\right] \eqn{5.94}
+\end{equation}
+(correct to first order in $Q$), where the constant $c(\omega_0)$ is the body-wave phase velocity at the reference frequency $\omega_0$.
+
+Throughout this section, we have so far assumed that the attenuating plane wave of interest is a one-dimensional wave. Thus, for a propagating wave described by $\exp(-\alpha x)\exp[i\omega(x/c(\omega)-t)]$, the direction of maximum attenuation is also the direction of increasing phase delay. For plane waves in general, these two directions are different. In what follows, we shall explore the way in which phase velocity depends on $Q$ for two-dimensional wave propagation, showing that it is still fruitful to analyze plane waves in terms of their horizontal slowness, even when the wave is attenuating.
+
+We consider solutions to
+\begin{equation}
+\nabla^2\psi+K^2\psi=0, \eqn{5.95}
+\end{equation}
+where $K^2=\omega^2\rho/\mu$ is complex because the shear modulus $\mu$ is complex. In general, the steady-state plane wave solution to \er{5.95} is a constant times
+\begin{equation}
+\exp(-\vect A\cdot\vect x)\exp\bigl[i(\vect P\cdot\vect x-\omega t)\bigr], \eqn{5.96}
+\end{equation}
+where $\vect A$ and $\vect P$ are vectors with real Cartesian components. $\vect A$ is the direction of maximum attenuation, and $\vect P$ is the direction of wave propagation (i.e., of increasing phase delay). Substituting \er{5.96} into \er{5.95} yields
+\begin{align}
+P^2-A^2&=\operatorname{Re}\{K^2\}, \eqn{5.97}\\
+PA\cos\gamma&=\half\operatorname{Im}\{K^2\}, \eqn{5.98}
+\end{align}
+where $P$ and $A$ are the amplitudes of $\vect P$ and $\vect A$, and $\gamma$ is the angle between $\vect P$ and $\vect A$. The wave is said to be \emph{homogeneous} or \emph{inhomogeneous} according to whether $\gamma=0$ or $\gamma\neq0$. We met these terms before in Section~\sr{5.3} in the context of elastic media. As shown by Buchen (1971) and Borcherdt (1973), for elastic media one must either have $A=0$ or $\gamma=\pi/2$. This follows from \er{5.98}, with $\operatorname{Im}\{K^2\}=0$. But, for anelastic media, necessarily $A\neq0$ and $\gamma\neq\pi/2$. Previously in this section, we have considered only $A\neq0$ and $\gamma=0$, which is a homogeneous attenuating wave. But to handle the effect of an interface between anelastic half-spaces, we must consider inhomogeneous plane waves, with $0<\gamma<\pi/2$.
+
+Fortunately, these more general plane waves can still be studied as a function of the independent variable $p$, because
+\begin{equation}
+\exp\left[i\omega px+i\sqrt{K^2-\omega^2p^2}\,z-i\omega t\right] \eqn{5.99}
+\end{equation}
+% Source PDF 189
+\origpage{176}%
+is also a general plane-wave solution to the wave equation. Solutions \er{5.99} and \er{5.96} are equivalent, with the $y$-axis perpendicular to $\vect P$ and $\vect A$. The Cartesian components of $\vect P$ and $\vect A$ are
+\begin{equation}
+\begin{aligned}
+\vect P&=\left(\operatorname{Re}\{\omega p\},0,\operatorname{Re}\left\{\sqrt{K^2-\omega^2p^2}\right\}\right),\\
+\vect A&=\left(\operatorname{Im}\{\omega p\},0,\operatorname{Im}\left\{\sqrt{K^2-\omega^2p^2}\right\}\right).
+\end{aligned} \eqn{5.100}
+\end{equation}
+
+These expressions allow for the possibility that $p$ might be complex, and this we shall find is desirable in Chapters \chr{6}--\chr{9}. The (physical) horizontal slowness is $\operatorname{Re}\{p\}$.
+
+Buchen (1971), Borcherdt (1973, 1977), and Richards (1984) have extensively studied the properties of plane waves in terms of the vectors $\vect P$ and $\vect A$. Physical properties of individual plane waves are then easy to identify. For example, the angle of incidence to the vertical is simply $\theta$, where
+\begin{equation}
+\vect P\cdot\uv z=P\cos\theta. \eqn{5.101}
+\end{equation}
+
+The phase velocity is $\omega/P$, and it follows from $K^2=\omega^2\rho/\mu$ and \er{5.97}--\er{5.98} that this velocity is exactly
+\begin{equation}
+\sqrt{\frac{\operatorname{Re}\{\mu\}}{\rho}}\sqrt{\frac{2(1+Q^{-2})}{1+\sqrt{1+\sec^2\!\gamma\,Q^{-2}}}}. \eqn{5.102}
+\end{equation}
+Note that \er{5.102} is based on a $Q$ defined by $Q^{-1}=-\mathrm{Im}\{\mu\}/\mathrm{Re}\{\mu\}$; see \er{5.86}. This is probably the best of several different definitions that scientists have used for $Q$ (see O'Connell and Budiansky, 1978). In Box~\br{5.7}, we noted several properties, derived when $Q\gg1$, that can be used as the definition of $Q$. But these definitions will disagree with each other if they are applied for strongly attenuating media.
+
+Because two angles ($\theta$ and $\gamma$) are now needed to characterize a plane wave incident upon an interface, Snell's law takes an extremely complicated form in terms of physical quantities such as $\vect P$ and $\vect A$ for each wave at the interface (Borcherdt, 1977). But in terms of plane waves expressed via \er{5.99}, with $K$ taking different (complex) values on either side of the interface, Snell's law reduces to the familiar rule that parameter $p$ is the same for all plane waves coupled by the interface. This allows us very quickly to generalize all the formulas we previously obtained for reflection/conversion/transmission coefficients in elastic media, making them applicable in the anelastic case. Thus, to obtain the $\Sd\Sd$ transmission coefficient for $SH$-waves crossing between two anelastic half-spaces (see Fig.~\fr{5.7}, left), we must first interpret the angles $j_1$ and $j_2$ in terms of the independent parameter $p$:
+% Source PDF 190
+\origpage{177}%
+\begin{equation}
+\begin{gathered}
+\frac{\sin j_1}{\beta_1}=p=\frac{\sin j_2}{\beta_2},\\
+\frac{\cos j_1}{\beta_1}=\sqrt{\frac{1}{\beta_1^2}-p^2}=\eta_1,\\
+\frac{\cos j_2}{\beta_2}=\sqrt{\frac{1}{\beta_2^2}-p^2}=\eta_2.
+\end{gathered} \eqn{5.103}
+\end{equation}
+The incident wave here is proportional to $\exp[i\omega(px+\eta_1z-t)]$, and the algebra that led to \er{5.33} gives us here
+\begin{equation}
+\Sd\Sd=\frac{2\rho_1\beta_1^2\eta_1}{\rho_1\beta_1^2\eta_1+\rho_2\beta_2^2\eta_2}=\frac{2\mu_1\eta_1}{\mu_1\eta_1+\mu_2\eta_2}. \eqn{5.104}
+\end{equation}
+Care must be taken in working out the angles of incidence and emergence of the transmitted wave $\Sd\Sd\exp[i\omega(px+\eta_2z-t)]$. For this we must use \er{5.100} and the angle $\theta$ in \er{5.101}, determined for each individual plane wave. Note in general that the angles of incidence and emergence will not be $j_1$ and $j_2$, since these angles have meaning only via \er{5.103}, and we have chosen to use $p$ as the independent variable (rather than, say, $j_1$). Richards (1984) showed that the square roots in \er{5.103} may need to be chosen such that amplitude \emph{increases} with distance from the interface (though decreasing along the direction $\vect P$ of wave propagation).
+
+Inspection will show that our coefficient $\Sd\Sd$ in \er{5.104} depends directly upon complex body-wave velocities $\beta_1$ and $\beta_2$ (or upon $\mu_1$ and $\mu_2$) and $p$. For example, $\beta_1$ and $\beta_2$ must be evaluated via rules such as \er{5.93} (or \er{5.94} if $Q$ is nearly independent of frequency). Our earlier description of attenuation was limited to one-dimensional homogeneous waves. It is satisfying that the complex elastic moduli we introduced for these simple waves are all that we need to evaluate two-dimensional plane waves, even though the latter may be inhomogeneous waves. Thus reflection/transmission/conversion coefficients for an interface in attenuating media may be obtained from the analogue in elastic media (e.g., \er{5.33}) merely by substituting complex elastic moduli, provided we are careful to interpret such concepts as ``angle of incidence'' and ``angle of emergence.''
+
+\section{Wave Propagation in an Elastic Anisotropic Medium: Basic Theory for Plane Waves}\label{sec:5.6}
+
+Steady-state plane waves in a homogeneous anisotropic medium can propagate with constant slowness $\vect s$, provided that the displacement $\vect u=\vect U\exp[-i\omega(t-\vect s\cdot\vect x)]$ satisfies the wave equation, $\rho\ddot u_i=c_{ijpq}u_{p,qj}$. $\vect U$ is a constant, the polarization vector, giving the direction of particle motion. Therefore we require that
+\begin{equation}
+c_{ijpq}s_js_qU_p=\rho U_i. \eqn{5.105}
+\end{equation}
+
+% Source PDF 191
+\origpage{178}%
+We need to understand the conditions under which values of the slowness and polarization vectors can be found, that satisfy this equation.
+
+By defining $M_{ip}=c_{ijpq}l_jl_q$ where $\vect l$ is the unit vector in the slowness direction (so that $\vect s=|\vect s|\vect l$), we find that \er{5.105} becomes
+\begin{equation}
+M_{ip}U_p=(\rho/|\vect s|^2)U_i. \eqn{5.106}
+\end{equation}
+Since $\vect M$ is symmetric, it follows from \er{5.106} that in general there are three mutually orthogonal eigenvectors for the polarization $\vect U$, each one of them associated with an eigenvalue. The equation for the three eigenvalues is
+\begin{equation}
+\det[\vect M-(\rho/|\vect s|^2)\vect I]=0,\qquad\text{equivalent to}\qquad\det|\rho\delta_{ip}-c_{ijpq}s_js_q|=0. \eqn{5.107}
+\end{equation}
+
+In isotropic media, \er{5.107} factors into three separate equations for slowness amplitudes, namely $|\vect s|^2=\rho/(\lambda+2\mu)$, $|\vect s|^2=\rho/\mu$, and $|\vect s|^2=\rho/\mu$ again, corresponding to $P$-waves and two types of $S$-wave (see \er{4.36}--\er{4.39} and \er{5.2}). It is the nature of an isotropic medium that these slowness amplitudes are independent of the slowness direction. But for the general anisotropic case it is not possible to solve analytically for slowness amplitudes, and furthermore the three different values for $|\vect s|^2$ are dependent on $\vect l$.
+
+In practice the three separate types of body waves in an anisotropic medium have properties that are often strongly similar to those of body waves in an isotropic medium. For example, a wave typically exists with particle motion that is dominantly longitudinal and that is much faster than the other two waves---which are dominantly transverse. In such cases it is common to refer to the quasi $P$-wave, or the quasi shear waves.
+
+A useful aid in visualizing the allowed slowness of wavefronts is the \emph{slowness surface}, $S$. Using Cartesian axes $(s_1,s_2,s_3)$ for points in slowness space, $S$ is composed of points that satisfy \er{5.107}. For isotropic media, $S$ consists of three concentric spheres: one with radius $\sqrt{\rho/(\lambda+2\mu)}$; and two, which are coincident, with radius $\sqrt{\rho/\mu}$. But for an anisotropic medium, $S$ has three sheets that are separate and nonspherical. For a given unit direction $\vect l$ of slowness, there are three different values of the magnitude $|\vect s|$ that make $\vect s=|\vect s|\vect l$ lie on the slowness surface (see Fig.~\fr{5.16}). They correspond to three different body waves with mutually perpendicular particle motions, and the magnitudes of their slowness are found by solving the eigenvalue problem \er{5.107}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-16}
+  \figcaption{5.16}{The three-sheeted slowness surface $S$. There are three possible slownesses in the $\vect l$ direction, with magnitudes $OP_1$, $OP_2$, and $OP_3$. Normals to $S$ at $P_1$, $P_2$, $P_3$ give the directions of energy propagation (rays) for each of the three slownesses.}
+\end{figure}
+
+From the slowness surface, it is possible to construct another three-sheeted surface, $W(t)$, for the position (at a given time $t$) of the wavefronts associated with a point source. Clearly, $W$ is related to the solutions $(x_1,x_2,x_3)$ that satisfy $t=\vect s\cdot\vect x$. The problem here is that, for each $\vect x$ in the wavefront, there will be a different $\vect s$ on the slowness surface. We define $W$ to be the envelope of planes $t=\vect s\cdot\vect x$, as $\vect s$ varies over the slowness surface. Geometrical relationships between a point $\vect s$ on $S$ and the corresponding point $\vect x$ on $W$ are described by Musgrave (1970). The normal to $S$ at $\vect s$ is parallel to $\vect x$. From this a graphical construction of $W$ can be devised (since the direction of $\vect x$ is now known, and $|\vect x|$ is determined by $t=\vect s\cdot\vect x$). The reciprocal relation also holds, and perhaps this is more important from the seismological point of view: the normal to $W$ at $\vect x$ is parallel to $\vect s$. The simplest observable quality of a wavefront is likely to be the direction (normal to itself) in which it advances, and this is
+% Source PDF 192
+\origpage{179}%
+given by $\vect s$. However, as described by Vlaar (1968), the ray direction, which is the direction of energy transport, is not in general along $\vect s$, but lies along the normal to the slowness surface at $\vect s$. A general method for computing the geometrical spreading for wavefronts in anisotropic inhomogeneous media is given by \v{C}erven\'y (1972).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-17}
+  \figcaption{5.17}{For a plane wavefront, the ray direction (given by the energy flux) is not, in general, perpendicular to the wavefront, nor does it necessarily lie in the sagittal plane.}
+\end{figure}
+
+To analyze the effects of horizontal interfaces between homogeneous half-spaces, we have previously (i.e., for isotropic media) taken an $x_2$-direction so that $\vect s=(p,0,s_3)$. Snell's law for interfaces normal to $x_3$ reduces to $s_1=p$, $s_2=0$ for all plane waves coupled at the interface, and $s_3$ is different for each wave. The same approach is helpful in anisotropic media, and Figure~\fr{5.18} gives a construction for the $s_3$-components for plane waves on either side of a horizontal interface between two half-spaces. The plane portrayed in Figure~\fr{5.18}, containing all the coupled slowness vectors, is known as the \emph{sagittal plane}. This also is the plane of incidence, and if it is varied then one may rotate the $(x_1,x_2)$ axes to keep $s_2=0$. The penalty for this is that Cartesian components of $\vect c$ must be transformed to the new coordinate system.
+
+% Source PDF 193
+\origpage{180}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-18}
+  \figcaption{5.18}{Graphical method for determining the vector slowness for each plane wave scattered from a horizontal interface between two anisotropic half-spaces. Heavy curves are part of the three-sheeted slowness surface for the lower medium, and an incident wave (propagating upward) has slowness coordinates given by the point $\acute A_1$. The six scattered waves all share the same horizontal slowness $p$. Positive values of $s_3$ are for downgoing waves in the lower medium, and negative values (lying on medium-weight curves, which are part of the slowness surface for the upper medium) are for the transmitted waves. If $p$ is large enough for some or all of the $s_3$ values to be imaginary, then corresponding plane waves are exponentially growing or decaying with depth.}
+\end{figure}
+
+A good way to quantify the reflection and transmission properties for an interface is to develop the equations of motion (on either side of the interface) in the form $d\vect f/dz=\vect A\vect f$ as in Section~\sr{5.4}, where now
+\begin{equation}
+\vect f\exp[i\omega(px-t)]=(u_x,u_y,u_z,\tau_{zx},\tau_{yz},\tau_{zz})^T. \eqn{5.108}
+\end{equation}
+$\vect A$ is a $6\times6$ matrix, and one finds its six eigenvalues are the six values of $i\omega s_3$ where roots $s_3$ are shown graphically (for given $p$ and a given half-space) in Figure~\fr{5.18}. We form a matrix $\vect E$ whose columns are eigenvectors of $\vect A$ and a phase matrix $\bg\Lambda$ that is diagonal with six entries $\exp(i\omega s_3z)$ for the six different $s_3$. With an appropriate ordering of columns of $\vect E$ and $\bg\Lambda$, the general plane wave solution in each homogeneous medium is given by $\vect f=\vect E\bg\Lambda\vect w$, where $\vect w$ is a 6-vector of weighting coefficients. The methods of Section~\sr{5.4} can now be used to obtain the 36 different reflection/transmission coefficients as a function both of $p$ and the orientation of the sagittal plane. (The matrix $\vect A$ depends in general upon this orientation.) Some numerical examples are given by Keith and Crampin (1977).
+
+There are several special types of anisotropy that are important in seismology. The simplest departure from isotropy is that for which the tensor of elasticity ($\vect c$) is isotropic in all directions normal to one particular direction, $x_3$. Such a medium is said to be \emph{transversely
+% Source PDF 195 (Box 5.9, folios 181 and 182, is printed before this text)
+\origpage{182}%
+isotropic}, and it is characterized by five independent moduli. The coefficient matrix for $d\vect f/dz=\vect A\vect f$ in transversely isotropic material has been extensively analyzed by Takeuchi and Saito (1972) with the anomalous direction $x_3$ taken as vertical. In this case there is remarkably little difference from isotropic media. $SH$ decouples from quasi $P$ and quasi $SV$, which are often written $qP$ and $qSV$, and the symmetry about a vertical axis means that wave solutions do not depend upon the orientation of the sagittal plane. This major simplification is not possible for any other type of anisotropy.
+
+% Source PDF 194
+\origpage{181}%
+\begin{seisbox}{5.9}{Shear-wave splitting due to anisotropy}
+In a weakly anisotropic medium, elastic waves can propagate with properties similar to the $P$- and $S$-waves of isotropic media. But certain distinctive differences, between wave properties in anisotropic and isotropic media, provide information on the extent of the anisotropy. The best example is that of the so-called quasi shear wave in an anisotropic medium, which can show features associated with the fact that the two components of the particle motion, resolved in the directions of fastest and slowest propagation, will become spatially separated because they propagate with different speeds. Such shear-wave splitting is measurable, and has been widely used to quantify the departure from isotropy.
+
+In the simplest example of such a phenomenon, suppose that a quasi shear wave is propagating in the $z$ direction, with particle motion $\vect U$ in the $(x,y)$ plane; and that the $x$-axis is taken as the direction of particle motion for which such shear waves propagate fastest. From the discussion of \er{5.107}, the $y$-axis will then be the direction of particle motion associated with the slowest propagation. Suppose the velocity of propagation is $\beta$ for shear waves with particle motion polarized purely along the $y$-axis, and is $\beta+\Delta\beta$ for the $x$-axis.
+
+Now consider a plane quasi shear wave in this anisotropic medium, propagating in the $z$-direction with general polarization. Let $P$ be a spatial reference point which is passed by the wave, and let the pulse shape be $f(t)$ at $P$. If the particle displacements of this transverse wave make an angle $\phi$ with the $x$-axis at $P$, then the $(x,y)$ components of the wave at $P$ are
+\[
+\vect U(P,t)=\left(f(t)\cos\phi,f(t)\sin\phi\right).
+\]
+
+What then are the components of the wave after it has propagated to the point $Q$, a distance $z$ away from $P$? The $(x,y)$ components will be
+\[
+\vect U(Q,t)=\left(f\left(t-\frac{z}{\beta+\Delta\beta}\right)\cos\phi,f\left(t-\frac z\beta\right)\sin\phi\right).
+\]
+The component of this wave at $Q$ in the original direction of polarized particle motion is then
+\[
+f\left(t-\frac{z}{\beta+\Delta\beta}\right)\cos^2\phi+f\left(t-\frac z\beta\right)\sin^2\phi=f\left(t-\frac z\beta\right)+\frac{df}{dt}\cdot\frac{\Delta\beta}{\beta}\cdot\frac z\beta\cdot\cos^2\phi
+\]
+to first order. This particle motion differs from what would be observed in an isotropic medium by only a small amount---the last term, above.
+
+More interesting is the component of the wave at $Q$ in the direction perpendicular to the original direction of polarized particle motion at $P$. This component is
+\[
+\left[f\left(t-\frac{z}{\beta+\Delta\beta}\right)-f\left(t-\frac z\beta\right)\right]\cos\phi\sin\phi=\left.\frac{df}{dt}\right|_{t-\frac z\beta}\cdot\frac{\Delta\beta}{\beta}\cdot\frac z\beta\cdot\cos\phi\sin\phi
+\]
+to first order. In an isotropic medium, $\Delta\beta=0$ and this component would be zero. But for the anisotropic case, we see that the ``perpendicular'' component has a pulse shape that is proportional to the derivative, $df/dt$, of the dominant pulse shape in the main direction
+% Source PDF 195 (folio 182)
+of polarization. By comparing the shape and amplitude of the ``perpendicular'' component with the time derivative of the dominant pulse shape in the main direction, and seeing how this comparison changes for waves coming in with different initial polarities at $P$, it is possible to estimate both the fast direction ($\phi=0$) and the time $\Delta T=\frac{\Delta\beta}{\beta}\cdot\frac z\beta$ by which the component in the slow direction is delayed.
+
+The basic idea of shear-wave splitting, first described in the geophysical context by Kosarev \emph{et al.}\ (1979), has been widely applied (Vinnik \emph{et al.}, 1989; Silver and Chan, 1991). The values of $\Delta T$, obtained from seismic data, indicate the amount of anisotropy present along the path of propagation. One of the most important examples of shear wave splitting in the Earth that appears to be quantified approximately by the above model of anisotropy, is the near-vertical propagation of \emph{SKS} waves. $S$-waves, when they leave the source, in general consisting of mixed $SH$ and $SV$, are converted to $P$-waves in the core, and are then polarized as $SV$ at the point on the core--mantle boundary that begins their upward path through the mantle. But observations of \emph{SKS} at the Earth's surface often show an $S$-wave signal, in the horizontal direction perpendicular to $SV$, with pulse shape that is approximately the derivative of the $SV$ pulse shape.
+
+Anisotropy can also be studied with observations of $SH$-waves that have been converted from $P$, as described by Kosarev \emph{et al.}\ (1984) and Vinnik and Montagner (1996).
+\end{seisbox}
+
+Where anisotropy is weak but otherwise quite general, Backus (1965) has shown that the velocity of body waves propagating within a particular plane has a simple dependence upon direction of propagation within that plane. For example, $qP$ waves propagating in the $(x_1,x_2)$ plane with slowness $(\cos\phi,\sin\phi,0)/\alpha$ have phase velocity $\alpha(\phi)$ given approximately by
+\begin{equation}
+\rho\alpha^2=A+B\cos2\phi+C\sin2\phi+D\cos4\phi+E\sin4\phi. \eqn{5.109}
+\end{equation}
+Backus's discovery of this form for $\alpha=\alpha(\phi)$ was prompted by Hess's (1964) observation from published data that $P$-waves refracted along the underside of the Moho beneath oceans appeared to have several percent velocity anisotropy. In turn, the specific form \er{5.109} has stimulated attempts (e.g., Crampin and Bamford, 1977) to invert observations of $\alpha$ in terms of five other elastic parameters (the coefficients $A$, $B$, $C$, $D$, $E$, which themselves are linear combinations of components of $\vect c$).
+
+% Source PDF 196
+\origpage{183}%
+\furtherreading
+\begin{reading}
+\book{Auld, B. A. \emph{Acoustic Fields and Waves in Solids}. 2 vols. 2nd ed. Malabon, Florida: Krieger Pub. Co., 1990.}
+\book{Babuska, V., and M. Cara. \emph{Seismic Anisotropy in the Earth.} Boston: Kluwer Academic, 1991.}
+\book{Coddington, E. A., and N. Levinson. \emph{Theory of Ordinary Differential Equations} (Chap. 6). New York: McGraw-Hill, 1955.}
+\book{Gantmacher, F. R. \emph{The Theory of Matrices}. 2 vols. New York: Chelsea Publishing Co., 1959.}
+\book{Liu, H.-P, D. L. Anderson, and H. Kanamori. Velocity dispersion due to anelasticity; implications for seismology and mantle composition. \emph{Geophysical Journal of the Royal Astronomical Society}, \textbf{47}, 41--58, 1976.}
+\book{Randall, M. J. Attenuative dispersion and frequency shifts of the earth's free oscillations. \emph{Physics of the Earth and Planetary Interiors}, \textbf{12}, 1--4, 1976.}
+\book{Silver, P. G. Seismic Anisotropy. \emph{Annual Reviews of Earth and Planetary Sciences}, \textbf{24}, 38--432$\ednotemark$, 1996.\ednotetext{Printed so; the article is on pages 385--432.}}
+\book{Silver, P. G., and M. L. Savage. The interpretation of shear-wave splitting parameters in the presence of two anisotropic layers. \emph{Geophysical Journal International}, \textbf{119}, 949--963, 1994.}
+\book{Tsvankin, I.D. \emph{Seismic Signatures and Analysis of Reflection Data in Anisotropic Media.} Amsterdam; New York: Pergamon, 2001.}
+\end{reading}
+
+\problems
+\begin{problemlist}
+\problem{5.1} If the surface of a solid elastic half-space is traction-free, we found that there can exist a surface wave of displacement (the Rayleigh wave). If the surface is rigid, show that there can be no corresponding surface wave of tractions. (\emph{Hint:} Find a determinant that does not vanish for appropriate values of $p$.)
+\problem{5.2} Why can there be no interface $SH$-wave at the boundary between two homogeneous half-spaces?
+\problem{5.3} For a solid half-space $z>0$ (see Fig.~\fr{5.5} and Table~\tr{5.1}), obtain the $P$--$SV$ scattering matrices
+\[
+\begin{pmatrix}\Pu\Pd&\Su\Pd\\\Pu\Sd&\Su\Sd\end{pmatrix}
+\]
+when the boundary condition on $z=0$ is given (a) by $u_z=0$ and $\tau_{zx}=0$, and (b) by $u_x=0$ and $\tau_{zz}=0$. (You can reduce the algebra by working from equations \er{5.34}.)
+
+If a combination of $P$-wave and $SV$-wave energy is propagating toward the surface $z=0$, show that by adding the reflections derived from boundary conditions (a) to the reflections corresponding to (b) all downward reflections are eliminated. (Smith, 1974, 1975, showed that this is a useful way to eliminate
+% Source PDF 197
+\origpage{184}%
+unwanted reflections from grid boundaries in numerical work with the Finite Element and Finite Difference methods.)
+\problem{5.4} This problem concerns the particle motion in Rayleigh waves (see Fig.~\fr{5.11}).
+\begin{parts}
+\item Show briefly that the inhomogeneous $P$-wave \er{5.52} and the inhomogeneous $SV$-wave \er{5.53} each have \emph{prograde} elliptical particle motion.
+\item From \er{5.52}--\er{5.56}, show for Rayleigh waves that the particle displacement vector at the free surface ($z=0$) is proportional to the vector
+\[
+\left(\frac{2i}{c_R}\sqrt{\frac{1}{c_R^2}-\frac{1}{\beta^2}},0,\frac{2}{c_R^2}-\frac{1}{\beta^2}\right).
+\]
+\item Show then that particle motion for the free surface is \emph{retrograde} elliptical.
+\item Give a brief argument to show that particle motion at sufficient depth is again prograde elliptical.
+\end{parts}
+\problem{5.5} Show that it is the \emph{horizontal} (and not the \emph{vertical}) component of the Rayleigh wave that goes through zero as depth increases, as shown in Figure~\fr{5.11}.
+\problem{5.6} Since seismometers are often placed on (or very near to) the traction-free surface of the Earth, it is of interest to obtain the total displacement of the free surface of a half-space due to a $P$, $SV$, or $SH$ plane wave incident from below. Using the notation of Table~\tr{5.1} and Figure~\fr{5.5}, show that this total displacement at the surface is
+\[
+\frac{\Pu\left[\dfrac{4\alpha p}{\beta^2}\dfrac{\cos i}{\alpha}\dfrac{\cos j}{\beta},0,\dfrac{-2\alpha}{\beta^2}\dfrac{\cos i}{\alpha}\left(\dfrac{1}{\beta^2}-2p^2\right)\right]\exp[i\omega(px-t)]}{\left(\dfrac{1}{\beta^2}-2p^2\right)^2+4p^2\dfrac{\cos i}{\alpha}\dfrac{\cos j}{\beta}}
+\]
+for a $P$-wave (of amplitude $\Pu$) incident from below; and is
+\[
+\frac{\Su\left[\dfrac2\beta\dfrac{\cos j}{\beta}\left(\dfrac{1}{\beta^2}-2p^2\right),0,\dfrac{4p}{\beta}\dfrac{\cos i}{\alpha}\dfrac{\cos j}{\beta}\right]\exp[i\omega(px-t)]}{\left(\dfrac{1}{\beta^2}-2p^2\right)^2+4p^2\dfrac{\cos i}{\alpha}\dfrac{\cos j}{\beta}}
+\]
+for an $SV$-wave (of amplitude $\Su$) incident from below. (In the range $1/\alpha<p<1/\beta$, this last formula can be used with the positive imaginary value $\alpha^{-1}\cos i=i\sqrt{p^2-1/\alpha^2}$ to give the phase shift in the surface displacement when $SV$ is incident at a supercritical angle $j>j_c=\sin^{-1}(\beta/\alpha)$.)
+
+For incident $SH$, show that particle motion in the free surface is simply double the particle motion in the incident wave.
+\problem{5.7} Suppose that we have accurate three-component recordings ($Z(t)$, $N(t)$, $E(t)$) of the free-surface motions described in Problem~\pr{5.6} for the incident $SV$-wave, which comes in to the recording station from azimuth $\phi$ with pulse shape $\Su(t)$ in the
+% Source PDF 198
+\origpage{185}%
+time domain. Then the horizontal particle motion $R(t)$ is given from the data by combining the North and East components via $R(t)=-N(t)\cos\phi-E(t)\sin\phi$. The data $R$ and $Z$ record the total free-surface motion (noting that $Z$ is measured as positive upward, though depth is positive downward---see Box~\br{7.10}).
+
+Show then that we can estimate the incident waveform from the data via
+\[
+\Su(t)=\frac{\cos2j}{2\cos j}\cdot R(t)-\sin j\cdot Z(t)=\frac{1-2\beta^2p^2}{2\sqrt{1-\beta^2p^2}}\cdot R(t)-\beta p\cdot Z(t)
+\]
+provided we can estimate the horizontal slowness $p$ and the shear-wave speed $\beta$.
+
+This formula in a sense provides a ``free-surface correction,'' enabling the effects of reflected waves, present in the recorded data, to be removed. See House and Boatwright (1980), Kennett (1991), and Kim \emph{et al.}\ (1997).
+
+For the case of a $P$-wave incident as in Problem~\pr{5.6}, with pulse shape $\Pu(t)$ and slowness $p$, show that $\Pu$ can be recovered from the data via
+\[
+\Pu(t)=\frac{\cos2j}{2\cos i}\cdot Z(t)+\frac\beta\alpha\sin j\cdot R(t)=\frac{1-2\beta^2p^2}{2\sqrt{1-\alpha^2p^2}}\cdot Z(t)+\frac{\beta^2p}{\alpha}\cdot R(t)
+\]
+and that a Hilbert transform of the $Z$-component is needed here if $p>1/\alpha$.
+\problem{5.8} Show that the $\Pd\Pu$ coefficient of Section~\sr{5.2.6} has (to first order) the form $\Pd\Pu_0+B\sin^2i$, where $\Pd\Pu_0$ is the reflection coefficient at normal incidence ($i=0$), and $B$ is a constant. (This formula for $\Pd\Pu$ is important because it indicates how to estimate $S$-wave properties and changes in rigidity, from knowledge of the variability of $P$-wave reflection amplitudes as a function of the angle of incidence. See Shuey, 1985, and Russell, 1993.)
+\problem{5.9} Show that the longitudinal first motion of a compressional $P$-wave is outward, and that for a dilatational $P$-wave is inward.
+\problem{5.10} Given the form of $\vect f$ defined in \er{5.62}, show that indeed $d\vect f/dz=\vect A\vect f$ for $P$--$SV$ waves, provided that $\vect A$ has the form given in \er{5.62}. Show that $\vect A$ still has this form when $\rho$, $\lambda$, and $\mu$ are functions of $z$, but that \er{5.63} does not then in general solve \er{5.58}.
+\problem{5.11} Consider the $P$-wave potential $\phi=A\exp[i\omega(px+\xi z-t)]$, which, for a homogeneous medium, satisfies $\alpha^2\nabla^2\phi=\ddot\phi$ provided that $\xi=\sqrt{\alpha^{-2}-p^2}$. Show that $u_x,u_z,\tau_{zx},\tau_{zz}$ constructed from this potential forms essentially the first column of $\vect F=\vect E\bg\Lambda$, given in \er{5.69}. (The difference is due only to a different normalization of this downgoing $P$-wave.)
+
+Repeat the discussion for $SV$-potential $B\exp[i\omega(px+\eta z-t)]$ (with $\eta=\sqrt{\beta^{-2}-p^2}$), $P$-potential $C\exp[i\omega(px-\xi z-t)]$, and $SV$-potential $D\exp[i\omega(px-\eta z-t)]$. (The point here is that different columns of $\vect F$ in \er{5.69} are downgoing and upgoing $P$- and $SV$-waves in which the displacement and stress components are given explicitly for each wave.)
+
+% Source PDF 199
+\origpage{186}%
+Show that these four waves, described by potentials, are equivalent to the wave system $\vect f=\vect F\vect w$, in which $\vect w$ is the column vector
+\[
+\vect w=\left(\frac{i\omega A}{\alpha},-\frac{i\omega B}{\beta},\frac{i\omega C}{\alpha},\frac{i\omega D}{\beta}\right)^T.
+\]
+\problem{5.12} Show that $Q$ is in general an odd function of $\omega$ (i.e., $Q(-\omega)=-Q(\omega)$). Then show that the attenuated impulse described by \er{5.72} is always symmetric about $t=x/c$ if there is no dispersion.
+\problem{5.13} Obtain the approximation \er{5.81} in the cases
+\begin{parts}
+\item $\alpha(\omega)=\dfrac{\alpha_0\omega}{1+\alpha_2\omega^2}$\qquad and
+\item $\alpha(\omega)=\alpha_0\omega\{H(\omega-\omega_{\mathrm l})-H(\omega-\omega_{\mathrm h})\}$
+\end{parts}
+($\omega_{\mathrm l}$ and $\omega_{\mathrm h}$ being low- and high-frequency cutoffs and $H$ the Heaviside step function); use $0<\omega_{\mathrm l}\ll\omega\ll\omega_{\mathrm h}$ in deriving \er{5.81}. Hilbert transforms of the above two attenuation functions will be needed. Definitions above are for $\omega>0$. Corresponding $\scr H[\alpha(\omega)]$ are then
+\[
+\frac{\alpha_0}{\pi}\frac{\omega}{1+\alpha_2\omega^2}\log\left(\frac{1}{\alpha_2\omega^2}\right)\qquad\text{for (a)}
+\]
+and
+\begingroup\postdisplaypenalty=10000
+\[
+\frac{\alpha_0\omega}{\pi}\log\left\{\frac{\omega_{\mathrm h}^2-\omega^2}{\omega_{\mathrm l}^2-\omega^2}\right\}\ednotemark\qquad\text{for (b)}.
+\]\endgroup
+\ednotetext{Printed so; the fraction is negative for $\omega_{\mathrm l}<\omega<\omega_{\mathrm h}$, and its absolute value is needed.}%
+\problem{5.14} Azimi \emph{et al.}\ (1968) and Strick (1970) examined the attenuation law $\alpha(\omega)=\alpha_0|\omega|^s$ for $s$ just less than one. This can give an effectively linear dependence of $\alpha(\omega)$ on $\omega$ over observed frequencies (i.e., $Q={}$constant). From relation \ber{5.8}{13} of Box~\br{5.8} and the Hilbert transform $\scr H[\operatorname{sgn}\omega|\omega|^{s-1}]=|\omega|^{s-1}\tan s\pi/2$, show here that
+\[
+\frac{1}{c(\omega)}=\frac{1}{c_\infty}+\frac{\alpha(\omega)}{|\omega|}\tan\frac{s\pi}{2}.
+\]
+
+Show then that relative dispersion between different frequency components over the seismic frequency range might be small, and hence hard to detect, though absolute dispersion (with respect to the phase velocity $c_\infty$) may be large for $s$ only just less than one. (This curious result is due to the slow convergence of the Hilbert transform integral. The amplitude spectrum at megahertz frequencies and higher is controlling the phase delay at seismic frequencies. This implausible behavior here is associated with a medium for which $Q\to\infty$ as $\omega\to\infty$. Real materials have finite $Q$ as $\omega\to\infty$.)
+\problem{5.15} If $Q^{-1}\ll1$ and \er{5.102} is expanded by the binomial theorem, we find that the phase velocity in general for an attenuating plane $S$-wave is $\sqrt{\operatorname{Re}\{\mu\}/\rho}\;\times\;(1+{}$term of
+% Source PDF 200
+\origpage{187}%
+order $1/Q^2$). Does this violate an important conclusion of Section~\sr{5.5}; namely, that attenuation in a causal medium has an effect on velocity that introduces a correction of order $1/Q$?
+\problem{5.16} An attenuating medium that has all its losses confined to shear and none to pure compression can be characterized as having a complex rigidity, but a bulk modulus that is purely real. Show for such a medium that the ratio of $Q$ for $P$-waves to $Q$ for $S$-waves is $3\alpha^2/(4\beta^2)$, where $\alpha$ and $\beta$ are the two wave speeds (assume $Q\gg1$).
+
+If there are losses also in pure compression, show more generally that
+\[
+\frac{1}{Q_P}=\frac{1}{Q_\kappa}+\frac{4\beta^2}{3\alpha^2}\left(\frac{1}{Q_S}-\frac{1}{Q_\kappa}\right),
+\]
+where $-Q_\kappa$ is the ratio of the real and imaginary parts of the bulk modulus.
+\problem{5.17} For times $t$ such that $|t-T|\ll T$, show that one can regard the Heaviside function $H(t-T)$ as having the Hilbert transform $(-1/\pi)\log\left|\dfrac{t-T}{T}\right|$.
+\problem{5.18} Consider an anelastic medium cycled at frequency $\omega$. Show that there is a phase difference between stress and strain, amounting to $1/(\omega Q)$ seconds. [You may assume $Q\gg1$, and the discussions in Box~\br{5.5} and following equation \er{5.82}.]
+
+Does the stress lead the strain, or the strain lead the stress?
+
+On a plot of strain against stress, there will be a hysteresis loop. Evaluate its area, and show that this is consistent with the first definition of $Q$ given in Box~\br{5.5}.$\ednotemark$%
+\ednotetext{Printed so; the definitions of $Q$ are in Box~\br{5.7}.}
+\end{problemlist}

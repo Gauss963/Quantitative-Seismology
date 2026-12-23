@@ -1,0 +1,49 @@
+% Fig. 6.15: (a) line source of SH above an interface; (b) the Cagniard path for a wide-angle reflection. Curve C traced from the scan.
+% scan: 237 70 75 300 335
+\begin{tikzpicture}[scan,cut/.style={line width=.6pt,line join=miter},ln/.style={line width=.8pt},ray/.style={line width=1.8pt},path/.style={black!42,line width=1.8pt},
+    asym/.style={line width=.7pt,dash pattern=on 4.5pt off 1.8pt},lead/.style={line width=.5pt},box/.style={line width=.8pt,fill=black!25},
+    tip/.style={line width=.7pt,-{Latex[length=1.8mm,width=1.3mm]}}]
+  % (a): the image source lies as far below the interface as the source lies above it
+  \draw[ln] (69.2,9.5) -- (69.2,89.7) (35.5,53.2) -- (180.5,53.2) (91,33) -- (91,53.2) (131.7,31) -- (131.7,53.2);
+  \draw[ray,line join=round] (69.2,16) -- (168.8,31) -- (155.5,54.2) -- (91,54.2) -- cycle (69.2,16) -- (131.7,53.2) -- (168.8,31);
+  \draw[asym] (69.2,89.7) -- (131.7,53.2);
+  \node at (51.5,8.5) {Source};
+  \node[anchor=east] at (67.8,19) {$z_0$};
+  \node at (122,17) {$R$};
+  \node[anchor=west] at (170,31) {Receiver $(x,z)$};
+  \node[font=\footnotesize] at (87,37) {$j_{\mathrm c}$};
+  \node[font=\footnotesize] at (127.2,41.5) {$j_{\mathrm s}$};
+  \node at (52,46.5) {$\rho_1\quad\beta_1$};
+  \node at (52,60.5) {$\rho_2\quad\beta_2$};
+  \node[anchor=east] at (33.5,53.2) {$z=0$};
+  \node at (119.5,73) {$R_0$};
+  \node at (70,97) {Image source};
+  \node at (11,112) {\textbf{(a)}};
+  % (b)
+  \draw[path] (90.2,217.6) -- (126.8,217.6) plot[smooth,tension=.55] coordinates {(126.8,217.6) (126.8,205) (127.5,201.4) (128.9,197.8) (132.3,192.7) (136.1,188.8) (140.3,185.5) (144.1,182.8) (158,176) (174.6,168.7) (188,162.9) (204.8,156.2)};
+  \draw[path] (33,219.8) -- (90.2,219.8);
+  \fill[black!42] (148.5,180.6) -- (143.9,186.1) -- (143.9,183.2) -- (141.2,180.9) -- cycle;
+  \fill[black!42] (65.4,219.8) -- (58.2,222.6) -- (59.6,219.8) -- (58.2,217) -- cycle;
+  \draw[ln] (16,219.8) -- (90.2,219.8) (33,152.3) -- (33,242);
+  \draw[ln] (90.2,216.3) -- (90.2,222.5);
+  \draw[cut] plot[variable=\i,samples at={0,...,43}] ({90.2+1.2977*\i},{219.4+0.8*(-1)^\i});
+  \draw[cut] plot[variable=\i,samples at={0,...,69}] ({146+0.9957*\i},{219.4+1*(-1)^\i});
+  \draw[cut] plot[variable=\i,samples at={0,...,53}] ({146+1.2962*\i},{219.4-1*(-1)^\i});
+  \draw[asym] (33,219.8) -- (204.5,155);
+  \draw[tip] (33,203.5) arc[start angle=-90,end angle=-20.7,radius=16.3];
+  \draw[box] (64.5,161.5) rectangle (92,191.8) (157.1,184) rectangle (211.2,214.7);
+  \draw[lead] (78.3,191.8) -- (90.2,219) (157.1,200.6) -- (126.8,217.6);
+  \node at (22.5,154) {$\operatorname{Im}p$};
+  \node at (38.4,211) {$j_{\mathrm s}$};
+  \node at (178,175) {$C$};
+  \begin{scope}[font=\scriptsize]
+    \node at (78.2,167.5) {$t=t_{\mathrm h}$};
+    \node at (78.2,181.3) {$p=\dfrac1{\beta_2}$};
+    \node[anchor=west,inner sep=0pt] at (160,189.7) {$t=R_0/\beta_1$};
+    \node at (184.3,204.4) {$p=\dfrac x{R_0\beta_1}=\dfrac{\sin j_{\mathrm s}}{\beta_1}$};
+  \end{scope}
+  \node at (90.2,234.5) {$\dfrac1{\beta_2}$};
+  \node at (146.5,234.5) {$\dfrac1{\beta_1}$};
+  \node at (207,228.5) {$\operatorname{Re}p$};
+  \node at (11,248.5) {\textbf{(b)}};
+\end{tikzpicture}%

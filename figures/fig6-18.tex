@@ -1,0 +1,24 @@
+% Fig. 6.18: contours around a P-pole on the (-+) sheet (broken), continued across the branch cut onto the (++) sheet (solid).
+% scan: 245 150 75 355 180
+\begin{tikzpicture}[scan,ln/.style={line width=.9pt},con/.style={line width=.8pt},broken/.style={con,dash pattern=on 6pt off 2pt}]
+  \draw[ln,line width=1.3pt] (30.8,6.5) -- (30.8,100.5);
+  \draw[ln] (5,55.3) -- (199,55.3);
+  \draw[ln,line width=1.3pt] (30.8,55.3) -- (141.6,55.3);
+  \draw[black!50,line width=1.4pt] plot[smooth,tension=.55] coordinates {(141.6,55.3) (142.2,51.6) (143.3,47.6) (145,44.2) (148.4,40.6) (151.2,38.6) (156.3,35.7) (168.4,30.6) (180,26.4) (190,23.2) (198,20.7)};
+  % the pole is 16.8 below the axis: circles of radius > 16.8 cross it at angles asin(16.8/r)
+  \begin{scope}[shift={(112.4,72.1)}]
+    \fill (0,0) circle[radius=.8pt];
+    \draw[broken,dash phase=2pt] (0,0) circle[radius=5.8] (0,0) circle[radius=10.3] (0,0) circle[radius=14.7];
+    \foreach \r in {18.8,23.2,28} {
+      \pgfmathsetmacro{\a}{asin(16.8/\r)}
+      \draw[con] (-\a:\r) arc[start angle=-\a,end angle={\a-180},radius=\r];
+      \draw[broken] (-\a:\r) arc[start angle=-\a,end angle={180+\a},radius=\r];}
+  \end{scope}
+  \draw[ln] (90.9,52) -- (90.9,56.5) (148.6,51.8) -- (148.6,58.5);
+  \node at (20.5,12.5) {$\operatorname{Im}p$};
+  \node at (164.5,24) {$C$};
+  \node[fill=white,inner sep=.4pt,font=\footnotesize] at (91.1,66) {$\dfrac1\alpha$};
+  \node[inner sep=.4pt,font=\footnotesize] at (148.6,67.5) {$\dfrac1\beta$};
+  \node[inner sep=.2pt,fill=white] at (117.6,75.6) {\scriptsize$p_0$};
+  \node at (190.5,63) {$\operatorname{Re}p$};
+\end{tikzpicture}%

@@ -1,0 +1,16 @@
+% Fig. 6.13: branch cuts of eta and the integration path in the complex p-plane.
+% scan: 234 205 70 445 215
+\begin{tikzpicture}[scan,cut/.style={line width=.7pt,line join=miter},ln/.style={line width=.9pt},lead/.style={line width=.6pt}]
+  \draw[black!45,line width=2pt,line cap=butt] (101.1,82.6) -- (101.1,7.5);
+  \fill[black!45] (101.1,23) -- (104,32) -- (101.1,30.8) -- (98.2,32) -- cycle;
+  \draw[ln] (11,82.6) -- (228,82.6) (101.1,82.6) -- (101.1,135);
+  \draw[cut] plot[variable=\i,samples at={0,...,48}] ({11+1.1875*\i},{82.6+0.8*(-1)^\i});
+  \draw[cut] plot[variable=\i,samples at={0,...,78}] ({134.5+1.2051*\i},{82.6+0.8*(-1)^\i});
+  \draw[lead] (102.2,41.5) -- (128,35.3) (48,82) -- (128,62.8) (148,68) -- (148,82);
+  \node at (88.5,13.5) {$\operatorname{Im}p$};
+  \node[anchor=west,inner sep=1pt] at (129,34.7) {Integration path};
+  \node[anchor=west,inner sep=1pt] at (129,62) {Branch cuts of $\eta$};
+  \node at (67,97) {$-\dfrac1\beta$};
+  \node at (134.5,97) {$\dfrac1\beta$};
+  \node at (220,91.5) {$\operatorname{Re}p$};
+\end{tikzpicture}%

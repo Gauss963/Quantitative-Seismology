@@ -1,0 +1,49 @@
+% Fig. 6.14: (a) the Cagniard path C and the large arc C1; (b) the ray from source to receiver. Curves traced from the scan.
+% scan: 235 65 70 300 380
+\begin{tikzpicture}[scan,cut/.style={line width=.6pt,line join=miter},ln/.style={line width=.8pt},path/.style={black!42,line width=1.8pt},
+    asym/.style={line width=.7pt,dash pattern=on 4.5pt off 1.8pt},lead/.style={line width=.6pt},box/.style={line width=.9pt,fill=black!25},
+    tip/.style={line width=.7pt,-{Latex[length=1.8mm,width=1.3mm]}}]
+  % (a)
+  \draw[path] (131,152.8) plot[smooth,tension=.55] coordinates {(131,152.8) (131.4,148.6) (133.5,141.4) (135.3,137.2) (138.3,132.2) (142.3,127.3) (147.4,122.4) (154.4,116.8) (162,111.6) (172,105.3) (187,96.1) (198,89.2)
+    (206,84.2) (208.4,81.8) (209.3,79.6) (209.1,77.2) (207.8,73.8) (204.7,68.8) (195.4,57.6) (184.2,46.4) (175.4,39.2) (165.8,32.4) (155.2,26.4) (145.2,21.3) (130.6,16.4) (117.4,13) (105,11.1) (97,10.5) (89.5,10.4)};
+  \fill[black!42] (134.1,137) -- (135.8,144.6) -- (133.3,142.9) -- (130.7,144) -- cycle;
+  \fill[black!42] (175.8,103.1) -- (171.6,108.9) -- (171.2,105.9) -- (168.8,104.1) -- cycle;
+  \fill[black!42] (140,19.6) -- (147.8,19.7) -- (146.3,21.9) -- (146.5,24.9) -- cycle;
+  \draw[ln] (15,152.8) -- (222,152.8) (89.5,152.8) -- (89.5,10.4);
+  \draw[line width=1.6pt,line cap=butt] (58.2,152.8) -- (131,152.8);
+  \draw[cut] plot[variable=\i,samples at={0,...,28}] ({15+1.0893*\i},{152.8+0.8*(-1)^\i});
+  \draw[cut] plot[variable=\i,samples at={0,...,68}] ({148+1.0956*\i},{152.8+0.8*(-1)^\i});
+  \draw[asym] (89.5,152.8) -- (220.5,73.9);
+  \draw[tip] (89.5,134.8) arc[start angle=-90,end angle=-31.1,radius=18];
+  \draw[box] (48.4,80) rectangle (78.6,116.6) (50.3,175.2) rectangle (81.2,211.4) (108.4,175.2) rectangle (139.7,211.4);
+  \draw[lead] (74.6,116.6) -- (89.5,152.8) (58.2,152.8) -- (65,175.2) (131,152.8) -- (124.8,175.2);
+  \node at (78.3,11.5) {$\operatorname{Im}p$};
+  \node at (180.5,30) {$C_1$};
+  \node at (167.5,118.5) {$C$};
+  \node at (80,146.5) {$C$};
+  \node at (93.9,143.5) {$j$};
+  \node at (41.5,165.3) {$-\dfrac1\beta$};
+  \node at (148,165.8) {$\dfrac1\beta$};
+  \node at (215.5,161.5) {$\operatorname{Re}p$};
+  \begin{scope}[font=\scriptsize]
+    \node at (63.5,92.3) {$t=\dfrac{|z|}\beta$};
+    \node at (63.5,109) {$p=0$};
+    \node at (65.7,182.5) {$t=0$};
+    \node at (65.7,198) {$p=\dfrac{-|z|}{R\beta}$};
+    \node at (124,184.7) {$t=\dfrac R\beta$};
+    \node at (124,202) {$p=\dfrac x{R\beta}$};
+  \end{scope}
+  \node at (10,212) {\textbf{(a)}};
+  % (b)
+  \draw[path] (72.7,247) -- (149.5,282.4);
+  \draw[line width=.9pt,-{Latex[length=2.6mm,width=1.7mm]}] (72.7,247) -- (160.5,247);
+  \draw[line width=.9pt,-{Latex[length=2.6mm,width=1.7mm]}] (72.7,247) -- (72.7,298.5);
+  \draw[tip] (72.7,264.8) arc[start angle=90,end angle=24.75,radius=17.8];
+  \node[anchor=east] at (68.5,247.5) {Source};
+  \node at (162,241.5) {$x$};
+  \node at (79,298) {$z$};
+  \node at (77.6,256.5) {$j$};
+  \node[anchor=west] at (150,282.8) {Receiver};
+  \node[rotate=-24.75,font=\footnotesize] at (124.5,261) {$R=(x^2+z^2)^{1/2}$};
+  \node at (10,299.5) {\textbf{(b)}};
+\end{tikzpicture}%

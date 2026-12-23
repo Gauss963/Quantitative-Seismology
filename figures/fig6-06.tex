@@ -1,0 +1,50 @@
+% Fig. 6.6: the steepest descents path for alpha_1 > alpha_2. Traced from the scan; 1/alpha_1 and 1/alpha_2 are set
+% below the path (in the book they are overprinted by it).
+% scan: 214 68 75 437 266
+% The branch cuts are ragged lines: a small zigzag along the path (no extra TikZ library needed).
+\pgfdeclaredecoration{branchcut}{up}{
+  \state{up}[width=\pgfdecorationsegmentlength,next state=down]{\pgfpathlineto{\pgfpoint{.5\pgfdecorationsegmentlength}{\pgfdecorationsegmentamplitude}}}
+  \state{down}[width=\pgfdecorationsegmentlength,next state=up]{\pgfpathlineto{\pgfpoint{.5\pgfdecorationsegmentlength}{-\pgfdecorationsegmentamplitude}}}
+  \state{final}{\pgfpathlineto{\pgfpointdecoratedpathlast}}}
+\begin{tikzpicture}[scan,path line/.style={line width=2pt,line cap=butt},asymptote/.style={line width=1.3pt,line cap=butt},
+    fine/.style={line width=.5pt},tick/.style={line width=.7pt},
+    cut/.style={line width=.5pt,decorate,decoration={branchcut,segment length=.95pt,amplitude=.5pt}},
+    tip/.style={path line,-{Latex[length=2.9mm,width=2.2mm]}}]
+  \draw[axis,line width=1pt] (107.6,186) -- (107.6,5.5);
+  \draw[axis,line width=1pt] (13.5,130.6) -- (355,130.6);
+  \draw[cut] plot coordinates {(109.9,13.5) (109.9,60) (109.9,118) (110.4,124.5) (112.8,127.2) (117,127.6) (138,127.4) (147,127.7) (153.4,128.3) (158,130.4)};
+  \draw[cut] plot coordinates {(112.2,12.5) (112.2,60) (112.2,117) (112.6,122.8) (114.2,125) (118,125.6) (138,125.5) (150.6,125.5) (170.8,126.5) (179.3,127.8) (183.6,130.4)};
+  \draw[cut] plot coordinates {(53,130.9) (57,131.4) (65.5,132.4) (82.6,132.7) (101,132.6) (105,133.4) (106.3,136) (106.4,150) (106.4,186.8)};
+  \draw[cut] plot coordinates {(27,130.9) (32.6,132.7) (38.4,133.2) (56.1,134.2) (81.1,134.7) (100,134.7) (103.4,135.6) (104.6,138.5) (104.7,150) (104.7,187.4)};
+  \draw[tick] (158.1,130.6) -- (158.1,135.5) (183.7,130.6) -- (183.7,135.5);
+  % asymptotes and arcs
+  \draw[asymptote] (12.3,72.2) -- (200.5,130.6) -- (339.5,88.8);
+  \draw[tip] plot[smooth,tension=.5] coordinates {(6.1,130) (6.5,122.9) (8.1,108.1) (10.3,97) (12.6,89.5)};
+  \draw[path line] (12.3,90.8) -- (13.5,85.5) -- (15.4,79.8);
+  \draw[path line] plot[smooth,tension=.5] coordinates {(356.8,81) (359.5,92.1) (360.9,101.6) (362.4,114.4) (363.3,129.6)};
+  \draw[tip] (359.3,91) -- (361.4,105.5);
+  % the path Gamma
+  \draw[path line] plot[smooth,tension=.5] coordinates {(23.3,77.8) (38,82.9) (53.9,88.7) (74.9,96.4) (91.1,102.9) (107.6,110) (110,111)};
+  \draw[path line,dash pattern=on 3pt off 1.7pt] plot[smooth,tension=.5] coordinates {(112.4,112.2) (120,116) (127,120.4) (132.6,124.8) (138.7,131)};
+  \draw[path line] plot[smooth,tension=.5] coordinates {(138.7,131) (144.6,139.4) (149.3,143.9) (154.6,147.4) (161.1,149.8) (168.4,150.5) (176,149.7) (180.9,147.9) (187.4,143.5) (193.4,137.9) (200.5,130.6) (206.4,126.2) (215.8,120.9) (227.9,115.6) (243.6,109.8) (252.1,107.3) (270.8,101.5) (290.9,96) (345.5,82.2)};
+  \draw[tip] (45,85.4) -- (58.8,90.5);
+  \draw[tip] (234,113.2) -- (247.3,108.6);
+  \draw[fine] plot[smooth,tension=.6] coordinates {(135.1,120.7) (137,125.3) (140.2,129.4) (144,132.1) (148,134)};
+  \draw[fine] plot[smooth,tension=.6] coordinates {(130.2,124.8) (133.7,128.3) (136.4,132.2) (138,136) (138.8,140)};
+  \node at (97,7) {Im $p$};
+  \node at (347,140) {Re $p$};
+  \node[rotate=-17.2,inner sep=0pt] at (62.5,78.6) {$p-p_0\propto-|z+z_0|+ir$};
+  \node[rotate=16.7,inner sep=0pt] at (297,110) {$p-p_0\propto|z+z_0|+ir$};
+  \node[rotate=-18,inner sep=0pt] at (42.5,94.5) {Valley};
+  \node[rotate=15.5,inner sep=0pt] at (280.5,91.5) {Valley};
+  \node at (75.5,105) {$\Gamma$};
+  \node at (101.5,116.5) {$B$};
+  \node at (16.5,108) {$C_2$};
+  \node at (351,110) {$C_1$};
+  \node at (142.5,117) {$i_{\mathrm s}$};
+  \node at (246,122.5) {$i_{\mathrm s}$};
+  \node at (130.5,138.5) {$p_{\mathrm s}$};
+  \node at (204,137) {$p_0$};
+  \node at (158.1,163.5) {$\dfrac{1}{\alpha_1}$};
+  \node at (183.7,163.5) {$\dfrac{1}{\alpha_2}$};
+\end{tikzpicture}%

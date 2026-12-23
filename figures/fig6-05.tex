@@ -1,0 +1,35 @@
+% Fig. 6.5: the reflected ray and its image source. The point of reflection O is computed (image source - receiver).
+% scan: 211 68 505 294 653
+\begin{tikzpicture}[scan,ray/.style={line width=1.9pt},thin line/.style={line width=.8pt},
+    dim/.style={line width=.8pt,-{Latex[length=2.2mm,width=1.5mm]}}]
+  \coordinate (S) at (43.7,27.5); \coordinate (I) at (43.7,96.1); \coordinate (R) at (183.7,44.3);
+  \coordinate (O) at ($(I)!{34.3/51.8}!(R)$);
+  \draw[line width=1.1pt] (43.7,4.5) -- (43.7,9.5);
+  \draw[line width=1.1pt,-{Latex[length=2.9mm,width=1.9mm]}] (43.7,18.5) -- (43.7,137.5);
+  \draw[line width=1.1pt] (22,61.8) -- (221.5,61.8);
+  \draw[line width=1.1pt] (I) -- (191.3,96.1);
+  \draw[ray] (S) -- (O) -- (R);
+  \draw[line width=1pt,dash pattern=on 4.2pt off 2pt] (I) -- (O);
+  \draw[thin line] (O) -- ++(0,-25);
+  \draw[dim] ($(O)+(0,-16.3)$) arc[start angle=-90,end angle=-159.7,radius=16.3];
+  \node[inner sep=0pt] at ($(O)+(-5,-9)$) {$i_{\mathrm s}$};
+  % distances
+  \draw[thin line] (183.7,28.3) -- (R);
+  \node (r) at (125.5,34) {$r$};
+  \draw[dim] (r) -- (44.5,34); \draw[dim] (r) -- (183.3,34);
+  \draw[dim] (183.7,77.8) -- (183.7,46.6); \draw[dim] (183.7,87) -- (183.7,95.8);
+  \node[inner sep=1pt] at (183.7,82.3) {$|z+z_0|$};
+  % R_0: at right angles to the line I - R
+  \coordinate (n) at (.347,.938);
+  \draw[thin line] (I) -- ($(I)+29*(n)$) (R) -- ($(R)+29*(n)$);
+  \node[inner sep=1.2pt] (Rn) at ($($(I)+23.4*(n)$)!.63!($(R)+23.4*(n)$)$) {$R_0$};
+  \draw[dim] ($($(I)+23.4*(n)$)!.58!($(R)+23.4*(n)$)$) -- ($(I)+23.4*(n)$);
+  \draw[dim] ($($(I)+23.4*(n)$)!.685!($(R)+23.4*(n)$)$) -- ($(R)+23.4*(n)$);
+  \foreach \p in {S,I,R} \node[dot] at (\p) {};
+  \node at (44.3,14) {Source};
+  \node at (26,27.5) {$z_0$};
+  \node[anchor=west,inner sep=0pt] at (188.5,43.3) {Receiver};
+  \node[anchor=east,inner sep=0pt] at (20,61.8) {$z=0$};
+  \node[anchor=east,inner sep=0pt,align=center] at (39,96.5) {Image\\[-1pt]source};
+  \node at (43.7,142.5) {$z$};
+\end{tikzpicture}%

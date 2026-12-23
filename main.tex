@@ -7,7 +7,8 @@
 \usepackage[margin=2.5cm]{geometry} % the printed page is 7 x 10 in (178 x 254 mm); this one is A4
 \usepackage{amsmath}
 \usepackage{newtxtext}              % Times text and Helvetica (TeX Gyre Heros) headings, as in the book
-\renewcommand{\sfdefault}{qhv}
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
 \usepackage[varvw]{newtxmath}       % varvw: a v that cannot be mistaken for a Greek nu
 \usepackage{bm}
 \usepackage{microtype}
@@ -30,7 +31,7 @@
 \definecolor{Guide}{gray}{.62}      % the hatched fault plane
 \tikzset{
   every picture/.style={line cap=round,line join=round},
-  axis/.style={line width=.6pt,-{Latex[length=2.2mm,width=1.5mm]}},
+  axis/.style={line width=.7pt,-{Latex[length=2.2mm,width=1.5mm]}},
   heavy/.style={line width=1.4pt,-{Latex[length=3mm,width=2mm]}},
   force/.style={line width=1.8pt,-{Latex[length=2.6mm,width=2.2mm]}},
   dot/.style={circle,fill,inner sep=0pt,minimum size=1.5mm},
@@ -38,15 +39,21 @@
   % (y downwards), enlarged by 10% for the wider A4 text block.
   scan/.style={x=1.1pt,y=-1.1pt,font=\small},
   % A force of a couple: the head has one barb only.
-  half arrow/.style={line width=1pt,line cap=butt,-{Latex[harpoon,length=3.4mm,width=2.8mm]}},
-  half arrow'/.style={line width=1pt,line cap=butt,-{Latex[harpoon,swap,length=3.4mm,width=2.8mm]}},
+  half arrow/.style={line width=1pt,line cap=butt,-{Triangle[harpoon,length=3mm,width=2.9mm]}},
+  half arrow'/.style={line width=1pt,line cap=butt,-{Triangle[harpoon,swap,length=3mm,width=2.9mm]}},
 }
-% \shadedbody{centre}{outline}{shading angle}{f/l/d, ...}: a smooth body with a soft
-% light spot. Copies of the outline shrunk by the factor f are laid on top of each other,
-% each running from l% to d% white in the given direction.
-\newcommand{\shadedbody}[4]{\foreach \f/\l/\d in {#4}
-  \shade[scale around={\f:#1},shading=axis,top color=white!\l!black,bottom color=white!\d!black,shading angle=#3]
-    plot[smooth cycle,tension=.8] coordinates {#2};}
+% \shadedbody{outline}{core}{centre}{shading angle}{t/l/d, ...}: a smooth body with a
+% soft light spot. Layer t runs from the outline (t=0) over the edge of the light core
+% (t=1) to the centre (t=2), shaded from l% to d% white in the given direction.
+\newcommand{\shadedbody}[5]{\coordinate (centre) at #3;
+  \foreach \P [count=\i] in {#1} {\coordinate (P\i) at \P; \xdef\lastpoint{\i}}
+  \foreach \P [count=\i] in {#2} {\coordinate (Q\i) at \P;}
+  \foreach \t/\l/\d in {#5} {\gdef\ring{}
+    \foreach \i in {1,...,\lastpoint} {
+      \ifdim\t pt>1pt \coordinate (R\i) at ($(Q\i)!\t-1!(centre)$);
+      \else \coordinate (R\i) at ($(P\i)!\t!(Q\i)$);\fi \xdef\ring{\ring(R\i)}}
+    \shade[shading=axis,top color=white!\l!black,bottom color=white!\d!black,shading angle=#4]
+      plot[smooth cycle,tension=.8] coordinates {\ring};}}
 % The fault surface: a net of lines parallel to the axes 1 and 2, cut off at the outline.
 \newcommand{\faultnet}[1]{\begin{scope}\clip plot[smooth cycle,tension=.7] coordinates {#1};
   \draw[Guide,line width=.45pt] foreach \k in {-20,...,20} {(-100,{90+4.8*\k}) -- (400,{82+4.8*\k})}

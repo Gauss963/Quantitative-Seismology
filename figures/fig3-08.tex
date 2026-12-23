@@ -11,7 +11,7 @@
   \draw[axis] (O) -- (12.5,109);
   \begin{scope}[shift={(203.5,60)}]
     \coordinate (e1) at (-48,48.5); \coordinate (e2) at (59,16.7); \coordinate (e3) at (0,-58.5);
-    \foreach \k in {1,2,3} \draw[axis] (0,0) -- (e\k);
+    \foreach \k in {1,2,3} \draw[axis,line width=.9pt] ($-.15*(e\k)$) -- (e\k);
     \foreach \k/\a/\b in {1/.09/.29,2/.09/.31,3/.12/.51} \foreach \s in {1,-1} {
       \draw[couple] ($\s*\a*(e\k)$) -- ($\s*\b*(e\k)$);
       \node[dot,minimum size=1.2mm] at ($\s*\a*(e\k)$) {};}

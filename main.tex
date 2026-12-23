@@ -185,14 +185,15 @@
 % ---------- Boxes ----------
 % \begin{seisbox}{2.1}{Title} ... \end{seisbox}: heavy rules above and below, thin
 % rules at the sides; a box that crosses a page is headed "(continued)".
-\newtcolorbox{seisbox}[2]{before={\par\Needspace{14\baselineskip}\vspace{5ex plus 1ex}\noindent},enhanced,breakable,sharp corners,colback=white,colframe=black,
+% Optional argument: more tcolorbox keys, e.g. room for "(continued)" above a footnote.
+\newtcolorbox{seisbox}[3][]{before={\par\Needspace{14\baselineskip}\vspace{5ex plus 1ex}\noindent},enhanced,breakable,sharp corners,colback=white,colframe=black,
   boxrule=.6pt,toprule=2.2pt,bottomrule=2.2pt,toprule at break=2.2pt,bottomrule at break=.6pt,
   left=6mm,right=6mm,top=5mm,bottom=5mm,after skip=5ex plus 1ex,
-  before upper={\setlength{\parindent}{1.5em}\phantomsection\label{box:#1}%
-    \addcontentsline{toc}{subsection}{\protect\numberline{\normalfont\scriptsize\sffamily BOX #1}#2}%
-    \noindent\boxhead{#1}{}\\{\large\itshape #2}\par\vspace{2ex}\small\noindent\ignorespaces},
+  before upper={\setlength{\parindent}{1.5em}\phantomsection\label{box:#2}%
+    \addcontentsline{toc}{subsection}{\protect\numberline{\normalfont\scriptsize\sffamily BOX #2}#3}%
+    \noindent\boxhead{#2}{}\\{\large\itshape #3}\par\vspace{2ex}\small\noindent\ignorespaces},
   pad after break=13.5mm,
-  overlay first={\boxcontinues},overlay middle={\boxcontinues\boxcontinued{#1}},overlay last={\boxcontinued{#1}}}
+  overlay first={\boxcontinues},overlay middle={\boxcontinues\boxcontinued{#2}},overlay last={\boxcontinued{#2}},#1}
 \newcommand{\boxcontinues}{\node[anchor=north east,font=\sffamily\itshape\footnotesize,inner sep=2pt] at (frame.south east) {(continued)};}
 \newcommand{\boxcontinued}[1]{\node[anchor=north west,inner sep=0pt,font=\sffamily]
   at ([xshift=6.6mm,yshift=-6mm]frame.north west) {\boxhead{#1}{ \textit{(continued)}}};}

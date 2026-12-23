@@ -7,6 +7,7 @@
 \usepackage[margin=2.5cm]{geometry} % the printed page is 7 x 10 in (178 x 254 mm); this one is A4
 \usepackage{amsmath}
 \usepackage{newtxtext}              % Times text and Helvetica (TeX Gyre Heros) headings, as in the book
+\XeTeXtracingfonts=0                % otherwise every font that is loaded is reported as a "warning"
 \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
   ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
 \usepackage[varvw]{newtxmath}       % varvw: a v that cannot be mistaken for a Greek nu
@@ -16,7 +17,8 @@
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,decorations.markings,shadings,fadings,intersections}
-\usepackage[most]{tcolorbox}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
 \usepackage{caption}
 \usepackage{array,booktabs}
 \usepackage{enumitem}

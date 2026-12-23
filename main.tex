@@ -139,7 +139,7 @@
   \section{#2}\let\sectionmark\fullsectionmark}
 % \looseline{4pt}: ends a line before a long formula that cannot be broken; the line may stay
 % short by about that much, so that the spaces between its words do not get too wide.
-\newcommand{\looseline}[1]{\unskip\hspace{0pt plus #1}\linebreak}
+\newcommand{\looseline}[1]{\unskip\hskip0pt plus #1\hbox{}\penalty-10000\ignorespaces}
 % Unnumbered run-in heading such as PROOF.
 \newcommand{\minorhead}[1]{\par\addvspace{2.6ex}\noindent\spaced{#1}\par\nobreak\vspace{1.2ex}\noindent\ignorespaces}
 

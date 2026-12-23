@@ -1,0 +1,27 @@
+% Fig. 9.28: (a) ray with a turning point; the surface and the arrow at Delta_0 are circles about the centre of the Earth. (b) integration path, traced.
+% scan: 449 185 76 435 186
+\begin{tikzpicture}[scan,ax/.style={line width=.9pt,-{Latex[length=2.7mm,width=1.7mm]}},cont/.style={black!50,line width=1.7pt,line cap=butt},
+    tip/.style={cont,-{Stealth[length=3mm,width=2.4mm,inset=.7mm]}}]
+  % (a)
+  \draw[line width=1pt] plot[domain=-109.7:18.2,samples=60,smooth,variable=\t] ({30.4+55.4*cos(\t)},{71.1+55.4*sin(\t)});
+  \draw[line width=.9pt] (29.5,20.9) -- (30.4,71.1) -- (78.4,87.6);
+  \draw[line width=1.6pt] plot[smooth,tension=.55] coordinates {(29.5,20.9) (29.9,28) (30.8,34.7) (34.2,45.9) (36.3,50.6) (39.4,56.4) (43.8,62.8) (47.1,66.8) (53.3,72.9) (59.9,78.1) (65.9,82) (78.4,87.6)};
+  \draw[line width=.9pt] plot[domain=-91:-7,samples=30,smooth,variable=\t] ({30.4+12.6*cos(\t)},{71.1+12.6*sin(\t)});
+  \draw[line width=.9pt,-{Latex[length=1.8mm,width=1.3mm]}] ({30.4+12.6*cos(-8)},{71.1+12.6*sin(-8)}) -- ({30.4+12.6*cos(18.97)},{71.1+12.6*sin(18.97)});
+  \fill (78.4,87.6) circle[radius=1.6];
+  \node[anchor=east] at (28.8,21) {$\vect r_{\mathrm s}$};
+  \node at (78.2,95) {$\vect r$};
+  \node[font=\footnotesize] at (36.5,66.2) {$\Delta_0$};
+  \node at (8,101) {(\textbf{a})};
+  % (b)
+  \draw[cont] plot[smooth,tension=.55] coordinates {(132.7,97.3) (134.2,93.2) (136.6,88.7) (138.6,85.6) (142.1,81.6) (146.4,78.1) (151.9,74.6) (157,71.9) (163.5,69) (170.6,65.9) (177.1,62.9)
+    (187,58.3) (197.1,53.3) (205,48.4) (214.8,40.7) (222.9,32.4) (230.3,23.5) (235.9,15.1) (239.8,6.6)};
+  \draw[tip] (222.4,32.9) -- (226.2,28.6);
+  \draw[ax] (156.9,97.4) -- (156.9,5.5);
+  \draw[ax] (130,64.4) -- (244.3,64.4);
+  \foreach \x in {134.5,140.9,147.2,153.3} \draw[line width=.8pt] (\x-1.6,62.1) -- (\x+1.6,66.7) (\x-1.6,66.7) -- (\x+1.6,62.1);
+  \node[anchor=east] at (152.5,8.8) {$\operatorname{Im}p$};
+  \node at (238,73.5) {$\operatorname{Re}p$};
+  \node at (211.5,33) {$\Gamma$};
+  \node at (122.7,101) {(\textbf{b})};
+\end{tikzpicture}%

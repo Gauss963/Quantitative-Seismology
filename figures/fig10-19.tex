@@ -1,0 +1,35 @@
+% Fig. 10.19: the propagating fault in the zx-plane and the observation point P in the xy-plane.
+% scan: 531 125 515 280 655
+\begin{tikzpicture}[scan,ax/.style={line width=1pt,-{Latex[length=2.8mm,width=1.7mm]}},thick line/.style={line width=2pt,line cap=butt},
+    declare function={xa(\x)=95.9+.341*(\x-68.9); % x-axis
+      za(\x)=95.9-.6*(\x-68.9);                   % z-axis
+      fr(\x)=120-.612*(\x-62.5);}]                % rupture front
+  \coordinate (O) at (68.9,95.9); \coordinate (P) at (109.4,96.2); \coordinate (Q) at (54,{za(54)});
+  \draw[ax] (68.9,131) -- (68.9,22);
+  \draw[ax] (25,{xa(25)}) -- (140,{xa(140)});
+  \draw[ax] (122,{za(122)}) -- (17,{za(17)});
+  % the fault
+  \draw[line width=.8pt] (41.2,{za(41.2)}) -- (62.5,120) (93.8,{za(93.8)}) -- (114.3,{fr(114.3)});
+  \draw[line width=1.1pt] (62.5,120) -- (114.3,{fr(114.3)});
+  \foreach \x/\y in {60/114,65/110.8,69.8/107.7,74.1/105,78.5/102.4,86.5/97.3,90.5/94.5,94.2/92.5,98.5/89.4,101.8/87.5} {
+    \pgfmathsetmacro\e{(120+.612*62.5-\y+.35*\x)/(.35+.612)}
+    \draw[line width=.8pt,line cap=butt,-{Latex[length=1.6mm,width=1.25mm]}] (\x,\y) -- (\e,{fr(\e)});}
+  % x and y of the observation point
+  \draw[line width=.7pt] (68.9,82) -- ($(68.9,82)!.48!(P)$) ($(68.9,82)!.61!(P)$) -- (P);
+  \draw[line width=.8pt] (P) -- (109.4,98.2) (109.4,105.9) -- (109.4,{xa(109.4)});
+  % the distances r_0 and r
+  \draw[thick line] (O) -- ($(O)!.24!(P)$) ($(O)!.40!(P)$) -- (P);
+  \draw[thick line] (Q) -- ($(Q)!.30!(P)$) ($(Q)!.41!(P)$) -- (P);
+  \fill (O) circle[radius=1.9pt] (P) circle[radius=1.9pt] (Q) circle[radius=1.9pt];
+  \node at (69.8,15.5) {$y$};
+  \node at (144.8,121) {$x$};
+  \node at (12.3,129) {$z$};
+  \node[anchor=west,inner sep=0pt] at (112.7,95.6) {$P$};
+  \node at (51.3,97.6) {$dz$};
+  \node at (36.8,107.8) {$z_0$};
+  \node at (87,75.3) {$-z_0$};
+  \node at (91,88.8) {$x$};
+  \node at (82,95.6) {$r_0$};
+  \node at (73.8,101.4) {$r$};
+  \node at (109.3,101.8) {$y$};
+\end{tikzpicture}%

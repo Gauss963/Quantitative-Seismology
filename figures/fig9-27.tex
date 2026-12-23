@@ -1,0 +1,29 @@
+% Fig. 9.27: the "giraffe-like" area of the solutions c(z) of Gerver and Markushevitch. Curves traced from the scan.
+% scan: 440 110 72 285 228
+\begin{tikzpicture}[scan,ln/.style={line width=.9pt},ax/.style={line width=.9pt,-{Latex[length=2.6mm,width=1.8mm]}}]
+  \coordinate (O) at (20.3,138.6);
+  \fill[black!25] (50.5,81.6) -- (64.3,68.9) -- (71.4,68.4)
+      plot[smooth,tension=.55] coordinates {(71.4,68.4) (80.6,62.6) (87.9,58.9) (96.5,55.6) (105.5,52.7)}
+      plot[smooth,tension=.55] coordinates {(105.5,52.7) (117.3,39.6) (126.8,31.3) (133.1,27.1) (138.4,24) (147.6,19.7) (157,16.3) (163.2,14.3)}
+      -- plot[smooth,tension=.55] coordinates {(163.2,25.3) (156.5,28.5) (151.1,30.7)}
+      -- plot[smooth,tension=.55] coordinates {(151.1,30.7) (145.4,35) (137.7,43.2) (133.6,48.9) (131.1,53.4)}
+      -- (131.1,138.6) -- (98.3,138.6) -- (98.3,72.1) -- plot[smooth,tension=.55] coordinates {(98.3,72.1) (89.4,77.3) (78.6,81.2)}
+      -- (78.6,138.6) -- (50.5,138.6) -- cycle;
+  \draw[ax] (O) -- (20.3,13.4);
+  \draw[ax] (O) -- (146.3,138.6);
+  \draw[ln] (20.3,114.2) -- (34.9,100.4) -- (37.4,93.9) -- (50.5,81.6) -- (64.3,68.9) -- (71.4,68.4)
+      plot[smooth,tension=.55] coordinates {(71.4,68.4) (80.6,62.6) (87.9,58.9) (96.5,55.6) (105.5,52.7)}
+      plot[smooth,tension=.55] coordinates {(105.5,52.7) (117.3,39.6) (126.8,31.3) (133.1,27.1) (138.4,24) (147.6,19.7) (157,16.3) (163.2,14.3)};
+  \draw[ln] (50.5,81.6) -- (50.5,138.6);
+  \draw[ln] (78.6,138.6) -- (78.6,81.2) plot[smooth,tension=.55] coordinates {(78.6,81.2) (89.4,77.3) (98.3,72.1)} -- (98.3,138.6);
+  \draw[ln] (131.1,138.6) -- (131.1,53.4) plot[smooth,tension=.55] coordinates {(131.1,53.4) (133.6,48.9) (137.7,43.2) (145.4,35) (151.1,30.7)}
+      plot[smooth,tension=.55] coordinates {(151.1,30.7) (156.5,28.5) (163.2,25.3)};
+  \draw[line width=.6pt] (20.3,52.9) -- (27.6,52.9) (20.3,114.2) -- (27.6,114.2);
+  \draw[line width=.6pt,dash pattern=on 5pt off 2.2pt,line cap=butt] (20.3,81.6) -- (50.5,81.6);
+  \node at (20,6.5) {$c(z)$};
+  \node at (152,138.2) {$z$};
+  \node at (51.8,146.5) {$z_1$};
+  \node[anchor=east] at (19.5,51.3) {$p_2^{-1}$};
+  \node[anchor=east] at (19.5,79.9) {$p_1^{-1}$};
+  \node[anchor=east] at (17.5,114.6) {$c_0$};
+\end{tikzpicture}%

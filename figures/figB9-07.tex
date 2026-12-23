@@ -1,0 +1,25 @@
+% Box 9.7: the contours C (figure A) and C_2 (figure B, through the origin). Curves traced from the scan.
+% scan: 450 135 197 365 293
+\begin{tikzpicture}[scan,ax/.style={line width=.9pt,-{Latex[length=2.6mm,width=1.7mm]}},cont/.style={black!50,line width=1.6pt,line cap=butt},
+    tip/.style={cont,-{Stealth[length=2.8mm,width=2.3mm,inset=.7mm]}},cross/.style={line width=.8pt}]
+  % A
+  \draw[cont] (75,38.5) -- (36.1,38.5) plot[smooth,tension=.55] coordinates {(36.1,38.5) (33.1,39.3) (31.2,41.4) (30.4,45.1) (31.2,48.8) (33.1,50.8) (36.1,51.6)} -- (75,51.6);
+  \draw[tip] (47,38.5) -- (54.4,38.5);
+  \draw[tip] (57,51.6) -- (49.4,51.6);
+  \draw[ax] (29.1,81) -- (29.1,6.3);
+  \draw[ax] (14.8,45.1) -- (99.6,45.1);
+  \foreach \x in {35.4,43.5,51.5,59.1,67.2} \draw[cross] (\x-1.5,42.8) -- (\x+1.5,47.4) (\x-1.5,47.4) -- (\x+1.5,42.8);
+  \node[anchor=east] at (25,9.5) {$\operatorname{Im}\nu$};
+  \node at (92.8,54.8) {$\operatorname{Re}\nu$};
+  \node at (54.5,31.6) {$C$};
+  \node at (9,87) {\textbf{A}};
+  % B
+  \draw[cont] plot[smooth,tension=.55] coordinates {(140.4,78.8) (143.8,73.5) (150,65.7) (155,60.5) (160.1,55.8) (168.6,49) (173.7,45.1) (182.4,39) (190.2,32.7) (196.7,26.2) (200.4,22) (205.1,14.4) (208.1,8.4) (209.6,4.6)};
+  \draw[tip] (199.8,22.8) -- (203.4,17.6);
+  \draw[ax] (173.7,81) -- (173.7,6.3);
+  \draw[ax] (139.8,45.1) -- (222.2,45.1);
+  \foreach \x in {143.8,151.3,159.2,166.5} \draw[cross] (\x-1.5,42.8) -- (\x+1.5,47.4) (\x-1.5,47.4) -- (\x+1.5,42.8);
+  \node at (204.3,32) {$C_2$};
+  \node at (157.5,68.3) {$C_2$};
+  \node at (134,87) {\textbf{B}};
+\end{tikzpicture}%

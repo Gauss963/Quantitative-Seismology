@@ -860,13 +860,18 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 86.
 )
 \Hy@SectionHShift=\skip66
-)
-\c@partsi=\count347
-\enitdp@parts=\count348
-\c@romanlisti=\count349
-\enitdp@romanlist=\count350
+) (bookmark.sty
+Package: bookmark 2020-11-06 v1.29 PDF bookmarks (HO)
 
-(TeXGyreTermesX.fontspec)
+(bkm-dvipdfm.def
+File: bkm-dvipdfm.def 2020-11-06 v1.29 bookmark driver for dvipdfm (HO)
+\BKM@id=\count347
+))
+\c@partsi=\count348
+\enitdp@parts=\count349
+\c@romanlisti=\count350
+\enitdp@romanlist=\count351
+ (TeXGyreTermesX.fontspec)
 
 Package fontspec Info: Font family 'TeXGyreTermesX(0)' created for font
 (fontspec)             'TeXGyreTermesX' with options [Ligatures = TeX,Scale =
@@ -923,60 +928,60 @@ language=dflt;-ss05;+tnum;+lnum;+smcp;+pcap;mapping=tex-text;"
 ;language=dflt;-ss05;+tnum;+lnum;+smcp;+pcap;mapping=tex-text;"
 
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 10.95pt on input line 251.
+(Font)              scaled to size 10.95pt on input line 255.
  (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 251.
+LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 255.
 LaTeX Font Info:    Trying to load font information for OML+ntxmi on input line
- 251.
+ 255.
  (omlntxmi.fd
 File: omlntxmi.fd 2015/08/25 Fontinst v1.933 font definitions for OML/ntxmi.
 )
-LaTeX Font Info:    ... okay on input line 251.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 251.
-LaTeX Font Info:    ... okay on input line 251.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 251.
-LaTeX Font Info:    ... okay on input line 251.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 251.
-LaTeX Font Info:    ... okay on input line 251.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 251.
+LaTeX Font Info:    ... okay on input line 255.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 255.
+LaTeX Font Info:    ... okay on input line 255.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 255.
+LaTeX Font Info:    ... okay on input line 255.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 255.
+LaTeX Font Info:    ... okay on input line 255.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 255.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 2
-51.
- (ts1cmr.fd
+55.
+
+(ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 251.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 251.
-LaTeX Font Info:    ... okay on input line 251.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 251.
-LaTeX Font Info:    ... okay on input line 251.
-LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 251.
+LaTeX Font Info:    ... okay on input line 255.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 255.
+LaTeX Font Info:    ... okay on input line 255.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 255.
+LaTeX Font Info:    ... okay on input line 255.
+LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 255.
 LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 
-251.
+255.
  (untxexa.fd
 File: untxexa.fd 2012/04/16 Fontinst v1.933 font definitions for U/ntxexa.
 )
-LaTeX Font Info:    ... okay on input line 251.
-LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 251.
+LaTeX Font Info:    ... okay on input line 255.
+LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 255.
 LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line
- 251.
-
-(lmsntxsy.fd
+ 255.
+ (lmsntxsy.fd
 File: lmsntxsy.fd 2016/07/02 Fontinst v1.933 font definitions for LMS/ntxsy.
 )
-LaTeX Font Info:    ... okay on input line 251.
-LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 251.
+LaTeX Font Info:    ... okay on input line 255.
+LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 255.
 LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input lin
-e 251.
+e 255.
  (lmxntxexx.fd
 File: lmxntxexx.fd 2016/07/03 Fontinst v1.933 font definitions for LMX/ntxexx.
 )
-LaTeX Font Info:    ... okay on input line 251.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 251.
-LaTeX Font Info:    ... okay on input line 251.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 251.
-LaTeX Font Info:    ... okay on input line 251.
+LaTeX Font Info:    ... okay on input line 255.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 255.
+LaTeX Font Info:    ... okay on input line 255.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 255.
+LaTeX Font Info:    ... okay on input line 255.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -1012,11 +1017,11 @@ LaTeX Font Info:    ... okay on input line 251.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \microtypecontext on input line 251.
-Package microtype Info: Applying patch `item' on input line 251.
-Package microtype Info: Applying patch `toc' on input line 251.
-Package microtype Info: Applying patch `eqnum' on input line 251.
-Package microtype Info: Applying patch `footnote' on input line 251.
+LaTeX Info: Redefining \microtypecontext on input line 255.
+Package microtype Info: Applying patch `item' on input line 255.
+Package microtype Info: Applying patch `toc' on input line 255.
+Package microtype Info: Applying patch `eqnum' on input line 255.
+Package microtype Info: Applying patch `footnote' on input line 255.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: No adjustment of tracking.
@@ -1029,7 +1034,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 251.
+Package hyperref Info: Link coloring OFF on input line 255.
 (nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (refcount.sty
@@ -1037,46 +1042,41 @@ Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 ) (gettitlestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
-\c@section@level=\count351
+\c@section@level=\count352
 )
-LaTeX Info: Redefining \ref on input line 251.
-LaTeX Info: Redefining \pageref on input line 251.
-LaTeX Info: Redefining \nameref on input line 251.
- (main.out) (main.out)
-\@outlinefile=\write4
-\openout4 = `main.out'.
-
-Package hyperref Info: Option `pageanchor' set `false' on input line 257.
+LaTeX Info: Redefining \ref on input line 255.
+LaTeX Info: Redefining \pageref on input line 255.
+LaTeX Info: Redefining \nameref on input line 255.
+Package hyperref Info: Option `pageanchor' set `false' on input line 261.
 File: cover/quantitative-seismology-cover.pdf Graphic file (type pdf)
 <use cover/quantitative-seismology-cover.pdf>
-
-[1
+ [1
 
 
 ] [2
 
 ]
-Package hyperref Info: Option `pageanchor' set `true' on input line 267.
+Package hyperref Info: Option `pageanchor' set `true' on input line 271.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
-(Font)              scaled to size 10.95pt on input line 269.
+(Font)              scaled to size 10.95pt on input line 273.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `texgyreheros' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
-(Font)              scaled to size 38.0pt on input line 273.
+(Font)              scaled to size 38.0pt on input line 277.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
-(Font)              scaled to size 14.4pt on input line 275.
+(Font)              scaled to size 14.4pt on input line 279.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
-(Font)              scaled to size 17.28pt on input line 277.
+(Font)              scaled to size 17.28pt on input line 281.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 279.
+(Font)              scaled to size 10.0pt on input line 283.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 288.
+(Font)              scaled to size 9.0pt on input line 292.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 288.
+(Font)              scaled to size 9.0pt on input line 292.
 LaTeX Font Info:    Trying to load font information for OT1+minntx on input lin
-e 288.
+e 292.
  (ot1minntx.fd
 File: ot1minntx.fd 2022/01/20 v1.0 font definition file for OT1/minntx
 )
@@ -1085,30 +1085,31 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 
-288.
- (untxmia.fd
+292.
+
+(untxmia.fd
 File: untxmia.fd 2018/04/14 Fontinst v1.933 font definitions for U/ntxmia.
 )
 LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 
-288.
+292.
  (untxsym.fd
 File: untxsym.fd 2015/03/20 Fontinst v1.933 font definitions for U/ntxsym.
 )
 LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 
-288.
+292.
  (untxsyc.fd
 File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
 )
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 7.3pt on input line 288.
+(Font)              scaled to size 7.3pt on input line 292.
  [1
 
 
 ]
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
-(Font)              scaled to size 25.0pt on input line 292.
+(Font)              scaled to size 25.0pt on input line 296.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/b/n' will be
-(Font)              scaled to size 25.0pt on input line 292.
+(Font)              scaled to size 25.0pt on input line 296.
  (main.toc
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/b/n' will be
 (Font)              scaled to size 10.95pt on input line 1.
@@ -1120,14 +1121,14 @@ LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
 (Font)              scaled to size 8.0pt on input line 6.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
 (Font)              scaled to size 12.0pt on input line 36.
-
-[5
+ [5
 
 ] [6] [7])
-\tf@toc=\write5
-\openout5 = `main.toc'.
+\tf@toc=\write4
+\openout4 = `main.toc'.
 
- (preface [8]
+ (preface
+[8]
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/b/n' will be
 (Font)              scaled to size 10.95pt on input line 4.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/b/n' will be
@@ -1143,10 +1144,6 @@ Chapter 1.
 
 ] [2] [3] [4] [5] [6] [7]) (chapter2 [8]
 Chapter 2.
-
-Package hyperref Warning: Difference (2) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 11.
-
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
 (Font)              scaled to size 12.0pt on input line 11.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/it' will be
@@ -1265,16 +1262,7 @@ LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
 (Font)              scaled to size 6.0pt on input line 211.
 ) (figures/fig4-16) (figures/fig4-17) [83] [84]
 (figures/fig4-18) (figures/fig4-19) [85] [86] [87] (figures/fig4-20) [88]
-[89] [90] [91] [92]
-Overfull \hbox (1.00145pt too wide) in paragraph at lines 1282--1284
-\TU/TeXGyreTermesX(0)/m/n/10.95 Because of the symmetry of the right-hand side,
- we immediately find the reciprocity $\LMS/ntxsy/m/n/10.95 R¹\OT1/minntx/b/n/10
-.95 x\OML/ntxmi/m/it/10.95 ; \OML/ntxmi/b/it/10.95 ^^X\LMS/ntxsy/m/n/10.95 º\OM
-L/ntxmi/m/it/10.95 c\LMS/ntxsy/m/n/10.95 ¹\OML/ntxmi/b/it/10.95 ^^X\LMS/ntxsy/m
-/n/10.95 º \U/ntxmia/m/it/10.95 =
- []
-
-[93] [94]) (chapter5 [95]
+[89] [90] [91] [92] [93] [94]) (chapter5 [95]
 Chapter 5.
 (figures/fig5-01) [96
 
@@ -1291,69 +1279,34 @@ LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
 (Font)              scaled to size 5.91296pt on input line 545.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
 (Font)              scaled to size 4.45502pt on input line 545.
-
-Overfull \hbox (0.51134pt too wide) in paragraph at lines 540--551
- [][] 
- []
-
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
 (Font)              scaled to size 6.1pt on input line 577.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
 (Font)              scaled to size 7.3pt on input line 581.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
 (Font)              scaled to size 5.5pt on input line 581.
-[113] [114]
-Underfull \hbox (badness 1097) in paragraph at lines 629--630
-[]\TU/TeXGyreTermesX(0)/m/n/10.95 Equation [](5.42)[] is a constraint on the fi
-rst column of the scattering matrix for a solid/solid
- []
-
-[115] [116] [117] [118] [119] (figures/fig5-10) [120] [121] [122]
-(figures/fig5-11) [123] [124] [125] [126] [127]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1034.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1034.
-
+ [113] [114] [115] [116] [117] [118] [119]
+(figures/fig5-10) [120] [121] [122] (figures/fig5-11) [123] [124] [125]
+[126] [127]
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
 (Font)              scaled to size 8.8pt on input line 1034.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
 (Font)              scaled to size 6.6pt on input line 1034.
-[128] [129] (figures/fig5-12) [130] (figures/fig5-13) [131] [132] [133]
-[134] [135] [136] (figures/fig5-14) (figures/fig5-15) [137] [138] [139]
-[140] (figures/fig5-16) (figures/fig5-17) [141] (figures/fig5-18) [142]
-[143] [144] [145] [146] [147]) (chapter6 [148]
+ [128] [129] (figures/fig5-12) [130] (figures/fig5-13) [131]
+[132] [133] [134] [135] [136] (figures/fig5-14) (figures/fig5-15) [137]
+[138] [139] [140] (figures/fig5-16) (figures/fig5-17) [141] (figures/fig5-18)
+[142] [143] [144] [145] [146] [147]) (chapter6 [148]
 Chapter 6.
 [149
 
-] (figures/fig6-01) [150] (figures/fig6-02) [151] [152]
-Underfull \hbox (badness 4660) in paragraph at lines 110--111
-[]\TU/TeXGyreTermesX(0)/m/n/10.95 The integral over $\OML/ntxmi/m/it/10.95 ^^^[
-]$ \TU/TeXGyreTermesX(0)/m/n/10.95 in [](6.6)[] can be given explicitly, using 
-the relation $\OT1/minntx/m/n/10.95 2\OML/ntxmi/m/it/10.95 ^^YJ[]\LMS/ntxsy/m/n
-/10.95 ¹\OML/ntxmi/m/it/10.95 k[]r\LMS/ntxsy/m/n/10.95 º \U/ntxmia/m/it/10.95 =
-
- []
-
-[153] (figures/fig6-03) (figures/figB6-02) [154] [155] [156] (figures/fig6-04)
+] (figures/fig6-01) [150] (figures/fig6-02) [151] [152] [153]
+(figures/fig6-03) (figures/figB6-02) [154] [155] [156] (figures/fig6-04)
 [157] (figures/fig6-05) (figures/figB6-03) [158] (figures/fig6-06) [159]
 (figures/fig6-07) [160] (figures/fig6-08) (figures/fig6-09) (figures/figB6-04ab
 ) (figures/figB6-04c) (figures/figB6-04de) [161] [162] [163] [164]
-(figures/fig6-10) [165]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 426.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 426.
-
-[166] (figures/fig6-11) [167] [168] [169] (figures/fig6-12) [170] [171]
-[172] [173] [174] (figures/fig6-13) [175] (figures/sk6-1) (figures/fig6-14)
-[176] [177] (figures/fig6-15
+(figures/fig6-10) [165] [166] (figures/fig6-11) [167] [168] [169]
+(figures/fig6-12) [170] [171] [172] [173] [174] (figures/fig6-13) [175]
+(figures/sk6-1) (figures/fig6-14) [176] [177] (figures/fig6-15
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
 (Font)              scaled to size 7.6pt on input line 43.
 LaTeX Font Info:    Calculating math sizes for size <7.6> on input line 43.
@@ -1363,15 +1316,11 @@ LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
 (Font)              scaled to size 5.54796pt on input line 43.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
 (Font)              scaled to size 4.18002pt on input line 43.
-) [178] [179] [180]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 974.
-
-[181] [182] (figures/fig6-16) [183] (figures/fig6-17) [184] (figures/fig6-18)
-(figures/fig6-19) [185] [186] [187] [188] (figures/fig6-20) [189] [190]
-[191] (figures/fig6-21) [192] [193] (figures/fig6-22) [194] [195] [196])
-(chapter7 [197]
+) [178] [179]
+[180] [181] [182] (figures/fig6-16) [183] (figures/fig6-17) [184]
+(figures/fig6-18) (figures/fig6-19) [185] [186] [187] [188] (figures/fig6-20)
+[189] [190] [191] (figures/fig6-21) [192] [193] (figures/fig6-22) [194]
+[195] [196]) (chapter7 [197]
 Chapter 7.
 [198
 
@@ -1392,19 +1341,11 @@ LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
 (Font)              scaled to size 6.3pt on input line 15.
 ) (figures/figB7-7e) [221] [222] [223] [224] [225] [226]
 [227] [228] [229] (figures/fig7-06) [230] [231] [232] [233] (figures/fig7-07)
-[234] [235] [236] [237] (figures/fig7-08) [238] [239]
-Underfull \hbox (badness 2158) in paragraph at lines 1469--1470
-[]\TU/TeXGyreTermesX(0)/m/n/10.95 Evaluation of the double integral in [](7.123
-)[] is simplified by using Cartesians, recognizing
- []
-
-[240] [241] [242] (figures/fig7-09) [243] [244] [245] [246] (figures/fig7-10)
-(figures/fig7-11) (figures/fig7-12) [247] [248] (figures/fig7-13) [249]
-[250] (figures/fig7-14) [251] [252] (figures/fig7-15) [253] (figures/fig7-16)
-[254] (figures/fig7-17) (figures/fig7-18) [255] (figures/fig7-19) [256]
-[257] [258] (figures/fig7-20) (figures/fig7-21) [259] (figures/figP7-01)
-[260] [261] [262] [263]) [264] (main.aux)
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: D03AA64C0B659B16B43E4DC08A90D56B;41414.
- )
-Output written on main.xdv (276 pages, 10481920 bytes).
+[234] [235] [236] [237] (figures/fig7-08) [238] [239] [240] [241] [242]
+(figures/fig7-09) [243] [244] [245] [246] (figures/fig7-10) (figures/fig7-11)
+(figures/fig7-12) [247] [248] (figures/fig7-13) [249] [250] (figures/fig7-14)
+[251] [252] (figures/fig7-15) [253] (figures/fig7-16) [254] (figures/fig7-17)
+(figures/fig7-18) [255] (figures/fig7-19) [256] [257] [258] (figures/fig7-20)
+(figures/fig7-21) [259] (figures/figP7-01) [260] [261] [262] [263]) [264]
+(main.aux) )
+Output written on main.xdv (276 pages, 10481680 bytes).

@@ -1,0 +1,53 @@
+% Fig. 9.30: saddle points near a caustic. Curves traced from the scan; the paths run through the saddle points.
+% scan: 454 112 72 384 338
+\begin{tikzpicture}[scan,ln/.style={line width=1.2pt},ax/.style={line width=.9pt,-{Latex[length=2.6mm,width=1.7mm]}},cont/.style={black!40,line width=1.6pt,line cap=butt},
+    tip/.style={cont,-{Stealth[length=3.2mm,width=2.4mm,inset=.7mm]}},sad/.style={line width=.9pt}]
+  % (a)
+  \draw[ax] (23,92.2) -- (23,14.4);
+  \draw[ax] (23,92.2) -- (123.7,92.2);
+  \draw[line width=.8pt] (34.6,88.6) -- (34.6,95.7);
+  \draw[ln] plot[smooth,tension=.55] coordinates {(34,64.1) (43.6,56.5) (47.5,52.6) (55.4,44.4) (69.3,28.6) (78,17.4) (86.8,5.5)};
+  \draw[ln] plot[smooth,tension=.55] coordinates {(34,64.1) (46.6,56) (62.6,46.8) (75.6,39.8) (90,32.6) (104.3,26)};
+  \node at (14.6,17.5) {$T$};
+  \node at (36.2,102) {$\Delta_{\mathrm c}$};
+  \node at (119.6,101.5) {$\Delta$};
+  \node at (8.8,119.8) {(\textbf{a})};
+  % (b)
+  \draw[tip] plot[smooth,tension=.55] coordinates {(161.9,112.6) (168.9,109.2) (174.7,105.2) (181.2,99.2) (185.5,94.8) (188.9,90.8) (191.6,87.2) (194,84.5) (196.5,82.9) (198.8,82.4) (201.1,82.9) (203.6,84.7) (206.5,87.9)
+    (209,90.8) (212,94.4) (216.4,99.4) (222.7,105.2) (228.9,109.4) (235.8,112.4) (246.8,114.7)};
+  \draw[ax] (160.2,90.8) -- (160.2,13);
+  \draw[ax] (160.2,90.8) -- (262,90.8);
+  \draw[sad] plot[smooth,tension=.6] coordinates {(189.4,84) (188.9,87.2) (187.6,89.8) (185.7,92.1) (182.7,94)} plot[smooth,tension=.6] coordinates {(195.3,88) (192.6,89.3) (190.6,91) (189.3,93.4) (188.2,97.7)};
+  \draw[sad] plot[smooth,tension=.6] coordinates {(208.3,83.3) (209,87.2) (210.4,89.9) (212.2,91.7) (215,93.4)} plot[smooth,tension=.6] coordinates {(202,87.8) (205,89.2) (207.3,91.2) (208.7,93.6) (209.9,97.2)};
+  \foreach \x in {188.9,198.7,209} \fill (\x,90.8) circle[radius=1.5];
+  \node[anchor=east] at (155.5,17.3) {$\operatorname{Im}p$};
+  \node at (195.5,39.5) {$\Delta_{\mathrm c}<\Delta_0$};
+  \node at (182,84.3) {$p''$};
+  \node at (217,84.3) {$p'$};
+  \node at (199.5,99) {$p_{\mathrm c}$};
+  \node at (232.8,102.6) {$\Gamma$};
+  \node at (257,101) {$\operatorname{Re}p$};
+  \node at (153.5,119) {(\textbf{b})};
+  % (c)
+  \draw[tip] plot[smooth,tension=.55] coordinates {(32,252.5) (45.9,242.6) (55.8,236.6) (62.9,233.2) (67.5,231.8) (72.4,231.3) (77.3,232.1) (83.9,234.7) (92.9,239.6) (106.5,248.1) (113.4,251.1) (124.3,252.8)};
+  \draw[ax] (24.2,222) -- (24.2,149.4);
+  \draw[line width=.9pt] (24.2,222) -- (79,222);
+  \draw[ax] (89.6,222) -- (125,222);
+  \draw[sad] plot[smooth,tension=.6] coordinates {(67.8,203.8) (69.5,208) (69.8,211.5) (68.7,216)} plot[smooth,tension=.6] coordinates {(75.6,203.8) (74.2,208) (74.2,211.8) (75.6,216)};
+  \draw[sad] plot[smooth,tension=.6] coordinates {(66.4,227.8) (70,229) (74.5,229) (79,226.9)} plot[smooth,tension=.6] coordinates {(66.5,234.9) (70.5,233.5) (74.5,233.6) (79,235.6)};
+  \foreach \p in {(72,210.2),(72.4,222),(72.4,231.3)} \fill \p circle[radius=1.5];
+  \node at (56.3,175) {$\Delta_0<\Delta_{\mathrm c}$};
+  \node at (61.6,210) {$p''$};
+  \node at (84.4,222) {$p_{\mathrm c}$};
+  \node at (73,241.2) {$p'$};
+  \node at (111,240) {$\Gamma$};
+  \node at (10.6,256.6) {(\textbf{c})};
+  % (d)
+  \draw[tip] (171.7,235) -- (202.4,221) -- (229.8,233.2);
+  \draw[ax] (161.4,221) -- (161.4,149.4);
+  \draw[ax] (161.4,221) -- (262,221);
+  \fill (202.4,221) circle[radius=1.5];
+  \node at (204.2,212.6) {$p_{\mathrm c}$};
+  \node at (225,240) {$\Gamma$};
+  \node at (154.4,255.8) {(\textbf{d})};
+\end{tikzpicture}%

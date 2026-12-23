@@ -1,0 +1,15 @@
+% Fig. 10.15: the grid interval l allowed by the two conditions l << r_min and l << lambda_min.
+% scan: 528 215 75 370 175
+\begin{tikzpicture}[scan,ax/.style={line width=.9pt,-{Latex[length=2.6mm,width=1.8mm]}},
+    declare function={li(\x)=78-.9063*(\x-11.3);}] % the inclined line
+  \pgfmathsetmacro\xi{11.3+(78-41.2)/.9063}
+  \fill[black!43] (11.3,78) -- (\xi,41.2) -- (134.2,41.2) -- (134.2,78) -- cycle;
+  \draw[line width=.8pt] (11.3,78) -- (86,{li(86)});
+  \draw[line width=.8pt,line cap=butt] (11.3,41.2) -- (134.2,41.2);
+  \draw[ax] (11.3,78) -- (11.3,7.3);
+  \draw[ax] (11.3,78) -- (140.5,78);
+  \node at (5,21) {$l$};
+  \node at (125,86.5) {$r_{\min}$};
+  \node at (126,32.4) {$l=\eps\lambda_{\min}$};
+  \node[rotate=42.2] at (63.5,21.7) {$l=\eps' r_{\min}$};
+\end{tikzpicture}%

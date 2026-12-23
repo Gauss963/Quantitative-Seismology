@@ -1,0 +1,41 @@
+% Fig. 12.8: measurement of strain and tilt.
+% scan: 617 135 78 360 270
+\begin{tikzpicture}[scan,line width=.8pt,ar/.style={-{Latex[length=2.3mm,width=1.4mm]}},
+  tri/.pic={\fill (0,-2.7) -- (2.4,1.7) -- (-2.4,1.7) -- cycle;}]
+  \pic at (53.1,8.9) {tri};
+  \draw[line width=2.4pt] (26.4,77.6) -- (60.2,20.8);
+  \fill (60.2,20.8) circle[radius=2.2pt];
+  \pic at (26.4,79.2) {tri};
+  \node[anchor=west,inner sep=0pt] at (60.3,8.1) {$P_2\,(x+\delta x,\,y+\delta y,\,z+\delta z)$};
+  \node[anchor=west,inner sep=0pt] at (66.2,20.8) {$P_1'$};
+  \node[anchor=west,inner sep=0pt] at (46.8,51.4) {Rigid bar fixed to $P_1$};
+  \node[anchor=west,inner sep=0pt] at (33.4,79.8) {$P_1\,(x,y,z)$};
+  \node at (8,88.8) {(\textbf{a})};
+  \pic at (195.8,8.6) {tri};
+  \draw[line width=2.4pt] (169.3,77.4) -- (192.4,16.4);
+  \fill (192.4,16.4) circle[radius=2.2pt];
+  \pic at (169.3,78.9) {tri};
+  \node[anchor=west,inner sep=0pt] at (202,8.1) {$P_2$};
+  \node[anchor=west,inner sep=0pt] at (197.6,17.8) {$P_1'$};
+  \node[anchor=west,inner sep=0pt] at (177,79.6) {$P_1$};
+  \node at (155.2,88.8) {(\textbf{b})};
+  % (c)
+  \fill[black!24] (23.4,136.5) -- (61.5,136.5) -- (61.5,155.4) -- (169.2,155.4) -- (169.2,136.3) -- (207.2,136.3) -- (207.2,160.4) -- (23.4,160.4) -- cycle;
+  \draw[line width=.7pt] (23.4,105) -- (23.4,136.5) (61.5,105) -- (61.5,136.5) (169.2,104.4) -- (169.2,136.3) (207.2,104.4) -- (207.2,136.3);
+  \draw[line width=1.1pt,line cap=butt] (61.5,136) -- (61.5,155.4) -- (169.2,155.4) -- (169.2,136);
+  \draw[line width=1.3pt,line cap=butt] (23.4,136) -- (23.4,160.4) -- (207.2,160.4) -- (207.2,136);
+  \draw[line width=.7pt] (23.4,133.4) .. controls (23.6,135.6) and (24.4,136.4) .. (26.4,136.5) -- (58.5,136.5) .. controls (60.5,136.4) and (61.3,135.6) .. (61.5,133.4)
+    (169.2,133.4) .. controls (169.4,135.4) and (170.2,136.2) .. (172.2,136.3) -- (204.2,136.3) .. controls (206.2,136.2) and (207,135.4) .. (207.2,133.4);
+  \draw[line width=.6pt] (11.8,136.5) -- (22.2,136.5) (11.8,160.4) -- (22.4,160.4) (208.6,136.1) -- (218,136.1) (208.6,160.2) -- (218,160.2)
+    (23.3,162.6) -- (23.3,179.6) (207.3,161.8) -- (207.3,179.6);
+  \draw[ar] (16.4,143.2) -- (16.4,136.8);
+  \draw[ar] (16.4,152.8) -- (16.4,160.2);
+  \draw[ar] (214.2,142.8) -- (214.2,136.4);
+  \draw[ar] (214.2,152.6) -- (214.2,159.9);
+  \node at (16.4,148) {$h_1$};
+  \node at (214.2,147.7) {$h_2$};
+  \draw[-{Latex[length=2.8mm,width=1.8mm]}] (113.4,172.5) -- (23.5,172.7);
+  \draw[-{Latex[length=2.8mm,width=1.8mm]}] (121.2,172.5) -- (207.1,172.3);
+  \node at (117.3,172.6) {$L$};
+  \node at (8,184.2) {(\textbf{c})};
+\end{tikzpicture}%

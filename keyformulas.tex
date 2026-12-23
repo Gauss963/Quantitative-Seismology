@@ -1,0 +1,83 @@
+% Quantitative Seismology, 2nd ed. -- Key Formulas: the front and rear endpapers of the book, without folios (source PDF 656--657)
+% Source PDF 656
+\begin{keyformulas}\pdfbookmark[0]{Key Formulas}{keyformulas}%
+A modern form of Stokes' solution, giving the component of displacement in the $x_n$ direction due to the force $\vect F(t)$ applied at position $\bg\xi$, is
+\begin{equation}
+\begin{aligned}
+u_n(\vect x,t)=F_p*G_{np}={}&\frac{1}{4\pi\rho}(3\gamma_n\gamma_p-\delta_{np})\frac{1}{r^3}\int_{r/\alpha}^{r/\beta}\tau F_p(t-\tau)\,d\tau\\
+&+\frac{1}{4\pi\rho\alpha^2}\gamma_n\gamma_p\frac1rF_p\left(t-\frac r\alpha\right)\\
+&-\frac{1}{4\pi\rho\beta^2}(\gamma_n\gamma_p-\delta_{np})\frac1rF_p\left(t-\frac r\beta\right).
+\end{aligned} \eqnkey{4.27}
+\end{equation}
+\keyrule
+The far-field displacement due to a point source dislocation of strength $M_0(t)$ is
+\begin{equation}
+\vect u(\vect x,t)=\frac{1}{4\pi\rho\alpha^3}\vect A^{FP}\frac1r\dot M_0\left(t-\frac r\alpha\right)+\frac{1}{4\pi\rho\beta^3}\vect A^{FS}\frac1r\dot M_0\left(t-\frac r\beta\right), \eqnkey{4.32}
+\end{equation}
+where the far-field radiation patterns are given by
+\begin{equation}
+\vect A^{FP}=\sin2\theta\cos\phi\,\uv r\qquad\text{and}\quad\vect A^{FS}=\cos2\theta\cos\phi\,\hat{\bg\theta}-\cos\theta\sin\phi\,\hat{\bg\phi}. \eqnkey{4.33}
+\end{equation}
+\keyrule
+The definition of geometric spreading along a ray tube is
+\begin{equation}
+\scr R(\vect x,\bg\xi)=\sqrt{\frac{dA}{d\Omega}}. \eqnkey{4.61}
+\end{equation}
+\keyrule
+Generalization of far-field displacement \er{4.32}, for a point-source moment tensor, to give $P$, $SV$, and $SH$ components in a spherically symmetric Earth according to geometric ray theory:
+\begin{equation}
+\begin{aligned}
+\vect u^P(\vect x,t)&=\left(\frac{\bg\gamma\cdot\dot{\vect M}\left(t-T^P\right)\cdot\bg\gamma}{4\pi\,\sqrt{\rho(\bg\xi)\,\rho(\vect x)\,\alpha(\bg\xi)\,\alpha(\vect x)}\,\alpha^2(\bg\xi)\,\scr R^P(\vect x,\bg\xi)}\right)\vect l,\\[1ex]
+\vect u^{SV}(\vect x,t)&=\left(\frac{\uv p(\bg\xi)\cdot\dot{\vect M}\left(t-T^S\right)\cdot\bg\gamma}{4\pi\,\sqrt{\rho(\bg\xi)\,\rho(\vect x)\,\beta(\bg\xi)\,\beta(\vect x)}\,\beta^2(\bg\xi)\,\scr R^S(\vect x,\bg\xi)}\right)\uv p(\vect x),\\[1ex]
+\vect u^{SH}(\vect x,t)&=\left(\frac{\hat{\bg\phi}(\bg\xi)\cdot\dot{\vect M}\left(t-T^S\right)\cdot\bg\gamma}{4\pi\,\sqrt{\rho(\bg\xi)\,\rho(\vect x)\,\beta(\bg\xi)\,\beta(\vect x)}\,\beta^2(\bg\xi)\,\scr R^S(\vect x,\bg\xi)}\right)\hat{\bg\phi}(\vect x).
+\end{aligned} \eqnkey{4.97}
+\end{equation}
+\keyrule
+The Rayleigh function $\mathsf{R}(p)$, which is zero for $p=1/c_{\mathrm R}$, is defined as
+\begin{equation}
+\mathsf{R}(p)\equiv\left(\frac{1}{\beta^2}-2p^2\right)^2-4p^2\sqrt{p^2-\frac{1}{\alpha^2}}\sqrt{p^2-\frac{1}{\beta^2}}. \eqnkey{5.56}
+\end{equation}
+\keyrule
+Sections (\sr{5.4}) and (\sr{7.2.2}) cover the motion--stress vector equation
+\[
+\frac{d\vect f(z)}{dz}=\vect A(z)\vect f(z),\quad\text{solved by}\quad\vect f=\vect F\vect w=\vect E\bg\Lambda\vect w.
+\]
+\end{keyformulas}
+
+% Source PDF 657
+\begin{keyformulas}%
+Formulas for the quality factor, $Q$, used to characterize attenuation:
+\begin{equation*}
+\frac{1}{Q(\omega)}=-\frac{\Delta E}{2\pi E}=-\frac{\operatorname{Im}M(\omega)}{\operatorname{Re}M(\omega)}. \tag{Box~\br{5.7} and \er{5.86}}
+\end{equation*}
+\keyrule
+The excitation of Love waves by a point-source moment tensor is
+\begin{align*}
+\vect u^{\mathrm{LOVE}}(\vect x,\omega)={}&\sum_n\frac{l_1(z)}{8cUI_1}\sqrt{\frac2{\pi k_nr}}\exp\left[i\left(k_nr+\frac\pi4\right)\right] \tag{\er{7.149} and \er{7.148}}\\
+&\times\biggl\{ik_nl_1(h)[M_{xx}\sin\phi\cos\phi-M_{yx}\cos^2\phi+M_{xy}\sin^2\phi\\
+&-M_{yy}\sin\phi\cos\phi]-\frac{dl_1}{dz}\bigg|_h[M_{xz}\sin\phi-M_{yz}\cos\phi]\biggr\}\,\hat{\bg\phi}.
+\end{align*}
+\keyrule
+The excitation of Rayleigh waves by a point-source moment tensor has vertical component given by
+\begin{equation}
+\begin{aligned}
+u_z^{\mathrm{RAYLEIGH}}={}&\sum_n\frac{r_2(z)}{8cUI_1}\sqrt{\frac2{\pi k_nr}}\exp\left[i\left(k_nr+\frac\pi4\right)\right]\times\biggl\{k_nr_1(h)[M_{xx}\cos^2\phi\\
+&+(M_{xy}+M_{yx})\sin\phi\cos\phi+M_{yy}\sin^2\phi]+i\frac{dr_1}{dz}\bigg|_h[M_{xz}\cos\phi\\
+&+M_{yz}\sin\phi]-ik_nr_2(h)[M_{zx}\cos\phi+M_{zy}\sin\phi]+\frac{dr_2}{dz}\bigg|_hM_{zz}\biggr\}.
+\end{aligned} \eqnkey{7.150}
+\end{equation}
+\keyrule
+Seismic displacement as an explicit sum of normal modes excited by a point-source moment tensor is given by:\ednotetext{This is equation \er{8.38}, not \er{8.39}.}
+\begin{equation*}
+\vect u(\vect x,t)=\sum_i[{}_ie_{pq}^*(\vect x_{\mathrm s})\dot M_{pq}(t)]*{}_i\vect u(\vect x)\left(\frac{1-\exp(-\omega_it/2Q_i)\cos\omega_it}{\omega_i^2}\right). \tag{\reflink{eq:8.39}{8.39}$\ednotemark$}
+\end{equation*}
+\keyrule
+The ray parameter is used in Chapters \chr{4}, \chr{5}, \chr{6}, \chr{8}, and~\chr{9} in several ways, sometimes as a constant (along a ray), sometimes as a real or a complex variable (to specify different rays or the angle of incidence at an interface), and also for integration (to evaluate the total field radiated by a particular source):
+\[
+\text{ray parameter}=\text{horizontal slowness}=p=\frac{r\sin i}{v}=\frac{r_p}{v(r_p)}=\frac{dT}{d\Delta}=\frac{l+\half}{\omega}.
+\]
+A general Cagniard path for a ray that may cross numerous layers is given by solving for $p=p(t)$ where
+\begin{equation*}
+t=p\times\text{horizontal distance}+\int_{\text{ray path}}(\text{vertical slowness})\;dz. \tag{\er{9.4} and \er{9.5}}
+\end{equation*}
+\end{keyformulas}

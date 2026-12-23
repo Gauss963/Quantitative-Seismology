@@ -1,0 +1,16 @@
+% Fig. 11.5: rectangular surface around the crack tip.
+% scan: 557 90 73 315 230
+\begin{tikzpicture}[scan,ar/.style={line width=.9pt,-{Latex[length=2.7mm,width=1.8mm]}},re/.style={line width=.8pt,draw=black!65,line cap=butt,line join=miter}]
+  \fill[black!24] (20.5,83.4) -- (89.1,83.4) arc[start angle=-90,end angle=90,radius=4.6] -- (20.5,92.6) -- cycle;
+  \draw[ar] (93.7,149) -- (93.7,15.5);
+  \draw[ar] (6.3,88) -- (173.5,88);
+  \draw[line width=1.4pt,line cap=butt] (20.5,83.4) -- (89.1,83.4) arc[start angle=-90,end angle=90,radius=4.6] -- (20.5,92.6);
+  \draw[re] (51.8,83.4) -- (51.8,71.9) -- (135.7,71.9) -- (135.7,104.1) -- (51.8,104.1) -- (51.8,92.6);
+  \fill (93.7,71.9) circle[radius=1.8] (93.7,104.1) circle[radius=1.8] (135.7,88) circle[radius=1.8];
+  \node at (94,9) {$y$};
+  \node[anchor=west] at (174,87.7) {$x'=x-vt$};
+  \node at (102.8,65.8) {$+\eps$};
+  \node at (103.5,110.6) {$-\eps$};
+  \node at (43.8,77.2) {$-\delta$};
+  \node at (145.5,81.5) {$+\delta$};
+\end{tikzpicture}%

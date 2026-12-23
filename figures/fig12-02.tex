@@ -1,0 +1,23 @@
+% Fig. 12.2: inertial sensor: mass, spring and dashpot.
+% scan: 609 90 78 215 290
+\begin{tikzpicture}[scan,line width=.9pt,ar/.style={-{Latex[length=2.7mm,width=1.8mm]}}]
+  \draw[line width=.6pt] foreach \k in {0,...,16} {({8.3+6.3*\k},25.4) -- ({17.6+6.03*\k},15.7)};
+  \draw[line width=1.5pt,line cap=butt] (7.2,25.4) -- (114.8,25.4);
+  \node at (60.3,8) {Earth};
+  % spring: 21 turns
+  \draw[line width=1pt] (35,25.4) -- (35,32.2) .. controls (39,32.8) and (42.2,34.3) .. (42.2,37.1)
+    -- plot[smooth,domain=0:21,samples=421,variable=\t] ({35.7+6.5*cos(360*\t)-.23*sin(360*\t)},{37+4.363*\t+.1*cos(360*\t)+3.1*sin(360*\t)})
+    .. controls (42.2,130.5) and (38,132.4) .. (35,132.6) -- (35,136);
+  \fill (35,25.4) circle[radius=2.1pt] (35,136.2) circle[radius=2.1pt];
+  % mass, dashpot
+  \draw[line width=1.3pt] (35.3,151.2) circle[radius=15.4];
+  \node at (35.3,152) {$M$};
+  \draw[line width=1.2pt] (50.7,151.2) -- (90.2,151.2) -- (90.2,82.7) (75.6,82.7) -- (105.6,82.7) (72.4,91.4) -- (72.4,70.9) -- (109.2,70.9) -- (109.2,91.4) (90.2,70.9) -- (90.2,25.4);
+  % dimension and axis
+  \draw[ar] (13.4,75) -- (13.4,26);
+  \draw[ar] (13.4,88.5) -- (13.4,151);
+  \draw[line width=1pt] (7.4,151.2) -- (18.6,151.2);
+  \node at (13.4,81.8) {$\xi(t)$};
+  \draw[ar] (35.3,169.2) -- (35.3,196);
+  \node at (35.3,202) {$x$};
+\end{tikzpicture}%

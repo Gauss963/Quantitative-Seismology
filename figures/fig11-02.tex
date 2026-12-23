@@ -1,0 +1,23 @@
+% Fig. 11.2: the integration path in the complex xi-plane.
+% scan: 551 80 70 300 262
+\begin{tikzpicture}[scan,ar/.style={line width=.9pt,-{Latex[length=2.7mm,width=1.8mm]}},
+    route/.style={line width=1.5pt,draw=black!52},hd/.style={-{Latex[length=2.7mm,width=2.4mm]}}]
+  \draw[ar] (95.3,186.3) -- (95.3,13);
+  \draw[ar] (95.3,100.6) -- (187.8,100.6);
+  \draw[line width=.7pt,line join=miter] plot[domain=0:104,samples=105,variable=\k] ({9+\k*86.3/104},{99.8+1.6*mod(\k,2)});
+  % the circle of radius 68.1 about O ends on the lines 4.3 above and below the axis
+  \pgfmathsetmacro\a{asin(4.3/68.1)}
+  \coordinate (A) at ({95.3-68.1*cos(\a)},96.3); \coordinate (B) at ({95.3-68.1*cos(\a)},104.9);
+  \draw[route,line cap=butt] (B) arc[start angle=180-\a,end angle=-180+\a,radius=68.1] -- (95.3,96.3)
+    arc[start angle=-90,end angle=90,radius=4.3] -- (B);
+  \draw[route,hd] (55,96.3) -- (66,96.3);
+  \draw[route,hd] (71,104.9) -- (60,104.9);
+  \fill[black!52] (A) circle[radius=1.9] (B) circle[radius=1.9];
+  \fill (95.3,100.6) circle[radius=1.8] (125.4,100.6) circle[radius=1.8];
+  \node at (95.3,7.5) {$\operatorname{Im}\xi$};
+  \node[anchor=west] at (189,100.4) {$\operatorname{Re}\xi$};
+  \node at (18.8,94) {$A$};
+  \node at (18.8,108.6) {$B$};
+  \node at (104,109.4) {$O$};
+  \node at (125.4,108.6) {$x$};
+\end{tikzpicture}%

@@ -222,6 +222,30 @@
 \newlist{romanlist}{enumerate}{1}
 \setlist[romanlist]{label=(\roman*),leftmargin=2.6em,labelsep=.6em,itemsep=.6ex,topsep=.8ex,parsep=0pt,listparindent=1.5em}
 
+% ---------- Appendices ----------
+% \appendices switches the chapter openings, running heads and contents to "Appendix 1".
+\newcommand{\appendices}{\appendix\renewcommand{\thechapter}{\arabic{chapter}}%
+  \titleformat{\chapter}[display]
+    {\normalfont\sffamily\raggedleft}
+    {\Large\spaced{Appendix}\enspace\scalebox{5.333}{\fontsize{12}{12}\selectfont\thechapter}}
+    {4pt}
+    {{\titlerule[1.6pt]}\vspace{4ex}\fontsize{25}{31}\selectfont\bfseries}%
+  \renewcommand{\chaptermark}[1]{\markboth{Appendix \thechapter\ /\ \MakeUppercase{##1}}{##1}}%
+  \addtocontents{toc}{\protect\appendixnumbers}}
+\DeclareRobustCommand{\appendixnumbers}{\renewcommand{\numberline}[1]{Appendix ##1:\enspace}}
+\newcommand{\apr}[1]{\reflink{ch:A#1}{#1}} % Appendix~\apr{1}
+% The glossary: \gloss{Air waves} is an entry; the text of a very short one starts at the indent.
+\newlength{\glossindent}\setlength{\glossindent}{2.2em}
+\newenvironment{wavelist}{\begin{list}{}{\leftmargin=\glossindent\itemindent=-\glossindent\labelwidth=0pt\labelsep=0pt
+  \itemsep=.7ex\parsep=0pt\topsep=0pt}}{\end{list}}
+\newcommand{\gloss}[1]{\item[]\sbox0{\textbf{#1}}\ifdim\wd0<1.9em \makebox[\glossindent][l]{\usebox0}\else\textbf{#1}\quad\fi\ignorespaces}
+% Key Formulas: a page between rules; \eqnkey{4.27} repeats an equation under its number in the text.
+\newcommand{\eqnkey}[1]{\tag{\reflink{eq:#1}{#1}}}
+\newcommand{\keyrule}{\par\vspace{1ex}\hrule height .5pt\vspace{2ex}\noindent\ignorespaces}
+\newenvironment{keyformulas}{\clearpage\setlength{\parindent}{0pt}\markboth{KEY FORMULAS}{Key Formulas}%
+  \begin{center}\sffamily\bfseries\large Key Formulas\end{center}\vspace{-1ex}\hrule height 1.6pt\vspace{2.4ex}}
+  {\par\vspace{1ex}\hrule height .5pt\clearpage}
+
 % ---------- Notation ----------
 \newcommand{\vect}[1]{\mathbf{#1}}     % u, x, T, G, ... and tensors M, m
 \newcommand{\bg}[1]{\bm{#1}}           % bold Greek: \bg{\xi}, \bg{\nu}, \bg{\tau}
@@ -310,11 +334,12 @@
 \input{chapter10} % The Seismic Source: Kinematics
 % \input{chapter11} % The Seismic Source: Dynamics
 % \input{chapter12} % Principles of Seismometry
-% \appendix
-% \input{appendix1} % Glossary of Waves
-% \input{appendix2} % Definition of Magnitudes
+\appendices
+\input{appendix1} % Glossary of Waves
+\input{appendix2} % Definition of Magnitudes
 \backmatter
 % \input{bibliography}
 % \input{index}
+\input{keyformulas} % the endpapers of the printed book
 
 \end{document}

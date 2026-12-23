@@ -1,0 +1,16 @@
+% Fig. 11.6: the end region of a crack with cohesive force.
+% scan: 560 175 73 400 240
+\begin{tikzpicture}[scan,ar/.style={line width=1pt,-{Latex[length=2.7mm,width=1.8mm]}}]
+  \fill[black!22] (20.8,95.7) -- (89.6,95.7) arc[start angle=-90,end angle=90,radius=4.6] -- (20.8,104.9) -- cycle;
+  \draw[ar] (94.2,161) -- (94.2,13.5);
+  \draw[ar] (7,100.3) -- (172.3,100.3);
+  \draw[line width=1.5pt,line cap=butt] (20.8,95.7) -- (89.6,95.7) arc[start angle=-90,end angle=90,radius=4.6] -- (20.8,104.9);
+  \draw[line width=.8pt] (65.4,107) .. controls (65.6,109.4) and (66.6,110.4) .. (69,110.4) -- (76.2,110.4)
+    .. controls (78.4,110.4) and (79.4,111.4) .. (79.7,113.6) .. controls (80,111.4) and (81,110.4) .. (83.2,110.4) -- (90.4,110.4)
+    .. controls (92.4,110.4) and (93.3,109.6) .. (93.7,107.6);
+  \node at (94.4,7.2) {$y$};
+  \node[anchor=west] at (173,100.1) {$x'=x-vt$};
+  \node at (65.4,89.6) {$-d$};
+  \node at (100,106.4) {0};
+  \node[align=center] at (79.4,123.4) {End\\ region};
+\end{tikzpicture}%

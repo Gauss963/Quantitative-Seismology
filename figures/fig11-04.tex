@@ -1,0 +1,26 @@
+% Fig. 11.4: the surfaces S_e, S_c and S_t around a moving crack tip.
+% scan: 556 190 73 390 264
+\begin{tikzpicture}[scan,ar/.style={line width=.9pt,-{Latex[length=2.7mm,width=1.8mm]}},bd/.style={line width=1.5pt,line cap=butt}]
+  \draw[ar] (92.3,186.5) -- (92.3,13);
+  \draw[ar] (7,99.7) -- (184,99.7);
+  \draw[bd] (7,95.1) -- (92.3,95.1) (7,104.3) -- (92.3,104.3);
+  % S_e: circle of radius 68.2 about the origin, S_t: circle through the ends of S_c
+  \pgfmathsetmacro\a{asin(4.6/68.2)}
+  \draw[bd] ({92.3-68.2*cos(\a)},104.3) arc[start angle=180-\a,end angle=-180+\a,radius=68.2];
+  \pgfmathsetmacro\r{sqrt(22.8^2+4.6^2)} \pgfmathsetmacro\b{asin(4.6/\r)}
+  \draw[bd] (92.3,104.3) arc[start angle=180-\b,end angle=-180+\b,radius=\r];
+  \draw[bd,line width=1.3pt,dash pattern=on 5.2pt off 2pt] (93.8,95.1) -- (117.9,95.1);
+  \draw[bd,line width=1.3pt,dash pattern=on 5.2pt off 2pt] (93.8,104.3) -- (117.9,104.3);
+  \draw[bd,line width=1.3pt] (117.6,95.1) arc[start angle=-90,end angle=-40,radius=4.6] (117.6,104.3) arc[start angle=90,end angle=40,radius=4.6]
+    (117.6,99.7) ++(-16:4.6) arc[start angle=-16,end angle=16,radius=4.6];
+  \draw[line width=.8pt] (92.3,99.7) ++(-54:68.2) -- (139,35.2);
+  \draw[line width=.8pt] (115.1,99.7) ++(71:\r) -- (128.4,132.8);
+  \draw[line width=.8pt] (60,95.1) -- (63.6,82.5) (53.6,104.3) -- (50,116.8);
+  \node at (92.8,7) {$x_2$};
+  \node[anchor=west] at (184.5,99.7) {$x_1$};
+  \node at (142.8,29.4) {$S_{\mathrm e}$};
+  \node at (111.5,50.4) {$V$};
+  \node at (65.8,76.6) {$S_{\mathrm c}$};
+  \node at (49.4,122.8) {$S_{\mathrm c}$};
+  \node at (131.4,138.2) {$S_{\mathrm t}$};
+\end{tikzpicture}%

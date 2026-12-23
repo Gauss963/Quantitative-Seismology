@@ -1,0 +1,27 @@
+% Fig. 11.3: particle velocity and displacement for a crack and for a step-function dislocation.
+% scan: 554 175 75 435 325
+\begin{tikzpicture}[scan,cv/.style={line width=1.7pt,line cap=butt,line join=miter},fr/.style={line width=.9pt},
+    sm/.style={line width=.7pt,-{Latex[length=2mm,width=1.2mm]}},every node/.style={align=center}]
+  \draw[fr] (7.6,5.9) rectangle (254,243.9) (61,5.9) -- (61,243.9) (158.3,5.9) -- (158.3,243.9)
+    (7.6,35.2) -- (254,35.2) (7.6,154.3) -- (254,154.3);
+  \node at (109.6,20.7) {In-plane\\ shear crack};
+  \node at (206.2,20.7) {Step-function\\ dislocation};
+  \node at (34.3,98) {Particle\\ velocity of\\ transverse\\ component};
+  \node at (34.3,198.7) {Displacement\\ of\\ transverse\\ component};
+  \node at (109.6,53) {$-\dfrac12\dfrac1{\sqrt{x'}}\,H(x')$};
+  \node at (206,49.5) {$-\dfrac1{x'}$};
+  \node at (111,171.8) {$\sqrt{x'}H(x')+\text{const.}$};
+  \node at (206,171.8) {$\log|x'|$};
+  % velocity: -(1/2)x^{-1/2} H(x) and -1/x, vertically scaled
+  \draw[cv] (68.9,104.4) -- (101.9,104.4) -- (101.9,143.8);
+  \draw[cv] plot[smooth,samples=60,domain=1.72:47.8,variable=\t] ({101.62+\t},{102.71+53.87/sqrt(\t)});
+  \draw[cv] (205.8,64.8) -- (205.8,143.8);
+  \draw[cv] plot[smooth,samples=60,domain=40.2:3.28,variable=\t] ({206.23-\t},{104.4-129.3/\t});
+  \draw[cv] plot[smooth,samples=60,domain=3.52:40.6,variable=\t] ({205.49+\t},{103.9+140.2/\t});
+  \draw[sm] (123,104.4) -- (137,104.4); \node at (143.5,103.8) {$x'$};
+  \draw[sm] (230,104.4) -- (244,104.4); \node at (249.3,103.8) {$x'$};
+  % displacement: x^{1/2} H(x) and log|x|
+  \draw[cv] (68.9,222.5) -- (102.46,222.5) -- plot[smooth,samples=60,domain=0:6.83,variable=\t] ({102.46+\t*\t},{222.05-3.71*\t});
+  \draw[cv] plot[smooth,tension=.6] coordinates {(165.7,189.1) (176.1,191) (183.4,193.4) (189.1,196.6) (193.7,200.8) (196.3,205) (199,212.4) (201,219.6) (202.1,226.6) (202.6,231)};
+  \draw[cv] plot[smooth,tension=.6] coordinates {(246.6,189.2) (236.6,191.1) (229.1,193.4) (223.7,196.4) (219.1,200.3) (215.8,205.1) (213.5,211) (211.5,219.6) (210.4,226.6) (209.8,231)};
+\end{tikzpicture}%

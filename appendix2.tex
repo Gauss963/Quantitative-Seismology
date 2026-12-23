@@ -1,0 +1,32 @@
+% Quantitative Seismology, 2nd ed. -- Appendix 2 (book pages 655--656, source PDF 666--667)
+% Source PDF 666
+\chapter{Definition of Magnitudes}\label{ch:A2}
+\origpage{655}%
+An earthquake magnitude was originally defined by Richter (1935) as the logarithm (to the base 10) of maximum amplitude measured in microns on the record of a standard torsion seismograph with a pendulum period of 0.8~s, magnification of 2800, and damping factor 0.8, located at a distance of 100~km from the epicenter. This standard instrument, known after its designers as the Wood-Anderson seismometer, consists of a small copper cylinder (with mass less than 1 gram and with its axis vertical) attached to a vertical metal fiber. The restoring force is supplied by tension in the fiber. The instrument as a whole is sensitive to horizontal motions, which are detected via light reflected from a small mirror in the cylinder. A calibration curve was constructed to reduce the amplitude observed at an arbitrary epicentral distance to that expected at 100~km. This magnitude scale is now referred to as local magnitude $M_{\mathrm L}$. In practice the scale requires different calibration curves for regions such as stable continental interiors, as compared to the Southern California region for which the scale was originally defined, because the attenuation of seismic waves with distance is very different for different geological/geophysical provinces. A local magnitude scale for Eastern North America is described by Kim (1998).
+
+A magnitude scale based on teleseismic surface waves was described by Gutenberg and Richter (1936) and developed more extensively by Gutenberg (1945). For shallow earthquakes at distances $15^\circ<\Delta<130^\circ$, he found the formula
+\begin{equation}
+M_{\mathrm s}=\log A+1.656\,\log\,\Delta+1.818, \eqn{A.1}
+\end{equation}
+where $A$ is the horizontal component of the maximum ground displacement (in microns) due to surface waves with periods of 20~s.
+
+Many formulas for $M_{\mathrm s}$ have been proposed since that of Gutenberg. They were summarized by Van\v ek \emph{et al.}\ (1962), who proposed the formula
+\begin{equation}
+M_{\mathrm s}=\log(A/T)_{\max}+1.66\log\Delta+3.3 \eqn{A.2}
+\end{equation}
+which has been adopted officially by the International Association for Seismology and Physics of the Earth's Interior (IASPEI). In equation \er{A.2}, $(A/T)_{\max}$ is the maximum of all
+% Source PDF 667
+\origpage{656}%
+$A/T$ (amplitude/period) values of the wave groups on a record. For $T=20$~s, equation \er{A.2} becomes nearly identical to \er{A.1}.
+
+Another important magnitude scale is the one based on the amplitude of teleseismic body waves. It is defined by the formula
+\begin{equation}
+m_{\mathrm b}=\log(A/T)+Q(\Delta,h), \eqn{A.3}
+\end{equation}
+where $Q$ is a function of epicentral distance $\Delta$ and focal depth $h$, empirically determined by Gutenberg and Richter (1956) for eliminating the path effect from observed amplitude (see Figure~\fr{12.10}). $A/T$ is the maximum in the wave group of either \emph{P}, \emph{PP}, or \emph{SH}, with separate tables and charts of $Q$ for each phase. Van\v ek \emph{et al.}\ (1962) also summarized later formulas for $m_{\mathrm b}$ and proposed a revised calibration function for $Q$.
+
+The practice of $m_{\mathrm b}$ determination used by the U.S. Geological Survey is, however, significantly different from what was used by Gutenberg and Richter. The most important difference is in the instrument characteristics used for the determination. Gutenberg and Richter used broadband instruments that register relatively long-period $P$-waves (4--10~s) for major events, but for most of the 1970s and 1980s the U.S. Geological Survey measurements typically were made using short-period instruments such as those of the WWSSN, which show $P$-waves with period nearly always about 1~s. With the gradual replacement of analog recording (of short-period or long-period sensors) by digital recording of broadband instruments, beginning in the 1980s and becoming dominant in the 1990s, practical details of how $A$ and $T$ are measured (for application of equations \er{A.1}--\er{A.3}) have changed again. It is common to pass the broadband signal through filters that more-or-less represent classical short-period or long-period responses, as appropriate for a particular magnitude scale, and then to measure $A$ and $T$.
+
+In practice there are many different magnitude scales, associated with the slightly different measurement practices of different agencies as well as with choices of the frequency band in which ground motion is filtered before being measured. With one exception, these scales are all empirical. The exception is the moment magnitude scale, discussed briefly in Section~\sr{3.2}. The moment magnitude has the great merit of being based on a physical model. The more traditional empirical scales, with all their defects (the same earthquake can result in a sometimes bewildering set of different magnitude values), are still widely used. Perhaps this is because the empirical scales are all based on measurements of $A$ (albeit with corrections for distance and source depth), and so they are more directly related to what for many people is the most important characteristic of a particular earthquake, namely, ``How strongly did the ground shake?''
+
+The fact that a seismic event may have different magnitudes on different scales (for example, $m_{\mathrm b}$ and $M_{\mathrm s}$), is in practice the basis for methods of identifying the event (perhaps as an earthquake, or an explosion). Thus, rather than seeing different magnitude scales as an inconvenience, they can be viewed as a useful means for characterizing the great variety of different sources of seismic signals.

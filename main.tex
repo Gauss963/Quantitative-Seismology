@@ -116,7 +116,7 @@
 \ExplSyntaxOff
 \titleformat{\chapter}[display]
   {\normalfont\sffamily\raggedleft}
-  {\Large\spaced{Chapter}\enspace\fontsize{64}{64}\selectfont\thechapter}
+  {\Large\spaced{Chapter}\enspace\scalebox{5.333}{\fontsize{12}{12}\selectfont\thechapter}}
   {4pt}
   {{\titlerule[1.6pt]}\vspace{4ex}\fontsize{25}{31}\selectfont\bfseries}
 \titlespacing*{\chapter}{0pt}{10pt}{75pt}
@@ -181,12 +181,15 @@
   left=6mm,right=6mm,top=5mm,bottom=5mm,after skip=5ex plus 1ex,
   before upper={\setlength{\parindent}{1.5em}\phantomsection\label{box:#1}%
     \addcontentsline{toc}{subsection}{\protect\numberline{\normalfont\scriptsize\sffamily BOX #1}#2}%
-    \noindent\textsf{BOX \textbf{#1}}\\{\large\itshape #2}\par\vspace{2ex}\small\noindent\ignorespaces},
+    \noindent\boxhead{#1}{}\\{\large\itshape #2}\par\vspace{2ex}\small\noindent\ignorespaces},
   pad after break=13.5mm,
   overlay first={\boxcontinues},overlay middle={\boxcontinues\boxcontinued{#1}},overlay last={\boxcontinued{#1}}}
 \newcommand{\boxcontinues}{\node[anchor=north east,font=\sffamily\itshape\footnotesize,inner sep=2pt] at (frame.south east) {(continued)};}
 \newcommand{\boxcontinued}[1]{\node[anchor=north west,inner sep=0pt,font=\sffamily]
-  at ([xshift=6.6mm,yshift=-6mm]frame.north west) {BOX \textbf{#1} \textit{(continued)}};}
+  at ([xshift=6.6mm,yshift=-6mm]frame.north west) {\boxhead{#1}{ \textit{(continued)}}};}
+% The height is fixed because XeTeX sometimes returns the height of a much larger
+% instance of the same digit from its glyph cache, which pushed the heading down.
+\newcommand{\boxhead}[2]{\raisebox{0pt}[1.55ex][0pt]{\textsf{BOX \textbf{#1}#2}}}
 
 % ---------- Further reading and problems ----------
 \newcommand{\shorthead}[2]{\par\Needspace{8\baselineskip}\addvspace{5ex}\noindent\rule{#1}{1.6pt}\par\nobreak\vspace{.6ex}%
@@ -289,7 +292,7 @@
 \input{chapter1}
 \input{chapter2}
 \input{chapter3}
-% \input{chapter4}  % Elastic Waves from a Point Dislocation Source
+\input{chapter4}  % Elastic Waves from a Point Dislocation Source
 \input{chapter5}  % Plane Waves in Homogeneous Media and Their Reflection and Transmission at a Plane Boundary
 \input{chapter6}  % Reflection and Refraction of Spherical Waves; Lamb's Problem
 \input{chapter7}  % Surface Waves in a Vertically Heterogeneous Medium

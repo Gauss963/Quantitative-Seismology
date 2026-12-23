@@ -1,0 +1,1350 @@
+% Quantitative Seismology, 2nd ed. -- Chapter 4 (book pages 63--117, source PDF 77--131)
+% Quantitative Seismology, 2nd ed. -- Chapter 4, first part
+% Source PDF 77
+\chapter{Elastic Waves from a Point Dislocation Source}\label{ch:4}
+\origpage{63}%
+We now begin a series of six chapters that develop the basic features of seismic wave propagation. So far, in Chapters \chr{2} and \chr{3}, we have found that seismic motions can be represented by an integration over the spatial and temporal region within which the seismic source is acting. The integration (e.g., equation \er{3.2}) is a synthesis from the displacement field of a certain Green function, introduced in Section~\sr{2.4}. In this first chapter on wave propagation we are concerned with properties of Green's function itself, and we shall derive a specific formula \er{4.23} for the displacement within a homogeneous, isotropic, unbounded medium due to a unidirectional force acting with general time-varying strength at a particular point of the medium. The formula is obtained by using the device of potentials for elastic displacement, and $P$-waves and $S$-waves are identified.
+
+For many purposes, a body force acting at a point is an adequate source model for the seismic displacements observed from an earthquake. But, for fault slip, the point body force itself is a double couple (see \er{3.15}) rather than a unidirectional force. We obtain the displacement field for a double couple in \er{4.32} and discuss its radiation pattern at large distances (the ``far field'') and at small distances (the ``near field'') from the source point.
+
+In order to adapt these exact results for practical applications, a method is needed to assess the focusing and defocusing of seismic waves by systematic inhomogeneities in the Earth. Classical ray theory can be used to obtain an approximate solution to this problem in the far field, and the chapter concludes with some general results for the amplitude and radiation patterns (both $P$ and $S$) due to a double couple that models slip in a specified direction on a fault surface with specified strike and dip.
+
+\section{Formulation: Introduction of Potentials}\label{sec:4.1}
+
+The first major problem before us is to solve for the displacement $\vect u(\vect x,t)$ set up by a unidirectional point body force acting with time-varying magnitude at a fixed point $O$ in a homogeneous, unbounded, isotropic, elastic medium. Without loss of generality, we take $O$ as the origin of Cartesian coordinates and the $x_1$-axis as the body-force direction. The equation to be solved for $\vect u$ is given in Problem~\pr{2.1}, for any body force, as
+\[
+\rho\ddot u_i=f_i+(\lambda+\mu)u_{j,ji}+\mu u_{i,jj}
+\]
+% Source PDF 78
+\origpage{64}%
+or
+\begin{equation}
+\rho\ddot{\vect u}=\vect f+(\lambda+2\mu)\nabla(\nabla\cdot\vect u)-\mu\nabla\times(\nabla\times\vect u). \eqn{4.1}
+\end{equation}
+In the present case, the body force $\vect f$ is given by $f_i=X_0(t)\delta(\vect x)\delta_{i1}$, and we have the initial conditions $\vect u(\vect x,0)=\vect 0$ and $\dot{\vect u}(\vect x,0)=\vect 0$ for $\vect x\ne\vect 0$.
+
+In the notation of earlier chapters, this displacement field has components
+\[
+u_n(\vect x,t)=X_0*G_{n1},
+\]
+and the problem has every appearance of being complicated by details of directionality at the source ($\uv x_1$ at $O$) and receiver ($\vect u$ at $\vect x$). What, then, is a similar scalar problem---but without such distracting complications---in whose terms we can begin to study the general properties of waves propagating in three dimensions away from a point source? To avoid directionality at the source, the scalar problem must be spherically symmetric, hence the problem that suggests itself is to find $g=g(\vect x,t)$ such that
+\begin{equation}
+\ddot g=\delta(\vect x)\delta(t)+c^2\nabla^2g, \eqn{4.2}
+\end{equation}
+with zero initial conditions.
+
+The solution of \er{4.2} is
+\begin{equation}
+g(\vect x,t)=\frac{1}{4\pi c^2}\,\frac{\delta(t-|\vect x|/c)}{|\vect x|}. \eqn{4.3}
+\end{equation}
+
+This amazingly simple result, proved in Box~\br{4.1}, is very informative as to the nature of three-dimensional waves, and from it we shall construct a hierarchy of ever-more-useful Green functions for elastodynamic problems. Solution \er{4.3} is the first explicit wave solution we have given in this book, and three major properties should be remembered for future use. First, the solution is the product of one factor (the delta function) whose spatial fluctuation is rapid and another factor (the reciprocal distance function) whose fluctuation is relatively slow, at least away from the source. In general, there would be a radiation-pattern factor, dependent on the direction of $\vect x$ from the source, but that factor is constant in this case because of the spherical symmetry. Second, the rapidly varying function depends, at any given $|\vect x|$, only on time relative to an ``arrival time,'' here $|\vect x|/c$, at which motion begins. Clearly, $c$ is the velocity of wave propagation. Third, the wave shape is the same in time (at any fixed receiver) as the time history of the inhomogeneous term in \er{4.2}. This turns out to be true only for cases in which the spatial singularity at the source is like $\delta(\vect x)$ (and not, for example, a dipole), but the elastodynamic problem \er{4.1} is just such a case and we shall find there too that particle displacements are often dominated by the same pulse shape as is present in the applied body force. A related property for \er{4.2} and \er{4.3} is that $g$ returns to zero at a given receiver after the wave (in this case, with shape $\delta(t-|\vect x|/c)$) has gone by.
+
+% Source PDF 79
+\origpage{65}%
+% The title of this box holds a displayed equation; the table of contents gets it in one line.
+\begingroup
+\let\longcontentsline\addcontentsline
+\renewcommand{\addcontentsline}[3]{\longcontentsline{toc}{subsection}{\protect\numberline{\normalfont\scriptsize\sffamily BOX 4.1}%
+  \texorpdfstring{Proof that $g(\vect x,t)=\delta(t-|\vect x|/c)/(4\pi c^2|\vect x|)$ is the outgoing solution of $\ddot g=\delta(\vect x)\delta(t)+c^2\nabla^2g$ with zero initial conditions}{Proof of the outgoing solution of the scalar wave equation}}}%
+\begin{seisbox}{4.1}{Proof that
+\[
+g(\vect x,t)=\frac{1}{4\pi c^2|\vect x|}\,\delta\left(t-\frac{|\vect x|}{c}\right)
+\]
+is the outgoing solution of $\ddot g=\delta(\vect x)\delta(t)+c^2\nabla^2g$ with zero initial conditions}
+By symmetry, the spatial dependence of the solution can be only on the distance $r=|\vect x|$ from the source, so we seek the functional form of $g=g(r,t)$. Expressing $\nabla^2$ as a differential operator in spherical polar coordinates, it follows that
+\[
+\nabla^2g=\frac{1}{r^2}\pop{r}\left(r^2\pd{g}{r}\right)=\frac1r\frac{\partial^2}{\partial r^2}(rg).
+\]
+Therefore, everywhere except at $r=0$, $rg$ satisfies the one-dimensional wave equation $(rg)''=r\ddot g/c^2$ (a prime here denoting $\partial/\partial r$), and this has the well-known general solution $rg=f(t-r/c)+h(t+r/c)$. We know that $h\equiv0$ because the required solution is outgoing, hence it remains to prove that $f(\tau)=\delta(\tau)/(4\pi c^2)$, i.e., that $4\pi c^2f(\tau)$ has the same properties as $\delta(\tau)$ when integrated over ranges of time.
+
+We can establish this required result by investigating the function
+\[
+F(r,\eps_1,\eps_2)\equiv4\pi c^2\int_{r/c-\eps_1}^{r/c+\eps_2}g(r,t)\,dt=\frac{4\pi c^2}{r}\int_{-\eps_1}^{\eps_2}f(\tau)\,d\tau.
+\]
+Operating with $\nabla^2$ on $F$, we have to differentiate the limits and the integrand $g$ with respect to $r$, finding
+\[
+\nabla^2F=4\pi c\left[2g'(r,t)+\frac2rg(r,t)+\frac{\dot g}{c}(r,t)\right]_{t=r/c-\eps_1}^{t=r/c+\eps_2}+4\pi c^2\int_{r/c-\eps_1}^{r/c+\eps_2}\nabla^2g(r,t)\,dt.
+\]
+Substituting $c^2\nabla^2g=\ddot g-\delta(\vect x)\delta(t)$, one can carry out the above integral of $\ddot g$ to give another term in $\dot g/c$ in the square bracket above. All these terms then cancel out, since $rg=f(t-r/c)$ implies $g'=-g/r-\dot g/c$, which leaves
+\[
+\nabla^2F=-4\pi\delta(\vect x)\int_{r/c-\eps_1}^{r/c+\eps_2}\delta(t)\,dt.
+\]
+
+When the right-hand side is integrated over any volume $V$, whether the origin is in $V$ or not, it yields the same result as the volume integral of $-4\pi\delta(\vect x)\int_{-\eps_1}^{\eps_2}\delta(t)\,dt$. Using the property $\nabla^2(1/r)=-4\pi\delta(\vect x)$, it follows that
+\[
+F(r,\eps_1,\eps_2)=\frac1r\int_{-\eps_1}^{\eps_2}\delta(t)\,dt.
+\]
+($F$ does not involve an additional harmonic function, since such a function would either add another singularity at $r=0$ or violate the property $F\to0$ as $r\to\infty$.) From the second equality given in the definition of $F$, we can now see that $4\pi c^2\int_{-\eps_1}^{\eps_2}f(\tau)\,dt\ednotemark=\int_{-\eps_1}^{\eps_2}\delta(t)\,dt$\ednotetext{Printed $dt$; the variable of integration on the left-hand side is $\tau$, as in the definition of $F$ above.} for all $(\eps_1,\eps_2)$, and hence $f(\tau)$ is the required delta function.
+\end{seisbox}
+\endgroup
+
+% Source PDF 80
+\origpage{66}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-01}
+  \figcaption{4.1}{In its simplest form, a wave is a propagating quantity that is a function only of a particular linear combination of spatial coordinates and time. (\textbf{a}) For some purposes, we are interested in the wave as a function of time at a fixed distance $|\vect x-\bg\xi|$ from the source at $\bg\xi$. This is the case in a seismogram. (\textbf{b}) For other purposes, we are interested in the wave as a function of position at fixed time. This is the case in a photograph.}
+\end{figure}
+
+At this stage, the following three problems can be stated and solved (zero initial conditions are assumed throughout):
+\begin{romanlist}
+\item If $\ddot g_1=\delta(\vect x-\bg\xi)\delta(t-\tau)+c^2\nabla^2g_1$ then a shift of the origin used in the previous solution gives here
+\[
+g_1(\vect x,t)=\frac{1}{4\pi c^2}\,\frac{\delta\left(t-\tau-\dfrac{|\vect x-\bg\xi|}{c}\right)}{|\vect x-\bg\xi|}.
+\]
+\item If $\ddot g_2=\delta(\vect x-\bg\xi)f(t)+c^2\nabla^2g_2$, we note that $f(t)=\intt f(\tau)\delta(t-\tau)\,d\tau$ so that we can use a superposition of solutions $g_1$ above to get the following exact result
+\begin{equation}
+g_2(\vect x,t)=\intt f(\tau)g_1(\vect x,t)\,d\tau=\frac{1}{4\pi c^2}\,\frac{f\left(t-\dfrac{|\vect x-\bg\xi|}{c}\right)}{|\vect x-\bg\xi|}. \eqn{4.4}
+\end{equation}
+We shall later find solutions in a form similar to \er{4.4}, but for wave propagation in inhomogeneous media. These, however, will be only approximations, accurate only at great distance from the point source.
+\item If the source is extended throughout a volume $V$ as well as in time, say
+% Source PDF 81
+\origpage{67}%
+\begin{equation}
+\pdd{\phi}{t}=\frac{\Phi(\vect x,t)}{\rho}+\alpha^2\nabla^2\phi \eqn{4.5}
+\end{equation}
+(using $\phi$ now rather than $g_3$, to anticipate future needs), then the source is
+\[
+\Phi(\vect x,t)=\intt d\tau\iiint_V\Phi(\bg\xi,\tau)\,\delta(\vect x-\bg\xi)\,\delta(t-\tau)\,dV(\bg\xi).
+\]
+\end{romanlist}
+
+From superposition of $g_2$ solutions, the solution of \er{4.5} is
+\begin{equation}
+\phi(\vect x,t)=\frac{1}{4\pi\alpha^2\rho}\iiint_V\frac{\Phi\left(\bg\xi,t-\dfrac{|\vect x-\bg\xi|}{\alpha}\right)}{|\vect x-\bg\xi|}\,dV, \eqn{4.6}
+\end{equation}
+which has the important property that the field at $(\vect x,t)$ is sensitive to source activity in the element $\delta V$ (at $\bg\xi$) only at the so-called \emph{retarded time}, $t-|\vect x-\bg\xi|/\alpha$. With this understood, it should again be emphasized that the solution \er{4.6} is remarkably simple, in view of the equation that it solves, \er{4.5}. This equation is a second-order partial differential equation in four variables (three of space, one of time), and has a general inhomogeneous term.
+
+The equation
+\begin{equation}
+\nabla^2\phi=-\frac{\Phi(\vect x)}{\alpha^2\rho} \eqn{4.7}
+\end{equation}
+is a special example of \er{4.5}, called a Poisson equation, and it has no time dependence. From \er{4.6}, we see that it has the time-independent solution
+\begin{equation}
+\phi(\vect x)=\frac{1}{4\pi\alpha^2\rho}\iiint_V\frac{\Phi(\bg\xi)}{|\vect x-\bg\xi|}\,dV. \eqn{4.8}
+\end{equation}
+
+The problem now facing us is to find a way of breaking up the elastodynamic equation \er{4.1} into soluble equations of the type \er{4.5}. In what follows, we shall state a way in which this breakup can be achieved (Lam\'e's theorem), and in Box~\br{4.2} we give some perspective on what is actually a rather subtle result.
+
+\subsection{Lam\'e's theorem}\label{sec:4.1.1}
+
+If the displacement field $\vect u=\vect u(\vect x,t)$ satisfies
+\begin{equation}
+\rho\ddot{\vect u}=\vect f+(\lambda+2\mu)\nabla(\nabla\cdot\vect u)-\mu\nabla\times(\nabla\times\vect u), \eqnagain{4.1}
+\end{equation}
+and if the body force and initial values of $\dot{\vect u}$ and $\vect u$ are expressed in terms of Helmholtz potentials via
+\begin{equation}
+\vect f=\nabla\Phi+\nabla\times\bg\Psi;\qquad\dot{\vect u}(\vect x,0)=\nabla A+\nabla\times\vect B;\qquad\vect u(\vect x,0)=\nabla C+\nabla\times\vect D, \eqn{4.9}
+\end{equation}
+with
+\begin{equation}
+\nabla\cdot\bg\Psi,\quad\nabla\cdot\vect B,\quad\nabla\cdot\vect D\qquad\text{all zero,} \eqn{4.10}
+\end{equation}
+% Source PDF 82
+\origpage{68}%
+then there exist potentials $\phi$ and $\bg\psi$ for $\vect u$ with all of the following four properties:
+\begin{romanlist}
+\item\mbox{}
+\begin{equation}
+\vect u=\nabla\phi+\nabla\times\bg\psi \eqn{4.11}
+\end{equation}
+\item\mbox{}
+\begin{equation}
+\nabla\cdot\bg\psi=0, \eqn{4.12}
+\end{equation}
+\item\mbox{}
+\begin{equation}
+\ddot\phi=\frac{\Phi}{\rho}+\alpha^2\nabla^2\phi\qquad\left(\text{with }\alpha^2=\frac{\lambda+2\mu}{\rho}\right), \eqnagain{4.5}
+\end{equation}
+\item\mbox{}
+\begin{equation}
+\ddot{\bg\psi}=\frac{\bg\Psi}{\rho}+\beta^2\nabla^2\bg\psi\qquad\left(\text{with }\beta^2=\frac{\mu}{\rho}\right) \eqn{4.13}
+\end{equation}
+\end{romanlist}
+\noindent($\nabla\phi$ and $\nabla\times\bg\psi$ are called the \emph{$P$-wave} and \emph{$S$-wave components} of $\vect u$, respectively).
+
+The proof entails constructing $\phi$ and $\bg\psi$ by integrations of $\ddot\phi$ and $\ddot{\bg\psi}$ as follows:
+\begin{align}
+\phi(\vect x,t)&=\rho^{-1}\int_0^t(t-\tau)\{\Phi(\vect x,\tau)+(\lambda+2\mu)\nabla\cdot\vect u(\vect x,\tau)\}\,d\tau+tA+C \eqn{4.14}\\
+\bg\psi(\vect x,t)&=\rho^{-1}\int_0^t(t-\tau)\{\bg\Psi(\vect x,\tau)-\mu\nabla\times\vect u(\vect x,\tau)\}\,d\tau+t\vect B+\vect D, \eqn{4.15}
+\end{align}
+and verifying that all the properties (i)--(iv) are indeed satisfied if we use \er{4.14} and \er{4.15} to \emph{define} $\phi$ and $\bg\psi$. Properties (i) and (ii) are easy to verify. To obtain (iii), note from \er{4.14} that the left-hand side of (iii) is $\{\Phi+(\lambda+2\mu)\nabla\cdot\vect u\}/\rho$. This does equal the right-hand side of (iii), because from (i) it follows that $\nabla^2\phi=\nabla\cdot\vect u$. The final property (iv) follows in a similar fashion, making repeated use of the vector identities
+\[
+\nabla^2\vect V\equiv\nabla(\nabla\cdot\vect V)-\nabla\times(\nabla\times\vect V),\qquad\nabla\times(\nabla\Phi)\equiv\vect 0,\qquad\nabla\cdot(\nabla\times\vect V)\equiv0.
+\]
+
+Now that we have found the solution for the scalar wave equation and have found how to turn the elastic wave equation into simpler equations for potentials, we can return to the main theme of this chapter.
+
+\section{Solution for the Elastodynamic Green Function in a Homogeneous, Isotropic, Unbounded Medium}\label{sec:4.2}
+
+Recall that we are seeking to solve for the displacement $\vect u(\vect x,t)$ that satisfies the elastic-wave equation \er{4.1} with a body force $\vect f$, which is $X_0(t)$ applied in the $x_1$-direction (i.e., $\uv x_1$) at the origin.
+
+% Source PDF 83
+\origpage{69}%
+\begin{seisbox}{4.2}{On potentials}
+Helmholtz potentials for the vector field $\vect Z=\vect Z(\vect x)$ are fields $X$, $\vect Y$ such that $\vect Z=\nabla X+\nabla\times\vect Y$, with $\nabla\cdot\vect Y=0$. To construct $X$ and $\vect Y$ (given $\vect Z$), it is enough to solve the vector Poisson equation $\nabla^2\vect W=\vect Z$, since then the identity $\nabla^2\vect W\equiv\nabla(\nabla\cdot\vect W)-\nabla\times(\nabla\times\vect W)$ tells us that we can choose potentials $X=\nabla\cdot\vect W$ and $\vect Y=-\nabla\times\vect W$. The solution for the vector Poisson equation is a simple extension of \er{4.8} and \er{4.7}, giving here
+\[
+\vect W(\vect x)=-\iiint_V\frac{\vect Z(\bg\xi)}{4\pi|\vect x-\bg\xi|}\,dV(\bg\xi).
+\]
+
+Why, then, do we not define elastic potentials $\phi$ and $\bg\psi$ to be Helmholtz potentials for $\vect u$? The reason is that a substitution of \er{4.11} and \er{4.12} into the elastic-wave equation \er{4.1} yields a \emph{third}-order partial differential equation in $\phi$ and $\bg\psi$. This has to be operated on with $\nabla\cdot(\quad)$ and $\nabla\times(\quad)$ to give separated equations for the potentials, which then satisfy \emph{fourth}-order wave equations,
+\[
+\nabla^2\{\rho\ddot\phi-\Phi-(\lambda+2\mu)\nabla^2\phi\}=0,\qquad\nabla^2\{\rho\ddot{\bg\psi}-\bg\Psi-\mu\nabla^2\bg\psi\}=\vect 0.
+\]
+
+Lam\'e's theorem gives us a much better result, to the effect that we need seek potentials satisfying only \emph{second}-order wave equations.
+
+Finally, two remarkable facts: Lam\'e's theorem was conjectured and used for almost 100 years before a proof such as the one here, based on equations \er{4.14} and \er{4.15}, was ever given; and the theorem remains true even for static fields $\vect u=\vect u(\vect x)$. In this case, $\phi$ and $\bg\psi$ are still functions of $(\vect x,t)$, and they still satisfy wave equations. The static displacement is still the sum of the $P$-wave and the $S$-wave, although the time dependence cancels out for the combination $\nabla\phi+\nabla\times\bg\psi$.
+\end{seisbox}
+
+The first step is to find body-force potentials $\Phi$ and $\bg\Psi$ such that
+\begin{equation}
+X_0(t)\,\delta(\vect x)\,\uv x_1=\vect f=\nabla\Phi+\nabla\times\bg\Psi\qquad\text{and}\qquad\nabla\cdot\bg\Psi=0. \eqn{4.16}
+\end{equation}
+This is a problem of the type solved in Box~\br{4.2}, since $\Phi$ and $\bg\Psi$ are Helmholtz potentials for $\vect f(\vect x,t)$ at each fixed moment of time. One first constructs
+\[
+\vect W=-\frac{X_0(t)}{4\pi}\iiint_V(1,0,0)\frac{\delta(\bg\xi)\,dV}{|\vect x-\bg\xi|}=-\frac{X_0(t)}{4\pi|\vect x|}\uv x_1,
+\]
+which then gives
+\begin{equation}
+\begin{aligned}
+\Phi(\vect x,t)&=\nabla\cdot\vect W=-\frac{X_0(t)}{4\pi}\pop{x_1}\frac{1}{|\vect x|}\\
+\bg\Psi(\vect x,t)&=-\nabla\times\vect W=\frac{X_0(t)}{4\pi}\left(0,\pop{x_3}\frac{1}{|\vect x|},-\pop{x_2}\frac{1}{|\vect x|}\right).
+\end{aligned} \eqn{4.17}
+\end{equation}
+
+% Source PDF 84
+\origpage{70}%
+At first sight, it is somewhat surprising that our spatially concentrated body force (proportional to $\delta(\vect x)$) has potentials \er{4.17} that are nonzero outside the source region. This often happens in elasticity, and it brings out the artificiality of the potential method.
+
+The second step in finding displacements is to solve wave equations for the Lam\'e potentials $\phi$ and $\bg\psi$. From \er{4.5}, \er{4.13}, and \er{4.17}, we get
+\begin{equation}
+\ddot\phi=-\frac{X_0(t)}{4\pi\rho}\pop{x_1}\frac{1}{|\vect x|}+\alpha^2\nabla^2\phi \eqn{4.18}
+\end{equation}
+and
+\begin{equation}
+\ddot{\bg\psi}=\frac{X_0(t)}{4\pi\rho}\left(0,\pop{x_3}\frac{1}{|\vect x|},-\pop{x_2}\frac{1}{|\vect x|}\right)+\beta^2\nabla^2\bg\psi. \eqn{4.19}
+\end{equation}
+
+The solution of \er{4.18} follows by comparison with \er{4.5} and \er{4.6}, so that here
+\begin{equation}
+\phi(\vect x,t)=-\frac{1}{(4\pi\alpha)^2\rho}\iiint_V\frac{X_0\left(t-\dfrac{|\vect x-\bg\xi|}{\alpha}\right)}{|\vect x-\bg\xi|}\,\pop{\xi_1}\frac{1}{|\bg\xi|}\,dV(\bg\xi). \eqn{4.20}
+\end{equation}
+
+Fortunately, this integral can be simplified by integrating over the volume $V$ via the system of concentric spherical shells centered on $\vect x$. If $\alpha\tau$ is the radius of a typical shell $S$, so that $|\vect x-\bg\xi|=\alpha\tau$ and the shell thickness is $\alpha\,d\tau$, then
+\[
+\phi(\vect x,t)=-\frac{1}{(4\pi\alpha)^2\rho}\int_0^\infty\frac{X_0(t-\tau)}{\tau}\left(\iint_S\pop{\xi_1}\frac{1}{|\bg\xi|}\,dS\right)d\tau.
+\]
+In Box~\br{4.3}, it is shown that the integral over $S$ is a simple explicit function of $\vect x$ and $\tau$, and it follows that
+\begin{equation}
+\phi(\vect x,t)=-\frac{1}{4\pi\rho}\left(\pop{x_1}\frac{1}{|\vect x|}\right)\int_0^{|\vect x|/\alpha}\tau X_0(t-\tau)\,d\tau. \eqn{4.21}
+\end{equation}
+Similarly, for the vector Lam\'e potential, one finds
+\begin{equation}
+\bg\psi(\vect x,t)=\frac{1}{4\pi\rho}\left(0,\pop{x_3}\frac{1}{|\vect x|},-\pop{x_2}\frac{1}{|\vect x|}\right)\int_0^{|\vect x|/\beta}\tau X_0(t-\tau)\,d\tau. \eqn{4.22}
+\end{equation}
+
+The third and final step in obtaining the displacement due to body force $X_0(t)$ applied in the $x_1$-direction at the origin is to form $\nabla\phi+\nabla\times\bg\psi$ from \er{4.21} and \er{4.22}. Using $r=|\vect x|$, this gives
+\[
+\begin{aligned}
+u_i(\vect x,t)={}&\frac{1}{4\pi\rho}\left(\frac{\partial^2}{\partial x_i\partial x_1}\frac1r\right)\int_{r/\alpha}^{r/\beta}\tau X_0(t-\tau)\,d\tau\\
+&+\frac{1}{4\pi\rho\alpha^2r}\left(\pd{r}{x_i}\pd{r}{x_1}\right)X_0\left(t-\frac r\alpha\right)+\frac{1}{4\pi\rho\beta^2r}\left(\delta_{i1}-\pd{r}{x_i}\pd{r}{x_1}\right)X_0\left(t-\frac r\beta\right).
+\end{aligned}
+\]
+
+% Source PDF 85
+\origpage{71}%
+\begin{seisbox}{4.3}{Evaluation of a surface integral}
+We define
+\[
+h(\vect x,\tau)\equiv\iint\limits_{|\vect x-\bg\xi|=\alpha\tau}\pop{\xi_1}\frac{1}{|\bg\xi|}\,dS(\bg\xi)
+\]
+and show here that
+\[
+h(\vect x,\tau)=0\qquad\text{for}\qquad|\vect x|/\alpha<\tau,
+\]
+but
+\[
+h(\vect x,\tau)=4\pi\alpha^2\tau^2\pop{x_1}\frac{1}{|\vect x|}\qquad\text{for}\qquad\tau<|\vect x|/\alpha.
+\]
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em,parsep=0pt,listparindent=1.5em]
+\item Note the physical meaning of the result: suppose there is a uniform surface density on $S$. Then $|\bg\xi|^{-1}dS$ is proportional to the gravitational potential of $dS$ at $O$, and $\partial|\bg\xi|^{-1}/\partial\xi_1dS$ is the component of the force in the $\uv x_1$ direction. The desired result follows from finding the total potential at $O$ due to the shell and then differentiating to get the total force component along $\uv x_1$. The potential inside a spherical shell is constant, and outside the spherical shell one can find the potential by lumping all the mass into a point at the center, i.e., at $\vect x$.
+\begin{center}\input{figures/sk4-2}\end{center}
+\item Detailed proof: Suppose that $O$ is at $\bg\eta$, so that we can differentiate with respect to varying $\bg\eta$ and subsequently set $\bg\eta=\vect 0$. Also take $r=|\vect x-\bg\eta|$, $R=|\bg\xi-\bg\eta|$, and $\theta$ as the angle between $\vect x-\bg\eta$ and $\vect x-\bg\xi$. Then
+\[
+h=-\pop{\eta_1}\iint\limits_S\frac{dS}{R}\qquad\note{since $\bg\eta$ is fixed for all $\bg\xi$ on $S$}.
+\]
+Now choose $dS=2\pi\alpha^2\tau^2\sin\theta\,d\theta$:
+\[
+\iint\limits_S\frac{dS}{R}=2\pi\alpha^2\tau^2\int_0^\pi\frac{\sin\theta\,d\theta}{R}.
+\]
+% Source PDF 86
+\origpage{72}%
+But $R^2=r^2+\alpha^2\tau^2-2r\alpha\tau\cos\theta$, so that $2R\,dR=2r\alpha\tau\sin\theta\,d\theta$, and
+\[
+\hspace{-1.6em}\iint_S\frac{dS}{R}=\frac{2\pi\alpha\tau}{r}\int_{R(\theta=0)}^{R(\theta=\pi)}dR=\frac{2\pi\alpha\tau}{r}\int_{|\alpha\tau-r|}^{\alpha\tau+r}dR=
+\left\{\begin{array}{@{}l@{\quad}l@{}}
+4\pi\alpha\tau&\text{if $O$ is inside $S$\quad$(r/\alpha<\tau)$}\\[1ex]
+\dfrac{4\pi\alpha^2\tau^2}{r}&\text{if $O$ is outside $S$\quad$(\tau<r/\alpha)$.}
+\end{array}\right.
+\]
+Hence, if $O$ is inside $S$,
+\[
+h=-\pop{\eta_1}4\pi\alpha\tau=0\qquad(r/\alpha<\tau),
+\]
+and if $O$ is outside $S$,
+\[
+h=-\pop{\eta_1}\frac{4\pi\alpha^2\tau^2}{r}=4\pi\alpha^2\tau^2\pop{x_1}\frac1r\qquad(\tau<r/\alpha).
+\]
+\end{enumerate}
+\end{seisbox}
+
+\noindent If we change the subscript 1 to $j$ throughout this formula, the result corresponds to the displacement set up by a point force in the $x_j$-direction. Using direction cosines $\gamma_i$ for the vector $\vect x$, so that $\gamma_i=x_i/r=\partial r/\partial x_i$, we can write
+\[
+\frac{\partial^2}{\partial x_i\,\partial x_j}\frac1r=\frac{3\gamma_i\gamma_j-\delta_{ij}}{r^3}.
+\]
+Then for a point force $X_0(t)$ in the $x_j$-direction at the origin, we have
+\begin{equation}
+\begin{aligned}
+u_i(\vect x,t)&=X_0*G_{ij}\qquad\note{in the notation of Chapter~\chr{3}}\\
+&=\frac{1}{4\pi\rho}\left(3\gamma_i\gamma_j-\delta_{ij}\right)\frac{1}{r^3}\int_{r/\alpha}^{r/\beta}\tau X_0(t-\tau)\,d\tau\\
+&\quad+\frac{1}{4\pi\rho\alpha^2}\gamma_i\gamma_j\frac1rX_0\left(t-\frac r\alpha\right)-\frac{1}{4\pi\rho\beta^2}\left(\gamma_i\gamma_j-\delta_{ij}\right)\frac1rX_0\left(t-\frac r\beta\right).
+\end{aligned} \eqn{4.23}
+\end{equation}
+
+This is the formula we wanted to find; an equivalent version was first given by Stokes in 1849. It is one of the most important solutions in elastic wave radiation, and we next examine its main properties.
+
+The relative magnitude of different terms in the Green function depends upon the source--receiver distance $r$. Note that $r^{-3}\int_{r/\alpha}^{r/\beta}\tau X_0(t-\tau)\,d\tau$ behaves like $r^{-2}$ for sources in which $X_0$ is nonzero for times that are short compared to $r/\beta-r/\alpha$ (e.g., for the impulsive source of Green's function itself, with $X_0(t)=\delta(t)$). The remaining terms in \er{4.23} behave like $r^{-1}$, becoming dominant (over $r^{-2}$) as $r\to\infty$. The terms including $r^{-1}X_0(t-r/\alpha)$ and $r^{-1}X_0(t-r/\beta)$ are therefore called \emph{far-field} terms. But since $r^{-2}$ dominates $r^{-1}$ as $r\to0$, the term including $r^{-3}\int\tau X_0(t-\tau)\,d\tau$ is called a \emph{near-field} term. Almost all seismic data used in geophysics are collected in the far field (i.e., at a distance at which far-field terms in \er{4.23} are dominant). There are important exceptions, however, such as observations of the final static offset due to faulting, which is a near-field effect. The seismic data used in earthquake engineering are occasionally collected in the near field. But when one takes up
+% Source PDF 87
+\origpage{73}%
+in more detail the question of where the near field ends and where the far field begins, it becomes apparent that far-field terms also can be big enough to cause earthquake damage to engineering structures. (See Problem~\pr{4.1}.)
+
+\subsection{Properties of the far-field \wave{P}-wave}\label{sec:4.2.1}
+
+We introduce here the \emph{far-field $P$-wave}, which for \er{4.23} has the displacement $\vect u^P$ given by
+\begin{equation}
+u_i^P(\vect x,t)=\frac{1}{4\pi\rho\alpha^2}\gamma_i\gamma_j\frac1rX_0\left(t-\frac r\alpha\right). \eqn{4.24}
+\end{equation}
+As in \er{4.23}, this is for a point force $X_0(t)$ in the $x_j$-direction at the origin. Along a given direction $\bg\gamma$ from the source, it follows from \er{4.24} that this wave
+\begin{romanlist}
+\item attenuates as $r^{-1}$;
+\item has a waveform that depends on the time--space combination $t-r/\alpha$, and therefore propagates with speed $\alpha$ (recall that $\alpha^2=(\lambda+2\mu)/\rho$);
+\item has a displacement waveform that is proportional to the applied force at retarded time; and
+\item has a direction of displacement at $\vect x$ that is parallel to the direction $\bg\gamma$ from the source. This follows from the property $u_i^P\propto\gamma_i$ (see \er{4.24}). The far-field $P$-wave is therefore \emph{longitudinal} (sometimes called \emph{radial}) in that its direction of particle motion is the same as the direction of propagation. If $t=0$ is chosen as the time at which $X_0(t)$ first becomes nonzero, then $r/\alpha$ is the \emph{arrival time} of the $P$-wave at $r$.
+\end{romanlist}
+
+\subsection{Properties of the far-field \wave{S}-wave}\label{sec:4.2.2}
+
+The \emph{far-field $S$-wave} in \er{4.23} has displacement $\vect u^S$ given by
+\begin{equation}
+u_i^S(x,t)\ednotemark=\frac{1}{4\pi\rho\beta^2}(\delta_{ij}-\gamma_i\gamma_j)\frac1rX_0\left(t-\frac r\beta\right). \eqn{4.25}
+\end{equation}
+\ednotetext{The $x$ on the left-hand side is printed in light type; elsewhere, as in \er{4.24}, it is the bold position vector $\vect x$.}%
+As in \er{4.23}, this is for a point force $X_0(t)$ in the $x_j$-direction at the origin. Recall that $\bg\gamma$ is the unit vector directed from the source to the receiver. Along a given direction $\bg\gamma$, this wave
+\begin{romanlist}
+\item attenuates as $r^{-1}$;
+\item propagates with speed $\beta$ and has arrival time $r/\beta$ at $\vect x$;
+\item has a displacement waveform that is proportional to the applied force at retarded time; and
+\item has a direction of displacement $\vect u^S$ at $\vect x$ that is perpendicular to the direction $\bg\gamma$ from the source. (From \er{4.25} it is easy to show that $\vect u^S\cdot\bg\gamma=0$.) The far-field $S$-wave is therefore a \emph{transverse} wave, because its direction of particle motion is normal to the direction of propagation.
+\end{romanlist}
+\noindent Radiation patterns for $\vect u^P$ and $\vect u^S$ are given in Figure~\fr{4.2}.
+
+% Source PDF 88
+\origpage{74}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-02}
+  \figcaption{4.2}{Radiation patterns showing the amplitude and direction of $P$ and $S$ motions in the far field, for a point force $\Uparrow$ in the $x_j$-direction within an infinite homogeneous isotropic medium. Directions for $P$ and $S$ are given by properties (iv) for each wave (see text), the particular choice of transverse direction $\bg\gamma'$ for $S$ being determined by requiring axial symmetry. (\textbf{a}) The magnitude of $\vect u^P$ is given by $\vect u^P\cdot\bg\gamma\propto\gamma_j$, where $\gamma_j$ is the cosine of the angle between the force direction and the direction of $\vect u^P$. (\textbf{b}) The magnitude of $\vect u^S$ is given by $\vect u^S\cdot\bg\gamma'\propto\gamma_j'$, where $\gamma_j'$ is the cosine of the angle between the force direction and the direction of $\vect u^S$.}
+\end{figure}
+
+\subsection{Properties of the near-field term}\label{sec:4.2.3}
+
+We define the near-field displacement $\vect u^N$ in \er{4.23} by
+\begin{equation}
+u_i^N(\vect x,t)=\frac{1}{4\pi\rho}(3\gamma_i\gamma_j-\delta_{ij})\frac{1}{r^3}\int_{r/\alpha}^{r/\beta}\tau X_0(t-\tau)\,d\tau. \eqn{4.26}
+\end{equation}
+As in \er{4.23}, this is for a point force $X_0(t)$ in the $x_j$-direction at the origin.
+
+In our derivation (see above) of this near-field component, we see that there are contributions both from the gradient of the $P$-wave potential ($\phi$) and from the curl of the $S$-wave potential ($\bg\psi$). In this sense, $\vect u^N$ is composed of both $P$-wave and $S$-wave motions. It is neither irrotational (i.e., having zero curl), nor solenoidal (i.e., having zero divergence), and this indicates that it is not always fruitful to decompose an elastic displacement field into its $P$-wave and $S$-wave components. Furthermore, $\vect u^N$ has both longitudinal and transverse motions, since the longitudinal component is
+\[
+\vect u^N\cdot\bg\gamma=\gamma_j\frac{1}{2\pi\rho r^3}\int_{r/\alpha}^{r/\beta}\tau X_0(t-\tau)\,d\tau
+\]
+and the transverse component is
+\[
+\vect u^N\cdot\bg\gamma'=-\gamma_j'\frac{1}{4\pi\rho r^3}\int_{r/\alpha}^{r/\beta}\tau X_0(t-\tau)\,d\tau
+\]
+(see Fig.~\fr{4.2} for definitions of $\bg\gamma$ and $\bg\gamma'$).
+
+% Source PDF 89
+\origpage{75}%
+For the near-field displacement, it is not possible to identify the simple properties corresponding to (i)--(iv) found for the far field. Nevertheless we can identify the arrival time and the duration of displacement $\vect u^N$ at a fixed receiver. If $t=0$ is chosen as the time when $X_0(t)$ first becomes nonzero, let us suppose that $X_0(t)$ returns again to zero for all times $t\ge T$. A function of this type is shown in Figure~\fr{4.3}a, and $X_0(t-\tau)$ is shown (against $\tau$) in Figure~\fr{4.3}b. It then follows from \er{4.26} that $\vect u^N$ is a motion that arrives at $\vect x$ at the $P$-wave arrival time ($r/\alpha$) and which is active until the time $r/\beta+T$, so that it has duration $(r/\beta-r/\alpha)+T$. If $X_0(t)$ never does return permanently to zero (i.e., if $T$ is not finite), then the near-field term persists indefinitely. Several further properties of $X_0*\vect G$ are brought out in Problems \pr{4.1} and \pr{4.2}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-03}
+  \figcaption{4.3}{Diagrams to interpret the ``arrival time'' and ``duration'' of the near-field motion, $\vect u^N$. (\textbf{a}) Body-force time function, nonzero only for $t$ between $0$ and $T$. (\textbf{b}) Variation of $X_0(t-\tau)$ against $\tau$ for fixed $t$. This function is nonzero for $\tau$ in the range $r/\alpha$ to $r/\beta$ only if $t$ lies between $r/\alpha$ and $r/\beta+T$. (\textbf{c}) Variation of $\int_{r/\alpha}^{r/\beta}\tau X_0(t-\tau)\,d\tau$ with time. At great distance, $r/\alpha\gg T$, $X_0(t-\tau)$ in the integrand for $\vect u^N$ is effectively a delta function, and $\vect u^N$ has nonzero values only between $r/\alpha$ and $r/\beta$, with height proportional to time. At such distances, however, $\vect u^N$ is usually negligible compared to the far-field terms.}
+\end{figure}
+
+We have seen in Chapters \chr{2} and \chr{3} that in seismology the Green function is more appropriately studied in the form $G_{np,q}$, with an active couple at the source, rather than a single force. We now develop some special properties of this more directly relevant displacement field.
+
+% Source PDF 90
+\origpage{76}%
+\section{The Double-Couple Solution in an Infinite Homogeneous Medium}\label{sec:4.3}
+
+This section describes one more step in the sequence of wave solutions that we initiated in Box~\br{4.1} with a scalar wave, spreading in spherically symmetric fashion from a point source. We have seen how to synthesize vector waves and second-order tensor fields $G_{ij}$. Now we wish to study the third-order tensor field $G_{np,q}$ so that we may understand the radiation pattern (in both near field and far field) for the waves set up by a displacement discontinuity (see \er{3.18}, or, for a point source, \er{3.23}). We shall conclude with remarkably straightforward formulas \er{4.32}--\er{4.33} for the displacement due to a moment tensor $\vect M$ corresponding to a point shear dislocation. These formulas describe the far-field radiation pattern that has actually been observed in many thousands of earthquakes. Since this double-couple source is of such practical interest, it might be thought that we should restrict our analysis to a particular combination such as $M_0*(\partial G_{n1}/\partial\xi_3)+M_0*(\partial G_{n3}/\partial\xi_1)$ (see \er{3.23} and \er{3.25}). Instead, with less effort and using the summation convention we shall work with the fully general nine couples in $M_{pq}*G_{np,q}$.
+
+Our principal findings will be that far-field displacements still attenuate as $r^{-1}$ and are proportional to particle velocity at the source; that certain remarkable similarities are found between far-field and near-field radiation patterns; and that the final static displacement, set up throughout the medium by a displacement dislocation that eventually reaches a final fixed offset, attenuates as $r^{-2}$.
+
+We start with an application of Stokes' solution, \er{4.23}, to obtain the $n$-component of displacement due to a body-force distribution $\vect f(\vect x,t)=\vect F(t)\delta(\vect x-\bg\xi)$, i.e., the force $\vect F(t)$ applied at $\bg\xi$. This displacement, at $(\vect x,t)$, is
+\begin{equation}
+\begin{aligned}
+F_p*G_{np}={}&\frac{1}{4\pi\rho}(3\gamma_n\gamma_p-\delta_{np})\frac{1}{r^3}\int_{r/\alpha}^{r/\beta}\tau F_p(t-\tau)\,d\tau\\
+&+\frac{1}{4\pi\rho\alpha^2}\gamma_n\gamma_p\frac1rF_p\left(t-\frac r\alpha\right)-\frac{1}{4\pi\rho\beta^2}(\gamma_n\gamma_p-\delta_{np})\frac1rF_p\left(t-\frac r\beta\right),
+\end{aligned} \eqn{4.27}
+\end{equation}
+in which $r=|\vect x-\bg\xi|$ is the source--receiver distance and direction cosines $\gamma_i=(x_i-\xi_i)/r$ are referred to a source at $\bg\xi$. Formula \er{4.27} has the same apparent form as \er{4.23}, but now a summation over $p$ is present, since $\vect F$ in general is not along a particular coordinate direction.
+
+In order to obtain the total effect of nine couples, of the type shown in Figure~\fr{3.7}, we can evaluate \er{4.27} for $\vect F(t)$ applied at $\bg\xi+\Delta\vect l_q$ (where $\Delta\vect l_q$ is a small distance in the $\xi_q$-direction) and subtract the value of \er{4.27} for $\vect F(t)$ applied at $\bg\xi$. This difference gives the displacement field (at $\vect x$) due to a couple with the moment $|\Delta l_q|\,|\vect F|$, and it is a difference which, to first order in $\Delta l_q$, is given directly by the calculus operation $\Delta l_q(\partial/\partial\xi_q)$. (This is a dimensionless operation, so the result is still a displacement. The sum over $q$ gives the outcome for all of the three possible ``arm'' directions.) The final step is to equate the product $\Delta l_qF_p(t)$, in which $\Delta l_q\to0$ and $F_p\to\infty$ such that the product remains finite, with the moment tensor component $M_{pq}(t)$.
+
+% Source PDF 91
+\origpage{77}%
+The above procedure is expressed by the equality
+\begin{equation}
+M_{pq}*G_{np,q}=\mathop{\text{limit}}_{\left(\begin{smallmatrix}\Delta l_q\to0\\F_p\to\infty\\\Delta l_qF_p=M_{pq}\end{smallmatrix}\right)}\Delta l_qF_p*\pop{\xi_q}G_{np}. \eqn{4.28}
+\end{equation}
+The summation is over both $p$ and $q$. The operation given in \er{4.28} is straightforward to apply to \er{4.27}, using the two rules
+\[
+\pd{r}{\xi_q}=-\gamma_q\qquad\text{and}\qquad\pd{\gamma_j}{\xi_q}=\frac{\gamma_j\gamma_q-\delta_{jq}}{r},
+\]
+and the outcome is a displacement field (see \er{3.23}) having the $n$th component
+\begin{equation}
+\begin{aligned}
+M_{pq}*G_{np,q}={}&\left(\frac{15\gamma_n\gamma_p\gamma_q-3\gamma_n\delta_{pq}-3\gamma_p\delta_{nq}-3\gamma_q\delta_{np}}{4\pi\rho}\right)\frac{1}{r^4}\int_{r/\alpha}^{r/\beta}\tau M_{pq}(t-\tau)\,d\tau\\
+&+\left(\frac{6\gamma_n\gamma_p\gamma_q-\gamma_n\delta_{pq}-\gamma_p\delta_{nq}-\gamma_q\delta_{np}}{4\pi\rho\alpha^2}\right)\frac{1}{r^2}M_{pq}\left(t-\frac r\alpha\right)\\
+&-\left(\frac{6\gamma_n\gamma_p\gamma_q-\gamma_n\delta_{pq}-\gamma_p\delta_{nq}-2\gamma_q\delta_{np}}{4\pi\rho\beta^2}\right)\frac{1}{r^2}M_{pq}\left(t-\frac r\beta\right)\\
+&+\frac{\gamma_n\gamma_p\gamma_q}{4\pi\rho\alpha^3}\frac1r\dot M_{pq}\left(t-\frac r\alpha\right)-\left(\frac{\gamma_n\gamma_p-\delta_{np}}{4\pi\rho\beta^3}\right)\gamma_q\frac1r\dot M_{pq}\left(t-\frac r\beta\right).
+\end{aligned} \eqn{4.29}
+\end{equation}
+
+The near-field terms in this displacement field, radiated by a general second-order symmetric moment tensor (point source), are proportional to $r^{-4}\int_{r/\alpha}^{r/\beta}\tau M_{pq}(t-\tau)\,d\tau$, and the far-field terms are proportional to $r^{-1}\dot M_{pq}(t-r/\alpha)$ ($P$-waves) or to $r^{-1}\dot M_{pq}(t-r/\beta)$ ($S$-waves). Recall from Chapter~\chr{3} (equation \er{3.23}) that $M_{pq}*G_{np,q}$ is the $n$-component of displacement, at $\vect x$, from a displacement discontinuity over a fault plane with linear dimensions much smaller than the wavelength of radiated waves of interest at the receiver, so that components of the moment tensor $\vect M$ are proportional to particle displacements averaged over the fault plane. It follows that $\dot M_{pq}(t-r/\alpha)$ and $\dot M_{pq}(t-r/\beta)$, giving the pulse shape of displacement in the far field, are proportional to particle \emph{velocities} at the source, averaged over the fault plane.
+
+Present in \er{4.29} are some terms proportional to $r^{-2}M_{pq}(t-r/\alpha)$ and $r^{-2}M_{pq}(t-r/\beta)$. Since their asymptotic properties, at small and large values of $r$, are intermediate to the asymptotic properties of the near-field and far-field displacements, we can naturally call these the \emph{intermediate-field terms}. This is, however, a slightly misleading name, since there is no intermediate range of distances in which these terms dominate, so it is common to include them with the near-field terms. Vidale \emph{et al.} (1995) pointed out an unusual example where an effect of these intermediate terms is observable at great distance from a very large deep earthquake (see also Problem~\pr{4.11}).
+
+% Source PDF 92
+\origpage{78}%
+From the generality of formula \er{4.29}, which gives the radiation from any moment tensor $\vect M$, we shall often specialize to cases where $\vect M$ arises from a shear dislocation. The averaged displacement discontinuity, $\overline{\vect u}$, is then parallel to the fault surface: $\overline{\vect u}\cdot\bg\nu=0$, where $\bg\nu$ is normal to the fault surface. And from \er{3.24} and \er{3.21}, we see that $M_{pq}=\mu(\overline u_p\nu_q+\overline u_q\nu_p)A$ for a fault with area $A$. Then
+\begin{equation}
+\begin{aligned}
+&\mu(\overline u_p\nu_q+\overline u_q\nu_p)A*G_{np,q}\\
+&\quad=\left(\frac{30\gamma_n\gamma_p\gamma_q\nu_q-6\nu_n\gamma_p-6\delta_{np}\gamma_q\nu_q}{4\pi\rho r^4}\right)\mu A\int_{r/\alpha}^{r/\beta}\tau\overline u_p(t-\tau)\,d\tau\\
+&\qquad+\left(\frac{12\gamma_n\gamma_p\gamma_q\nu_q-2\nu_n\gamma_p-2\delta_{np}\gamma_q\nu_q}{4\pi\rho\alpha^2r^2}\right)\mu A\overline u_p\left(t-\frac r\alpha\right)\\
+&\qquad-\left(\frac{12\gamma_n\gamma_p\gamma_q\nu_q-3\nu_n\gamma_p-3\delta_{np}\gamma_q\nu_q}{4\pi\rho\beta^2r^2}\right)\mu A\overline u_p\left(t-\frac r\beta\right)\\
+&\qquad+\frac{2\gamma_n\gamma_p\gamma_q\nu_q}{4\pi\rho\alpha^3r}\mu A\dot{\overline u}_p\left(t-\frac r\alpha\right)-\left(\frac{2\gamma_n\gamma_p\gamma_q\nu_q-\nu_n\gamma_p-\delta_{np}\gamma_q\nu_q}{4\pi\rho\beta^3r}\right)\mu A\dot{\overline u}_p\left(t-\frac r\beta\right).
+\end{aligned} \eqn{4.30}
+\end{equation}
+
+Our next goal is to turn this expression, for the displacement field radiated by a shear dislocation, from its Cartesian form into a form that naturally brings out the radial and transverse components of motion. This goal can be accomplished by choosing axes so that the fault lies in the $(x_1,x_2)$ plane, i.e., $\bg\nu=(0,0,1)$, with $\bg\xi=\vect 0$, and introducing spherical polar coordinates $r,\theta$, and $\phi$ centered on the source. We measure $\theta$ from the $x_3$-direction (see Fig.~\fr{4.4}); choose the $x_1$-axis to be the direction of slip, so that $\overline{\vect u}=(\overline u,0,0)$; and take $\phi=0$ as the plane containing $\bg\nu$ and $\overline{\vect u}$. Unit vectors $\uv r$, $\hat{\bg\theta}$, $\hat{\bg\phi}$ are in the directions of $r,\theta,\phi$ increasing (respectively) so that the ``radial'' direction is along $\uv r$, and $\hat{\bg\theta}$ and $\hat{\bg\phi}$ are both ``transverse'' directions.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-04}
+  \figcaption{4.4}{Cartesian and spherical polar coordinates for analysis of radial and transverse components of displacement radiated by a shear dislocation of area $A$ and average slip $\overline{\vect u}$. See \er{4.31}.}
+\end{figure}
+
+We seek to express the displacement vector at $\vect x$, for which the $n$th Cartesian component is given in \er{4.30}, as a sum of vectors in the three directions $\uv r$, $\hat{\bg\theta}$, and $\hat{\bg\phi}$. Fortunately, \er{4.30} is composed of vectors of only three types---namely, $\gamma_n\gamma_p\overline u_p\gamma_q\nu_q$, $\nu_n\gamma_p\overline u_p$, and $\delta_{np}\overline u_p\gamma_q\nu_q$. These three types can be recognized, respectively, as follows:
+\begin{equation}
+\begin{aligned}
+2\gamma_n\gamma_p\overline u_p\gamma_q\nu_q&\qquad\text{is the $n$th component of }\overline u\,\sin2\theta\cos\phi\,\uv r,\\
+2\nu_n\gamma_p\overline u_p&\qquad\text{is the $n$th component of }\overline u\,\sin2\theta\cos\phi\,\uv r-\overline u\,2\sin^2\theta\cos\phi\,\hat{\bg\theta},\\
+2\delta_{np}\overline u_p\gamma_q\nu_q&\qquad\text{is the $n$th component of }\overline u\,\sin2\theta\cos\phi\,\uv r+\overline u\,2\cos^2\theta\cos\phi\,\hat{\bg\theta}\\
+&\qquad\qquad-\overline u\,2\cos\theta\sin\phi\,\hat{\bg\phi}.
+\end{aligned} \eqn{4.31}
+\end{equation}
+These results follow from relations $\uv r=\bg\gamma=(\sin\theta\cos\phi,\allowbreak\sin\theta\sin\phi,\allowbreak\cos\theta)$, $\hat{\bg\theta}=(\cos\theta\cos\phi,\allowbreak\cos\theta\sin\phi,\allowbreak-\sin\theta)$, and $\hat{\bg\phi}=(-\sin\phi,\cos\phi,0)$.
+
+% Source PDF 93
+\origpage{79}%
+With the identification of vector components in \er{4.31}, it now becomes possible to write our displacement field $u_n=M_{pq}*G_{np,q}$ in a concise vector form, using the time-dependent seismic moment $M_0(t)=\mu\overline u(t)A$. We find
+\begin{equation}
+\begin{aligned}
+\vect u(\vect x,t)={}&\frac{1}{4\pi\rho}\vect A^N\frac{1}{r^4}\int_{r/\alpha}^{r/\beta}\tau M_0(t-\tau)\,d\tau\\
+&+\frac{1}{4\pi\rho\alpha^2}\vect A^{IP}\frac{1}{r^2}M_0\left(t-\frac r\alpha\right)+\frac{1}{4\pi\rho\beta^2}\vect A^{IS}\frac{1}{r^2}M_0\left(t-\frac r\beta\right)\\
+&+\frac{1}{4\pi\rho\alpha^3}\vect A^{FP}\frac1r\dot M_0\left(t-\frac r\alpha\right)+\frac{1}{4\pi\rho\beta^3}\vect A^{FS}\frac1r\dot M_0\left(t-\frac r\beta\right),
+\end{aligned} \eqn{4.32}
+\end{equation}
+in which the near-field, the intermediate-field $P$ and $S$, and the far-field $P$ and $S$ have radiation patterns given, respectively, by
+\begin{equation}
+\begin{alignedat}{2}
+\vect A^N&=&9\sin2\theta\cos\phi\,\uv r&-6(\cos2\theta\cos\phi\,\hat{\bg\theta}-\cos\theta\sin\phi\,\hat{\bg\phi})\\
+\vect A^{IP}&=&4\sin2\theta\cos\phi\,\uv r&-2(\cos2\theta\cos\phi\,\hat{\bg\theta}-\cos\theta\sin\phi\,\hat{\bg\phi})\\
+\vect A^{IS}&={}&-3\sin2\theta\cos\phi\,\uv r&+3(\cos2\theta\cos\phi\,\hat{\bg\theta}-\cos\theta\sin\phi\,\hat{\bg\phi})\\
+\vect A^{FP}&=&\sin2\theta\cos\phi\,\uv r&\\
+\vect A^{FS}&=&&\phantom{{}+3(}\cos2\theta\cos\phi\,\hat{\bg\theta}-\cos\theta\sin\phi\,\hat{\bg\phi}.
+\end{alignedat} \eqn{4.33}
+\end{equation}
+
+These radiation patterns explicitly display a radial component, proportional to $\sin2\theta\cos\phi\,\uv r$, and a transverse component, proportional to $(\cos2\theta\cos\phi\,\hat{\bg\theta}-\cos\theta\sin\phi\,\hat{\bg\phi})$. The important property brought out by \er{4.33} is that these are the only two radiation patterns needed to obtain a complete picture of all the different terms in the displacement field radiated from a shear dislocation (double couple). Figure~\fr{4.5} shows the way in which
+% Source PDF 94
+\origpage{80}%
+the radial component varies in magnitude for different directions $(\theta,\phi)$, and Figure~\fr{4.6} shows how the transverse component varies in both magnitude and direction. Only the radial component is present for the far-field $P$-wave, and only the transverse component is present for the far-field $S$-wave. However, the intermediate-field displacements, both $P$ and $S$, involve both radial and transverse components, as does the near-field displacement.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-05}
+  \figcaption{4.5}{Diagrams for the radiation pattern of the radial component of displacement due to a double couple, i.e., $\sin2\theta\cos\phi\,\uv r$. (\textbf{a}) The lobes are a locus of points having a distance from the origin that is proportional to $\sin2\theta$. The diagram is for a plane of constant azimuth, and the pair of arrows at the center denotes the shear dislocation. Note the alternating quadrants of inward and outward directions. In terms of far-field $P$-wave displacement, plus signs denote outward displacement (if $\dot M_0(t-r/\alpha)$ is positive), and minus signs denote inward displacement. (\textbf{b}) View of the radiation pattern over a sphere centered on the origin. Plus and minus signs of various sizes denote variation (with $\theta,\phi$) of outward and inward motions. The fault plane and the auxiliary plane are nodal lines (on which $\sin2\theta\cos\phi=0$). An equal-area projection has been used (see Fig.~\fr{4.17}). Point $P$ marks the pressure axis, and $T$ the tension axis.}
+\end{figure}
+
+The surprisingly simple dependence on $(\theta,\phi)$, which we have found in \er{4.32} and \er{4.33} and shown in Figures \fr{4.5} and \fr{4.6}, prompts one to ask if a more direct method can be used in the derivation. Indeed this is the case, vector surface harmonics (see Chapter~\chr{8}) providing the necessary analytical framework and demonstrating the simple dependence on $(\theta,\phi)$ from the outset, but the associated algebraic manipulations for this more sophisticated method are
+% Source PDF 95
+\origpage{81}%
+% Source PDF 96
+\origpage{82}%
+(in our opinion) as laborious as the Cartesian analysis we have chosen to use. In Section~\sr{4.4}, we shall develop properties of the far-field displacement for a medium that, like the Earth, is inhomogeneous. In Section~\sr{4.5} we shall reexamine the radiation patterns \er{4.33}, showing how they may be used in practice to obtain (from seismic data) the fault-plane orientation and the direction of slip.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-06}
+  \figcaption{4.6}{Diagrams for the radiation pattern of the transverse component of displacement due to a double couple, i.e., $\cos2\theta\cos\phi\,\hat{\bg\theta}-\cos\theta\sin\phi\,\hat{\bg\phi}$. (\textbf{a}) The four-lobed pattern in plane $\{\phi=0,\phi=\pi\}$. The central pair of arrows shows the sense of shear dislocation, and arrows imposed on each lobe show the direction of particle displacement associated with the lobe. If applied to the far-field $S$-wave displacement, it is assumed that $\dot M_0(t-r/\beta)$ is positive. (\textbf{b}) Off the two planes $\theta=\pi/2$ and $\{\phi=0,\phi=\pi\}$, the $\hat{\bg\phi}$ component is nonzero, hence (a) is of limited use. This diagram is a view of the radiation pattern over a whole sphere centered on the origin, and arrows (with varying size and direction) in the spherical surface denote the variation (with $\theta,\phi$) of the transverse motions. There are no nodal lines (where there is zero motion), but nodal points do occur. Note that the nodal point for transverse motion at $(\theta,\phi)=(45^\circ,0)$ is a maximum in the radiation pattern for longitudinal motion (Fig.~\fr{4.5}b). But the maximum transverse motion (e.g., at $\theta=0$) occurs on a nodal line for the longitudinal motion. The stereographic projection has been used (see Fig.~\fr{4.16}). It is a conformal projection, meaning that it preserves the angles at which curves intersect and the shapes of small regions, but it does not preserve relative areas.}
+\end{figure}
+
+To conclude the present section, we obtain from \er{4.32} the final static displacement field for a shear dislocation of strength $M_0$. This involves taking the limit of $\dot M_0(t-\tau)$, $M_0(t-\tau)$, and $\int_{r/\alpha}^{r/\beta}\tau M_0(t-\tau)\,d\tau$ as $t\to\infty$, assuming that the seismic moment itself has a final constant value, $M_0(\infty)$. The result is
+\begin{equation}
+\begin{aligned}
+\vect u(\vect x,\infty)&=\frac{M_0(\infty)}{4\pi\rho r^2}\left[\vect A^N\left(\frac{1}{2\beta^2}-\frac{1}{2\alpha^2}\right)+\frac{\vect A^{IP}}{\alpha^2}+\frac{\vect A^{IS}}{\beta^2}\right]\\
+&=\frac{M_0(\infty)}{4\pi\rho r^2}\biggl[\frac12\left(\frac{3}{\beta^2}-\frac{1}{\alpha^2}\right)\sin2\theta\cos\phi\,\uv r\\
+&\hspace{8em}+\frac{1}{\alpha^2}(\cos2\theta\cos\phi\,\hat{\bg\theta}-\cos\theta\sin\phi\,\hat{\bg\phi})\biggr],
+\end{aligned} \eqn{4.34}
+\end{equation}
+which attenuates (along any given direction $(\theta,\phi)$) as $r^{-2}$.
+
+\section{Ray Theory for Far-Field \wave{P}-waves and \wave{S}-waves from a Point Source}\label{sec:4.4}
+Books and papers on the theory of elastic wave propagation are for the most part concerned with homogeneous media. Seismologists often require a good grasp of the properties of waves in such simple media and of the exact solutions that may be obtained (e.g., Chapters~\chr{5} and~\chr{6}). However, the practical analysis of seismograms requires also a good grasp of approximate solutions for the waves that propagate in inhomogeneous media. Not only does the Earth have material boundaries across which the elastic properties are discontinuous, but also it contains vast regions within which there is a systematic and continuous change of bulk modulus, rigidity, and density. Thus $P$-wave and $S$-wave velocities both increase by a factor of about two from the top to the bottom of the mantle, and this is enough to distort beyond recognition the radiation patterns we have described above, unless the effects of inhomogeneity are accounted for. In this section and the next, we show how to remove the distortion, and demonstrate how amplitudes of body waves can be substantially changed by focusing or defocusing effects of the type exhibited by light propagating in media of varying refractive index. The approximate solution we shall obtain, called the geometric ray solution, provides a guide to more sophisticated methods, should they be necessary.
+
+Ray theory can perhaps best be remembered as a collection of verifiable intuitive ideas and approximations. Thus body waves travel with a local propagation speed along ``ray paths'' determined by Snell's law, arriving (as a ``wavefront'') with an amplitude determined by the geometrical spreading of rays from the source to the receiver. These are statements that we shall prove, but intuition enters strongly at the initial stage of setting up a trial form for the solution.
+
+% Source PDF 97
+\origpage{83}%
+Our approach will be to generalize the form of the far-field solution we have already found for $P$- and $S$-waves, and to use a system of coordinates that provides a natural way to describe the spreading of a wavefront due to a point source in an isotropic inhomogeneous medium. For spherically symmetric media, orthogonal coordinates based on the rays have the property that $P$ and two different components of $S$ (known as $SV$ and $SH$) are separated out. These three different motions are parallel to three different coordinate directions.
+
+A \emph{wavefront} is a propagating discontinuity in some dependent variable of physical interest (such as the particle acceleration). In this context, the word ``discontinuity'' is taken to mean ``discontinuity in the variable or one of its derivatives.'' Thus the ramp shown in Figure~\fr{4.7}a is actually continuous at $t=T$, but such a function is an eligible candidate for describing the behavior near a wavefront, since the ramp has a discontinuous derivative. Where necessary, one speaks of a function whose $(n-1)$th derivative is discontinuous at $t=T$ (but with all lower-order derivatives continuous there) as having an \emph{nth order discontinuity} at $t=T$. A review of the Green function solution \er{4.23} will show that a (temporal) discontinuity in the body force $X_0(t)$ leads to a propagating discontinuity in the far-field terms which has the same order as that occurring in the body force. That is, $X_0(t)$ acting at $r=0$ leads to displacement pulse shapes $X_0(t-r/\alpha)$ and $X_0(t-r/\beta)$ at large $r$. (There has to be a discontinuity of some order at the source, otherwise $X_0(t)$ and all its derivatives are zero for all time and no waves are generated.) There is also a propagating discontinuity in the near-field terms, $\int_{r/\alpha}^{r/\beta}\tau X_0(t-\tau)\,d\tau$, but it is less severe. For example, if $X_0(t)\propto H(t)$ (the Heaviside step function, which has a first-order discontinuity), then propagating steps in displacement are radiated to the far field, but the near-field terms carry second-order discontinuities, since $\int_{r/\alpha}^{r/\beta}\tau H(t-\tau)\,d\tau$ is continuous at $t=r/\alpha$ and $t=r/\beta$ but has discontinuous first derivatives there (see Fig.~\fr{4.8}).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-07}
+  \figcaption{4.7}{A hierarchy of discontinuous functions, with formulas for their associated high-frequency spectra. The ramp values are given by $R(t)=tH(t)$.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-08}
+  \figcaption{4.8}{Comparison of far-field and near-field displacement pulse shapes for the Green function convolved with $X_0(t)\propto H(t)$. (\textbf{a}) The far field: there is a first-order discontinuity at time $t=T$, where $T$ is either $r/\alpha$ or $r/\beta$. (\textbf{b}) The near field: the displacement is continuous at all times and grows parabolically between times $r/\alpha$ and $r/\beta$, but particle velocity is discontinuous at both these wavefronts.}
+\end{figure}
+
+This observation, that the strongest discontinuities are carried by what we have called the far-field terms, is of fundamental importance. In fact, it is sometimes better to use it as the defining property of these terms, since the commonly used labels ``far-field'' and ``near-field'' can be misleading. At \emph{any} fixed distance $r$, whether large or small, the behavior of the radiated wave at times sufficiently near $r/\alpha$ and $r/\beta$ will be dominated by the strongest discontinuity (strongest wavefront) arriving at these times, and in general this is contained in
+% Source PDF 98
+\origpage{84}%
+a far-field term. At large enough $r$, there are therefore two reasons for the far-field terms to dominate: strength of discontinuity and relatively weak attenuation (geometrically) with distance. At fixed small $r$, however, the far-field terms will dominate or not dominate according as the strength of their discontinuity is more or less important than the weakness of the singularity in $r^{-1}$.
+
+Fortunately, by turning to the frequency domain, a simpler way can be found to compare the displacements that we have labeled as near-field and far-field. Throughout this book, we shall use the notation and conventions
+\[
+f(\omega)=\intt f(t)e^{+i\omega t}dt,\qquad f(t)=\frac1{2\pi}\intt f(\omega)e^{-i\omega t}d\omega
+\]
+for a Fourier transform on functions of time and frequency, letting the context determine whether $f$ is evaluated in the time or frequency domain. (See Box~\br{5.2} for our reasons in choosing this convention.) Then $X_0(t-r/\alpha)$ transforms to $e^{+i\omega r/\alpha}X_0(\omega)$, and $\int_{r/\alpha}^{r/\beta}\tau X_0(t-\tau)\,d\tau$ can be seen as the convolution of $X_0(t)$ with a function shaped like
+\begin{center}\input{figures/sk4-1}\end{center}
+in which the sloping part would pass through the origin at time $t=0$ if it were projected back to earlier times. The convolution therefore transforms to the product
+\[
+X_0(\omega)\int_{r/\alpha}^{r/\beta}te^{+i\omega t}dt=X_0(\omega)\left[-\left(\frac r\alpha-\frac1{i\omega}\right)\frac{e^{+i\omega r/\alpha}}{i\omega}+\left(\frac r\beta-\frac1{i\omega}\right)\frac{e^{+i\omega r/\beta}}{i\omega}\right],
+\]
+and from \er{4.23} we obtain the Fourier transform of $X_0(t)*G_{ij}(t)$ as
+% Source PDF 99
+\origpage{85}%
+\begin{equation}
+\begin{aligned}
+X_0(\omega)G_{ij}(\omega)={}&\frac{X_0(\omega)e^{+i\omega r/\alpha}}{4\pi\rho\alpha^2r}\left[\gamma_i\gamma_j+(3\gamma_i\gamma_j-\delta_{ij})\left(-\frac\alpha{i\omega r}\right)+(3\gamma_i\gamma_j-\delta_{ij})\left(-\frac\alpha{i\omega r}\right)^2\right]\\
+-\frac{X_0(\omega)e^{+i\omega r/\beta}}{4\pi\rho\beta^2r}&\left[(\gamma_i\gamma_j-\delta_{ij})+(3\gamma_i\gamma_j-\delta_{ij})\left(-\frac\beta{i\omega r}\right)+(3\gamma_i\gamma_j-\delta_{ij})\left(-\frac\beta{i\omega r}\right)^2\right].
+\end{aligned} \eqn{4.35}
+\end{equation}
+
+The dimensionless terms within the square brackets of \er{4.35} give relative magnitudes of different far-field and near-field displacements. Of importance here are the dimensionless ratios $\omega r/\alpha$, $\omega r/\beta$ and we note that
+\begin{align*}
+\omega r/\alpha=2\pi\;&\times\text{(number of wavelengths, for a $P$-wave of frequency $\omega$,}\\
+&\phantom{{}\times\text{(}}\text{between source and receiver), and}\\[.6ex]
+\omega r/\beta=2\pi\;&\times\text{(number of wavelengths, for an $S$-wave of frequency $\omega$,}\\
+&\phantom{{}\times\text{(}}\text{between source and receiver).}
+\end{align*}
+With this interpretation, we can at last get a clear picture of where different terms of the Green function dominate. The far field is simply ``all positions that are more than a few wavelengths away from the source,'' and the near field is ``all positions within a small fraction of a wavelength from the source.'' At near and intermediate distances, one must assess the relative magnitude of each term in \er{4.35}, perhaps concluding that no single term is dominant (see Problem~\pr{4.1}).
+
+Our above discussion of the discontinuities that can propagate in the time domain translates formally to properties of the high-frequency spectra. If $g(t)$ has a unit jump at the origin, then the spectrum $g(\omega)$ has a term behaving asymptotically like $(-i\omega)^{-1}$ as $\omega\to\infty$ (Bracewell, 1965). Integrating this result repeatedly and applying the shift theorem,
+\[
+g(t-T)\to g(\omega)e^{i\omega T},
+\]
+we obtain the following: if $f(t)$ has an $n$th-order discontinuity at $t=T$, such that
+\[
+\left.\frac{\partial^{n-1}f(t)}{\partial t^{n-1}}\right|_{t=T^-}^{t=T^+}=A\qquad\note{where $A$ is a constant},
+\]
+then the Fourier transform $f(\omega)$ behaves asymptotically like $A(-i\omega)^{-n}e^{+i\omega T}$ as $\omega\to\infty$. This does enable us to see how the different terms in \er{4.35} are associated correctly with different discontinuities in the time domain, but it can be a misleading result, since the behavior of $f(\omega)$ may be like that of $A(-i\omega)^{-n}e^{+i\omega T}$ only at frequencies much higher than can be observed. Putting it in another way: the observed trend of a physical variable $f(\omega)$ at high frequencies may not be indicative of the properties of any underlying wavefront, since the latter might require kilohertz or megahertz frequencies to be observed; and these frequencies are usually unavailable in seismology. We can separate near-field and far-field terms, even at seismic frequencies, on the basis of the different frequency dependencies shown in \er{4.35}, although the abstract qualities ``wavefront'' and ``strength of discontinuity'' may be unobservable.
+
+% Source PDF 100
+\origpage{86}%
+These results are brought out in some detail because formal texts on ray theory tend to emphasize the analysis of different levels of discontinuity, and we cannot appeal to this method in seismology. Rather, we shall adopt a less rigorous approach, though with clearly stated assumptions, in which the derivative $\dot X_0(t-r/\alpha)$ is presumed to dominate over $(\alpha/r)X_0(t-r/\alpha)$, because this would be true at the high frequencies we commonly observe in far-field body waves (i.e., $\omega r/\alpha\gg1$).
+
+An elegant way to study the longitudinal and two transverse components of body-wave displacement is to set up a system of curvilinear coordinates in which these three components lie either along a coordinate axis or within a coordinate plane. Suppose a point source at position $\bg\xi$ becomes active at a time chosen to be the origin, $t=0$. In a homogeneous medium, wavefronts emanate from the source as ever-expanding spheres, with radii $\alpha t$ (for $P$-waves) and $\beta t$ (for $S$), arriving at the general position $\vect x$ at times $r/\alpha$ and $r/\beta$, where $r=|\vect x-\bg\xi|$. We generalize this for inhomogeneous media by introducing $T(\vect x,\bg\xi)$ as the position-dependent travel time required for the wavefront to reach $\vect x$ from $\bg\xi$. If more than one wavefront can exist for the particular source in question, as will be the case if both longitudinal and transverse waves are present, then more than one travel-time function will be needed. Often, however, it is enough to refer to $T(\vect x)$ and let the context indicate which wavefront and which point source are of interest.
+
+Our first \emph{ansatz} (i.e., trial form of solution) for displacement in the vicinity of a wavefront is therefore
+\begin{equation}
+\vect u(\vect x,t)=f(\vect x)\vect U(t-T), \eqn{4.36}
+\end{equation}
+in which $\vect U$ is the vector waveform (pulse shape) in the vicinity of the wavefront, and $f$ gives the spatial variability of the amplitude of this waveform. We shall examine \er{4.36} as an approximate solution for the wave equation $\rho\ddot u_i=\tau_{ij,j}$ (valid everywhere except at the source singularity $\vect x=\bg\xi$). The stress-displacement relations for a general anisotropic inhomogeneous medium are $\tau_{ij}=c_{ijkl}(\vect x)u_{k,l}(\vect x,t)$, and direct substitution yields
+\begin{equation}
+\rho\ddot U_if=[c_{ijkl}(U_kf)_{,l}]_{,j}. \eqn{4.37}
+\end{equation}
+
+Near a wavefront, we assume that $\vect U$ is fluctuating much more rapidly than $f$ or $c_{ijkl}$; and that the successive derivatives $\dot U$ and $\ddot U$ are fluctuating still more rapidly. Equation \er{4.37} contains both temporal and spatial derivatives of $U_k$, but the dependence of $\vect U$ on the space--time combination $(t-T(\vect x))$ makes possible such relations as
+\[
+U_{k,lj}=\ddot U_k\pd T{x_l}\pd T{x_j}-\dot U_k\frac{\partial^2T}{\partial x_l\partial x_j},
+\]
+so that the second derivatives in \er{4.37} can be gathered together as
+\begin{equation}
+\left(\rho\delta_{ik}-c_{ijkl}\pd T{x_j}\pd T{x_l}\right)\ddot U_kf=E_i(\vect Uf), \eqn{4.38}
+\end{equation}
+where $\vect E$ includes merely (i) first-order derivatives of $\vect U$, (ii) $\vect U$ itself, and (iii) the elastic moduli and amplitude function $f(\vect x)$ and gradients of these. Thus $\vect E$ must be
+% Source PDF 101
+\origpage{87}%
+much smaller than $\ddot{\vect U}$, so we conclude that the matrix of coefficients of $\ddot U_kf$ must be singular:
+\begin{equation}
+\det\left|\rho\delta_{ik}-c_{ijkl}\pd T{x_j}\pd T{x_l}\right|=0. \eqn{4.39}
+\end{equation}
+It is this equation which determines the possible wavefronts in an elastic medium, since it gives a constraint on the function $T(\vect x)$.
+
+In an inhomogeneous isotropic medium, the special form of $c_{ijkl}$ (see \er{2.33}) allows \er{4.39} to be factorized in the form
+\begin{equation}
+\left(\nabla T\cdot\nabla T-\frac\rho{\lambda+2\mu}\right)\left(\nabla T\cdot\nabla T-\frac\rho\mu\right)^2=0. \eqn{4.40}
+\end{equation}
+That is, $T$ satisfies the \emph{eikonal equation}
+\begin{equation}
+(\nabla T)^2=\frac1{c^2}, \eqn{4.41}
+\end{equation}
+where $c$ is either the local $P$-wave speed $\sqrt{(\lambda(\vect x)+2\mu(\vect x))/\rho(\vect x)}=\alpha(\vect x)$, or the local $S$-wave speed, $\sqrt{\mu(\vect x)/\rho(\vect x)}=\beta(\vect x)$.
+
+We next develop the consequences of $T$ satisfying an eikonal equation with velocity $c$, and derive an equation from which rays can be introduced.
+
+\subsection{Properties of the travel-time function \titlemath{T(\vect x)} associated with velocity field \titlemath{c(\vect x)}}\label{sec:4.4.1}
+Suppose that a wavefront $S$ is given by $t=T(\vect x)$ and that $S$ reaches the point $\vect x+d\vect x$ at a time $dt$ later than it reaches the point $\vect x$. Then $t+dt=T(\vect x+d\vect x)$, so that $dt=\nabla T\cdot d\vect x$. If $\vect V$ is the velocity of the advancing wavefront, in the direction $d\vect x$, it follows that $\vect V=d\vect x/dt$, and $\nabla T\cdot\vect V=1$. Hence
+\[
+V^2\geq\frac1{(\nabla T)^2}=c^2\qquad\note{using \er{4.41}},
+\]
+with equality only when vectors $\vect V$ and $\nabla T$ are parallel, i.e., when $d\vect x$ is perpendicular to $S$. It follows that $c$ is the velocity of $S$, normal (perpendicular) to itself.
+
+For a given wavefront $S$, we introduce \emph{rays} as the normals to $S$ as the wavefront propagates. If a ray is parameterized in the form $\vect x=\vect x(\zeta)$, with $\zeta$ changing monotonically along the ray, it follows that $d\vect x/d\zeta=g(\vect x)\nabla T$ is the equation of the ray, where $g$, a scalar function relating parallel vectors, is determined by the particular choice one makes for $\zeta$.
+
+For example, choosing
+\begin{equation}
+\frac{d\vect x}{d\zeta}=c^2\nabla T=(c\nabla T)c \eqn{4.42}
+\end{equation}
+and noting that $c\nabla T$ is the unit normal to $S$ and that $c$ is the velocity of $S$ normal to itself, it follows that $\zeta$ has the interpretation of travel time along the ray. As $S$ propagates normal
+% Source PDF 102
+\origpage{88}%
+to a particular ray $R$, the intersection of $S$ and $R$ will occur at different values of $T$. To examine the relation between this $T$ and the $\zeta$ of \er{4.42}, we note that
+\[
+\frac{dT}{d\zeta}=\nabla T\cdot\frac{d\vect x}{d\zeta}=\nabla T\cdot(c^2\nabla T)=1,
+\]
+and hence $T$ and $\zeta$ increase in precisely the same manner along the ray direction. The ray itself may thus be parameterized by $T$, and $T$ has the physical interpretation of travel time along the ray.
+
+In working with the equation of the ray path, it is sometimes convenient to use as a parameter the distance $s$, measured along the ray from some reference point. It follows that
+\begin{equation}
+\frac{d\vect x}{ds}=c\nabla T \eqn{4.43}
+\end{equation}
+(since $d\vect x/ds$ and $\nabla T$ are parallel, but the left-hand side of \er{4.43} is a unit vector).
+
+The rays themselves are fixed curves in space, and so to examine their geometrical properties we often need to eliminate the time quantity $T$ in \er{4.43}, in this way obtaining an equation for $\vect x=\vect x(s)$ that involves only $c(\vect x)$. Several stages are needed in such an elimination (which uses the eikonal equation), and step by step we have
+\begin{align*}
+\frac d{ds}\left(\frac1c\frac{d\vect x}{ds}\right)&=\frac d{ds}\nabla T=\left(\frac{d\vect x}{ds}\cdot\nabla\right)\nabla T=(c\nabla T\cdot\nabla)\nabla T\\
+&=\frac12c\nabla[(\nabla T)^2]=\frac12c\nabla\left(\frac1{c^2}\right)=-\frac1{c^2}\nabla c.
+\end{align*}
+The differential equation for a ray, in spatial coordinates only, is thus
+\begin{equation}
+\frac d{ds}\left(\frac1c\frac{d\vect x}{ds}\right)=\nabla\left(\frac1c\right). \eqn{4.44}
+\end{equation}
+
+This equation is conceptually simple to solve by finite differences, to obtain the path of a ray whose starting point and initial direction are known in a medium for which $c$ and $\nabla(1/c)$ may be computed at each point. In a homogeneous region, \er{4.44} reduces to $d^2\vect x/ds^2=\vect 0$, with the general solution $\vect x=\bg\gamma s+\bg\xi$ ($\bg\gamma$ and $\bg\xi$ here are vector constants), which is a straight line in the $\bg\gamma$ direction, and passing through the point $\vect x=\bg\xi$.
+
+In a medium where $c$ depends only on depth $z$ (in a Cartesian coordinate system), the quantity
+\begin{equation}
+\uv z\times\frac1c\frac{d\vect x}{ds}\equiv\vect Q \eqn{4.45a}
+\end{equation}
+is constant along a ray, since
+\[
+\frac{d\vect Q}{ds}=\uv z\times\frac d{ds}\left(\frac1c\frac{d\vect x}{ds}\right)=\uv z\times\nabla\left(\frac1c\right)=\vect 0
+\]
+($\uv z$ being parallel to $\nabla(1/c)$). It follows that rays are confined to planes parallel to the $z$-axis and that $|\vect Q|=\sin i(z)/c(z)\equiv p$ is constant along a ray, where $i$ is the angle between the
+% Source PDF 103
+\origpage{89}%
+increasing $z$-direction and the ray (see Fig.~\fr{4.9}a). This is \emph{Snell's law}, and $p$ is known as the \emph{ray parameter}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-09}
+  \figcaption{4.9}{(\textbf{a}) A ray path in a medium where velocity depends only on depth: $\sin i(z)/c(z)$ is constant, and the ray is confined to a vertical plane. (\textbf{b}) A ray path in a spherically symmetric medium where velocity depends only on the distance $r$ from the center of symmetry: $r\sin i(r)/c(r)$ is constant, and the ray stays in a vertical plane. The angle $i$ evaluated at the source is known as the \emph{take-off angle}.}
+\end{figure}
+
+In a spherically symmetric medium, $c=c(r)$, it is the quantity
+\begin{equation}
+\vect r\times\frac1c\frac{d\vect r}{ds}\equiv\vect Q \eqn{4.45b}
+\end{equation}
+that is constant along a ray. (Here we are using $\vect r=(r,\theta,\phi)$ and spherical polars with origin at the center of symmetry.) This result again uses \er{4.44}, as
+\[
+\frac{d\vect Q}{ds}=\frac{d\vect r}{ds}\times\frac1c\frac{d\vect r}{ds}+\vect r\times\frac d{ds}\left(\frac1c\frac{d\vect r}{ds}\right)=\vect 0+\vect r\times\nabla\left(\frac1c\right)=\vect 0.
+\]
+Rays stay in a vertical plane, and now the quantity $r\sin i(r)/c(r)\equiv p$ (still called the ray parameter) is constant along a ray path (see Fig.~\fr{4.9}b). This is Snell's law for spherically symmetric media. We shall make frequent use of the quantity $p$ in later chapters, often treating it as a variable, with different values corresponding to different rays from a point source. Note that $p$ has a different physical dimension in depth-dependent media \er{4.45a} than is the case in spherically symmetric media \er{4.45b}.
+
+There is one more general property of rays to be brought out before returning to the study of amplitudes of radiated particle displacement. This result is known as Fermat's Principle, which states that for two points $A$ and $B$ on a ray $R$, the ray itself is a path along which, in the velocity field $c(\vect x)$, the travel time from $A$ to $B$ is stationary. We can prove this by using further properties of the parameter $\zeta$ in the ray equation $d\vect x/d\zeta=g(\vect x)\nabla T=g(\zeta)\nabla T$ (recall that we have already used $\zeta$ for travel time and for
+% Source PDF 104
+\origpage{90}%
+distance). The quantities $g(\zeta)$ and $\zeta$ are constrained by the eikonal equation \er{4.41}, which implies
+\[
+\frac{d\vect x}{d\zeta}\cdot\frac{d\vect x}{d\zeta}=\left(\frac gc\right)^2.
+\]
+Given $\zeta$, we then require for the associated $g$ that
+\begin{equation}
+g=c\left(\frac{d\vect x}{d\zeta}\cdot\frac{d\vect x}{d\zeta}\right)^{1/2}. \eqn{4.46}
+\end{equation}
+In general $d/ds=(c/g)\,d/d\zeta$, hence from \er{4.44} we have the ray equation for any choice of $\zeta$ as
+\[
+\frac cg\frac d{d\zeta}\left[\frac1g\frac{d\vect x}{d\zeta}\right]=\nabla\left(\frac1c\right).
+\]
+
+This form can be identified with the Euler equations of variational calculus by first eliminating $g$ via \er{4.46} to obtain
+\[
+\frac d{d\zeta}\left[\frac1{c(\vect x)}\frac{\dfrac{d\vect x}{d\zeta}}{\left(\dfrac{d\vect x}{d\zeta}\cdot\dfrac{d\vect x}{d\zeta}\right)^{1/2}}\right]=\left(\frac{d\vect x}{d\zeta}\cdot\frac{d\vect x}{d\zeta}\right)^{1/2}\nabla\left(\frac1c\right).
+\]
+This in turn can be written as three scalar equations ($i=1,2,3$):
+\[
+\frac d{d\zeta}\left\{\frac\partial{\partial\left(\dfrac{\partial x_i}{\partial\zeta}\right)}\left[\frac{\left(\dfrac{d\vect x}{d\zeta}\cdot\dfrac{d\vect x}{d\zeta}\right)^{1/2}}{c(\vect x)}\right]\right\}=\pop{x_i}\left[\frac1{c(\vect x)}\left(\frac{d\vect x}{d\zeta}\cdot\frac{d\vect x}{d\zeta}\right)^{1/2}\right].
+\]
+These are the Euler equations we seek, since they tell us the travel time is stationary for a ray path. In other words,
+\begin{equation}
+T(B,A)=\int_A^B\frac{|d\vect x|}{c(\vect x)}=\int_A^B\frac1{c(\vect x)}\left(\frac{d\vect x}{d\zeta}\cdot\frac{d\vect x}{d\zeta}\right)^{1/2}d\zeta \eqn{4.47}
+\end{equation}
+is an integral that, for all possible paths connecting $A$ and $B$, is stationary if and only if $\vect x=\vect x(\zeta)$ is a ray path.
+
+\subsection{Ray coordinates}\label{sec:4.4.2}
+The wavefront $S$ is orthogonal to its associated rays, and we have shown how points along a ray are parameterized by values of $T$. We now introduce $(c^2,c^3)$ as some coordinate system within the wavefront itself (or, equivalently, recognize that rays associated with a point source form a two-parameter family), and then each point reached by rays in the velocity field $c(\vect x)$ ($c=\alpha$ or $\beta$) is described by values in a ray coordinate system $(T,c^2,c^3)$.
+% Source PDF 105
+\origpage{91}%
+Our notation for curvilinear coordinates is introduced in Box~\br{2.6}. The $T$-direction (which is along the ray) is orthogonal to the $c^2$ and $c^3$ directions at every point, but in general inhomogeneous media it is not possible to choose coordinates so that the $c^2$ and $c^3$ directions are always orthogonal. Fortunately, the special case of a spherically symmetric medium does permit a choice for orthogonal $c^2$ and $c^3$, allowing us then to apply directly the results for general orthogonal systems developed in Chapter~\chr{2}. Note here that the scale factor $h_T=h^1=c$, since a distance increment $ds$ along the ray is $c\,dT$.
+
+In homogeneous media, we found that far-field $P$-waves are longitudinal and $S$-waves are transverse. The same holds true for general inhomogeneous (but still isotropic) media, as may be seen from taking the vector product and the scalar product of equation \er{4.38} with $\nabla T$. In isotropic media, the results are
+\begin{equation}
+[\rho-\mu\nabla T\cdot\nabla T]\,\ddot{\vect U}\times\nabla T=\vect E(\vect U)\times\nabla T \eqn{4.48}
+\end{equation}
+and
+\begin{equation}
+[\rho-(\lambda+2\mu)\nabla T\cdot\nabla T]\,\ddot{\vect U}\cdot\nabla T=\vect E(\vect U)\cdot\nabla T. \eqn{4.49}
+\end{equation}
+Since $|\vect E|$ is of order $|\dot{\vect U}|$, and terms of order $|\ddot{\vect U}|$ are much greater than terms of order $|\dot{\vect U}|$, it follows that either
+\begin{equation}
+\ddot{\vect U}\times\nabla T=\vect 0,\qquad\text{in which case}\qquad(\nabla T)^2=\frac\rho{\lambda+2\mu}=\frac1{\alpha(\vect x)^2}, \eqn{4.50}
+\end{equation}
+or
+\begin{equation}
+\ddot{\vect U}\cdot\nabla T=0,\qquad\text{in which case}\qquad(\nabla T)^2=\frac\rho\mu=\frac1{\beta(\vect x)^2}. \eqn{4.51}
+\end{equation}
+The ray direction is given by $\nabla T$, so that equation \er{4.50} describes a longitudinal wave propagating along rays defined by the local $P$-wave speed, and \er{4.51} describes a transverse wave propagating along rays defined by the local $S$-wave speed.
+
+Our next goal is to find the amplitude variation of $P$- and $S$-waves as they propagate along rays in an inhomogeneous medium. From our results \er{4.50} and \er{4.51}, we shall assume that
+\begin{romanlist}
+\item if $(T,c^2,c^3)$ are defined in terms of the $P$-wave speed $\alpha(\vect x)$, then the equations of motion have solutions in which $u^1$ is dominant and can be factorized into a pulse shape times an amplitude factor. This is the longitudinal solution, with ansatz
+\begin{equation}
+\vect u(\vect x,t)=\bigl(u^1(\vect x,t),0,0\bigr)+(0,\Delta u^2,\Delta u^3) \eqn{4.52}
+\end{equation}
+and
+\begin{equation}
+u^1(\vect x,t)=f^1(\vect x)U^1(t-T), \eqn{4.53}
+\end{equation}
+in which $|u^1|\gg|\Delta u^2|$ and $|u^1|\gg|\Delta u^3|$, and the pulse shape $U^1$ stays the same along the ray, merely being shifted in time by the amount $T(\vect x)$ at position $\vect x$, i.e., by the
+% Source PDF 106
+\origpage{92}%
+travel time along the ray. Within this framework, we want to find the explicit form of the amplitude factor $f^1(\vect x)$. Examples of $f^1$ are obtained in Section~\sr{4.4.3}.
+\end{romanlist}
+
+For the transverse solutions ($S$-waves), we assume that
+\begin{romanlist}[resume]
+\item if $(T,c^2,c^3)$ are defined in terms of the $S$-wave speed $\beta(\vect x)$, then the displacements $u^2$ and $u^3$ are dominant. This is the transverse solution, with ansatz
+\begin{equation}
+\vect u(\vect x,t)=\bigl(0,u^2(\vect x,t),u^3(\vect x,t)\bigr)+(\Delta u^1,0,0) \eqn{4.54}
+\end{equation}
+and
+\begin{equation}
+u^2(\vect x,t)=f^2(\vect x)U^2(t-T),\qquad u^3(\vect x,t)=f^3(\vect x)U^3(t-T), \eqn{4.55}
+\end{equation}
+in which $|u^2|\gg|\Delta u^1|$ and $|u^3|\gg|\Delta u^1|$, and we want to find the explicit forms of the amplitude factors $f^2$ and $f^3$.
+\end{romanlist}
+
+We shall first examine the special case of a spherically symmetric medium, this being a good approximation to the Earth's structure. For this case, described in Section~\sr{4.4.4}, $c^2$ and $c^3$ are chosen as the orthogonal coordinates $p$ and $\phi$ described in Figure~\fr{4.10}. We shall find that the amplitude functions $f^1$, $f^2$, and $f^3$ of \er{4.53} and \er{4.55} can be obtained quickly, and two independent components of the $S$-wave are identified. A more general solution is given in Section~\sr{4.4.5}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-10}
+  \figcaption{4.10}{General orthogonal ray coordinates for a spherically symmetric medium. We choose $(c^1,c^2,c^3)=(T,p,\phi)$, where $T$ is the travel time taken for a wavefront to go from $\bg\xi$ to $\vect x$ along the ray path, $p$ is the ray parameter $r\sin i(r)/c(r)$ (which is constant along a given ray), and $\phi$ is the geographical azimuth angle. Thus, assigning a value to the pair $(p,\phi)$ specifies a particular ray leaving the source, and $T$ specifies a particular point along the ray. Associated normals at $\vect x$ are $\vect n^1$ (along the ray), $\vect n^2$ (transverse and in a vertical plane), and $\vect n^3$ (transverse and horizontal). We use the symbols $\vect l$, $\uv p$, $\hat{\bg\phi}$ for these respective unit normals.\\
+\hspace*{1em}Another possible choice for $c^2$ is $i_\xi$, often called the take-off angle: in this case $i_\xi$ and $\phi$ would be the angles for a system of spherical polar coordinates centered on the source, with direction $i_\xi=0$ taken downward and the direction $\phi=0$ being due North from the source. The reason for taking $i_\xi=0$ as the \emph{downward} vertical is that a right-handed coordinated system is then obtained with $\phi$ measured \emph{clockwise} round from North, which is the usual way to specify azimuth angles.}
+\end{figure}
+
+\subsection{The geometrical solution for \wave{P}-waves in spherically symmetric media}\label{sec:4.4.3}
+The exact equation satisfied by $u^1(\vect x,t)$ is now
+\begin{equation}
+\begin{aligned}
+\rho\pdd{u^1}t={}&\frac1{\alpha h^2h^3}\left[\pop T(h^2h^3\tau^{11})+\pop{c^2}(h^3\alpha\tau^{12})+\pop{c^3}(\alpha h^2\tau^{31})\right]\\
+&+\frac{\tau^{12}}{\alpha h^2}\pd\alpha{c^2}+\frac{\tau^{31}}{h^3\alpha}\pd\alpha{c^3}-\frac{\tau^{22}}{\alpha h^2}\pd{h^2}T-\frac{\tau^{33}}{h^3\alpha}\pd{h^3}T
+\end{aligned} \eqn{4.56}
+\end{equation}
+(see \er{2.48} and Figure~\fr{4.10}), except at the source $\vect x=\bg\xi$. The right-hand-side terms in \er{4.56} are of different magnitude, depending on how many derivatives of the wavefunction in the $T$-direction they contain. We can simplify this scalar wave equation by assuming that
+\begin{romanlist}[resume]
+\item wavefunction derivatives perpendicular to the wavefront are much greater than derivatives parallel to the wavefront.
+\end{romanlist}
+Our approach is to apply the formulas \er{2.50}, \er{2.45}, and \er{2.46} relating stress to strain and thence to displacement derivatives. We shall retain in \er{4.56} only the strongest terms such as $\ddot u^1$ and $\partial^2u^1/\partial T^2$, together with terms at the next level such as $\partial u^1/\partial T$. We ignore terms of order $u^1$ which are two levels smaller than the main terms.
+
+% Source PDF 107
+\origpage{93}%
+Contributing strains are
+\begin{equation}
+e^{11}=\frac1\alpha\pd{u^1}T,\qquad e^{22}=\frac{u^1}{\alpha h^2}\pd{h^2}T,\qquad e^{33}=\frac{u^1}{\alpha h^3}\pd{h^3}T, \eqn{4.57}
+\end{equation}
+leading to stresses
+\begin{equation}
+\tau^{11}=\frac{\lambda+2\mu}\alpha\pd{u^1}T+\frac{\lambda u^1}\alpha\left(\frac1{h^2}\pd{h^2}T+\frac1{h^3}\pd{h^3}T\right),\qquad\tau^{22}=\tau^{33}=\frac\lambda\alpha\pd{u^1}T. \eqn{4.58}
+\end{equation}
+Shear strains and shear stresses are not needed since they contribute to \er{4.56} only at the $u^1$ level, not at the $\ddot u^1$ or $\dot u^1$ levels. Substituting from \er{4.58} into \er{4.56} gives the approximate form
+\[
+\rho\pdd{u^1}t=\frac1{\alpha h^2h^3}\left[\pop T\left(h^2h^3\frac{\lambda+2\mu}\alpha\pd{u^1}T\right)\right].
+\]
+
+% Source PDF 108
+\origpage{94}%
+To the same order of approximation (i.e., retaining strongest terms such as $\ddot u^1$ and $\partial^2u^1/\partial T^2$, and terms at the next level such as $\partial u^1/\partial T$), this is equivalent to
+\begin{equation}
+\frac{\partial^2}{\partial t^2}\left(\sqrt{\rho\alpha h^2h^3}\,u^1\right)=\frac{\partial^2}{\partial T^2}\left(\sqrt{\rho\alpha h^2h^3}\,u^1\right), \eqn{4.59}
+\end{equation}
+which is merely a one-dimensional wave equation for a wave propagating along the direction of varying $T$. The general solution for $\sqrt{\rho\alpha h^2h^3}\,u^1$ is therefore a function of $t-T$ plus a function of $t+T$. The $P$-wave solution for longitudinal motion that propagates in the direction of \emph{increasing} $T$ must therefore be of the form
+\begin{equation}
+\vect u^P(\vect x,t)=(u^1,0,0)=\sqrt{\frac1{\rho\alpha h^2h^3}}\;\scr F^P(c^2,c^3)\Bigl(U^1(t-T(\vect x))\ednotemark\;0,0\Bigr), \eqn{4.60}
+\end{equation}
+\ednotetext{The comma after $U^1(t-T(\vect x))$ is missing in print; compare \er{4.62}.}%
+and at last we have obtained an explicit form of the amplitude function appearing in \er{4.53}.
+
+The factors in the right-hand side of this expression have several of the properties that were noted in Section~\sr{4.1} (following \er{4.3}) for the elementary solution of a wave spreading from a point source in a homogeneous medium. The quantity $(h^2h^3)^{-1/2}$ describes the attenuation of the wave due to geometrical spreading (see Fig.~\fr{4.11}); the factor $\scr F^P(c^2,c^3)$ describes the radiation pattern of $P$-waves emanating in different directions $(c^2,c^3)$ from the source; and we can expect that the function $U^1(t-T(\vect x))$, giving the displacement pulse shape in the longitudinal direction, must be related to the time function of the operative body force at the source.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-11}
+  \figcaption{4.11}{Geometrical spreading of four rays. Suppose $OP_1P_2$ is the ray with coordinates $(c^2,c^3)$ in the general orthogonal system $(T,c^2,c^3)$, and that $T_1$ and $T_2$ give the position of the same wavefront at successive times $t=T_1$, $t=T_2$. Suppose that rays $OQ_1Q_2$, $OR_1R_2$, $OS_1S_2$ have coordinates $(c^2,c^3+dc^3)$, $(c^2+dc^2,c^3+dc^3)$, and $(c^2+dc^2,c^3)$, respectively, and that the solid angle of this pencil at $O$ is $d\Omega$. Then the area of $P_1Q_1R_1S_1$ is $h^2h^3dc^2dc^3$, with $(h^2,h^3)$ evaluated at $T=T_1$, and $P_2Q_2R_2S_2$ is $h^2h^3dc^2dc^3$, with $(h^2h^3)$ evaluated at $T=T_2$. In this sense, $h^2h^3$ is proportional to the areal cross section of a pencil of rays emanating from the point source.\\
+\hspace*{1em}If coordinates $c^2$ and $c^3$ are not orthogonal (this is the case for general inhomogeneous media), then the areas $P_1Q_1R_1S_1$ and $P_2Q_2R_2S_2$ are not rectangles, but are given by $|(\partial\vect x/\partial c^2)\times(\partial\vect x/\partial c^3)|dc^2\,dc^3$. Such areas are still proportional to $d\Omega$ on any given wavefront, and we define a geometrical spreading function $\scr R(\vect x,\bg\xi)$ by equating the ray-tube cross-sectional area at $\vect x$ to $\scr R^2(\vect x,\bg\xi)\,d\Omega$.}
+\end{figure}
+
+The most cryptic factor in \er{4.60} is $(h^2h^3)^{-1/2}$, which in Figure~\fr{4.11} we have associated with geometrical spreading, and which in homogeneous media is simply $1/|\vect x-\bg\xi|$. The geometrical spreading factor in inhomogeneous media is of great practical importance, since it describes the focusing and defocusing of rays. We therefore introduce a new function, $\scr R^P(\vect x,\bg\xi)$, described in the following specific way: the pencil of $P$-wave rays spreading from the source $\bg\xi$ within solid angle $d\Omega$ has, on the wavefront coinciding with $\vect x$, the area $dA$ given by $[\scr R^P(\vect x,\bg\xi)]^2\,d\Omega$. It follows that
+\begin{equation}
+\scr R^P(\vect x,\bg\xi)=\sqrt{\frac{dA}{d\Omega}}. \eqn{4.61}
+\end{equation}
+If the rays are straight lines, then $\scr R^P(\vect x,\bg\xi)=|\vect x-\bg\xi|$. But in the more general case of curved rays shown in Figure~\fr{4.11}, with $\vect x$ varying along a particular ray tube, $\scr R^P(\vect x,\bg\xi)\propto(h^2h^3)^{1/2}$. The constant of proportionality here can depend only on $\bg\xi$ and on the ray direction at $\bg\xi$ specified by $(c^2,c^3)$. Since it is merely a scale factor, it can be absorbed within $\scr F^P$ and $U^1$ to give
+\begin{equation}
+\vect u^P(\vect x,t)=\sqrt{\frac1{\rho(\vect x)\alpha(\vect x)}}\;\frac1{\scr R^P(\vect x,\bg\xi)}\;\scr F^P(c^2,c^3)\Bigl(U^1(t-T^P(\vect x,\bg\xi)),0,0\Bigr) \eqn{4.62}
+\end{equation}
+for the geometrical ray solution of $P$-wave displacement. A superscript is also used here for the travel time, and $T^P(\vect x,\bg\xi)=\int_{\bg\xi}^{\vect x}|ds|/\alpha$, in which the integral (see \er{4.47}) is taken along the ray. In Section~\sr{4.5} we shall evaluate $\scr F(c^2,c^3)$ and $U^1(t)$ explicitly for a point shear dislocation of arbitrary orientation.
+
+% Source PDF 109
+\origpage{95}%
+\subsection{The geometrical solution for \wave{S}-waves in spherically symmetric media: introduction of the components}\label{sec:4.4.4}
+The ray coordinates of Figure~\fr{4.10}, with travel time $T$ defined for the shear-wave speed $\beta(\vect x)=\beta(r)$, are also appropriate for analyzing transverse motions, $\vect u=(0,u^2,u^3)$. Using assumptions (ii) and (iii) above and the stress--strain and strain--displacement formulas of Section~\sr{2.6}, we find that all stress components are negligible, except for the shearing stresses
+\[
+\tau^{12}=\frac\mu\beta\pd{u^2}T,\qquad\tau^{31}=\frac\mu\beta\pd{u^3}T.
+\]
+These may be substituted into the equations for $\ddot u^2$ and $\ddot u^3$ (see \er{2.48}), and by steps similar to the derivation of \er{4.59} we now find
+\begin{align}
+\frac{\partial^2}{\partial t^2}\left(\sqrt{\rho\alpha h^2h^3}\,u^2\right)&=\frac{\partial^2}{\partial T^2}\left(\sqrt{\rho\alpha h^2h^3}\,u^2\right)\ednotemark \eqn{4.63}\\
+\frac{\partial^2}{\partial t^2}\left(\sqrt{\rho\alpha h^2h^3}\,u^3\right)&=\frac{\partial^2}{\partial T^2}\left(\sqrt{\rho\alpha h^2h^3}\,u^3\right). \eqn{4.64}
+\end{align}
+\ednotetext{The $\alpha$ in \er{4.63} and \er{4.64} is as printed; for $S$-waves it should be $\beta$, in agreement with the stresses above and with \er{4.65} and \er{4.66}.}%
+% Source PDF 110
+\origpage{96}%
+Again, these are one-dimensional wave equations for which we know the general solution; equations \er{4.63} and \er{4.64} also tell us that $u^2$ and $u^3$ propagate independently. Referring to Figure~\fr{4.10}, we see that $u^3$ is a motion in the horizontal direction at $\vect x$, hence it is called the $SH$-component in seismology. The motion $u^2$ is also transverse to the ray, but is in the vertical plane, hence it is called the $SV$-component. Note that in general the $SV$-component is not in the vertical direction.
+
+The geometrical $S$-wave solutions in spherically symmetric media can now be stated as
+\begin{equation}
+\vect u^{SV}(\vect x,t)=\sqrt{\frac1{\rho(\vect x)\beta(\vect x)}}\;\frac1{\scr R^S(\vect x,\bg\xi)}\;\scr F^{SV}(p,\phi)\Bigl(0,U^3\ednotemark(t-T^S(\vect x,\bg\xi)),0\Bigr) \eqn{4.65}
+\end{equation}
+\ednotetext{Printed $U^3$; the pulse shape of the $SV$-component $u^2$ is $U^2$, according to \er{4.55} and the text below.}%
+and
+\begin{equation}
+\vect u^{SH}(\vect x,t)=\sqrt{\frac1{\rho(\vect x)\beta(\vect x)}}\;\frac1{\scr R^S(\vect x,\bg\xi)}\;\scr F^{SH}(p,\phi)\Bigl(0,0,U^3(t-T^S(\vect x,\bg\xi))\Bigr). \eqn{4.66}
+\end{equation}
+Although the radiation patterns $\scr F^{SV}$ and $\scr F^{SH}$ may be different, the two components of $S$ in an isotropic medium share the same geometrical spreading factor $\scr R^S(\vect x,\bg\xi)$ and the same travel-time function $T^S$. The pulse shapes $U^2$ and $U^3$ may, in general, be different, although we shall find in the next section that they are the same for far-field $S$-waves from a point shear dislocation. The relative amount of motion partitioned into $SV$ and $SH$ is known as the \emph{polarization} of the $S$-wave, and it does not change along a given ray in a continuously varying medium: this is a property of great importance in interpreting body-wave seismograms.
+
+\subsection{The geometrical ray solutions in general inhomogeneous media}\label{sec:4.4.5}
+The precision of modern seismology makes apparent the fact that the Earth's internal structure is not quite spherically symmetric. Thus travel-time curves (plots of the time $T$ against distance over the Earth's surface) for body waves from a surface source show systematic differences in different regions. Part of the departure from symmetry is due to the Earth's ellipticity, but corrections for this are now well understood (Bullen, 1937; Kennett and Gudmundsson, 1996). In studies such as that by Dziewonski (1984), significant differences of a few tenths of a second (in travel times amounting to several minutes), remaining after corrections for ellipticity, have been used to estimate the departure from homogeneity in the deep mantle. Van der Hilst \emph{et al.}\ (1997) used travel-time anomalies for paths in the upper and lower mantle to identify major laterally varying structures such as descending slabs of lithosphere, some of which appear to reach all the way down to the Earth's core. For inhomogeneous media, there are effects on body waves that may sometimes be interpreted in terms of reflection and refraction at oblique (i.e., nonhorizontal) boundaries, but our present concern is with ray theory for media that vary smoothly, i.e., without discontinuities in the structure.
+
+If the assumption of spherical symmetry is dropped, then the principal complication is that a given ray is no longer confined to lie in a plane. At worst, it may twist around like a
+% Source PDF 111
+\origpage{97}%
+bent corkscrew, and it is therefore surprising that the results \er{4.62}, \er{4.65}, \er{4.66}, already obtained for spherical symmetry, require very little adaptation to the general case. In fact, the geometrical ray solution \er{4.62} for $P$-waves is unchanged in general isotropic media. For $S$-waves, the displacement amplitude still changes like $1/[\sqrt{\rho\beta}\,\scr R^S(\vect x,\bg\xi)]$ (cf.\ \er{4.65}, \er{4.66}), and there is still a sense in which the polarization is unchanged along the ray path. But because it is no longer possible to find coordinates $(c^2,c^3)$ that are orthogonal in every wavefront, the results we have just stated require a different and more intricate method of proof.
+
+Thus, for $P$-waves, we can try the ansatz
+\begin{equation}
+\vect u^P(\vect x,t)=f(\vect x)\,U(t-T(\vect x))\,\alpha\nabla T, \eqn{4.67}
+\end{equation}
+which is suggested by \er{4.50}. Here $\alpha\nabla T$ is a unit vector in the direction of longitudinal particle motion, and to find $f(\vect x)$ we substitute \er{4.67} into the general displacement equation for inhomogeneous isotropic media,
+\begin{equation}
+\rho\pdd{u_i}t=\pop{x_j}[\lambda\delta_{ij}u_{k,k}+\mu(u_{i,j}+u_{j,i})], \eqn{4.68}
+\end{equation}
+obtained from \er{2.17}, \er{2.49}, and \er{2.3}. The terms of order $\ddot U$ all cancel, because $(\nabla T)^2=1/\alpha^2$, and if we require the terms of order $\dot U$ also to vanish, we do indeed obtain an equation for the $P$-wave amplitude function, $f(\vect x)$. Taking the scalar product with $\nabla T$ (cf.\ \er{4.49}), this equation is obtained after some manipulation in the form
+\begin{equation}
+(\lambda+2\mu)[2\nabla T\cdot\nabla(\alpha f)+2\alpha^3fT_{,k}T_{,ik}T_{,i}+\alpha f\nabla^2T]+\alpha f\nabla(\lambda+2\mu)\cdot\nabla T=0. \eqn{4.69}
+\end{equation}
+Most of these terms can immediately be converted to spatial derivatives with respect to distance $s$ along the ray, since $\alpha(\partial T/\partial x_i)(\partial/\partial x_i)=\partial/\partial s$. For example,
+\[
+T_{,k}T_{,ik}T_{,i}=\pd T{x_k}\frac1\alpha\pop s\pd T{x_k}=\frac1{2\alpha}\pop s\left(\pd T{x_k}\pd T{x_k}\right)=\frac1{2\alpha}\pop s\left(\frac1{\alpha^2}\right).
+\]
+The effect of geometrical spreading is present in \er{4.69} in the term $\nabla^2T$. This is the divergence of $\nabla T$, and using an elementary volume with corners at $T\pm\half\delta T$, $c^2\pm\half\delta c^2$, $c^3\pm\half\delta c^3$, we see that the flux of $\nabla T$ out of the volume is nonzero only for the two sides with area $\scr R^2(\vect x,\bg\xi)\,d\Omega$. (See Fig.~\fr{4.11} and its legend.) It follows from the fundamental definition of divergence (flux per unit volume) that
+\begin{equation}
+\nabla^2T=\frac1{\scr R^2(\vect x,\bg\xi)\,d\Omega\,\alpha\,\delta T}\pop T\left(\frac{\scr R^2(\vect x,\bg\xi)\,d\Omega}\alpha\right)\delta T=\frac1{\scr R^2}\pop s\left(\frac{\scr R^2}\alpha\right), \eqn{4.70}
+\end{equation}
+and \er{4.69} reduces to
+\begin{equation}
+\frac1f\pd fs+\frac1{2\rho}\pd\rho s+\frac1{2\alpha}\pd\alpha s+\frac1{\scr R}\pd{\scr R}s=0. \eqn{4.71}
+\end{equation}
+% Source PDF 112
+\origpage{98}%
+This integrates to give $f(\vect x)\propto1/[\sqrt{\rho(\vect x)\alpha(\vect x)}\,\scr R(\vect x,\bg\xi)]$, in which the constant of proportionality depends on the particular ray, i.e., on $(c^2,c^3)$. The ansatz \er{4.67} therefore leads to exactly the same geometrical solution for $P$-waves, as we found in \er{4.62} for spherically symmetric media.
+
+For $S$-waves, we know from \er{4.51} that particle displacement is still, in general, transverse to the ray, but there is now a phenomenon that cannot be quantified from experience in the study of homogeneous or spherically symmetric media. The new phenomenon is that the direction of particle motion may rotate around the ray as the wavefront propagates.
+
+Our ansatz for $S$-wave motion is
+\begin{equation}
+\vect u^S(\vect x,t)=f(\vect x)U(t-T(\vect x))\bg\nu(\vect x), \eqn{4.72}
+\end{equation}
+where $f(\vect x)$ is the amplitude, $U(t)$ the pulse shape, and unit vector $\bg\nu$ is the direction of (transverse) particle motion, so that $\bg\nu\cdot\nabla T=0$. Again, we substitute our ansatz into the displacement equation \er{4.68}, but this time form the vector product with $\nabla T$. The largest terms in $\ddot U$ cancel in view of the property $(\nabla T)^2=1/\beta^2$, and by requiring the terms in $\dot U$ to vanish we obtain
+\begin{equation}
+\begin{aligned}
+\mu[2(\nabla f\cdot\nabla T)\bg\nu\times\nabla T&+2f((\nabla T\cdot\nabla)\bg\nu)\times\nabla T+f(\nabla^2T)\bg\nu\times\nabla T]\\
+&+f(\nabla\mu\cdot\nabla T)\bg\nu\times\nabla T=\vect 0.
+\end{aligned} \eqn{4.73}
+\end{equation}
+Using the rule $\beta(\partial T/\partial x_i)(\partial/\partial x_i)=\partial/\partial s$ to convert to derivatives with respect to distance $s$ along the ray, and also $\nabla^2T=(1/\scr R^2)(\partial/\partial s)(\scr R^2/\beta)$, where $\scr R$ is the geometrical spreading factor for $S$-waves (cf.\ \er{4.70}), \er{4.73} becomes
+\begin{equation}
+\left(\frac1f\pd fs+\frac1{2\rho}\pd\rho s+\frac1{2\beta}\pd\beta s+\frac1{\scr R}\pd{\scr R}s\right)(\bg\nu\times\nabla T)+\left(\pd{\bg\nu}s\times\nabla T\right)=\vect 0. \eqn{4.74}
+\end{equation}
+However, the two vector directions here, $\bg\nu\times\nabla T$ and $\partial\bg\nu/\partial s\times\nabla T$, are orthogonal. (This follows from the mutual orthogonality of $\nabla T$, $\bg\nu$, and $\bg\nu\times\nabla T$; and from the fact that $0=\partial/\partial s(\bg\nu\cdot\bg\nu)=2\bg\nu\cdot\partial\bg\nu/\partial s$, so that $\partial\bg\nu/\partial s$ lies in the plane of $\nabla T$ and $\bg\nu\times\nabla T$.) Hence the amplitude function $f$ is constrained by
+\begin{equation}
+\frac1f\pd fs+\frac1{2\rho}\pd\rho s+\frac1{2\beta}\pd\beta s+\frac1{\scr R}\pd{\scr R}s=0, \eqn{4.75}
+\end{equation}
+and also
+\begin{equation}
+\partial\bg\nu/\partial s\times\nabla T=\vect 0, \eqn{4.76}
+\end{equation}
+implying that $\partial\bg\nu/\partial s$ must be along the longitudinal direction, $\nabla T$.
+
+From \er{4.75} we see that $f(\vect x)\propto1/[\sqrt{\rho(\vect x)\beta(\vect x)}\,\scr R(\vect x,\bg\xi)]$, and the amplitude has the same property previously found for both the $SV$- and $SH$-components in spherically symmetric media (cf.\ \er{4.65}, \er{4.66}).
+
+From \er{4.76} we can show that there is a sense in which the $S$-wave retains the same polarization at different points along the ray, even in general inhomogeneous media. This
+% Source PDF 113
+\origpage{99}%
+effect may be analyzed using the intrinsic system of unit vectors associated with each point along a ray. These are the unit tangent $\vect l=\beta\nabla T$, the unit normal $\vect n=(d\vect l/ds)/|d\vect l/ds|$, and the unit binormal $\vect b=\vect l\times\vect n$. The local curvature of the ray, $\kappa(s)$, measures the tendency to change direction, and is simply $|d\vect l/ds|$. Note that this direction change, which is normal to $\vect l$, is related to $\vect n$ by
+\begin{equation}
+\frac{d\vect l}{ds}=\kappa(s)\vect n. \eqn{4.77}
+\end{equation}
+
+For each point on the ray, the vectors $\vect l$ and $\vect n$ determine a plane known as the \emph{osculating plane} (see Fig.~\fr{4.12}), which coincides with the plane of the ray in cases where the ray is confined to one plane (e.g., rays in a spherically symmetric Earth). More generally, the osculating plane (which is normal to $\vect b$) changes direction along the ray, and the derivative $d\vect b/ds$ gives a measure of the tendency of the ray to ``twist'' out of the osculating plane.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-12}
+  \figcaption{4.12}{The system of three mutually orthogonal unit vectors at point $P$, intrinsic to the geometry of a twisting ray: $\vect l$ is along the ray; $\vect n$ is normal to the ray and lies in the plane in which the ray is changing direction ($d\vect l/ds$). (This is the osculating plane, defined as the limiting plane containing points $OPQ$ lying on the curved ray, as $O$ and $Q$ tend to $P$.) The unit binormal $\vect b$ is taken in the direction that makes $(\vect l,\vect n,\vect b)$ a right-handed triple. If the ray does not twist, but merely curves in a plane, then $\vect b$ is normal to that plane.}
+\end{figure}
+
+Writing $d\vect b/ds=c_1\vect l+c_2\vect n+c_3\vect b$, it is simple to show from the fixed length of $\vect b$ that $c_3=0$, and from the definitions of $\vect b$ and $\vect n$ that $c_1=0$. Thus $d\vect b/ds$ is in direction $\vect n$, and the local torsion $\scr T$ of the ray, or second curvature, is defined by
+\begin{equation}
+\frac{d\vect b}{ds}=-\scr T\,\vect n. \eqn{4.78}
+\end{equation}
+This equation means that the axes $(\vect n,\vect b)$ rotate around the ray in a right-handed fashion at rate $\scr T$ per unit distance.
+
+Since $\vect n=\vect b\times\vect l$, it follows that
+\begin{equation}
+\frac{d\vect n}{ds}=-\kappa\,\vect l+\scr T\,\vect b. \eqn{4.79}
+\end{equation}
+
+Equations \er{4.77}--\er{4.79} are known as the Fr\'enet formulas, and we now return to the problem of finding out how the direction of transverse motion changes during propagation.
+
+% Source PDF 114
+\origpage{100}%
+At distance $s$ along the ray, suppose that the transverse direction $\bg\nu$ of $S$-wave motion makes an angle $\gamma$ with the local normal:
+\begin{equation}
+\bg\nu=\cos\gamma\,\vect n+\sin\gamma\,\vect b. \eqn{4.80}
+\end{equation}
+Then, from \er{4.78} and \er{4.79},
+\begin{equation}
+\pd{\bg\nu}s=-\kappa\cos\gamma\,\vect l-\left(\frac{d\gamma}{ds}+\scr T\right)(\sin\gamma\,\vect n-\cos\gamma\,\vect b). \eqn{4.81}
+\end{equation}
+
+But we already concluded from \er{4.76} that $\partial\bg\nu/\partial s$ is directed along $\nabla T$, i.e., along $\vect l$, hence the coefficients of $\vect n$ and $\vect b$ in \er{4.81} must vanish, and
+\begin{equation}
+\frac{d\gamma}{ds}=-\scr T. \eqn{4.82}
+\end{equation}
+This means that the $S$-wave motion $\vect u^S$, as referred to the $(\vect n,\vect b)$ directions, rotates around the ray at exactly the same rate $\scr T$ as the axes themselves rotate (see \er{4.78}), \emph{but in the opposite direction}. Because of this cancellation, the $S$-wave may be said to retain its polarization in isotropic media. (This contrasts with the behavior of $S$-waves in anisotropic media, where splitting can occur due to differences in propagation speed associated with different polarizations. See Box~\br{5.9}.) Though it might appear that spatial gradients of the $S$-wave speed in inhomogeneous isotropic media often vary (both vertically and horizontally) in such a way as to require full 3-D ray tracing for the analysis of travel times and radiation patterns from a particular point source, it is difficult to accumulate much of a change in practice in the $SH:SV$ ratio for 3-D structures (see Cormier, 1984). A change begins to accumulate in high gradient zones, but the ray will quickly turn out of such zones.
+
+These results conclude our present development of geometrical ray theory in isotropic media. In Chapter~\chr{5}, we shall relate the above results to the conservation of energy in ray tubes; and in Chapter~\chr{9} we shall develop further properties of rays in a spherically symmetric medium (finding for caustics, where $\scr R(\vect x,\bg\xi)=0$, and for shadows that the results of this section must be modified).
+
+The methods of this section have been carried much further by V. M. Babich and by J. B. Keller and their colleagues, using trial solutions such as
+\begin{equation}
+\vect u(\vect x,\omega)=\exp(i\omega T)\sum_{n=0}^\infty\vect A_n(\vect x)(i\omega)^{-n}. \eqn{4.83}
+\end{equation}
+Recursion relations between the $\vect A_n$ can be found that make it possible to find as many terms in the infinite series as may be required (Karal and Keller, 1959). Our work above is for $\vect A_0$, which dominates at sufficiently high frequencies. Occasionally, $\vect A_1$ is useful. (For example, if material boundaries are present, and the source--receiver geometry is such as to permit head waves, then their dominant effect is contained within $\vect A_1$.) More commonly, it may be said that where $\vect A_0$ alone is inadequate, then one must either take many more terms in the series \er{4.83} (which is impractical), or use a different form of trial solution. (In the time domain, $\vect A_n$ in \er{4.83} weights a term proportional to $(t-T(x)\ednotemark)^{n-1}$, so that this solution ``blows up'' away from wavefronts; see Okal and Mechler, 1973.)\ednotetext{Printed with a light $x$; it is the position vector $\vect x$, as in \er{4.83}.}
+
+% Source PDF 115
+\origpage{101}%
+\longsection{Body Waves in the Far Field for a Point Shear Dislocation}{The Radiation Pattern of Body Waves in the Far Field for a Point Shear Dislocation of Arbitrary Orientation in a Spherically Symmetric Medium}\label{sec:4.5}
+
+A thorough understanding of this subject title has played a major role in the discovery and measurement of lithospheric plate motions (Sykes, 1967; Isacks, Oliver, and Sykes, 1968). This radiation pattern, once it has been recognized and its orientation obtained for a given earthquake, gives information about the direction of block motions caused by episodes of faulting.
+
+We have already given a description of the radiation pattern in source coordinates in Section~\sr{4.3} (see Figs.~\fr{4.5}b, \fr{4.6}b). For $P$-waves, there are two nodal planes. These are orthogonal, and one of them is the fault plane. This source-coordinate system, however, is unavailable to us until we have learned the orientation of the causative fault and the direction of the slip on that fault. Fault orientation is specified by \emph{strike} and \emph{dip}, and then either the \emph{rake} or the \emph{plunge} is used to specify the direction of slip (see Fig.~\fr{4.13}). A fault has two surfaces, and the one illustrated is the surface of the \emph{foot wall}. The other surface is known as the \emph{hanging wall}. The strike direction is that one of the two horizontal directions in the fault plane for which the block containing the hanging wall is on the right, as viewed by an observer looking along strike. Slip $\overline{\vect u}$ is taken as the direction of the hanging wall, relative to the foot wall. Rake $\lambda$ is the angle between strike direction and slip: $-\pi<\lambda\leq\pi$. If $\delta$ is neither 0 nor $\pi/2$ and $\lambda$ is within the range $(0,\pi)$, the fault is termed a \emph{reverse fault} or a \emph{thrust fault}. However, if $\lambda$ is within the range $(-\pi,0)$, the fault is termed a \emph{normal fault}.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fig4-13}
+\figcaption{4.13}{Definition of the fault-orientation parameters (strike $\phi_{\mathrm s}$, dip $\delta$) and the slip-direction parameter (rake $\lambda$). $\phi_{\mathrm s}$ is measured clockwise round from North, with the fault dipping down to the right of the strike direction: $0\leq\phi_{\mathrm s}<2\pi$. The dip angle $\delta$ is measured down from the horizontal: $0\leq\delta\leq\pi/2$. The slip direction is specified by the rake $\lambda$, measured in the fault plane as the angle between the directions of strike and slip.}
+\end{figure}
+
+Instead of the rake (which is measured within the fault plane), some authors use the \emph{plunge}, which is measured in the vertical plane. Measuring the plunge from the horizontal down to the direction of $\overline{\vect u}$, we find the sine of the plunge is equal to $-\sin\lambda\sin\delta$.
+
+A \emph{strike-slip fault} is one for which the slip is horizontal ($\lambda=0$ or $\pi$). For a vertical strike-slip fault ($\delta=\pi/2$ in addition to $\lambda=0$ or $\pi$), there are two possible choices of
+% Source PDF 116
+\origpage{102}%
+strike direction and the one we choose determines which of the two fault surfaces is the hanging wall (it is the fault surface of the block on the right, when looking in the along-strike direction). Then right-lateral and left-lateral strike-slip faults can immediately be distinguished by $\lambda$ values alone. (A \emph{right-lateral fault} is one for which an observer standing on one block sees the other block as having moved to the right.) $\lambda=0$ is a left-lateral strike-slip fault and $\lambda=\pi$ is right-lateral.
+
+A \emph{dip-slip fault} is one for which slip is perpendicular to the strike direction ($\lambda=\pi/2$ or $-\pi/2$). For a vertical dip-slip fault ($\delta=\pi/2$), again there is ambiguity in strike direction. We take the foot wall to lie in the down-dropped block, and the strike direction as again that for which the hanging wall is on the right, when looking in the strike direction. Then a vertical dip-slip fault always has $\lambda=\pi/2$.
+
+In this section, we introduce the \emph{focal sphere} (see Fig.~\fr{4.14}) as a surface on which to describe the radiation pattern, and shall show how nodal planes are obtained from global observation of far-field body waves. We augment this descriptive approach by deriving specific formulas for the radiation pattern of $P$-, $SV$-, and $SH$-waves as a function of general strike, dip, and rake, and also as a function of ray parameter $p$ and azimuth $\phi$ from source to receiver. Such formulas are required for an accurate estimation (from body waves) of seismic moment $M_0$.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fig4-14}
+\figcaption{4.14}{The focal sphere for a seismic point source is a sphere centered on the source and having arbitrarily small radius. It is a convenient device for displaying radiation patterns, since information recorded by seismometers (distributed over the Earth's surface) may be transferred to the focal sphere; this involves tracing the ray back from each receiver to the source and seeing where the ray intersects the focal sphere. Equivalently, one may specify a point on the focal sphere by angular ray coordinates $(i_\xi,\phi)$, used now in a spherical polar system centered on the source. ($i_\xi=0$ is the downward vertical; $\phi$ is azimuth round from North. The radius of the focal sphere is then immaterial, and usually taken as unity.) The radiation patterns of Figures \fr{4.5}b and \fr{4.6}b are shown as patterns on the focal sphere.\protect\\
+\hspace*{1em}Since the focal sphere lies within the near field of the source, it is not obvious that far-field radiation patterns mapped onto the focal sphere would directly indicate the displacements actually occurring in the source region. However, for a shear dislocation with final offset in the same direction as averaged particle velocity, confusion does not occur. This is because the far-field radiation pattern (the terms $\vect A^{FP}$ and $\vect A^{FS}$ in \er{4.32} and \er{4.33}) is then the same as the radiation pattern for static displacements \er{4.34} at all distances from the source (and, in particular, on the focal sphere).}
+\end{figure}
+
+\subsection{A method for obtaining the fault-plane orientation of an earthquake and the direction of slip using teleseismic body-wave observations}\label{sec:4.5.1}
+
+The radiation pattern of a shear dislocation is characterized, for $P$-waves (see Fig.~\fr{4.5}), by a quadrantal distribution. This feature is most commonly studied in terms of the first motion of $P$-wave displacement. For a given receiver, the longitudinal particle motion is either toward or away from the source: the first-arriving waves at a seismometer often provide the most unambiguous and most easily interpreted part of the record of ground displacement. The radiation pattern can conveniently be understood in terms of the focal sphere, defined in Figure~\fr{4.14}. Thus, for a given observation of a $P$-wave at $\vect x$, we trace the ray back to the source at $\bg\xi$, transferring information obtained at $\vect x$ onto the corresponding point on the focal sphere (i.e., the point with coordinates $(i_\xi,\phi)$).
+
+To illustrate the distortion such a mapping can make, Figure~\fr{4.15} shows an outline of the major continents as mapped by $P$-waves on the lower half of a focal sphere centered on a point 42~km below the Kurile Islands (a part of the North Pacific). Because the $P$-wave speed increases with depth throughout the mantle (in the Earth model used to obtain this figure), very strong areal distortion occurs in mapping the Earth's surface onto the focal sphere.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fig4-15}
+\figcaption{4.15}{The focal sphere is shown, in equal area projection, for a point beneath the Kurile Islands ($43^\circ26'$N, $147^\circ03'$E, depth 42~km). For seismological purposes, eastern Russia could contribute more information than all other continental areas combined. The lack of coverage in the Pacific Ocean would make it very difficult to obtain a fault-plane solution. [Adapted from Davies and McKenzie, 1969.]}
+\end{figure}
+
+Note that another mapping is required to show the focal sphere on a plane surface (such as the printed page). The two most commonly used are the stereographic projection (Fig.~\fr{4.16}) and the zenithal equal-area projection (sometimes called the Schmidt--Lambert equal-area projection; see Fig.~\fr{4.17}).
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fig4-16}
+\figcaption{4.16}{The stereographic projection of the focal sphere maps point $P$ on the lower hemisphere to the point $P'$ as shown in the horizontal plane that separates upper and lower halves of the focal sphere. (\textbf a) Shown here is a vertical plane through the center of the focal sphere and the point $P$. (\textbf b) A plan view of the horizontal plane viewed on edge in (a). This is the plane of the projection, and point $P'$ is at distance $\tan\half i_\xi$ from the point $O$. The figure shows projection only of the lower half of the focal sphere, but by projecting from $B$ instead of $A$, the upper half of the focal sphere can also be mapped inside a circle of unit radius.\protect\\
+\hspace*{1em}Since this projection preserves the shapes of small regions, the scale is locally the same in all directions at position $P'$. However, this scale at $P'$ is proportional to $\sec^2\half i_\xi$, so that area elements at $P$ are scaled at $P'$ by a factor $\sec^4\half i_\xi$. This is highly undesirable, since it gives a large amplification of areas for points on the focal sphere that are not near $A$ and $B$. The effect appears in (b) mainly as a relative compression of the area associated with downgoing rays (i.e., with small $i_\xi$).\protect\\
+\hspace*{1em}The stereographic projection is used in association with a Wulff net, which provides a template for drawing in (b) the possible curves that in (a) represent the intersection of the focal sphere with fault planes of arbitrary orientation.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fig4-17}
+\figcaption{4.17}{The zenithal equal-area projection of the focal sphere maps point $P$ to the point $P''$. The azimuthal angle $\phi$ is unchanged (this is a property of all zenithal projections), and distance $OP''$ is $\sin(\half i_\xi)$. (\textbf a) Shown here is a vertical plane through the center of the focal sphere and the point $P$. (\textbf b) A plan view of the horizontal plane that is viewed on edge in (a). If the area element $\sin i_\xi\,di_\xi\,d\phi$ at $P$ is mapped into an element at $P''$, its new area is\protect\\[1.2ex]
+\hspace*{\fill}$\sin(\half i_\xi)\,d\phi[\sin(\half i_\xi+\half di_\xi)-\sin(\half i_\xi)]=\tfrac14\sin i_\xi\,di_\xi\,d\phi,$\hspace*{\fill}\protect\\[1.2ex]
+i.e., a reduction by the constant factor $\tfrac14$. The whole focal sphere (area $4\pi$) maps into the unit circle (area $\pi$), but it is conventional to plot the upper half (projected from $B$, i.e., using $\sin(\half\pi-\half i_\xi)$) separately from the lower half in order to avoid the large angle-distortions of the upper focal sphere that would otherwise occur. Again, a system of templates is needed to draw possible fault-plane positions in (b). Differences between the equal-angle and the equal-area projections are apparent in Figures \fr{4.5}b and \fr{4.6}b, which show the fault plane and the auxiliary plane (for the same focal mechanism) in the two different ways.}
+\end{figure}
+
+The process of obtaining a fault-plane solution from $P$-wave motions involves (a) marking particular positions on the focal sphere that correspond to $P$-wave rays for which one has data, using a different symbol depending on whether the longitudinal motion,
+% Source PDF 117
+\origpage{103}%
+% Source PDF 118
+\origpage{104}%
+traveling along the ray from the focal sphere to the recording station, is \emph{outward} or \emph{inward}; and (b) partitioning the focal sphere by two perpendicular great circles, with each quadrant having either all outward or all inward arrivals. An example is given in Figure~\fr{4.18}. (Instead of characterizing the $P$-wave motion as outward or inward, the alternative terms \emph{compressional} and \emph{dilatational} are often used. Demonstrating the linkage between these descriptions is set as Problem~\pr{5.9}.)
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fig4-18}
+\figcaption{4.18}{$P$-wave first motions obtained by McKenzie for the shock of 1966 August 19 in eastern Turkey. The diagram is an equal-area projection of the lower hemisphere of the focal sphere. Solid circles represent compressions, open circles dilatations; crosses indicate stations near a nodal plane. $\phi_{\mathrm s}$ and $\delta$ are the strike and dip of the nodal planes, and arrows indicate the sense of motion. The broken line shows the strike of the major right-lateral surface break that accompanied the earthquake. [From McKenzie, 1969.]}
+\end{figure}
+
+There are two principal points to note. The first is the ambiguity in choosing which of two nodal planes is the fault plane. This difficulty was foreseen in Section~\sr{3.2}, from the symmetry between the two components of the double-couple body-force equivalent \er{3.15}. For the event shown in Figure~\fr{4.18}, a surface break was observed whose strike differed by only $8^\circ$ from that of one of the two nodal planes, hence the choice $\phi_{\mathrm s}=301^\circ$, $\delta=67^\circ$ can be made with confidence. The second is that a so-called \emph{pressure axis} is located in the center of the dilatational quadrant and a \emph{tension axis} in the center of the compressional quadrant (outward motions). These are principal axes of the moment tensor (see Problem~\pr{4.3}), and are also principal stress axes if the fault plane is a plane of maximum shear. The fault plane for a given earthquake, however, is established by tectonic processes extending back into geologic time. Rather than a plane of maximum shear stress, it is often
+% Source PDF 119
+\origpage{105}%
+a pre-existing fault plane that is reactivated in a given earthquake. Even for new fractures, the angle between the greatest compressive stress and the fault plane is typically about $30^\circ$, not $45^\circ$. McKenzie (1969) showed in general that the only restriction on the direction of greatest compressive stress is that it must lie in a dilatational (inward) quadrant of the focal sphere.
+
+The use of $S$-wave radiation patterns entails considerably greater effort than for $P$-waves, since more than one instrument must be used at each receiving station to obtain the polarization; moreover, a correction must be made for the effect of observation at the Earth's free surface (see Problem~\pr{5.6}). The principal features of $S$-wave radiation are shown in the example of Figure~\fr{4.19}: particle motion diverges from the pressure axis, converges on the tension axis, and is perpendicular to the $P$-wave nodal planes.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fig4-19}
+\figcaption{4.19}{Individual focal mechanism diagrams are shown, using the equal-area projection. In the $P$-wave diagrams (the left figure of each pair) the triangles represent dilatational first motions, circles represent compressions, and crosses represent $P$-wave arrivals that appear to be near nodal lines. (Such arrivals are identified by their emergent nature.) Symbols $P$, $T$, $B$ are the axes of the moment tensor, and $X$ and $Y$ are the poles of the nodal planes. $S$-wave diagrams are on the right. [From Stauder, 1968; copyright by American Geophysical Union.]}
+\end{figure}
+
+Once the strike, dip, and rake have been determined, it is possible to set up the system of spherical polar (source) coordinates used in Figures \fr{4.5} and \fr{4.6} to analyze amplitude dependence within the radiation pattern in detail. However, in $i_\xi$ and $\phi$ (Figs.~\fr{4.10} and \fr{4.14}) we already have a system of spherical polar angles at the source. Furthermore, these are the natural source coordinates to use since we know their properties also as ray coordinates for $SV$- and $SH$-waves (see Section~\sr{4.4}). Our next goal is therefore to obtain the radiation
+% Source PDF 120
+\origpage{106}%
+pattern of $P$-, $SV$-, and $SH$-waves as a function of $i_\xi$ and $\phi$, and also as a function of general strike, dip, and rake.
+
+Two different steps may be distinguished in achieving this goal. The first step is to identify $P$, $SV$, and $SH$ in the far field for a source within a homogeneous medium. The second step is to adapt this result to the case of a spherically symmetric medium, like the Earth.
+
+\subsection{Arbitrary orientation of the double couple in a homogeneous medium}\label{sec:4.5.2}
+
+From the Cartesian components of displacement given in \er{4.30} for an effective point source with moment tensor $M_{pq}$ appropriate for a shear dislocation, we can identify the far-field $P$-wave in vector form as
+\begin{equation}
+\vect u^P(\vect x,t)=\frac{2(\bg\gamma\cdot\bg\nu)(\bg\gamma\cdot\dot{\overline{\vect u}})\mu A\bg\gamma}{4\pi\rho\alpha^3r}. \eqn{4.84}
+\end{equation}
+Here $\bg\gamma$ is the longitudinal direction from the source at $\bg\xi$ to the receiver at $\vect x$; $\bg\nu$ is the fault normal; $\dot{\overline{\vect u}}$ is the particle velocity at the source, averaged over fault area $A$ and evaluated at retarded time $t-r/\alpha$; and $r$ is the distance $|\vect x-\bg\xi|$. The corresponding result for the far-field $S$-wave is
+\begin{equation}
+\vect u^S(\vect x,t)=\frac{[(\bg\gamma\cdot\bg\nu)\dot{\overline{\vect u}}+(\bg\gamma\cdot\dot{\overline{\vect u}})\bg\nu-2(\bg\gamma\cdot\bg\nu)(\bg\gamma\cdot\dot{\overline{\vect u}})\bg\gamma]\mu A}{4\pi\rho\beta^3r}, \eqn{4.85}
+\end{equation}
+in which $\dot{\overline{\vect u}}$ is evaluated at $t-r/\beta$.
+
+% Source PDF 121
+\origpage{107}%
+% Source PDF 122
+\origpage{108}%
+Since $\bg\gamma$ is a unit vector at the source, directed along the ray to $\vect x$, the problem of obtaining the radiation pattern of the $P$-wave is simply a matter of expressing $\bg\gamma\cdot\bg\nu$ and $\bg\gamma\cdot\dot{\overline{\vect u}}$ in terms of strike $\phi_{\mathrm s}$, dip $\delta$, rake $\lambda$, take-off angle $i_\xi$, and source--receiver azimuth $\phi$. The radiation patterns for $SV$ and $SH$ are slightly more complicated because the separation into $SV$ and $SH$ is not immediately apparent in \er{4.85}. Clearly, this formula does indicate that $\vect u^S$ is a transverse motion, because $\vect u^S\cdot\bg\gamma=0$. It follows that $SV$ and $SH$ motions, which are (respectively) in the directions $\uv p$ and $\hat{\bg\phi}$ of Figure~\fr{4.10}, are given by
+\begin{equation}
+\vect u^{SV}(\vect x,t)=(\vect u^S\cdot\uv p)\;\uv p=\frac{[(\bg\gamma\cdot\bg\nu)(\dot{\overline{\vect u}}\cdot\uv p)+(\bg\gamma\cdot\dot{\overline{\vect u}})(\bg\nu\cdot\uv p)]\mu A\,\uv p}{4\pi\rho\beta^3r} \eqn{4.86}
+\end{equation}
+and
+\begin{equation}
+\vect u^{SH}(\vect x,t)=(\vect u^S\cdot\hat{\bg\phi})\;\hat{\bg\phi}=\frac{[(\bg\gamma\cdot\bg\nu)(\dot{\overline{\vect u}}\cdot\hat{\bg\phi})+(\bg\gamma\cdot\dot{\overline{\vect u}})(\bg\nu\cdot\hat{\bg\phi})]\mu A\,\hat{\bg\phi}}{4\pi\rho\beta^3r}. \eqn{4.87}
+\end{equation}
+
+To obtain all three radiation patterns in terms of $(\phi_{\mathrm s},\delta,\lambda,i_\xi,\phi)$, we introduce Cartesian coordinate directions $\uv x,\uv y,\uv z$ at the epicenter. Our choice is $\uv x={}$North, $\uv y={}$East, and $\uv z={}$vertically downward, as shown in Figure~\fr{4.20}. In terms of these three unit vectors,
+\begin{equation}
+\begin{aligned}
+\text{slip }\overline{\vect u}&=\overline u\,(\cos\lambda\cos\phi_{\mathrm s}+\cos\delta\sin\lambda\sin\phi_{\mathrm s})\,\uv x\\
+&\qquad+\overline u\,(\cos\lambda\sin\phi_{\mathrm s}-\cos\delta\sin\lambda\cos\phi_{\mathrm s})\,\uv y\\
+&\qquad-\overline u\sin\lambda\sin\delta\,\uv z,\\
+\text{fault normal }\bg\nu&={}-\sin\delta\sin\phi_{\mathrm s}\,\uv x+\sin\delta\cos\phi_{\mathrm s}\,\uv y-\cos\delta\,\uv z,\\
+\text{$P$-wave direction }\vect l&=\bg\gamma=\sin i_\xi\cos\phi\,\uv x+\sin i_\xi\sin\phi\,\uv y+\cos i_\xi\,\uv z,\\
+\text{$SV$-wave direction }\uv p&=\cos i_\xi\cos\phi\,\uv x+\cos i_\xi\sin\phi\,\uv y-\sin i_\xi\,\uv z,\\
+\text{$SH$-wave direction }\hat{\bg\phi}&={}-\sin\phi\,\uv x+\cos\phi\,\uv y.
+\end{aligned} \eqn{4.88}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fig4-20}
+\figcaption{4.20}{Definition of Cartesian coordinates $(x,y,z)$ used to obtain the explicit dependence of $P$, $SV$, and $SH$ radiation patterns on $(\phi_{\mathrm s},\delta,\lambda,i_\xi,\phi)$. The origin is taken at the \emph{epicenter} (the point of the Earth's surface vertically above the seismic source of interest). Advantages of this coordinate system are that $z$ follows convention in being the depth direction, and azimuthal angles $\phi$, measured clockwise round from North (the $x$-axis), follow the geographical convention. The horizontal components of $\overline{\vect u}$ can easily be resolved into $\overline u\cos\lambda$ (along strike) and $\overline u\cos\delta\sin\lambda$ (in the negative dip direction). Components given in the text \er{4.88} are for North $(x)$ and East $(y)$. This is a natural coordinate system in which to give components of a moment tensor (Box~\br{4.4}). The take-off angle $i_\xi$ can be used interchangeably with ray parameter $p$ as a ray coordinate. Since $\vect l$ is the longitudinal direction along the ray, $\vect l=\bg\gamma$ for a homogeneous medium.}
+\end{figure}
+
+Six different scalar products are needed in the radiation pattern formulas \er{4.84}, \er{4.86}, \er{4.87}, and these can readily be obtained from \er{4.88}. In dimensionless form, the radiation patterns $\scr F^P$, $\scr F^{SV}$, and $\scr F^{SH}$ are given by
+\begin{align}
+&\begin{aligned}
+\scr F^P&=2(\bg\gamma\cdot\bg\nu)(\bg\gamma\cdot\dot{\overline{\vect u}})/\,\dot{\overline u}\\
+&=\cos\lambda\sin\delta\sin^2i_\xi\sin2(\phi-\phi_{\mathrm s})-\cos\lambda\cos\delta\sin2i_\xi\cos(\phi-\phi_{\mathrm s})\\
+&\quad+\sin\lambda\sin2\delta(\cos^2i_\xi-\sin^2i_\xi\,\sin^2(\phi-\phi_{\mathrm s}))\\
+&\quad+\sin\lambda\cos2\delta\sin2i_\xi\sin(\phi-\phi_{\mathrm s}),
+\end{aligned} \eqn{4.89}\\[1ex]
+% Source PDF 123
+&\origpage{109}\begin{aligned}
+\scr F^{SV}&=\Bigl[(\bg\gamma\cdot\bg\nu)(\dot{\overline{\vect u}}\cdot\uv p)+(\bg\gamma\cdot\dot{\overline{\vect u}})(\bg\nu\cdot\uv p)\Bigr]\,/\,\dot{\overline u}\\
+&=\sin\lambda\cos2\delta\cos2i_\xi\sin(\phi-\phi_{\mathrm s})-\cos\lambda\cos\delta\cos2i_\xi\cos(\phi-\phi_{\mathrm s})\\
+&\quad+\half\cos\lambda\sin\delta\sin2i_\xi\sin2(\phi-\phi_{\mathrm s})\\
+&\quad-\half\sin\lambda\sin2\delta\sin2i_\xi(1+\sin^2(\phi-\phi_{\mathrm s})),
+\end{aligned} \eqn{4.90}\\[1ex]
+&\begin{aligned}
+\scr F^{SH}&=\Bigl[(\bg\gamma\cdot\bg\nu)(\dot{\overline{\vect u}}\cdot\hat{\bg\phi})+(\bg\gamma\cdot\dot{\overline{\vect u}})(\bg\nu\cdot\hat{\bg\phi})\Bigr]\,/\,\dot{\overline u}\\
+&=\cos\lambda\cos\delta\cos i_\xi\sin(\phi-\phi_{\mathrm s})+\cos\lambda\sin\delta\sin i_\xi\cos2(\phi-\phi_{\mathrm s})\\
+&\quad+\sin\lambda\cos2\delta\cos i_\xi\cos(\phi-\phi_{\mathrm s})\\
+&\quad-\half\sin\lambda\sin2\delta\sin i_\xi\sin2(\phi-\phi_{\mathrm s}).
+\end{aligned} \eqn{4.91}
+\end{align}
+% Source PDF 124
+\origpage{110}%
+Associated far-field displacements are then
+\begin{equation}
+\begin{aligned}
+\vect u^P(\vect x,t)&=\frac{\scr F^P\,\mu A}{4\pi\rho\alpha^3r}\,\dot{\overline u}\left(t-\frac r\alpha\right)\vect l,\\[1ex]
+\vect u^{SV}(\vect x,t)&=\frac{\scr F^{SV}\,\mu A}{4\pi\rho\beta^3r}\,\dot{\overline u}\left(t-\frac r\beta\right)\uv p,\\[1ex]
+\vect u^{SH}(\vect x,t)&=\frac{\scr F^{SH}\,\mu A}{4\pi\rho\beta^3r}\,\dot{\overline u}\left(t-\frac r\alpha\right)\ednotemark\,\hat{\bg\phi}.
+\end{aligned} \eqn{4.92}
+\end{equation}
+\ednotetext{So printed. The $SH$-wave travels with speed $\beta$, so its argument should be $t-r/\beta$, as in \er{4.87}.}
+
+\subsection{Adapting the radiation pattern to the case of a spherically symmetric medium}\label{sec:4.5.3}
+
+We have taken care to obtain $P$, $SV$, and $SH$ displacements \er{4.92} in a form comparable with the geometric ray solutions derived in Section~\sr{4.4} (see \er{4.62}, \er{4.65}, \er{4.66}). To complete the comparison for $P$-waves, it remains only to identify and generalize $r/\alpha$ as the ray travel time $T^P$, $1/r$ as the geometrical spreading factor $1/\scr R^P(\vect x,\bg\xi)$, and $\mu/(\rho\alpha^3)$ as the factor $\mu(\bg\xi)/\bigl[\sqrt{\rho(\bg\xi)\,\rho(\vect x)\,\alpha(\bg\xi)\,\alpha(\vect x)}\,\alpha^2(\bg\xi)\bigr]$. This last result follows from generalizing $\mu/(\rho\alpha^3)$ to a term proportional to $1/\sqrt{\rho(\vect x)\alpha(\vect x)}$ (as required by \er{4.62}), in which the constant of proportionality can depend only on properties at the source. Then
+\begin{equation}
+\vect u^P(\vect x,t)=\frac{\scr F^P\,\mu(\bg\xi)\,A\,\dot{\overline u}(t-T^P)\,\vect l}{4\pi\,\sqrt{\rho(\bg\xi)\,\rho(\vect x)\,\alpha(\bg\xi)\,\alpha(\vect x)}\,\alpha^2(\bg\xi)\,\scr R^P(\vect x,\bg\xi)}, \eqn{4.93}
+\end{equation}
+and similarly
+\begin{align}
+\vect u^{SV}(\vect x,t)&=\frac{\scr F^{SV}\,\mu(\bg\xi)\,A\,\dot{\overline u}(t-T^S)\,\uv p}{4\pi\,\sqrt{\rho(\bg\xi)\,\rho(\vect x)\,\beta(\bg\xi)\,\beta(\vect x)}\,\beta^2(\bg\xi)\,\scr R^S(\vect x,\bg\xi)}, \eqn{4.94}\\[1ex]
+\vect u^{SH}(\vect x,t)&=\frac{\scr F^{SH}\,\mu(\bg\xi)\,A\,\dot{\overline u}(t-T^S)\,\hat{\bg\phi}}{4\pi\,\sqrt{\rho(\bg\xi)\,\rho(\vect x)\,\beta(\bg\xi)\,\beta(\vect x)}\,\beta^2(\bg\xi)\,\scr R^S(\vect x,\bg\xi)}. \eqn{4.95}
+\end{align}
+
+The radiation patterns here are exactly the same as for a homogeneous medium, and are given in \er{4.89}--\er{4.91}. The only noteworthy symmetry is a reversal in sign of $\scr F^P$, $\scr F^{SV}$, $\scr F^{SH}$ if the rake is changed by $180^\circ$. Particularly, one should note that there is no symmetry to changes of $180^\circ$ in strike $\phi_{\mathrm s}$, or takeoff azimuth $\phi$, so that care must be taken to follow the definitions given in Figures \fr{4.13} and \fr{4.20}, in which these angles increase clockwise round from North.
+
+The principal use of our final formulas \er{4.93}--\er{4.95} lies in estimating the seismic moment. From a far-field observation of the displacement, one can obtain $\mu A\dot{\overline u}(t-T)$ after correction for the radiation pattern, geometrical spreading, and scaling factors at source and receiver. (In practice, correction is typically required also for the effects of transmission across material boundaries, attenuation, and instrument response.) It often occurs that the
+% Source PDF 125
+\origpage{111}%
+duration of faulting is much shorter than the periods at which body waves are observed, yet these periods are still short enough to use ray theory. In this case, the averaged particle displacement $\overline u$ at the source is effectively a step function, $M_0(t)=M_0(\infty)H(t)$, hence the spectrum of the observed displacement pulse shape, $\mu(\bg\xi)\,A\dot{\overline u}$, is just $M_0(\infty)$ at long periods. Section~\sr{10.1} goes into the effects on far-field waveforms when the duration of faulting is comparable to, or longer than, the periods in the observed waveform.
+
+For point sources specified by a general moment tensor (i.e., nine couples with symmetry $M_{pq}=M_{qp}$), the far-field body waves are given in terms of the six independent components of $\vect M$ by generalizing \er{4.84} and \er{4.86}--\er{4.87}. We use the far-field terms in \er{4.29}, and for homogeneous media it follows that
+\begin{equation}
+\begin{aligned}
+\vect u^P(\vect x,t)&=\left(\frac{\bg\gamma\cdot\dot{\vect M}\left(t-\dfrac r\alpha\right)\cdot\bg\gamma}{4\pi\rho\alpha^3r}\right)\vect l,\\[1ex]
+\vect u^{SV}(\vect x,t)&=\left(\frac{\uv p\cdot\dot{\vect M}\left(t-\dfrac r\beta\right)\cdot\bg\gamma}{4\pi\rho\beta^3r}\right)\uv p,\\[1ex]
+\vect u^{SH}(\vect x,t)&=\left(\frac{\hat{\bg\phi}\cdot\dot{\vect M}\left(t-\dfrac r\beta\right)\cdot\bg\gamma}{4\pi\rho\beta^3r}\right)\hat{\bg\phi},
+\end{aligned} \eqn{4.96}
+\end{equation}
+which are easily adapted to inhomogeneous media by using ray theory. First, the denominators in \er{4.96} are replaced by those of \er{4.93}--\er{4.95}. Second, we must be careful to distinguish where the unit vectors $\uv p$ and $\hat{\bg\phi}$ are evaluated---whether at the source (at $\bg\xi$) or at the receiver (at $\vect x$). In \er{4.96} the contraction of the transverse directions $\uv p$ and $\hat{\bg\phi}$ with $\dot{\vect M}$ takes place at the \emph{source}, whereas $\uv p$ and $\hat{\bg\phi}$ at the \emph{receiver} are the appropriate directions for identifying $SV$- and $SH$-components in the radiated particle motion. The adaptation to inhomogeneous media is then
+\begin{equation}
+\begin{aligned}
+\vect u^P(\vect x,t)&=\left(\frac{\bg\gamma\cdot\dot{\vect M}\left(t-T^P\right)\cdot\bg\gamma}{4\pi\,\sqrt{\rho(\bg\xi)\,\rho(\vect x)\,\alpha(\bg\xi)\,\alpha(\vect x)}\,\alpha^2(\bg\xi)\,\scr R^P(\vect x,\bg\xi)}\right)\vect l,\\[1ex]
+\vect u^{SV}(\vect x,t)&=\left(\frac{\uv p(\bg\xi)\cdot\dot{\vect M}\left(t-T^S\right)\cdot\bg\gamma}{4\pi\,\sqrt{\rho(\bg\xi)\,\rho(\vect x)\,\beta(\bg\xi)\,\beta(\vect x)}\,\beta^2(\bg\xi)\,\scr R^S(\vect x,\bg\xi)}\right)\uv p(\vect x),\\[1ex]
+\vect u^{SH}(\vect x,t)&=\left(\frac{\hat{\bg\phi}(\bg\xi)\cdot\dot{\vect M}\left(t-T^S\right)\cdot\bg\gamma}{4\pi\,\sqrt{\rho(\bg\xi)\,\rho(\vect x)\,\beta(\bg\xi)\,\beta(\vect x)}\,\beta^2(\bg\xi)\,\scr R^S(\vect x,\bg\xi)}\right)\hat{\bg\phi}(\vect x).
+\end{aligned} \eqn{4.97}
+\end{equation}
+
+% Source PDF 126
+\origpage{112}%
+\begin{seisbox}{4.4}{Cartesian components of the moment tensor for a shear dislocation of arbitrary \mbox{orientation}}
+
+In our final formulas for the body-wave radiation pattern from a shear dislocation, we have combined properties of the moment tensor with properties of the Green function. If it is surface waves we wish to study, or free oscillations in a more complicated medium, then we must develop further theories of wave propagation to evaluate the appropriate Green function. But the moment tensor is unchanged, even if the medium is inhomogeneous and anisotropic. We here obtain the Cartesian components of $\vect M$ for a shear fault described by strike $\phi_{\mathrm s}$, rake $\lambda$, dip $\delta$, and moment $M_0$.
+
+Referring to Figure~\fr{4.20}, in which the $x$-direction is taken as North, the Cartesian components of fault slip $\overline{\vect u}$ and fault normal $\bg\nu$ have already been given in \er{4.88}. Recall from Chapter~\chr{3} that the moment $M_0$ of a shear dislocation is $\mu A\overline u$, where $\mu$ is the rigidity in the source region (Box~\br{3.1}) and $A$ is the area over which the displacement discontinuity has been averaged. From \er{2.21} and \er{2.23},$\ednotemark$\ednotetext{So printed; equations of Chapter~\chr{3} are meant. The relation follows from \er{3.21} and \er{3.24}, which are cited for it before \er{4.30}.} it follows that $M_{pq}=\mu A(\overline u_p\nu_q+\overline u_q\nu_p)$, and hence the Cartesian components of moment tensor $\vect M$ are
+\begin{equation}
+\begin{aligned}
+M_{xx}&={}-M_0(\sin\delta\cos\lambda\sin2\phi_{\mathrm s}+\sin2\delta\sin\lambda\sin^2\phi_{\mathrm s}),\\
+M_{xy}&={}+M_0(\sin\delta\cos\lambda\cos2\phi_{\mathrm s}+\half\sin2\delta\sin\lambda\sin2\phi_{\mathrm s})=M_{yx},\\
+M_{xz}&={}-M_0(\cos\delta\cos\lambda\cos\phi_{\mathrm s}+\cos2\delta\sin\lambda\sin\phi_{\mathrm s})=M_{zx},\\
+M_{yy}&={}+M_0(\sin\delta\cos\lambda\sin2\phi_{\mathrm s}-\sin2\delta\sin\lambda\cos^2\phi_{\mathrm s}),\\
+M_{yz}&={}-M_0(\cos\delta\cos\lambda\sin\phi_{\mathrm s}-\cos2\delta\sin\lambda\cos\phi_{\mathrm s})=M_{zy},\\
+M_{zz}&={}+M_0\sin2\delta\sin\lambda.
+\end{aligned} \beqn{4.4}{1}
+\end{equation}
+
+This general result can be recognized as a weighted sum of four elementary moment tensors,
+\begin{equation}
+\vect M=\cos\delta\cos\lambda\,\vect M^{(1)}+\sin\delta\cos\lambda\,\vect M^{(2)}-\cos2\delta\sin\lambda\,\vect M^{(3)}+\sin2\delta\sin\lambda\,\vect M^{(4)} \beqn{4.4}{2}
+\end{equation}
+where
+\begin{equation}
+\begin{aligned}
+\vect M^{(1)}&=M_0\begin{pmatrix}0&0&-\cos\phi_{\mathrm s}\\0&0&-\sin\phi_{\mathrm s}\\-\cos\phi_{\mathrm s}&-\sin\phi_{\mathrm s}&0\end{pmatrix},\
+\vect M^{(2)}=M_0\begin{pmatrix}-\sin2\phi_{\mathrm s}&\cos2\phi_{\mathrm s}&0\\\cos2\phi_{\mathrm s}&\sin2\phi_{\mathrm s}&0\\0&0&0\end{pmatrix},\\[.6ex]
+\vect M^{(3)}&=M_0\begin{pmatrix}0&0&\sin\phi_{\mathrm s}\\0&0&-\cos\phi_{\mathrm s}\\\sin\phi_{\mathrm s}&-\cos\phi_{\mathrm s}&0\end{pmatrix},\
+\vect M^{(4)}=M_0\begin{pmatrix}-\sin^2\phi_{\mathrm s}&\half\sin2\phi_{\mathrm s}&0\\\half\sin2\phi_{\mathrm s}&-\cos^2\phi_{\mathrm s}&0\\0&0&1\end{pmatrix}.
+\end{aligned} \beqn{4.4}{3}
+\end{equation}
+Each of $\vect M^{(i)}\,(i=1,2,3,4)$ has eigenvalues $M_0$, $-M_0$, and zero, so that each is the moment tensor for a shear dislocation. In fact (from \ber{4.4}{2}), $\vect M^{(1)}$ is given by $\vect M$ in the case of $\delta=0$, $\lambda=0$, so $\vect M^{(1)}$ is appropriate for a horizontal fault plane, with slip direction defining the strike. Similarly, $\vect M^{(2)}$ is the moment tensor for a pure strike-slip fault ($\delta=\pi/2$, $\lambda=0$), $\vect M^{(3)}$ is for a pure dip-slip fault ($\delta=\pi/2$, $\lambda=\pi/2$) and $\vect M^{(4)}$ is for a thrust fault dipping at $45^\circ$ with slip being purely up-dip ($\delta=\pi/4$, $\lambda=\pi/2$).
+
+% Source PDF 127
+\origpage{113}%
+Although our formulas for the Green function may involve some approximations, the decomposition of the radiation field implied by \ber{4.4}{2} is exact. That is, the waves radiated from a shear dislocation of arbitrary orientation can always be written as the sum of waves radiated from four different elementary shear dislocations, all sharing the same strike. Only \emph{three} elementary shear dislocations need be studied, if one drops the requirement that they share a common strike. This follows by replacing $\vect M^{(1)}$ in \ber{4.4}{2} by $\vect M^{(3)}$ evaluated at strike $\phi_{\mathrm s}-\pi/2$.
+
+In the above presentation, we have taken coordinates $(x,y,z)$ at the source as (North, East, Down). Another convention, more natural in the context of normal-mode studies for the whole Earth, is based on coordinates $(r,\Delta,\phi)$, where $\Delta$ measures epicentral distance and $\phi$ is the epicentral longitude ($\phi=0$ is South). Cartesian components of the moment tensor are then $M_{rr}$, $M_{r\Delta}$, etc., where these components are referred to a Cartesian system at the source with directions (Up, South, East). It follows that components of $\vect M$ in the two systems are related by
+\begin{equation}
+\begin{pmatrix}M_{rr}&M_{r\Delta}&M_{r\phi}\\M_{\Delta r}&M_{\Delta\Delta}&M_{\Delta\phi}\\M_{\phi r}&M_{\phi\Delta}&M_{\phi\phi}\end{pmatrix}=\begin{pmatrix}M_{zz}&M_{zx}&-M_{zy}\\M_{xz}&M_{xx}&-M_{xy}\\-M_{yz}&-M_{yx}&M_{yy}\end{pmatrix}. \beqn{4.4}{4}
+\end{equation}
+Note, in this normal-mode convention, that the source--receiver azimuth becomes $\pi-\phi$.
+\end{seisbox}
+
+\furtherreading
+\begin{reading}
+\book{\v Cerven\'y, V., and F. Hron. The ray series method and dynamic ray tracing system for three-dimensional inhomogeneous media. \emph{Bulletin of the Seismological Society of America}, \textbf{70}, 47--77, 1980.}
+\book{\v Cerven\'y, V., I. A. Molotkov, and I. P\v sen\v cik. \emph{The Ray Method in Seismology}. Prague: Charles University Press, 1978.}
+\book{Julian, B. R., A. D. Miller, and G. R. Foulger. Non-double couple earthquakes 1. Theory. \emph{Reviews of Geophysics}, \textbf{36}, 525--549, 1998.}
+\book{Kravtsov, Y., and Y. Orlov. \emph{Geometrical Optics of Inhomogeneous Media}. New York: Springer-Verlag, 1990.}
+\book{Love, A. E. H. \emph{A Treatise on the Mathematical Theory of Elasticity}. New York: Dover Publications, 1944.}
+\book{Morse, P. M., and H. Feshbach. \emph{Methods of Theoretical Physics} (Chap. 13 for Green's functions in elasticity). New York: McGraw-Hill, 1953.}
+\book{Moser, T. Shortest path calculation of seismic rays. \emph{Geophysics}, \textbf{56}, 59--67, 1991.}
+\book{Pulliam, J., and R. Snieder. Ray perturbation theory, dynamic ray tracing and the determination of Fresnel zones. \emph{Geophysical Journal International}, \textbf{135}, 463--469, 1998.}
+\book{Steinberg, E. On the integration of the equations of motion in the classical theory of elasticity. \emph{Archive for Rational Mechanics and Analysis}, \textbf{6}, 34--50, 1960.}
+\end{reading}
+
+% Source PDF 128
+\origpage{114}%
+\problems
+\begin{problemlist}
+\problem{4.1} Sketch the ``seismogram'' for Green's function $G_{ij}$ itself. That is, draw the relative positions and pulse shapes of the three different terms in \er{4.23} when $X_0$ is an impulse. Then show that the area under each one of the three pulses has a distance dependence proportional to $1/r$. The area under a pulse is equal to the limit (as $\omega\to0$) of the Fourier transform of the pulse, and from the frequency dependence of \er{4.35} it therefore appears that the area is unbounded. Show that in fact there is a cancellation of the terms in $1/(\omega^2r^3)$, $1/(\omega r^2)$ in \er{4.35}, and that the distance dependence as $\omega\to0$ is indeed like $1/r$.
+
+For a seismometer that is sensitive only to periods much longer than the $S-P$ time, i.e., $(r/\beta-r/\alpha)$, note then that the near-field term of the Green function is effectively an impulse, as well as the far-field terms. To study near-field effects (such as the strong ground motion near a rupturing fault), it also follows that the so-called ``far-field'' and ``near-field'' terms are equally important in the near field, in the sense that the source time function $X_0$ will be nonzero for times that are long compared to $(r/\beta-r/\alpha)$, so the first term in \er{4.23} is also of order $1/r$.
+
+To summarize: ``far-field'' terms dominate in the far field, but ``near-field'' and ``far-field'' terms are of equal importance in the near field after they have been convolved with a source time function.
+\problem{4.2} If a constant force $X_0$ is applied in the $j$-direction at the origin within an infinite homogeneous isotropic medium, show from \er{4.23} that the static solution for the $i$-component of displacement at $\vect x$ is
+\[
+\frac{X_0}{8\pi\rho r}\left[\left(\frac1{\beta^2}-\frac1{\alpha^2}\right)\gamma_i\gamma_j+\left(\frac1{\beta^2}+\frac1{\alpha^2}\right)\delta_{ij}\right].
+\]
+(This expression is sometimes known as the Somigliana tensor.)
+\problem{4.3} Which of the principal axes $\xi'_1$, $\xi'_3$ of the moment tensor shown in Problem~\pr{3.4} marks the pressure axis $(P)$, and which the tension axis $(T)$?
+
+Note from Figures \fr{4.5} and \fr{4.6} that the $P$ and $T$ axes correspond to directions of maximum radiated $P$-wave amplitude out of the focal sphere---and to zero radiated $S$-waves. Which of these axes corresponds to maximum \emph{outward} particle motion (motion away from the source) in the radiated waves, and which to maximum \emph{inward} motion (motion toward the source)?
+\problem{4.4} To evaluate the geometrical spreading function $\scr R(\vect x,\bg\xi)$ between two points $\bg\xi$ and $\vect x$ in a spherically symmetric Earth, consider two rays departing from $\bg\xi$ with the same azimuth and with takeoff angles $i_\xi$ and $i_\xi+\delta i_\xi$ (see Figure~\fr{4.10}, and take $\vect x=\vect 0$ as the center of the Earth).
+
+Consider also two rays obtained from the previous two by making an azimuth increment $\delta\phi_0$. The solid angle made at $\bg\xi$ by the four rays is $\sin i_\xi\,\delta i_\xi\,\delta\phi_0$. Show that the cross-sectional area of the ray tube at $\vect x$ is $-|\vect x|^2\cos i_x\sin\Delta\,\delta\Delta\,\delta\phi_0$. Then use ray parameter
+% Source PDF 129
+\origpage{115}%
+\[
+p=\frac{|\bg\xi|\sin i_\xi}{c(\bg\xi)}=\frac{|\vect x|\sin i_x}{c(\vect x)}
+\]
+(see \er{4.45b}) to obtain
+\[
+\scr R(\vect x,\bg\xi)c(\bg\xi)=|\vect x|\,|\bg\xi|\,\left[\frac{\cos i_x\cos i_\xi\sin\Delta}{p}\left|\pd{\Delta}{p}\right|\right]^{1/2}.
+\]
+Because of the symmetry of the right-hand side, we immediately find the reciprocity $\scr R(\vect x,\bg\xi)c(\bg\xi)=\scr R(\bg\xi,\vect x)c(\vect x)$, proved here for spherically symmetric media only.
+\problem{4.5} Obtain the ray theory solution
+\[
+\frac{l_i(\vect x)l_j(\bg\xi)\,\delta(t-T(\vect x,\bg\xi))}{4\pi\rho^{1/2}(\vect x)\rho^{1/2}(\bg\xi)\alpha^{3/2}(\bg\xi)\alpha^{1/2}(\vect x)\scr R(\vect x,\bg\xi)}
+\]
+for the far-field $P$-wave contribution to $G_{ij}(\vect x,t;\bg\xi,0)$. (Use the far-field $P$-wave term in \er{4.23}, given also in \er{4.24}, to get the ray theory approximation for $G_{ij}$ in a homogeneous medium, then discuss how each factor generalizes for an inhomogeneous medium.) Then apply the reciprocity theorem \er{2.39} to prove that
+\[
+\scr R(\vect x,\bg\xi)\alpha(\bg\xi)=\scr R(\bg\xi,\vect x)\alpha(\vect x)
+\]
+in general inhomogeneous isotropic media. [This reciprocity for geometrical spreading is a remarkable result in the differential geometry of rays. A direct proof due to George Backus is given by Richards (1971).]
+\problem{4.6} Show that the root-mean-square value for the radiation pattern of far-field $P$-wave amplitudes from a point source of fault slip, averaged over the focal sphere, is $\sqrt{\tfrac4{15}}$; for $S$-waves, show that the corresponding result is $\sqrt{\tfrac25}$. (\emph{Hint:} Start from the radiation patterns defined in \er{4.33}.)
+
+Show from these results, and the discussion of energy in Section~\sr{5.1}, that the energy in a homogeneous whole space radiated seismically from a double-couple point source as $P$-waves is $E_P$ and as $S$-waves is $E_S$ where
+\[
+E_P=\frac{\int_0^\infty[\ddot M_0]^2\,dt}{15\pi\rho\alpha^5}\qquad\text{and}\qquad E_S=\frac{\int_0^\infty[\ddot M_0]^2\,dt}{10\pi\rho\beta^5},
+\]
+and $M_0(t)$ is the moment as a function of time. (Since $\beta^5/\alpha^5\ll1$, note that $E_P$ is only a few percent the size of $E_S$.)
+
+Discuss whether these are ``far-field'' results, or simply statements about the source. How are the formulas changed if the source $M_0(t)$ acts as a double couple in an \emph{inhomogeneous} medium?
+\problem{4.7} For the spherical polar coordinates used in \er{4.31}--\er{4.33} to describe the radiation pattern for a double couple, show that the far-field components of $F_j*G_{ij}$ are
+\[
+\frac1{4\pi\rho\alpha^2}\frac{\hat r_i\hat r_j}{r}F_j\left(t-\frac r\alpha\right)+\frac1{4\pi\rho\beta^2}\frac{(\hat\theta_i\hat\theta_j+\hat\phi_i\hat\phi_j)}{r}F_j\left(t-\frac r\beta\right).
+\]
+% Source PDF 130
+\origpage{116}%
+(This gives the $i$-component of displacement at $(r,\theta,\phi)$ in terms of the Cartesian components of unit vectors $\uv r$, $\hat{\bg\theta}$, $\hat{\bg\phi}$ for a force $\vect F(t)$ applied at the origin.)
+\problem{4.8} Show that the problem of solving for the path of a ray in an inhomogeneous medium with wavespeed $c=c(\vect x)$ is equivalent to solving for the motion of a particle moving in a force field with potential proportional to $1/c^2$. (\emph{Hint:} Choose a scalar variable $\sigma$ to define position along a ray, with $\sigma$ having the property that $d\vect x/d\sigma=\nabla T$.)
+\problem{4.9} For parts of an isotropic medium within which the body-wave speed $c$ is a linear function of depth $z$, show that ray paths are arcs of circles. Specifically, for a region within which $c(z)=az+b$ for some constants $a$ and $b$, show that the path with ray parameter $p$ is a circular arc whose center lies at the depth $z=-b/a$ and whose radius is $(pa)^{-1}$.
+
+For a spherically symmetric medium in which the body-wave speed $c$ depends only on the radius $r$ from the center of symmetry, show that ray paths are circular arcs in regions for which $c(r)=a-br^2$.
+\problem{4.10} In terms of the unit tangent $\vect l$ along a ray in an isotropic medium (see Figure~\fr{4.12}), the gradient of the body-wave travel time is $\nabla T=\vect l/c$, where $c=c(\vect x)$ is the body-wave speed in an inhomogeneous medium (see \er{4.43}). Show then that
+\begin{parts}
+\item $\nabla\times\left(\dfrac{\vect l}{c}\right)=\vect 0$,
+\item $\nabla\times\vect l=c\vect l\times\nabla\left(\dfrac1c\right)=\left(\dfrac{\nabla c}{c}\right)\times\vect l$,
+\item $(\nabla\times\vect l)\times\vect l=\dfrac{d\vect l}{ds}$ where $s$ is distance along the ray from a fixed point,
+\item $\dfrac{d\vect l}{ds}=c\nabla\left(\dfrac1c\right)-\left[c\vect l\cdot\nabla\left(\dfrac1c\right)\right]\vect l=\bigl[\vect l\cdot\nabla(\log c)\bigr]\,\vect l-\nabla(\log c)$.
+\item This last result is useful in setting up a finite difference computation for ray paths in an inhomogeneous medium. Starting at position $\vect x_0$ where $s$ is set to zero, and choosing an initial take-off direction $\vect l_0$ at $\vect x_0$, show that the ray position at discrete points measured by $\Delta s,2\Delta s,3\Delta s,\ldots$ along the ray is given by $\vect x_1,\vect x_2,\vect x_3$ etc., where
+\begin{align*}
+\vect x_{m+1}&=\vect x_m+\Delta s\,\vect l_m\\
+\vect l_{m+1}&=\vect l_m+\Delta s\left.\frac{d\vect l}{ds}\right|_{\vect x=\vect x_m}\\
+&=\vect l_m+\Delta s\,[(\vect l_m\cdot\vect g_m)\vect l_m-\vect g_m]\qquad\text{where}\qquad\vect g_m=\nabla(\log c)\bigr|_{\vect x=\vect x_m}
+\end{align*}
+for $m=0,1,2,3,\ldots$
+\item Show that $\vect l$ does not change direction along the ray, at points where it is parallel to the gradient of the body-wave velocity; and that the directions of $\vect l$ for which the ray changes direction at the maximum rate, are those for which $\vect l$ is perpendicular to the gradient of $c$.
+\end{parts}
+% Source PDF 131
+\problem{4.11}\origpage{117}Show that for times near the $P$-wave arrival, the $P$-wave in the far field of a shear dislocation with time-dependent scalar moment $M_0(t)$ has a displacement pulse shape proportional to
+\[
+\dot M_0(t-T^P)+\frac4{T^P}M_0(t-T^P)
+\]
+in a homogeneous medium. [For a sufficiently large dislocation, the additional term here, $(4/T^P)M_0(t-T^P)$, can be seen even in the far field (see Vidale \emph{et al.}, 1995)].
+\problem{4.12} Using a homogeneous sphere as a model, find rays whose travel times are stationary, but not minima.
+\problem{4.13} This set of questions is based upon use of a Cartesian coordinate system with $x$-, $y$-, and $z$-directions in the North, East, and Down directions, respectively.
+\begin{parts}
+\item Give the orientation of the fault plane, and direction of slip, for an example of shear faulting that is modeled by a moment tensor $\vect M$ in which all components are zero except $M_{zx}=M_{xz}\neq0$.
+\item What is a different example of shear faulting that has the same moment tensor as a)?
+\item If $M_{ij}=0$ except for $M_{zx}=M_{xz}\neq0$ \emph{and} $M_{zy}=M_{yz}\neq0$, what then are the orientations of faulting, and directions of slip, represented by $\vect M$, that generalize a) and b)? (\emph{Hint:} Define an angle by $\phi=\tan^{-1}(M_{zy}/M_{zx}$.)
+\item Using Hooke's Law for an isotropic solid elastic medium, what can be said about the shear strains $e_{zx}$ and $e_{zy}$ at the surface $z=0$, if this surface is taken as the stress-free surface of the Earth?
+\end{parts}
+\problem{4.14} With the notation of Box~\br{4.4}, show that the elementary matrices $\vect M^{(2)}$ and $\vect M^{(4)}$ are related by
+\[
+\half\vect M^{(2)}=\vect M^{(4)}+M_0\begin{pmatrix}\half&0&0\\0&\half&0\\0&0&-1\end{pmatrix}
+\]
+if the strike of the $\vect M^{(4)}$ dislocation is $\pi/4$ greater than the strike of the $\vect M^{(2)}$ dislocation. Hence show that the $SH$ waves due to a vertical strike-slip fault in a spherically symmetric Earth are the same (at all azimuths and all distances) as the $SH$ waves from a thrust fault dipping at $45^\circ$ with pure up-dip slip, but having a strike angle that is $45^\circ$ greater and a seismic moment that is a factor of two smaller,$\ednotemark$\ednotetext{So printed. By the relation above, and by \er{4.91}, the thrust fault needs a seismic moment that is a factor of two larger.} than the strike and moment of the strike-slip fault.
+
+Is this result unchanged if the sources are in an isotropic but laterally inhomogeneous Earth?
+\end{problemlist}

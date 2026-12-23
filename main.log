@@ -180,6 +180,60 @@ Package: realscripts 2016/02/13 v0.3d Access OpenType subscripts and superscrip
 ts
 \subsupersep=\dimen159
 ))
+Requested font "[texgyreheros-regular.otf]/OT" at 10.94997pt
+ -> texgyreheros-regular.otf
+Requested font "[texgyreheros-regular.otf]/OT" at 10.95003pt
+ -> texgyreheros-regular.otf
+Requested font "[texgyreheros-regular.otf]/OT:script=latn;language=dflt;" at 10
+.95003pt
+ -> texgyreheros-regular.otf
+Requested font "[texgyreheros-bold.otf]/OT:script=latn;language=dflt;" at 10.95
+003pt
+ -> texgyreheros-bold.otf
+Requested font "[texgyreheros-italic.otf]/OT:script=latn;language=dflt;" at 10.
+95003pt
+ -> texgyreheros-italic.otf
+Requested font "[texgyreheros-bolditalic.otf]/OT:script=latn;language=dflt;" at
+ 10.95003pt
+ -> texgyreheros-bolditalic.otf
+
+Package fontspec Info: Font family 'texgyreheros(0)' created for font
+(fontspec)             'texgyreheros' with options [Ligatures = TeX,Scale =
+(fontspec)             1,Extension = .otf,SmallCapsFeatures={RawFeature =
+(fontspec)             +pcap,
+(fontspec)             },RawFeature=-ss05,Ligatures=TeX,Extension=.otf,UprightF
+ont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic].
+
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[1]"[texgyreheros-regular.otf]/OT:script=latn;langu
+age=dflt;-ss05;mapping=tex-text;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.:
+(fontspec)             <->s*[1]"[texgyreheros-regular.otf]/OT:script=latn;langu
+age=dflt;-ss05;+smcp;+pcap;mapping=tex-text;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[1]"[texgyreheros-bold.otf]/OT:script=latn;language
+=dflt;-ss05;mapping=tex-text;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.:
+(fontspec)             <->s*[1]"[texgyreheros-bold.otf]/OT:script=latn;language
+=dflt;-ss05;+smcp;+pcap;mapping=tex-text;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[1]"[texgyreheros-italic.otf]/OT:script=latn;langua
+ge=dflt;-ss05;mapping=tex-text;"
+(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
+(fontspec)             <->s*[1]"[texgyreheros-italic.otf]/OT:script=latn;langua
+ge=dflt;-ss05;+smcp;+pcap;mapping=tex-text;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[1]"[texgyreheros-bolditalic.otf]/OT:script=latn;la
+nguage=dflt;-ss05;mapping=tex-text;"
+(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
+(fontspec)             <->s*[1]"[texgyreheros-bolditalic.otf]/OT:script=latn;la
+nguage=dflt;-ss05;+smcp;+pcap;mapping=tex-text;"
+
+
 (newtxmath.sty
 Package: newtxmath 2022/01/16 v1.71
 
@@ -209,9 +263,11 @@ LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  OT1/minntx/m/n --> OT1/minntx/b/n on input line 377.
 LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 383.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/qhv/m/n on input line 383.
+(Font)                  OT1/cmss/m/n --> TU/texgyreheros(0)/m/n on input line 3
+83.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/qhv/m/n on input line 383.
+(Font)                  OT1/cmss/bx/n --> TU/texgyreheros(0)/m/n on input line 
+383.
 LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 384.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
 (Font)                  OT1/cmr/m/it --> OT1/minntx/m/it on input line 384.
@@ -230,7 +286,8 @@ LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
 (Font)                  OT1/minntx/m/it --> OT1/minntx/b/it on input line 388.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  TU/qhv/m/n --> TU/qhv/b/n on input line 389.
+(Font)                  TU/texgyreheros(0)/m/n --> TU/texgyreheros(0)/b/n on in
+put line 389.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 (Font)                  TU/lmtt/m/n --> TU/lmtt/b/n on input line 390.
 LaTeX Font Info:    Redeclaring symbol font `letters' on input line 491.
@@ -972,63 +1029,63 @@ language=dflt;-ss05;+tnum;+lnum;+smcp;+pcap;mapping=tex-text;"
 ;language=dflt;-ss05;+tnum;+lnum;+smcp;+pcap;mapping=tex-text;"
 
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 10.95pt on input line 185.
+(Font)              scaled to size 10.95pt on input line 192.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 10.95pt
  -> TeXGyreTermesX-Regular.otf
  (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 185.
+LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 192.
 LaTeX Font Info:    Trying to load font information for OML+ntxmi on input line
- 185.
+ 192.
  (omlntxmi.fd
 File: omlntxmi.fd 2015/08/25 Fontinst v1.933 font definitions for OML/ntxmi.
 )
-LaTeX Font Info:    ... okay on input line 185.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 185.
-LaTeX Font Info:    ... okay on input line 185.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 185.
-LaTeX Font Info:    ... okay on input line 185.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 185.
-LaTeX Font Info:    ... okay on input line 185.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 185.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 192.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 192.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 192.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 192.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 1
-85.
+92.
  (ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 185.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 185.
-LaTeX Font Info:    ... okay on input line 185.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 185.
-LaTeX Font Info:    ... okay on input line 185.
-LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 185.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 192.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 192.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 192.
 LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 
-185.
+192.
  (untxexa.fd
 File: untxexa.fd 2012/04/16 Fontinst v1.933 font definitions for U/ntxexa.
 )
-LaTeX Font Info:    ... okay on input line 185.
-LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 185.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 192.
 LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line
- 185.
+ 192.
 
 (lmsntxsy.fd
 File: lmsntxsy.fd 2016/07/02 Fontinst v1.933 font definitions for LMS/ntxsy.
 )
-LaTeX Font Info:    ... okay on input line 185.
-LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 185.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 192.
 LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input lin
-e 185.
+e 192.
  (lmxntxexx.fd
 File: lmxntxexx.fd 2016/07/03 Fontinst v1.933 font definitions for LMX/ntxexx.
 )
-LaTeX Font Info:    ... okay on input line 185.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 185.
-LaTeX Font Info:    ... okay on input line 185.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 185.
-LaTeX Font Info:    ... okay on input line 185.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 192.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 192.
+LaTeX Font Info:    ... okay on input line 192.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -1064,11 +1121,11 @@ LaTeX Font Info:    ... okay on input line 185.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \microtypecontext on input line 185.
-Package microtype Info: Applying patch `item' on input line 185.
-Package microtype Info: Applying patch `toc' on input line 185.
-Package microtype Info: Applying patch `eqnum' on input line 185.
-Package microtype Info: Applying patch `footnote' on input line 185.
+LaTeX Info: Redefining \microtypecontext on input line 192.
+Package microtype Info: Applying patch `item' on input line 192.
+Package microtype Info: Applying patch `toc' on input line 192.
+Package microtype Info: Applying patch `eqnum' on input line 192.
+Package microtype Info: Applying patch `footnote' on input line 192.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: No adjustment of tracking.
@@ -1082,7 +1139,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 185.
+Package hyperref Info: Link coloring OFF on input line 192.
 (nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (refcount.sty
@@ -1092,14 +1149,14 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count364
 )
-LaTeX Info: Redefining \ref on input line 185.
-LaTeX Info: Redefining \pageref on input line 185.
-LaTeX Info: Redefining \nameref on input line 185.
+LaTeX Info: Redefining \ref on input line 192.
+LaTeX Info: Redefining \pageref on input line 192.
+LaTeX Info: Redefining \nameref on input line 192.
  (main.out) (main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
-Package hyperref Info: Option `pageanchor' set `false' on input line 191.
+Package hyperref Info: Option `pageanchor' set `false' on input line 198.
 File: cover/quantitative-seismology-cover.pdf Graphic file (type pdf)
 <use cover/quantitative-seismology-cover.pdf>
 
@@ -1109,40 +1166,48 @@ File: cover/quantitative-seismology-cover.pdf Graphic file (type pdf)
 ] [2
 
 ]
-Package hyperref Info: Option `pageanchor' set `true' on input line 201.
-LaTeX Font Info:    Trying to load font information for TU+qhv on input line 20
-3.
-LaTeX Font Info:    No file TUqhv.fd. on input line 203.
-
-
-LaTeX Font Warning: Font shape `TU/qhv/m/n' undefined
-(Font)              using `TU/lmr/m/n' instead on input line 203.
-
-(mt-LatinModernRoman.cfg
-File: mt-LatinModernRoman.cfg 2021/02/21 v1.1 microtype config. file: Latin Mod
-ern Roman (RS)
-)
-Requested font "[lmroman17-regular]:mapping=tex-text;" at 38.0pt
- -> lmroman17-regular
+Package hyperref Info: Option `pageanchor' set `true' on input line 208.
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
+(Font)              scaled to size 10.95pt on input line 210.
+Requested font "[texgyreheros-regular.otf]/OT:script=latn;language=dflt;-ss05;m
+apping=tex-text;" at 10.95pt
+ -> texgyreheros-regular.otf
 Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `qhv' (encoding: TU).
+(microtype)             `texgyreheros' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-Requested font "[lmroman12-regular]:mapping=tex-text;" at 14.4pt
- -> lmroman12-regular
-Requested font "[lmroman17-regular]:mapping=tex-text;" at 17.28pt
- -> lmroman17-regular
-Requested font "[lmroman10-regular]:mapping=tex-text;" at 10.0pt
- -> lmroman10-regular
-Requested font "[lmroman9-regular]:mapping=tex-text;" at 9.0pt
- -> lmroman9-regular
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
+(Font)              scaled to size 38.0pt on input line 214.
+Requested font "[texgyreheros-regular.otf]/OT:script=latn;language=dflt;-ss05;m
+apping=tex-text;" at 38.0pt
+ -> texgyreheros-regular.otf
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
+(Font)              scaled to size 14.4pt on input line 216.
+Requested font "[texgyreheros-regular.otf]/OT:script=latn;language=dflt;-ss05;m
+apping=tex-text;" at 14.4pt
+ -> texgyreheros-regular.otf
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
+(Font)              scaled to size 17.28pt on input line 218.
+Requested font "[texgyreheros-regular.otf]/OT:script=latn;language=dflt;-ss05;m
+apping=tex-text;" at 17.28pt
+ -> texgyreheros-regular.otf
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
+(Font)              scaled to size 10.0pt on input line 220.
+Requested font "[texgyreheros-regular.otf]/OT:script=latn;language=dflt;-ss05;m
+apping=tex-text;" at 10.0pt
+ -> texgyreheros-regular.otf
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
+(Font)              scaled to size 9.0pt on input line 229.
+Requested font "[texgyreheros-regular.otf]/OT:script=latn;language=dflt;-ss05;m
+apping=tex-text;" at 9.0pt
+ -> texgyreheros-regular.otf
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 222.
+(Font)              scaled to size 9.0pt on input line 229.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 9.0pt
  -> TeXGyreTermesX-Regular.otf
 LaTeX Font Info:    Trying to load font information for OT1+minntx on input lin
-e 222.
+e 229.
  (ot1minntx.fd
 File: ot1minntx.fd 2022/01/20 v1.0 font definition file for OT1/minntx
 )
@@ -1175,7 +1240,7 @@ Requested font "ntxexx" at 7.3pt
 Requested font "ntxexx" at 5.5pt
  -> ntxexx
 LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 
-222.
+229.
  (untxmia.fd
 File: untxmia.fd 2018/04/14 Fontinst v1.933 font definitions for U/ntxmia.
 )
@@ -1186,7 +1251,7 @@ Requested font "ntxmia" at 7.3pt
 Requested font "ntxmia" at 5.5pt
  -> ntxmia
 LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 
-222.
+229.
  (untxsym.fd
 File: untxsym.fd 2015/03/20 Fontinst v1.933 font definitions for U/ntxsym.
 )
@@ -1197,7 +1262,7 @@ Requested font "ntxsym" at 7.3pt
 Requested font "ntxsym" at 5.5pt
  -> ntxsym
 LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 
-222.
+229.
  (untxsyc.fd
 File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
 )
@@ -1238,22 +1303,25 @@ Requested font "ntxbexx" at 7.3pt
 Requested font "ntxbexx" at 5.5pt
  -> ntxbexx
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 7.3pt on input line 222.
+(Font)              scaled to size 7.3pt on input line 229.
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 7.3pt
  -> TeXGyreTermesX-Regular.otf
-[1
+ [1
 
 
 ]
-Requested font "[lmroman17-regular]:mapping=tex-text;" at 26.0pt
- -> lmroman17-regular
-
-
-LaTeX Font Warning: Font shape `TU/qhv/b/n' undefined
-(Font)              using `TU/qhv/m/n' instead on input line 226.
-
-(main.toc
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
+(Font)              scaled to size 26.0pt on input line 233.
+Requested font "[texgyreheros-regular.otf]/OT:script=latn;language=dflt;-ss05;m
+apping=tex-text;" at 26.0pt
+ -> texgyreheros-regular.otf
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/b/n' will be
+(Font)              scaled to size 26.0pt on input line 233.
+Requested font "[texgyreheros-bold.otf]/OT:script=latn;language=dflt;-ss05;mapp
+ing=tex-text;" at 26.0pt
+ -> texgyreheros-bold.otf
+ (main.toc
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/b/n' will be
 (Font)              scaled to size 10.95pt on input line 1.
 Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+t
@@ -1341,24 +1409,45 @@ LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
 Requested font "[TeXGyreTermesX-Regular.otf]/OT:script=latn;language=dflt;-ss05
 ;+tnum;+lnum;mapping=tex-text;" at 8.0pt
  -> TeXGyreTermesX-Regular.otf
-Requested font "[lmroman8-regular]:mapping=tex-text;" at 8.0pt
- -> lmroman8-regular
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
+(Font)              scaled to size 8.0pt on input line 4.
+Requested font "[texgyreheros-regular.otf]/OT:script=latn;language=dflt;-ss05;m
+apping=tex-text;" at 8.0pt
+ -> texgyreheros-regular.otf
 )
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
-Requested font "[lmroman12-regular]:mapping=tex-text;" at 12.0pt
- -> lmroman12-regular
- [5
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
+(Font)              scaled to size 12.0pt on input line 237.
+Requested font "[texgyreheros-regular.otf]/OT:script=latn;language=dflt;-ss05;m
+apping=tex-text;" at 12.0pt
+ -> texgyreheros-regular.otf
+
+[5
 
 ] (chapter1
 Chapter 1.
-Requested font "[lmroman17-regular]:mapping=tex-text;" at 64.0pt
- -> lmroman17-regular
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
+(Font)              scaled to size 64.0pt on input line 3.
+Requested font "[texgyreheros-regular.otf]/OT:script=latn;language=dflt;-ss05;m
+apping=tex-text;" at 64.0pt
+ -> texgyreheros-regular.otf
 [1
 
 
-] [2] [3] [4] [5] [6] [7]) (chapter2 [8]
+] [2] [3] [4]
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/b/n' will be
+(Font)              scaled to size 10.95pt on input line 67.
+Requested font "[texgyreheros-bold.otf]/OT:script=latn;language=dflt;-ss05;mapp
+ing=tex-text;" at 10.95pt
+ -> texgyreheros-bold.otf
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/b/n' will be
+(Font)              scaled to size 12.0pt on input line 67.
+Requested font "[texgyreheros-bold.otf]/OT:script=latn;language=dflt;-ss05;mapp
+ing=tex-text;" at 12.0pt
+ -> texgyreheros-bold.otf
+ [5] [6] [7]) (chapter2 [8]
 Chapter 2.
 
 Package hyperref Warning: Difference (2) between bookmark levels is greater 
@@ -1408,10 +1497,6 @@ LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/it' will be
 Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;-ss05;
 +tnum;+lnum;mapping=tex-text;" at 10.0pt
  -> TeXGyreTermesX-Italic.otf
-
-LaTeX Font Warning: Font shape `TU/qhv/m/it' undefined
-(Font)              using `TU/qhv/m/n' instead on input line 26.
-
 [9
 
 ] [10]
@@ -1593,7 +1678,23 @@ Requested font "ntxbexx" at 4.01497pt
  -> ntxbexx
 Requested font "ntxbexx" at 3.02501pt
  -> ntxbexx
- [11] (figures/fig2-01) (figures/fig2-02) [12] [13] (figures/fig2-03)
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/it' will be
+(Font)              scaled to size 10.95pt on input line 97.
+Requested font "[texgyreheros-italic.otf]/OT:script=latn;language=dflt;-ss05;ma
+pping=tex-text;" at 10.95pt
+ -> texgyreheros-italic.otf
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/it' will be
+(Font)              scaled to size 9.0pt on input line 97.
+Requested font "[texgyreheros-italic.otf]/OT:script=latn;language=dflt;-ss05;ma
+pping=tex-text;" at 9.0pt
+ -> texgyreheros-italic.otf
+ [11] (figures/fig2-01)
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/b/n' will be
+(Font)              scaled to size 10.0pt on input line 106.
+Requested font "[texgyreheros-bold.otf]/OT:script=latn;language=dflt;-ss05;mapp
+ing=tex-text;" at 10.0pt
+ -> texgyreheros-bold.otf
+ (figures/fig2-02) [12] [13] (figures/fig2-03)
 (figures/fig2-04) [14] (figures/fig2-05) [15] [16] [17] [18] [19] [20] [21]
 [22] [23]
 Requested font "[TeXGyreTermesX-Regular.otf]/OT" at 8.99997pt
@@ -1683,7 +1784,7 @@ Requested font "[TeXGyreTermesX-Italic.otf]/OT:script=latn;language=dflt;-ss05;
  -> TeXGyreTermesX-Italic.otf
  [24] [25] [26] (figures/fig2-06
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/b/n' will be
-(Font)              scaled to size 10.0pt on input line 17.
+(Font)              scaled to size 10.0pt on input line 23.
 Requested font "[TeXGyreTermesX-Bold.otf]/OT:script=latn;language=dflt;-ss05;+t
 num;+lnum;mapping=tex-text;" at 10.0pt
  -> TeXGyreTermesX-Bold.otf
@@ -1768,10 +1869,7 @@ Requested font "ntxbexx" at 6.6pt
 
 [40] (figures/fig3-07) [41] (figures/fig3-08) [42] [43] [44] [45] [46] [47]
 [48] (figures/figP3-04) [49] [50]) [51] (main.aux)
-
-LaTeX Font Warning: Some font shapes were not available, defaults substituted.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 49766FF549048549D6E98619B613C27C;8485.
  )
-Output written on main.xdv (55 pages, 2173892 bytes).
+Output written on main.xdv (55 pages, 2495752 bytes).

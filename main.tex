@@ -46,14 +46,14 @@
 % soft light spot. Layer t runs from the outline (t=0) over the edge of the light core
 % (t=1) to the centre (t=2), shaded from l% to d% white in the given direction.
 \newcommand{\shadedbody}[5]{\coordinate (centre) at #3;
-  \foreach \P [count=\i] in {#1} {\coordinate (P\i) at \P; \xdef\lastpoint{\i}}
-  \foreach \P [count=\i] in {#2} {\coordinate (Q\i) at \P;}
-  \foreach \t/\l/\d in {#5} {\gdef\ring{}
+  \foreach \P [count=\i] in {#1} {\path \P coordinate (P\i); \xdef\lastpoint{\i}}
+  \foreach \P [count=\i] in {#2} {\path \P coordinate (Q\i);}
+  \foreach \t/\l/\d in {#5} {\gdef\layer{}
     \foreach \i in {1,...,\lastpoint} {
-      \ifdim\t pt>1pt \coordinate (R\i) at ($(Q\i)!\t-1!(centre)$);
-      \else \coordinate (R\i) at ($(P\i)!\t!(Q\i)$);\fi \xdef\ring{\ring(R\i)}}
+      \ifdim\t pt>1pt \path ($(Q\i)!{\t-1}!(centre)$) coordinate (R\i);
+      \else \path ($(P\i)!\t!(Q\i)$) coordinate (R\i);\fi \xdef\layer{\layer(R\i)}}
     \shade[shading=axis,top color=white!\l!black,bottom color=white!\d!black,shading angle=#4]
-      plot[smooth cycle,tension=.8] coordinates {\ring};}}
+      plot[smooth cycle,tension=.8] coordinates {\layer};}}
 % The fault surface: a net of lines parallel to the axes 1 and 2, cut off at the outline.
 \newcommand{\faultnet}[1]{\begin{scope}\clip plot[smooth cycle,tension=.7] coordinates {#1};
   \draw[Guide,line width=.45pt] foreach \k in {-20,...,20} {(-100,{90+4.8*\k}) -- (400,{82+4.8*\k})}

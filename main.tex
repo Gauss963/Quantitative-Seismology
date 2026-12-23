@@ -191,6 +191,9 @@
 % instance of the same digit from its glyph cache, which pushed the heading down.
 \newcommand{\boxhead}[2]{\raisebox{0pt}[1.55ex][0pt]{\textsf{BOX \textbf{#1}#2}}}
 
+% A drawing inside a box that stays on one page with the caption after it.
+\newcommand{\boxfig}[1]{\par\addvspace{4pt}{\centering #1\par}\nobreak\vspace{4pt}}
+
 % ---------- Further reading and problems ----------
 \newcommand{\shorthead}[2]{\par\Needspace{8\baselineskip}\addvspace{5ex}\noindent\rule{#1}{1.6pt}\par\nobreak\vspace{.6ex}%
   \phantomsection\addcontentsline{toc}{section}{\protect\numberline{}#2}\markright{#2}%

@@ -187,12 +187,10 @@ When the group velocity is stationary with respect to frequency, the denominator
 \begin{seisbox}{7.2}{Analysis of a simple surface-wave seismogram}
 The best way to appreciate the concepts of dispersion relation, group velocity, and Airy phase---and to see how surface waves begin and end in a seismogram---is to work through the details of a particular example. Here, we examine the fundamental Love wave in the single layer over a half-space with parameters as given in Figure~A.
 
-\begin{center}\input{figures/figB7-2a}\end{center}
-
+\boxfig{\input{figures/figB7-2a}}
 \noindent The structure used here to analyse fundamental Love waves.
 
-\begin{center}\input{figures/figB7-2b}\end{center}
-
+\boxfig{\input{figures/figB7-2b}}
 \noindent Phase velocity ($c$) and group velocity ($U$) as a function of frequency.
 \par\vspace{1.5ex}
 
@@ -206,8 +204,7 @@ f(500,t)=\frac1{2\pi}\intt\exp\left[i(500k-\omega t)\right]d\omega. \beqn{7.2}{1
 \end{equation}
 This assumes a unit amplitude spectrum, and all frequencies leave the source at $x=0$ with the same zero initial phase.
 
-\begin{center}\input{figures/figB7-2c}\end{center}
-
+\boxfig{\input{figures/figB7-2c}}
 \noindent The phase of \ber{7.2}{1} at seven different times, giving examples where $\omega_{\mathrm s}$ has 0, 1, or 2 values.
 \par\vspace{1.5ex}
 
@@ -217,14 +214,12 @@ Figure~C shows the phase of \ber{7.2}{1}, plotted as a function of $\omega$ at 2
 \origpage{259}%
 It is apparent from Figure~B that double solutions occur at times just after $t=500/3=166.67$~s, since this time corresponds to the arrival, at $x=500$~km, of the signal with group velocity 3~km/s, appropriate for infinite frequency. For each group velocity in the range from about 2.748 to 3~km/s, i.e., for each time from about 166.67 to 182~s, there are two values $\omega_{\mathrm s}$ at which the phase of \ber{7.2}{1} is stationary. Further detail is given in Figure~D, showing the phase of \ber{7.2}{1} at 4~s increments from $t=166$ to 190~s. At time $t=166$~s there is one stationary value---i.e., one solution $\omega_{\mathrm s}$; at $t=170$, 174, and 178~s there are two solutions $\omega_{\mathrm s}$; and at $t=182$~s there is an inflection corresponding to the minimum in the group velocity curve at frequency about 0.11~Hz. At $t=186$ and 190~s there are no stationary values.
 
-\begin{center}\input{figures/figB7-2d}\end{center}
-
+\boxfig{\input{figures/figB7-2d}}
 \noindent Further examples of the phase of \ber{7.2}{1} at different times, including the inflection at 0.11~Hz corresponding to the Airy phase.
 
 % Source PDF 272
 \origpage{260}%
-\begin{center}\input{figures/figB7-2e}\end{center}
-
+\boxfig{\input{figures/figB7-2e}}
 \noindent The seismogram obtained from \ber{7.2}{1} by summing contributions such as \er{7.11} from frequency intervals of width 0.01~Hz, from 0 to 1~Hz.
 \par\vspace{1.5ex}
 
@@ -1510,14 +1505,13 @@ f_R(k,m)&=\int_0^{2\pi}\int_0^\infty\vect f(r,\phi)\cdot\left[\vect R_k^m(r,\phi
 
 % Source PDF 315
 \noindent\origpage{303}%
-Interpreting \er{7.124} in Cartesians, we find from \er{7.123} that
+Interpreting \er{7.124} in Cartesians, we find from \er{7.123} that\ednotetext{For $Y_k^{-m}$ read the complex conjugate $(Y_k^m)^*=J_m(kr)e^{-im\phi}$, as in the second line. By the definition \er{7.114}, $Y_k^{-m}=J_{-m}(kr)e^{-im\phi}=(-1)^m(Y_k^m)^*$, which has the opposite sign for $m=\pm1$.}
 \begin{equation}
 \begin{aligned}
 f_T(k,m)&=-\intt\intt\frac1k\left(F_x\pd{Y_k^{-m}}{y}-F_y\pd{Y_k^{-m}}{x}\right)\ednotemark\,\delta(x)\,\delta(y)\,dx\,dy\\
 &=-F_xe^{-im\pi/2}\pop{(ky)}J_m(ky)\bigg|_{y=0}+F_y\pop{(kx)}J_m(kx)\bigg|_{x=0}.
 \end{aligned} \eqn{7.125}
 \end{equation}
-\ednotetext{For $Y_k^{-m}$ read the complex conjugate $(Y_k^m)^*=J_m(kr)e^{-im\phi}$, as in the second line. By the definition \er{7.114}, $Y_k^{-m}=J_{-m}(kr)e^{-im\phi}=(-1)^m(Y_k^m)^*$, which has the opposite sign for $m=\pm1$.}%
 Since $J_m$ has a zero derivative at the origin except for $m=\pm1$, $f_T(k,m)=0$ unless $m=\pm1$. And $(d/d\zeta)J_{\pm1}(\zeta)=\pm\half$ at $\zeta=0$, so that
 \begin{equation}
 \begin{aligned}
@@ -1797,14 +1791,13 @@ Here $\gamma_i=\sqrt{k^2-\omega^2/\alpha_i^2}$, and the signs of $\gamma_1$ and 
   \figcaption{7.13}{Parameters for a point source at $Q$ in a fluid layer over a fluid half-space.}
 \end{figure}
 
-In order to derive the modal solution for frequencies below the cut-off frequency, it is necessary to consider a transient source with a continuous spectrum. Let us consider primary pressure waves of the form
+In order to derive the modal solution for frequencies below the cut-off frequency, it is necessary to consider a transient source with a continuous spectrum. Let us consider primary pressure waves of the form\ednotetext{In \er{7.156} the factor in the exponent is printed as $i\omega$; it should be $\sigma$, since the integral in \er{7.157} equals $(A/R)\exp[\sigma(R/\alpha_1-t)]$ for $t>R/\alpha_1$.}
 \begin{equation}
 \begin{aligned}
 P^{\mathrm{inc}}(t)&=\frac AR\exp\left[i\omega\left(\frac{R}{\alpha_1}-t\right)\right]\ednotemark,\qquad t>\frac{R}{\alpha_1},\\
 &=0,\qquad t<\frac{R}{\alpha_1}.
 \end{aligned} \eqn{7.156}
 \end{equation}
-\ednotetext{In \er{7.156} the factor in the exponent is printed as $i\omega$; it should be $\sigma$, since the integral in \er{7.157} equals $(A/R)\exp[\sigma(R/\alpha_1-t)]$ for $t>R/\alpha_1$.}%
 % Source PDF 326
 \origpage{314}%
 Since the above source can be expressed as a Fourier inverse integral via
@@ -1872,14 +1865,13 @@ P_L=\int_{OD}=2e^{-\sigma t}\int_0^\infty J_0(kr)k\frac{\sinh\gamma_1(\sigma)z}{
 \end{equation}
 where $\gamma_1(\sigma)=\sqrt{\sigma^2/\alpha_1^2+k^2}$. This represents nonoscillatory motion with time dependence identical to the source function. Although this expression violates the notion of causality associated with solutions to the acoustic equation (motion starts before the arrival of primary waves), the result is valid for the large times $t$ in which we are primarily interested.
 
-The normal-mode solution is a sum of residues from poles on the real axis, given by
+The normal-mode solution is a sum of residues from poles on the real axis, given by\ednotetext{The exponent in \er{7.166} is printed as $-i\gamma_nt$; it should be $-i\omega_nt$, as in \er{7.171} and \er{7.182}.}
 \begin{equation}
 \begin{aligned}
 P_N&=-2\pi i\sum\text{ residues}\\
 &=4\operatorname{Re}\sum_n\int_{k_{\mathrm cn}}^\infty J_0(kr)k\sinh(\gamma_1z)\frac{\exp(-i\gamma_nt)\ednotemark}{\omega_n+i\sigma}F_2(k,\omega_n)\,dk,
 \end{aligned} \eqn{7.166}
 \end{equation}
-\ednotetext{The exponent in \er{7.166} is printed as $-i\gamma_nt$; it should be $-i\omega_nt$, as in \er{7.171} and \er{7.182}.}%
 where
 \begin{equation}
 F_2(k,\omega_n)=\frac{A\rho_2\sinh(\gamma_1h)}{\sinh(\gamma_1H)\left[\dfrac{\partial}{\partial\omega}f_1(k,\omega)\right]_{\omega=\omega_n}}. \eqn{7.167}
@@ -2224,12 +2216,11 @@ With this background:
 \vect u^{\mathrm{LOVE}}(\vect x,\omega)&=\vect G^{\mathrm L}\left[U_2\sin2\phi-U_3\cos2\phi\right]\qquad\text{and}\\
 \vect u^{\mathrm{RAYLEIGH}}(\vect x,\omega)&=\vect G^{\mathrm R}\left[U_1+U_2\cos2\phi+U_3\sin2\phi\right],
 \end{align*}
-where the vectors $\vect G^{\mathrm L}$ and $\vect G^{\mathrm R}$ are given by
+where the vectors $\vect G^{\mathrm L}$ and $\vect G^{\mathrm R}$ are given by\ednotetext{In $\vect G^{\mathrm L}$ the phase should be $k_nr+\pi/4$, according to \er{7.149}; the factor $i$ is already written in front.}
 \begin{align*}
 \vect G^{\mathrm L}(\vect x;h,\omega)&=\sum_n\frac{ik_nl_1(h)}{8cUI_1}\sqrt{\frac{2}{\pi k_nr}}\exp\left[i\left(k_nr-\frac\pi4\right)\right]\ednotemark l_1(z)\,\hat{\bg\phi}\qquad\text{and}\\
 \vect G^{\mathrm R}(\vect x;h,\omega)&=\sum_n\frac{k_nr_1(h)}{8cUI_1}\sqrt{\frac{2}{\pi k_nr}}\exp\left[i\left(k_nr-\frac\pi4\right)\right][r_1(z)\,\uv r+ir_2(z)\,\uv z],
 \end{align*}
-\ednotetext{In $\vect G^{\mathrm L}$ the phase should be $k_nr+\pi/4$, according to \er{7.149}; the factor $i$ is already written in front.}%
 and the radiation pattern coefficients $(U_1,U_2,U_3)$ are given by
 \begin{align*}
 U_1&=\half(M_{xx}+M_{yy})-(1-2\beta^2/\alpha^2)M_{zz},\\

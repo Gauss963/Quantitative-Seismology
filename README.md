@@ -8,6 +8,8 @@ Compile with:
 tectonic main.tex
 ```
 
+The whole book compiles without a warning. `\XeTeXtracingfonts=0`, right after `newtxtext` in the preamble, only switches off the "Requested font" lines that XeTeX prints for information.
+
 ## Structure
 
 | File | Contents |
@@ -21,14 +23,17 @@ tectonic main.tex
 | `chapter5.tex` | Chapter 5: Plane Waves in Homogeneous Media and Their Reflection and Transmission at a Plane Boundary (book pp. 119–187, original PDF pp. 132–200) |
 | `chapter6.tex` | Chapter 6: Reflection and Refraction of Spherical Waves; Lamb's Problem (book pp. 189–248, original PDF pp. 201–260) |
 | `chapter7.tex` | Chapter 7: Surface Waves in a Vertically Heterogeneous Medium (book pp. 249–330, original PDF pp. 261–342) |
+| `chapter8.tex` | Chapter 8: Free Oscillations of the Earth (book pp. 331–383, original PDF pp. 343–395) |
+| `chapter9.tex` | Chapter 9: Body Waves in Media with Depth-Dependent Properties (book pp. 385–489, original PDF pp. 396–500) |
+| `chapter10.tex` | Chapter 10: The Seismic Source: Kinematics (book pp. 491–536, original PDF pp. 501–546) |
 | `figures/figC-NN.tex` | Every figure redrawn in TikZ; each file holds only one `tikzpicture`. `figBC-N….tex` are the drawings in boxes, `figPC-NN.tex` those in problems, `skC-N.tex` small sketches without a number. |
 | `cover/` | Front cover, included as a full page |
 
-Not transcribed yet: everything from Chapter 8 on. References to those chapters are printed as plain text and become links once the chapter exists.
+Not transcribed yet: everything from Chapter 11 on. References to those chapters are printed as plain text and become links once the chapter exists.
 
 ## Conventions
 
-- **Page anchors:** `\origpage{n}` marks where page *n* of the original begins. The comment `% Source PDF NN` beside it gives the page number in the scanned PDF (book page + 14 up to Chapter 4, + 13 in Chapter 5, + 12 in Chapters 6 and 7: the blank pages 118 and 188 are not in the scan).
+- **Page anchors:** `\origpage{n}` marks where page *n* of the original begins. The comment `% Source PDF NN` beside it gives the page number in the scanned PDF (book page + 14 up to Chapter 4, + 13 in Chapter 5, + 12 in Chapters 6 to 8, + 11 in Chapter 9, + 10 in Chapter 10: the blank pages 118, 188, 384, and 490 are not in the scan).
 - **Equation numbers:** `\eqn{2.41}` sets the book's own number; `\er{2.41}` refers to it. `\eqnagain{5.81}` is for an equation printed a second time, "(5.81 again)".
 - **Other references:** `\fr` figure, `\sr` section, `\br` box, `\tr` table, `\pr` problem, `\chr` chapter.
 - **Boxes:** `\begin{seisbox}{2.6}{Title} … \end{seisbox}`. They break across pages with "(continued)", as in the book. Numbered equations inside a box use `\beqn{2.6}{3}` and `\ber{2.6}{3}`.
@@ -38,6 +43,7 @@ Not transcribed yet: everything from Chapter 8 on. References to those chapters 
 - **Lists (i), (ii), …:** the environment `romanlist`.
 - **Reflection coefficients:** `\Pu \Su` (acute accent, upgoing) and `\Pd \Sd` (grave accent, downgoing), so `\Pu\Sd` is the *P*-to-*S* reflection from below.
 - **Titles:** `\wave{SV}` keeps the name of a wave italic in a title, `\titlemath{…}` does the same for a formula. `\boxfig{…}` keeps a drawing in a box on the page of its caption.
+- **Line breaks:** `\looseline{6pt}` ends a line early, with a little extra space, where a formula that cannot be broken would run into the margin.
 - **Problems:** `\problems` opens the list, then `\problem{2.1}` for each problem.
 - **Transcription notes:** footnotes marked †.
 
@@ -98,6 +104,44 @@ The text keeps the book's printed readings. Each of these has a † note on the 
 | p. 323, Q_n | (iω_sn + σ) | (iω_sn − σ); the factor sinh γ₁z is missing |
 | p. 328, Problem 7.12a, **G**^L | phase k_n r − π/4 | k_n r + π/4 |
 | p. 329, Problem 7.12b | rake λ = 0° | 90° |
+| p. 333, Eq. (8.4), last term | p | P |
+| p. 337, Box 8.1, after (11) | b_{i+1} | b_{i−2} |
+| p. 343, before (8.19) | (8.16) | (8.17) |
+| p. 348, Table 8.1, 2e_{rφ} | 2i e_{rΔ} | 2im e_{rΔ} |
+| p. 359, Eq. (8.58) | σ_{i,jj} | σ_{ij,j} |
+| p. 359, after (8.58) | **u** = **X** − **u** exp(−iωt) | **x** = … |
+| p. 362 | −m ≤ l ≤ m | −l ≤ m ≤ l |
+| p. 369, after (8.69) | G⁽⁰⁾ | G⁽ˡ⁾ |
+| p. 370 | trace M₁ + M₂ + M₃, twice | M₁ + M₄ + M₆ with the numbering used before (8.67) |
+| p. 376, Eq. (8.88), second line | δV_{,j} e_kk | δV_{,i} e_kk |
+| p. 377, Eq. (8.97) | δL₀ | δL |
+| p. 379, Eq. (8.105), rule (ii) | s < 2l | s ≤ 2l |
+| p. 379, before (8.106) | P_l(0); m′ in the formula above it | P_l(1); m |
+| p. 397, Box 9.1, Eq. (2) | −1/(ωμη) sin and +ωμη sin | The two signs are reversed |
+| p. 407, Fig. 9.12 | labels (b) and (c) in the drawing | Interchanged with respect to text and caption |
+| p. 411 | "(e.g., (4.57))" | (4.62), (4.65), (4.66) |
+| p. 420, X(p) | 1/c² | 1/c₀² |
+| p. 428, after (9.49) | "lower and upper boundaries" | upper and lower |
+| p. 436, Box 9.6, after (11) | the integrated τ | The constant −(l + ½)π/2ω is missing |
+| p. 448, Eq. (9.80) | t = 0 under the first sum | l = 0 |
+| p. 448, Eq. (9.81) | λ + 1μ; −4 in the last element | λ + 2μ; −4μ |
+| p. 448, Eq. (9.82), last element | 3/r | −3/r |
+| p. 449, Eq. (9.87), ή | σ⁽²⁾, twice | σ⁽¹⁾ |
+| p. 455, after (9.89) | ξ̀_m ~ ξ́_m | ξ̀_m ~ −ξ́_m |
+| p. 463, caption of Fig. 9.37(b) | ∂Δ/∂p > 0 | < 0 |
+| pp. 461–465, before and after (9.93), and before (9.95) | (4.85), (4.89) | (4.90), (4.94) |
+| p. 467, Box 9.11 | β⁻¹ cos i | β⁻¹ cos j |
+| p. 472, Box 9.12, after (8) | cos ρ | cos φ |
+| p. 484, Problem 9.1a | L + dt′/dp | L = dt′/dp |
+| p. 487, Problem 9.2g | (P̀P̀₁) | (P̀P̀)₁ |
+| p. 494, after (10.8) | c_jkpq[u̇_j]γ_qν_k | The factor γ_p is missing |
+| p. 505, after (10.25) | (t − r₀/c)/(q_c/v)v | The last v is superfluous |
+| p. 525, w(x, y, s) after (10.52) | minus sign in front | None |
+| p. 527, after (10.58) | element 2ik√…; determinant negative | 2i√…; positive |
+| p. 529, after (10.62) | log[…] | −log[…] |
+| p. 530, τ_xx and τ_xy before (10.65) | (v²/α² − v²/2β²); (1 − v²/β²)² | (v²/α² − v²/2β² − 1); (1 − v²/2β²)² |
+| p. 530 | Problem 14.2 | Problem 10.2 |
+| p. 531, integrals after (10.67) | Δu/2π | Δu/2πs |
 
 Smaller slips are kept as printed without a note:
 
@@ -117,7 +161,25 @@ Smaller slips are kept as printed without a note:
 - Box 7.9, "(1970, 1971), 1975, 1977)" and "anistropy"
 - Box 7.11, "general axisymmetric case"
 - p. 325, "Engelwood Cliffs"
+- p. 346, "two type of modes"
+- Fig. 8.4, "the observe radial displacement spectrum"
+- Box 8.2, "Columbia"
+- p. 356, "(see ((7.93))"
+- p. 361, "rather that"
+- p. 378, "Clebsch–Gordon"
+- p. 393, "surface-waves modes"
+- p. 437, "lessor of"
+- p. 447, "reflections and transmission coefficients"
+- Box 9.12, "in terms a linear sum"
+- p. 468, "composed on many"
+- p. 482, "Fuch's"
+- p. 495, "homogenous"
+- p. 498, "Russakof"
+- p. 502, "estimation of *D* and *T* require"
+- p. 519, "synthesized for the solutions"
+- p. 521, "Burger's vector", and p. 523, "Liebfried"
+- Problem 10.7(a), F(γ, ω) with a light γ
 
-In Fig. 4.19 the symbols of the dense clusters merge in the scan; their number and exact places there are a best estimate.
+Records, scatter plots, and similar drawings were traced from the scan. Where lines or symbols merge there, single ones are a best estimate: the dense clusters of Fig. 4.19, the crowded modes of Fig. 8.8 and records of Fig. 8.9, the overlapping pulses of Figs. 9.8c, 9.9, 9.44, 9.45, and 9.47, the crosses of Fig. 9.25, and the ray bundles of Figs. 9.12 and 9.37d. In Fig. 8.10 only the envelopes were measured; the oscillation between them is a sinusoid with the printed period of 53.8 min.
 
 The knovel stamps on the scan and a previous reader's grey highlighting are not part of the book and are left out.

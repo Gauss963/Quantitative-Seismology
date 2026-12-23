@@ -1,0 +1,16 @@
+% Figure in Problem 8.6(d): stick seismograms of the P and S groups.
+% scan: 395 180 140 370 215
+\begin{tikzpicture}[scan,line cap=butt]
+  \draw[line width=.75pt] (5.60,33.76) -- (77.48,33.76) (113.60,33.76) -- (185.60,33.76);
+  \draw[line width=.6pt] (23.72,33.76) -- (23.72,15.76) (38.48,33.76) -- (38.48,47.44) (46.22,33.76) -- (46.22,24.88) (131.60,33.76) -- (131.60,60.88) (149.66,33.76) -- (149.66,20.08) (163.10,33.76) -- (163.10,24.64);
+  \draw[line width=.6pt,-{Triangle[length=4.6pt,width=3.4pt]}] (61.28,37.72) -- (77.48,37.72);
+  \draw[line width=.6pt,-{Triangle[length=4.6pt,width=3.4pt]}] (169.28,37.72) -- (185.72,37.72);
+  \node[anchor=base,inner sep=0pt] at (23.72,11.92) {$P$};
+  \node[anchor=base,inner sep=0pt] at (46.28,20.80) {$sP$};
+  \node[anchor=base,inner sep=0pt] at (38.48,56.08) {$pP$};
+  \node[anchor=base,inner sep=0pt] at (74.36,46.00) {$t$};
+  \node[anchor=base,inner sep=0pt] at (149.60,16.24) {$pS$};
+  \node[anchor=base,inner sep=0pt] at (163.16,20.80) {$sS$};
+  \node[anchor=base,inner sep=0pt] at (131.60,69.76) {$S$};
+  \node[anchor=base,inner sep=0pt] at (182.24,46.00) {$t$};
+\end{tikzpicture}%

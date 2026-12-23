@@ -1123,21 +1123,21 @@ LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
 (Font)              scaled to size 12.0pt on input line 36.
  [5
 
-] [6] [7])
+] [6] [7] [8])
 \tf@toc=\write4
 \openout4 = `main.toc'.
 
  (preface
-[8]
+[9]
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/b/n' will be
 (Font)              scaled to size 10.95pt on input line 4.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/b/n' will be
 (Font)              scaled to size 12.0pt on input line 4.
- [9
+ [10
 
-] [10] [11] [12
+] [11] [12] [13
 
-]) [13] (chapter1
+]) [14] (chapter1
 Chapter 1.
 [1
 
@@ -1346,6 +1346,84 @@ LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
 (figures/fig7-12) [247] [248] (figures/fig7-13) [249] [250] (figures/fig7-14)
 [251] [252] (figures/fig7-15) [253] (figures/fig7-16) [254] (figures/fig7-17)
 (figures/fig7-18) [255] (figures/fig7-19) [256] [257] [258] (figures/fig7-20)
-(figures/fig7-21) [259] (figures/figP7-01) [260] [261] [262] [263]) [264]
+(figures/fig7-21) [259] (figures/figP7-01) [260] [261] [262] [263]) (chapter8
+[264]
+Chapter 8.
+(figures/fig8-01) [265
+
+] [266] (figures/figB8-01
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
+(Font)              scaled to size 8.6pt on input line 94.
+LaTeX Font Info:    Calculating math sizes for size <8.6> on input line 94.
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
+(Font)              scaled to size 8.6pt on input line 94.
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
+(Font)              scaled to size 6.27795pt on input line 94.
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
+(Font)              scaled to size 4.73003pt on input line 94.
+) [267] [268] [269] [270]
+[271] (figures/fig8-02) [272
+
+] [273] [274] (figures/fig8-03) [275] [276]
+[277] [278] (figures/figB8-02) [279] (figures/fig8-04) [280] [281] [282]
+(figures/fig8-05) [283] [284] [285] (figures/fig8-06) [286] [287] [288]
+[289] (figures/fig8-07) (figures/fig8-08) [290] [291] (figures/fig8-09
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
+(Font)              scaled to size 5.0pt on input line 30.
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
+(Font)              scaled to size 6.5pt on input line 64.
+LaTeX Font Info:    Calculating math sizes for size <6.5> on input line 64.
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
+(Font)              scaled to size 6.5pt on input line 64.
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
+(Font)              scaled to size 4.74496pt on input line 64.
+LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
+(Font)              scaled to size 3.57501pt on input line 64.
+)
+[292] [293] [294] [295] [296] [297] [298] (figures/fig8-10) [299] [300]
+[301] [302] [303] (figures/fig8-11) [304] [305] (figures/figP8-04) [306]
+(figures/figP8-06)) (chapter9 [307]
+Chapter 9.
+[308
+
+] [309] (figures/fig9-01) [310] [311] (figures/fig9-02) [312]
+(figures/fig9-03) (figures/fig9-04) (figures/fig9-05) (figures/fig9-06)
+[313] [314] (figures/fig9-07) [315] [316] [317] [318] (figures/fig9-08)
+(figures/fig9-09) [319] [320] (figures/fig9-10) [321] [322] (figures/figB9-02)
+[323] [324] [325] (figures/fig9-11) [326] (figures/fig9-12) (figures/fig9-13)
+[327] [328] [329] (figures/fig9-14) (figures/fig9-15) (figures/fig9-16)
+[330] [331] [332] (figures/fig9-17) [333] (figures/fig9-18) (figures/figB9-03a)
+(figures/figB9-03b) (figures/figB9-03c) [334] [335] [336] (figures/fig9-19)
+[337
+
+] (figures/fig9-20) [338] (figures/fig9-21) (figures/fig9-22) [339]
+(figures/fig9-23) (figures/fig9-24) [340] (figures/figB9-04) [341]
+(figures/fig9-25) (figures/fig9-26) [342] [343] (figures/fig9-27) [344]
+[345] [346] [347] [348
+
+] [349] [350] [351] (figures/fig9-28) (figures/figB9-07)
+[352] [353] [354] (figures/fig9-29) (figures/fig9-30) [355] (figures/fig9-31)
+[356] [357] (figures/fig9-32) [358] [359] [360] [361] (figures/fig9-33)
+[362] [363] [364] (figures/fig9-34) [365] [366] (figures/fig9-35) [367]
+(figures/fig9-36) [368] [369] [370] (figures/fig9-37a) (figures/fig9-37b)
+(figures/fig9-37c) (figures/fig9-37d) (figures/fig9-37e) (figures/fig9-37f)
+(figures/fig9-38) [371] [372] [373] [374] (figures/fig9-39) (figures/figB9-11ab
+) (figures/figB9-11c) [375] [376] [377] (figures/fig9-40) (figures/fig9-41)
+(figures/fig9-42) [378] (figures/fig9-43) (figures/figB9-12a)
+(figures/figB9-12b) [379] [380] [381] [382] [383] [384] (figures/fig9-44)
+(figures/fig9-45) [385] [386] (figures/fig9-46) (figures/fig9-47) [387]
+[388] [389] [390] [391] [392] [393] [394]) (chapter10 [395]
+Chapter 10.
+[396
+
+] [397] [398] (figures/fig10-01) [399] [400] [401] (figures/fig10-02)
+[402] (figures/fig10-03) (figures/fig10-04) (figures/fig10-05) [403] [404]
+[405] (figures/fig10-06) [406] (figures/fig10-07) (figures/fig10-08)
+(figures/fig10-09) [407] [408] (figures/fig10-10) (figures/fig10-11) [409]
+(figures/fig10-12) [410] [411] [412] [413] (figures/fig10-13)
+(figures/figB10-02) [414] [415] (figures/fig10-14) [416] [417]
+(figures/fig10-15) [418] (figures/fig10-16) (figures/fig10-17)
+(figures/fig10-18) [419] [420] (figures/fig10-19) [421] [422] [423] [424]
+[425] [426] [427] [428] [429] (figures/fig10-20) [430] [431] [432]) [433]
 (main.aux) )
-Output written on main.xdv (276 pages, 10481680 bytes).
+Output written on main.xdv (446 pages, 20476220 bytes).

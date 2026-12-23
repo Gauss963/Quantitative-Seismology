@@ -1,0 +1,19 @@
+% Fig. 8.6: the complex wavenumber plane. The branch cut is a jagged line along the negative real axis.
+% scan: 368 205 60 440 215
+\begin{tikzpicture}[scan]
+  \draw[line width=1.6pt] (4.4,126.4) arc[start angle=180,end angle=0,x radius=119.3pt,y radius=118.4pt] -- cycle;
+  \draw[line width=.5pt,-{Latex[length=3.2mm,width=2.2mm]}] (110,126.4) -- (131.5,126.4);
+  \draw[line width=1pt] (113.4,36.3) -- (113.4,150.2);
+  \draw[line width=.8pt] (113.4,130.4) -- (201.4,130.4);
+  \draw[line width=1pt] plot[samples at={0,...,116},variable=\i] ({26+.7534*\i},{129.85+.9*mod(\i,2)});
+  \foreach \x in {153.3,159.1,165.3,171.6,177.6,183.8} \fill (\x,122) circle[radius=1.6pt];
+  \draw[line width=.9pt,-{Latex[length=1.8mm,width=1.2mm]}] (162.2,110) -- (156.8,119.4);
+  \draw[line width=.9pt,-{Latex[length=1.8mm,width=1.2mm]}] (168.7,110) -- (168.7,119.8);
+  \draw[line width=.9pt,-{Latex[length=1.8mm,width=1.2mm]}] (175.3,110) -- (180.4,119.4);
+  \node[anchor=east,inner sep=0pt] at (109.6,37.5) {Im $k$};
+  \node[anchor=base,inner sep=0pt] at (168.7,90.1) {Surface};
+  \node[anchor=base,inner sep=0pt] at (168.7,98) {wave};
+  \node[anchor=base,inner sep=0pt] at (168.7,105.9) {poles};
+  \node at (70.4,137.3) {Branch cut};
+  \node at (200.8,136.2) {Re $k$};
+\end{tikzpicture}%

@@ -1,0 +1,67 @@
+% Fig. 9.38: rays at an interface with the faster medium below. All curves are traced; the rays bend and are
+% reflected exactly at the level of the step in the (gray) velocity profile, which is the same in all of (c) and (d).
+% scan: 475 112 76 392 475
+\begin{tikzpicture}[scan,line cap=butt,ax/.style={line width=.7pt},prof/.style={black!58,line width=1.5pt},ray/.style={line width=1.4pt},
+    tt/.style={line width=.75pt},ah/.style={-{Latex[length=2.4mm,width=1.5mm]}}]
+  % (a)
+  \draw[ax,ah] (16.6,21.5) -- (89,21.5);
+  \draw[ax,ah] (16.6,21.15) -- (16.6,153);
+  \draw[prof] plot[smooth,tension=.55] coordinates {(37.1,33.6) (39.8,44.2) (42.9,55.1) (46,64.2) (50.8,73.2) (54.6,82.9)} -- (68.9,82.9)
+    -- plot[smooth,tension=.55] coordinates {(68.9,82.9) (73.6,94.6) (78.1,107.9) (80.7,118.5) (83.2,127.5) (85.6,132.9) (89.4,138)};
+  \node at (48,12.2) {Velocity};
+  \node[rotate=90] at (8,87) {Depth};
+  \node at (10,193) {\textbf{(a)}};
+  % (b)
+  \draw[ax] (137.4,7.2) -- (137.4,153.1) -- (271.8,153.1);
+  \draw[line width=.5pt] (169.6,83.3) -- (169.6,153.1) (219.4,34) -- (219.4,153.1);
+  \draw[tt] (137.4,152.4) -- (137.9,151) .. controls (145,138.5) and (155,122.4) .. (169.6,100.6) .. controls (185,78.5) and (202.5,54.8) .. (219.4,34);
+  \draw[tt] (169.6,83.3) .. controls (183,71.4) and (202,53) .. (219.4,34);
+  \draw[tt] plot[smooth,tension=.55] coordinates {(169.6,83.3) (183.6,73.6) (196.1,66.4) (209.1,59.6) (219.4,55.1) (231.5,50.8) (246.6,46.5) (258.4,44.1) (271.8,42)};
+  \draw[tt] plot[smooth,tension=.55] coordinates {(169.6,83.3) (197,62.3) (209,53.6) (221.6,45.9) (231.6,40.5) (246.1,34.2) (255,31) (271.8,26)};
+  \draw[tt] plot[smooth,tension=.55] coordinates {(169.6,83.3) (209,52.6) (233,36) (248.2,26.9) (261.4,18.8) (271.8,14.5)};
+  \draw[line width=1.5pt] (169.6,83.3) .. controls (200,60.5) and (240,30.5) .. (269.6,8.2);
+  \node[rotate=90] at (129,80) {Travel time, $T$};
+  \node at (158.6,128) {1};
+  \node at (192,54.7) {2};
+  \node at (240,54) {3};
+  \node at (254.8,36.8) {4};
+  \node at (266.2,22.3) {5};
+  \node at (276,4.5) {$\infty$};
+  \node at (169.8,161) {$X_1$};
+  \node at (220,161) {$X_2$};
+  \node at (204.5,175.5) {Distance, $X$};
+  \node at (131,193) {\textbf{(b)}};
+  % (c)
+  \draw[ray] plot[smooth,tension=.55] coordinates {(6,221.8) (10.1,227.3) (15,232) (21.6,236.4) (29.4,239.6) (39.2,240.9) (48.6,240) (57.4,236.9) (65.9,231.1) (70,226.9) (73.9,221.8)};
+  \draw[ray] plot[smooth,tension=.55] coordinates {(100.8,221.8) (105.6,227.4) (112.9,234.4) (121.6,241.2) (131.2,246.8)}
+    -- plot[smooth,tension=.55] coordinates {(131.2,246.8) (142.1,240.8) (149.6,235.2) (156.7,228.4) (162.4,221.8)};
+  \draw[ray] plot[smooth,tension=.55] coordinates {(186.3,223.4) (190.3,231.7) (194.8,237.9) (199.4,242.7) (205.2,246.8)} -- plot[smooth,tension=.55] coordinates {(205.2,246.8) (217,249.4)
+    (230.5,250.6) (245,249.3) (258.6,246.8)} -- plot[smooth,tension=.55] coordinates {(258.6,246.8) (264.1,242.2) (269.2,236.4) (273.4,230.4) (276.3,223.4)};
+  \node at (72.7,232.5) {1};
+  \node at (159.8,232.5) {2};
+  \node at (265,232.5) {3};
+  \node at (72.5,259.7) {$X<X_2$};
+  \node at (156.2,259.7) {$X<X_2$};
+  \node at (258,259.7) {$X_1<X$};
+  \node at (9,292.7) {\textbf{(c)}};
+  % (d)
+  \draw[ray] plot[smooth,tension=.55] coordinates {(7.4,324.2) (10.6,331.4) (14.7,337.6) (19.3,342.3) (25.4,346.8)}
+    -- plot[smooth,tension=.7] coordinates {(25.4,346.8) (31.5,348.8) (38.4,349.6) (45,349) (51.2,346.8)} -- plot[smooth,tension=.7] coordinates {(51.2,346.8) (57.5,348.8) (64.5,349.6) (71.2,349) (77.4,346.8)}
+    -- plot[smooth,tension=.55] coordinates {(77.4,346.8) (82.9,342.9) (89,336.6) (92.7,330.9) (95.6,324.2)};
+  \draw[ray] plot[smooth,tension=.55] coordinates {(123.6,322.8) (126.7,331) (130.3,339.5) (136.2,346.8)} -- plot[smooth,tension=.55] coordinates {(136.2,346.8) (142.1,349.8) (157.5,355.2) (172.1,358.7)
+    (188.6,360.9) (202.4,361.3) (215.9,360) (228.5,357.7) (240.7,354.5) (254.6,349.3) (259.4,346.8)} -- plot[smooth,tension=.55] coordinates {(259.4,346.8) (265.1,339.7) (268.6,331.5) (271.9,322.8)};
+  \draw[line width=1.8pt] plot[smooth,tension=.55] coordinates {(123.6,322.8) (127.6,331.3) (133.9,338.7) (142.8,346.8)} -- (252.6,346.8) -- plot[smooth,tension=.55] coordinates {(252.6,346.8) (261,339.5) (267.6,331.8) (271.9,322.8)};
+  \foreach \k in {0,...,3} \draw[line width=1.1pt] ({142.8+27.45*\k},346.8) .. controls ({150+27.45*\k},350.8) and ({163.05+27.45*\k},350.8) .. ({170.25+27.45*\k},346.8);
+  \draw[line width=.6pt] (213.6,355.1) -- (227.5,350.5);
+  \node at (97,334.2) {4};
+  \node at (274.3,335) {3};
+  \node at (210.2,355.4) {6};
+  \node at (241,343.2) {$\infty$};
+  \node at (227.8,325) {Whispering gallery};
+  \node at (76.5,362.3) {$X_1<X$};
+  \node at (231.4,370.3) {$X_1<X$};
+  \node at (10.2,391.6) {\textbf{(d)}};
+  \foreach \x/\y in {0/0,85.4/0,184.6/0,0/99.9,148/99.9} \draw[prof,shift={(\x,\y)}]
+    plot[smooth,tension=.55] coordinates {(31.3,220) (33.4,228) (36.4,236.8) (39.2,242) (41.2,246.8)} -- (48.9,246.8) -- plot[smooth,tension=.55] coordinates {(48.9,246.8) (52.6,256.9)
+    (54.7,265) (56.2,270.6) (57.7,274.1) (59.9,276.8)};
+\end{tikzpicture}%

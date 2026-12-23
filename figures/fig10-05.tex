@@ -1,0 +1,13 @@
+% Fig. 10.5: the ramp function f(t) and the rise time T.
+% scan: 511 120 375 265 470
+\begin{tikzpicture}[scan,ar/.style={line width=.9pt,-{Latex[length=2.6mm,width=1.6mm]}}]
+  \draw[ar] (19.7,90) -- (19.7,6);
+  \draw[ar] (5.3,76.4) -- (132,76.4);
+  \draw[line width=.8pt,dash pattern=on 5pt off 2.2pt,line cap=butt] (19.7,40.7) -- (40.8,40.7) (40.8,76.4) -- (40.8,40.7);
+  \draw[line width=1.9pt,line cap=butt,line join=bevel] (19.7,76.4) -- (40.8,40.7) -- (131.5,40.7);
+  \fill (19.7,40.7) circle[radius=2pt] (40.8,76.4) circle[radius=2pt];
+  \node at (9.8,9.7) {$f(t)$};
+  \node at (12.7,40.7) {$D$};
+  \node at (40.8,84.5) {$T$};
+  \node at (136.5,76.4) {$t$};
+\end{tikzpicture}%

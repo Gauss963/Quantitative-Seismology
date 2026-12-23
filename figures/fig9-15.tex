@@ -1,0 +1,18 @@
+% Fig. 9.15: the paths of SS and sS. The bounce points and the receiver lie on the circle of the Earth's surface.
+% scan: 424 70 75 280 152
+\begin{tikzpicture}[scan,cu/.style={line width=1.9pt},every plot/.style={smooth,tension=.8}]
+  \draw[line width=1pt] (5.10,56.10) arc[start angle=-127.51,end angle=-52.50,radius=164.35];
+  \draw[cu,line cap=butt] (29.80,40.43) -- (29.6,50.9);
+  \fill (29.8,50.3) circle[radius=2pt];
+  \draw[cu] plot coordinates {(29.6,50.5) (38.6,51.5) (46.1,51.9) (52,51.5) (60.4,50.1) (68.6,47.9) (76.2,44.9) (85.1,40.1) (92.9,34.6) (99.9,28.1) (104.70,22.13)};
+  \draw[cu] plot coordinates {(104.70,22.13) (108.60,27.20) (114.90,33.00) (121.40,37.60) (128.60,41.60) (135.10,44.30) (145.90,47.50) (156.90,48.80) (163.10,48.80) (172.90,47.70) (186.60,43.73)};
+  \draw[cu] plot coordinates {(29.80,40.43) (39.80,49.30) (46.80,54.40) (60.40,61.20) (71.30,65.60) (78.10,67.70) (87.60,70.00) (98.10,71.60) (110.50,72.20) (122.60,71.60) (132.40,70.20) (142.80,67.80) (151.70,64.80) (161.10,60.80) (173.50,54.20) (186.60,43.73)};
+  \node at (105.4,6.8) {\emph{SS}};
+  \node at (106.5,16.2) {Bounce point};
+  \node[rotate=29] at (23.7,26.3) {\emph{sS}};
+  \node[rotate=29] at (26.8,33.6) {Bounce point};
+  \node[rotate=-31] at (191,36.6) {Receiver};
+  \node at (163.4,42.4) {\emph{SS}};
+  \node at (182,57.6) {\emph{sS}};
+  \node at (29,57.4) {Source};
+\end{tikzpicture}%

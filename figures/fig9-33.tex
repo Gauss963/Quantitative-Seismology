@@ -1,0 +1,14 @@
+% Fig. 9.33: numbering of the layers and boundaries. All arcs have their centre at the tip of the sector.
+% scan: 461 305 475 420 660
+\begin{tikzpicture}[scan,line width=1.15pt]
+  \coordinate (O) at (37.3,175.5);
+  \draw ($(O)+(-100.2:166.8)$) -- (O) -- ($(O)+(-80.4:166.8)$);
+  \foreach \r in {166.8,160,131.3,86.8,41.6}
+    \draw[line width=1pt] ($(O)+(-100.2:\r)$) arc[start angle=-100.2,end angle=-80.4,radius=\r];
+  \node[anchor=west] at (68,10.5) {$r_n$};
+  \node[anchor=west] at (79,17) {Layer $n$};
+  \node[anchor=west] at (55,91) {$r_2$};
+  \node[anchor=west] at (52,113) {Layer 2};
+  \node[anchor=west] at (48,135.5) {$r_1$};
+  \node[anchor=west] at (43.5,154.5) {Layer 1};
+\end{tikzpicture}

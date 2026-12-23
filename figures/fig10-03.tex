@@ -1,0 +1,19 @@
+% Fig. 10.3: |sin X / X|, plotted from the function (one unit of the ordinate = 71.9, pi = 36.05 in the units of the scan).
+% scan: 510 140 75 360 185
+\begin{tikzpicture}[scan,declare function={s(\t)=87.5-71.9*abs(sin(\t))/rad(\t);}]
+  \draw[line width=.9pt,-{Latex[length=2.6mm,width=1.6mm]}] (24,104) -- (24,4);
+  \draw[line width=.9pt,-{Latex[length=2.6mm,width=1.6mm]}] (7.3,87.5) -- (208.3,87.5);
+  \begin{scope}[line width=1.9pt,line cap=butt,line join=miter,miter limit=4]
+    \draw (24,15.6) -- plot[domain=3:180,samples=40,smooth,variable=\t] ({24+.200278*\t},{s(\t)})
+      -- plot[domain=180:360,samples=30,smooth,variable=\t] ({24+.200278*\t},{s(\t)})
+      -- plot[domain=360:540,samples=30,smooth,variable=\t] ({24+.200278*\t},{s(\t)})
+      -- plot[domain=540:720,samples=30,smooth,variable=\t] ({24+.200278*\t},{s(\t)})
+      -- plot[domain=720:862,samples=24,smooth,variable=\t] ({24+.200278*\t},{s(\t)});
+  \end{scope}
+  \draw[line width=.6pt] (21.4,15.6) -- (24,15.6) \foreach \n in {1,...,4} {({24+36.05*\n},81.8) -- ({24+36.05*\n},87.5)};
+  \node at (18,15.6) {$1$};
+  \node at (19,94) {$0$};
+  \foreach \n/\t in {1/,2/2,3/3,4/4} \node at ({24+36.05*\n-.6},94) {$\t\pi$};
+  \node at (212.5,87.5) {$X$};
+  \node at (113,39.7) {$\left|\dfrac{\sin X}{X}\right|$};
+\end{tikzpicture}%

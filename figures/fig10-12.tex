@@ -1,0 +1,19 @@
+% Fig. 10.12: slip function with a healing front. The slopes start on the line rho = vt and end on the straight healing front.
+% scan: 519 65 72 290 180
+\begin{tikzpicture}[scan,line width=.95pt,ar/.style={-{Latex[length=2.8mm,width=1.6mm]}}]
+  \coordinate (O) at (49.6,58.8); \coordinate (E) at (186.3,68); \coordinate (T) at (113.2,18.5);
+  \foreach \i/\x in {1/66.5,2/85.2,3/104.8,4/125,5/145.5} {\pgfmathsetmacro\p{(\x-49.6)/136.7}\path ($(O)!\p!(E)$) coordinate (b\i);}
+  \foreach \i/\x in {1/119.1,2/125.2,3/131.6,4/138.2} {\pgfmathsetmacro\p{(\x-113.2)/32.3}\path ($(T)!\p!(b5)$) coordinate (t\i);}
+  \draw (O) -- (T) -- (149,7.6);
+  \draw (b1) -- (t1) -- (158.6,15) (b2) -- (t2) -- (168.2,22.5) (b3) -- (t3) -- (178.6,30.6) (b4) -- (t4) -- (189.3,38.9);
+  \draw (T) -- (b5);
+  \draw (O) -- (10,71.1) (b1) -- (16.7,75.8) (b2) -- (23.3,80.4) (b3) -- (30.7,85.5) (b4) -- (38.2,90.6) (b5) -- (46.2,96);
+  \draw[ar] (b5) -- (206.7,46.6);
+  \draw[ar] (O) -- (E);
+  \draw[ar] (O) -- (49.6,20);
+  \draw[ar] (O) -- (122.9,95);
+  \node at (49.6,13.2) {$\Delta u(\rho,t)$};
+  \node at (211.3,45) {$t$};
+  \node at (127.5,95.5) {$\rho$};
+  \node[anchor=west] at (187.7,68) {$\rho=vt$};
+\end{tikzpicture}%

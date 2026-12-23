@@ -1,0 +1,50 @@
+% Fig. 9.40: (a) rays of SmKS for m = 2, 3, 6; (b) the path of integration. The core--mantle boundary is a circle, and
+% the rays are refracted and reflected exactly on it.
+% scan: 480 78 95 298 424
+\begin{tikzpicture}[scan,line cap=butt,declare function={c(\x)=236-236*cos(asin((\x-105.3)/236));},ray/.style={line width=1.5pt},bd/.style={line width=.85pt},
+    hd/.style={line width=.95pt,-{Latex[length=2.9mm,width=1.9mm]}}]
+  % (a)
+  \draw[bd] plot[domain=24:187.3,samples=30,smooth,variable=\x] (\x,{38.5+c(\x)});
+  \draw[bd] plot[domain=31:187.5,samples=30,smooth,variable=\x] (\x,{103.1+c(\x)});
+  \draw[bd] plot[domain=31:187.1,samples=30,smooth,variable=\x] (\x,{170+c(\x)});
+  \draw[ray] plot[smooth,tension=.55] coordinates {(29.9,17.2) (40,28.4) (50,37.7) (58.3,{38.5+c(58.3)}) (65,45.9) (73,47.4) (79.5,47.8) (86,47.4) (93,46.2) (101,43.4) (110,{38.5+c(110)})}
+    -- plot[smooth,tension=.55] coordinates {(110,{38.5+c(110)}) (115.5,42) (123,45.5) (131,47.6) (140,48.3) (149,47.3) (158.6,{38.5+c(158.6)}) (166,40.1) (175,31.8) (183,23.5) (189,17.6)};
+  \draw[ray] plot[smooth,tension=.55] coordinates {(29.9,83.8) (40,93.2) (50,101) (61,{103.1+c(61)}) (68,109.4) (74.5,110) (82,109.3) (89,107) (94.5,{103.1+c(94.5)})}
+    -- plot[smooth,tension=.55] coordinates {(94.5,{103.1+c(94.5)}) (100,107) (106,109.2) (110.5,109.7) (116,109.1) (121,107.2) (125.7,{103.1+c(125.7)})}
+    -- plot[smooth,tension=.55] coordinates {(125.7,{103.1+c(125.7)}) (131,107.8) (137,110.3) (143.5,111.1) (150,110.2) (156,{103.1+c(156)}) (165,103.4) (173,97.4) (180.9,91.7)};
+  \draw[ray] plot[smooth,tension=.55] coordinates {(38.1,149.2) (48,158) (58,166.2) (68.3,{170+c(68.3)}) (73.5,174.6) (78,173.5) (81,{170+c(81)})}
+    \foreach \a/\b/\d in {81/94/3.2,94/106/3,106/118.5/3.2,118.5/132.5/4} {-- (\a,{170+c(\a)}) .. controls ({\a+.28*(\b-\a)},{170+c(\a)+\d}) and ({\b-.28*(\b-\a)},{170+c(\b)+\d}) .. (\b,{170+c(\b)})}
+    -- plot[smooth,tension=.55] coordinates {(132.5,{170+c(132.5)}) (136,174.2) (140.3,175.3) (146.5,{170+c(146.5)}) (155,169.2) (165,161.6) (173,154.6) (180.9,148.4)};
+  \node at (105,5.5) {\textit{SmKS}};
+  \node at (22.8,17.6) {$S$};
+  \node at (195.4,17.6) {$S$};
+  \node at (20,44) {Mantle};
+  \node at (35.5,58.4) {Core};
+  \node at (81,55) {$K$};
+  \node at (140.7,55) {$K$};
+  \node at (103.5,26.5) {$m=2$};
+  \node at (103,91.6) {$m=3$};
+  \node at (104,158.4) {$m=6$};
+  \node at (6.6,189) {\textbf{(a)}};
+  % (b)
+  \begin{scope}[yshift=-225.5pt]
+    \draw[black!33,line width=2pt,line join=miter] (65,86) -- (94,64.2) -- (155.8,64.2);
+    \draw[black!33,line width=2pt,-{Latex[length=4mm,width=3mm]}] (155.8,64.2) -- (183.3,32.3);
+    \draw[hd] (12,65) -- (217,65);
+    \draw[hd] (30.4,86.8) -- (30.4,14);
+    \draw[line width=.75pt] (123.8,60.8) -- (123.8,69) (148.4,60.8) -- (148.4,69)
+      plot[smooth,tension=.7] coordinates {(104.8,58) (103.5,61.2) (100.4,65) (96,67.4)} plot[smooth,tension=.7] coordinates {(109.8,62.1) (106.2,63.7) (103.8,65.8) (101.6,71.7)};
+    \foreach \x/\y in {168.8/13.6,168.4/16.5,167.7/19.7,166.9/22.8,165.7/26.7,164/31,162.3/35.5,160.3/40.5,158/46,155/52.6,151.7/59.3,
+      126.8/72.3,129.5/80.4,132.4/87.4,134.1/93.2,135.3/98.3,136.2/102.6,136.8/106.5,137.2/109.9,137.4/113} \fill (\x,\y) circle[radius=1pt];
+    \node[anchor=east] at (27.5,16.5) {Im $p$};
+    \node at (210,75.3) {Re $p$};
+    \node at (85,38.5) {\textit{SmKS}};
+    \node at (87.6,57) {saddle};
+    \node at (124,55) {435 s};
+    \node at (148.5,75) {480 s};
+    \node[rotate=74] at (156.6,25.5) {Poles};
+    \node[rotate=-80] at (128,100.5) {Poles};
+    \node at (71.5,93.2) {$\Gamma$};
+    \node at (6.6,118) {\textbf{(b)}};
+  \end{scope}
+\end{tikzpicture}%

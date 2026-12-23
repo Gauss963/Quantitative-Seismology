@@ -1,0 +1,15 @@
+% Fig. 10.8: the locus rho = v(t - r_0/c)/q_c touches the circle rho = rho_0 at phi' = phi. The locus is an ellipse with its
+% long axis on the arrow (semiaxes 33.4 and 21.6, from the scan); its vertex is the point of contact.
+% scan: 516 215 75 360 190
+\begin{tikzpicture}[scan,line width=.9pt]
+  \coordinate (C) at (63.8,59.3);
+  \draw (C) circle[x radius=47.7,y radius=47.7];
+  \path (C) ++(-35.5:47.7) coordinate (T) ++(144.5:33.4) coordinate (M);
+  \draw[rotate around={-35.5:(M)}] (M) ellipse[x radius=33.4,y radius=21.6];
+  \draw[-{Latex[length=2.9mm,width=1.8mm]}] (C) -- ++(-35.5:73.2);
+  \fill (C) circle[radius=2pt];
+  \draw[line width=.7pt] (71.8,76.3) -- (71.8,81.2);
+  \node at (81,7) {$\rho=\rho_0$};
+  \node at (126,10) {$\phi'=\phi$};
+  \node[font=\footnotesize] at (64,90.3) {$\rho=\dfrac v{q_{\mathrm c}}\Bigl(t-\dfrac{r_0}c\Bigr)$};
+\end{tikzpicture}%

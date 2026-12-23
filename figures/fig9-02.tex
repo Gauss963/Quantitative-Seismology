@@ -1,0 +1,17 @@
+% Fig. 9.2: the Cagniard path in the first quadrant of the p-plane (traced).
+% scan: 401 140 65 370 205
+\begin{tikzpicture}[scan,line cap=butt]
+  \draw[line width=1.1pt,black!50,line join=round,line cap=round] (57.2,113.2) .. controls (58.2,111.8) and (59.6,111.5) .. (61.1,111.4) -- (71.2,111.4)
+    plot[smooth,tension=.55] coordinates {(71.2,111.4) (72.1,106.4) (73.8,103.2) (76.7,99.7) (80,97) (85,93.6) (90.2,90) (96.2,84.6) (100.8,79.4)
+    (105.5,72.6) (110.1,66.6) (112.7,63.8) (115.5,61.7) (120.1,59.8) (127.1,58.2) (133,56.7) (139.9,54.6) (145.5,51.8) (151,47.9) (156.4,43.6) (159.8,40.8) (163.4,38.2) (165.6,37.4)
+    (170.9,36.9) (173.4,36) (182.4,30.4) (192.7,24.1) (202.4,18.6) (217.7,11.7) (220.6,10.5) (222.9,10.1)};
+  \draw[line width=1.2pt,-{Latex[length=2.9mm,width=1.9mm]}] (217,113.6) -- (21.8,113.4) -- (21.8,15);
+  % the cuts
+  \draw[line width=.5pt] (60.7,113.5) \foreach \i in {0,...,11} {-- ({61.1+1.6*\i},112.5) -- ({61.9+1.6*\i},114.5)};
+  \draw[line width=1.2pt] (80,113.5) \foreach \i in {0,...,85} {-- ({80.4+1.6*\i},112.2) -- ({81.2+1.6*\i},114.9)};
+  \foreach \x in {60.7,80,89.8,110,126,178.3} \fill (\x,113.5) circle[radius=1.6pt];
+  \foreach \x/\t in {60.4/{n+1},80.8/n,125.4/2,178/1} \node[anchor=north] at (\x,115.2) {$\dfrac1{\alpha_{\t}}$};
+  \node[anchor=west] at (206,121.4) {$\operatorname{Re}p$};
+  \node[anchor=east] at (20.2,17.4) {$\operatorname{Im}p$};
+  \node[rotate=27] at (147,36.4) {Cagniard path $p=p(t')$};
+\end{tikzpicture}%

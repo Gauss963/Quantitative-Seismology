@@ -1,0 +1,29 @@
+% Box 9.11, Figs. A and B: strings of poles of the generalized vertical slownesses.
+% scan: 478 118 485 392 600
+\begin{tikzpicture}[scan,line cap=butt,hd/.style={line width=.9pt,-{Latex[length=2.8mm,width=1.8mm]}}]
+  \draw[hd] (10.5,57.6) -- (134,57.6);
+  \draw[hd] (20.7,108.5) -- (20.7,7);
+  \draw[line width=.8pt] (81.5,53.3) -- (81.5,61.2);
+  \draw[black!40,line width=1.5pt] (61,24.3) -- (130.5,38.4);
+  \foreach \x/\y in {101.8/8,101.6/10,101.2/12.2,100.7/14.6,100.2/17.3,99.6/20,99/23,98.2/26.2,97/29.5,95.9/33.1,94.7/36.4,93.1/40.3,91.2/44.8,88.9/48.9,86.2/53.2}
+    \fill (\x,\y) circle[radius=.95pt];
+  \node[anchor=east] at (17,11.7) {Im $p$};
+  \node[anchor=north] at (127,60) {Re $p$};
+  \node[anchor=north] at (81.5,61) {$\dfrac{r}{\alpha}$};
+  \node at (67.3,18.2) {$A$};
+  \node at (87,22.3) {$B$};
+  \node at (111.8,26) {$C$};
+  \node at (130,30.8) {$D$};
+  \node at (4,107) {\textbf{A}};
+  \node[anchor=west] at (24.5,105.3) {Poles of $\acute\xi(r,p)$};
+  \draw[hd] (159.7,56.9) -- (259.5,56.6);
+  \draw[hd] (169.8,108) -- (169.8,6.5);
+  \draw[line width=.8pt] (230.7,52.5) -- (230.7,60);
+  \foreach \x/\y in {235.1/59.9,238.1/64.1,240.5/68.2,242.4/72.5,243.9/76.5,245.5/80.4,246.8/84.6,247.7/88.4,248.6/92.1,249.4/95.1,250/98,250.5/100.6,250.9/103,251.1/105.2,251.2/107.4}
+    \fill (\x,\y) circle[radius=.95pt];
+  \node[anchor=east] at (166,10.7) {Im $p$};
+  \node[anchor=south] at (230.7,52) {$\dfrac{r}{\alpha}$};
+  \node[anchor=west] at (244.8,65) {Re $p$};
+  \node at (153,106) {\textbf{B}};
+  \node[anchor=west] at (172,105) {Poles of $\grave\xi(r,p)$};
+\end{tikzpicture}%

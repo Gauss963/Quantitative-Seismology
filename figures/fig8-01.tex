@@ -1,0 +1,21 @@
+% Fig. 8.1: spherical polar coordinates.
+% scan: 344 325 75 435 210
+\begin{tikzpicture}[scan]
+  \coordinate (O) at (5.8,128.3); \coordinate (P) at (61.6,28); \coordinate (Q) at (61.6,103.1);
+  \draw[line width=1pt] (5.8,10.5) -- (O) -- (106.2,128.3);
+  \draw[line width=1pt] (O) -- (P);
+  \draw[line width=.9pt,line cap=butt,dash pattern=on 5.4pt off 2.3pt] (P) -- (Q);
+  \draw[line width=.8pt,line cap=butt,dash pattern=on 5.4pt off 2.3pt] (Q) -- (O);
+  \draw[line width=1.1pt,-{Latex[length=2.6mm,width=1.6mm]}] (P) -- (70.2,12.5);
+  \draw[line width=1.1pt,-{Latex[length=2.6mm,width=1.6mm]}] (P) -- (50.4,21.5);
+  \draw[line width=1.1pt,-{Latex[length=2.6mm,width=1.6mm]}] (P) -- (68.6,40);
+  \fill (P) circle[radius=1.6pt];
+  \draw[line width=.7pt,-{Latex[length=1.7mm,width=1.2mm]}] (5.8,102.3) to[bend left=14] ($(O)!.277!(P)$);
+  \draw[line width=.7pt,-{Latex[length=1.9mm,width=1.3mm]}] (40.4,128.3) to[bend right=22] ($(O)!.45!(Q)$);
+  \node at (72.4,6.8) {$\uv r$};
+  \node at (49,15) {$\hat{\bg\phi}$};
+  \node at (74.8,41.3) {$\hat{\bg\Delta}$};
+  \node at (32.6,67.5) {$r$};
+  \node at (14.3,92.5) {$\Delta$};
+  \node at (43.3,120.3) {$\phi$};
+\end{tikzpicture}%

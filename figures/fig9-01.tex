@@ -1,0 +1,38 @@
+% Fig. 9.1: (a) notation for a stack of homogeneous layers; (b) the two main contributions to a primary reflection.
+% The rays bend exactly on the interfaces.
+% scan: 400 70 95 300 465
+\begin{tikzpicture}[scan,line cap=butt,if/.style={line width=1pt},br/.style={line width=.9pt,dash pattern=on 5.6pt off 1.6pt},
+  ray/.style={line width=1.8pt,line join=round},ar/.style={line width=.7pt,{Latex[length=2.6mm,width=1.8mm]}-{Latex[length=2.6mm,width=1.8mm]}}]
+  % (a)
+  \foreach \y in {31.2,60.9,73.8,107.1,155.2} \draw[if] (40.5,\y) -- (205,\y);
+  \foreach \y in {92.6,101.1} \draw[br] (41,\y) -- (205,\y);
+  \foreach \y/\t in {30/0,60.6/1,74/2,155.6/n} \node[anchor=west] at (20.5,\y) {$z_\t$};
+  \node[anchor=west] at (20.5,107.6) {$z_{n-1}$};
+  \foreach \y/\t in {22.6/1,136/n} \node[anchor=west] at (66.5,\y) {$\mathit{Th}_\t$};
+  \node[anchor=west] at (66.5,67.4) {$\mathit{Th}_2$};
+  \foreach \y/\t in {22.6/0,46/1,67.4/2,136/n,171/{n+1}} {
+    \node[anchor=west] at (111.5,\y) {$\rho_{\t}$};
+    \node[anchor=west] at (139.5,\y) {$\alpha_{\t}$};
+    \node[anchor=west] at (167.5,\y) {$\beta_{\t}$};}
+  \node at (8.2,180.5) {\textbf{(a)}};
+  % (b)
+  \foreach \y in {236.8,270.7,282.8,324.8,350} \draw[if] (24,\y) -- (205.5,\y);
+  \foreach \y in {302.2,312.2} \draw[br] (24.4,\y) -- (205.5,\y);
+  \draw[line width=.8pt] (34.2,208) -- (34.2,236.8) (195.8,207) -- (195.8,236.8);
+  \draw[ar] (34.2,216.8) -- (195.8,216.8);
+  \node[fill=white,inner sep=2pt] at (115.4,216.8) {$r$};
+  \coordinate (S) at (34.4,247.8); \coordinate (R) at (195.6,240.4);
+  \fill (S) circle[radius=2.1pt] (R) circle[radius=2.1pt];
+  \draw[ray] (S) -- (38.8,270.7) -- (45.2,282.8) -- (57.8,302.2) -- (67.6,312.2) -- (81,324.8) -- (115,350)
+    -- (147.2,324.8) -- (161.6,312.2) -- (171.4,302.2) -- (184,282.8) -- (190.4,270.7) -- (R);
+  \draw[ray] (S) -- (36.8,270.7) -- (41.4,282.8) -- (52.4,302.2) -- (60.8,312.2) -- (72.6,324.8) -- (98,350) -- (135.4,350)
+    -- (156.6,324.8) -- (167,312.2) -- (175.6,302.2) -- (188,282.8) -- (192.8,270.7) -- (R);
+  \node[anchor=west] at (9.5,236.6) {$z_0$};
+  \node[anchor=west] at (9.5,349.8) {$z_n$};
+  \node[anchor=east] at (31.5,246.8) {Source};
+  \node[anchor=west] at (37.5,247) {$z_0+d_1$};
+  \node[anchor=east] at (192.4,245.4) {$z_0+d_2$};
+  \node[anchor=west] at (197.5,243.6) {Receiver};
+  \node at (115,254) {Water layer};
+  \node at (8.2,361) {\textbf{(b)}};
+\end{tikzpicture}%

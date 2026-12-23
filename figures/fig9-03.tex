@@ -1,0 +1,19 @@
+% Fig. 9.3: the three extra generalized rays due to reflections at the surface.
+% scan: 402 145 70 355 175
+\begin{tikzpicture}[scan,line cap=butt,ar/.style={line width=.8pt,{Latex[length=2.2mm,width=1.8mm]}-{Latex[length=2.2mm,width=1.8mm]}},
+  dr/.style={line width=1.4pt,dash pattern=on 4.6pt off 2pt}]
+  \draw[line width=1pt] (13.5,8.3) -- (199,8.3) (14,99.1) -- (199,99.1);
+  \draw[line width=.9pt] (13.5,33.7) -- (32,33.7) (174.3,23) -- (199,23);
+  \coordinate (S) at (32,33.9); \coordinate (R) at (174.3,23);
+  \draw[line width=1.8pt] (S) -- (100,99.1) -- (R);
+  \draw[dr] (S) -- (88.2,99.1); \draw[dr] (88.2,99.1) -- (161.8,8.3); \draw[dr] (R) -- (161.8,8.3);
+  \draw[dr] (S) -- (45.6,8.3); \draw[dr] (45.6,8.3) -- (117,99.1); \draw[dr] (R) -- (117,99.1);
+  \draw[dr] (S) -- (49.6,8.3); \draw[dr] (49.6,8.3) -- (104.4,99.1); \draw[dr] (104.4,99.1) -- (163.8,8.3); \draw[dr] (R) -- (163.8,8.3);
+  \fill (S) circle[radius=2.2pt] (R) circle[radius=2.2pt];
+  \draw[ar] (22.2,8.3) -- (22.2,33.7);
+  \draw[ar] (183.2,8.3) -- (183.2,23);
+  \node[anchor=east] at (20,21.4) {$d_1$};
+  \node[anchor=west] at (185,15.4) {$d_2$};
+  \node[anchor=north] at (20.6,34.2) {Source};
+  \node[anchor=north] at (189,24) {Receiver};
+\end{tikzpicture}%

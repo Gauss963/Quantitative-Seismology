@@ -1,0 +1,29 @@
+% Fig. 10.11: far-field waveforms computed from equation (10.27) with v = 0.7 beta, alpha = sqrt(3) beta, i.e. k = 0.7 sin(theta) for S-waves
+% and k = 0.7 sin(theta)/sqrt(3) for P-waves; they agree with the scan. Unit of the abscissa: 47, of the ordinate: 9.5.
+% scan: 518 180 75 435 425
+\begin{tikzpicture}[scan,line width=1.2pt,tk/.style={line width=.8pt},lab/.style={font=\small},
+    declare function={up(\u,\k)=2*pi/(1-\k*\k)^2*\u*\u; dn(\u,\k)=(pi/2)*(1-\u*\u/(1+\k)^2)/\k;}]
+  \foreach \b/\s/\top in {78/0/7,155.9/.5/5,234.1/.8660254/5,312.6/1/5} {
+    % axes
+    \draw (45.4,\b) -- (120.5,\b);
+    \draw[-{Latex[length=2.7mm,width=1.4mm]}] (129.6,\b) -- (230.5,\b);
+    \draw[tk] (45.4,\b) -- (45.4,{\b-9.5*\top});
+    \foreach \n in {1,...,\top} \draw[tk] (45.4,{\b-9.5*\n}) -- ++({(\n==5||\n==7)?7:4},0);
+    \foreach \x in {49.5,96.5,135.3,182.3} \draw[tk] (\x,\b) -- (\x,\b-7);
+    \node[anchor=east] at (41,\b) {0.0};
+    \node[anchor=east] at (41,\b-47.5) {5.0};
+    \foreach \x/\t in {49.5/0.0,96.5/1.0,135.3/0.0,182.3/1.0} \node at (\x,\b+8.8) {\t};
+    \foreach \o/\c in {49.5/.40414519,135.3/.7} {
+      \pgfmathsetmacro\k{\c*\s}
+      \ifdim\k pt<.01pt
+        \draw plot[domain=0:1,samples=25,smooth,variable=\u] ({\o+47*\u},{\b-9.5*up(\u,0)}) -- (\o+47,\b);
+      \else
+        \draw plot[domain=0:1-\k,samples=25,smooth,variable=\u] ({\o+47*\u},{\b-9.5*up(\u,\k)})
+          -- plot[domain=1-\k:1+\k,samples=25,smooth,variable=\u] ({\o+47*\u},{\b-9.5*dn(\u,\k)});
+      \fi}}
+  \node at (97,11.3) {$P$-waves};
+  \node at (185,11.3) {$S$-waves};
+  \foreach \y/\t in {100.3/0,178/30,256.6/60,333.2/90} \node at (122,\y) {$\theta=\t^\circ$};
+  \node at (20.5,170) {$\dfrac{\Omega}{Kv\rho_0^2}$};
+  \node[anchor=west] at (231,312.6) {$vt/\rho_0$};
+\end{tikzpicture}%

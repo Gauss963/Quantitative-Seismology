@@ -1,0 +1,38 @@
+% Fig. 9.10: (a) a single layer between two half-spaces; (b) the equivalent family of generalized SH rays.
+% scan: 412 75 75 305 475
+\begin{tikzpicture}[scan,line cap=butt,if/.style={line width=.9pt},ray/.style={line width=1.5pt},
+  ar/.style={ray,-{Latex[length=3.6mm,width=1.9mm]}},th/.style={line width=.8pt,-{Latex[length=2.2mm,width=1.4mm]}}]
+  % (a)
+  \draw[if] (24,48.8) -- (179.3,48.8) (24,89.4) -- (179.3,89.4);
+  \draw[ar] (74.1,10.8) -- (83.8,48.8);
+  \draw[ar] (127.8,48.8) -- (138.2,11);
+  \draw[ar] (107,89.4) -- (136.2,130.4);
+  \draw[th] (40,64) -- (40,48.8); \draw[th] (40,74.2) -- (40,89.4);
+  \node at (40.5,69.4) {$\mathit{Th}_2$};
+  \draw[line width=.7pt] (54,65) -- (54,73);
+  \node[anchor=east] at (18.5,49.4) {$z_1$};
+  \node[anchor=east] at (18.5,90) {$z_2$};
+  \node at (65,19.6) {$1$};
+  \node at (59,41.4) {$\mu_1$};
+  \node at (60,69.4) {$\mu_2$};
+  \node at (59,107) {$\mu_3$};
+  \node[anchor=west] at (163,31.4) {$\eta_1=\Bigl(\dfrac1{\beta_1^2}-p^2\Bigr)^{1/2}$};
+  \node at (169,69.2) {$\eta_2$};
+  \node at (169.6,107.4) {$\eta_3$};
+  \node[anchor=west] at (142.5,9.4) {$\{\Sd\Su\}_2^1$};
+  \node[anchor=west] at (139.5,126) {$\{\Sd\Sd\}_2^1$};
+  \node at (11.4,126) {\textbf{(a)}};
+  % (b)
+  \draw[if] (8.5,275.2) -- (183,275.2) (8.5,315.8) -- (183,315.8);
+  \draw[ar] (15.8,237.5) -- (25.2,275.2);
+  \foreach \x/\X in {25.2/35.2,70.4/80.4,115.4/126,160/170.4} \draw[ar] (\x,275.2) -- (\X,236.2);
+  \draw[ray,line join=round] (25.2,275.2) -- (48.4,315.8) -- (70.4,275.2) -- (93.2,315.8) -- (115.4,275.2) -- (138.2,315.8) -- (160,275.2);
+  \foreach \x/\X in {48.4/77.6,93.2/122,138.2/166.2} \draw[ar] (\x,315.8) -- (\X,353.4);
+  \node at (12.6,256) {$1$};
+  \node[rotate=74,font=\footnotesize,anchor=west,inner sep=0pt] at (38.4,262.5) {$\Sd\Su_1$};
+  \node[rotate=75,font=\footnotesize,anchor=west,inner sep=0pt] at (80.6,271.4) {$\Sd\Sd_1\cdot\Sd\Su_2\cdot\Su\Su_1\cdot\exp(2i\omega\eta_2\mathit{Th}_2)$};
+  \node[rotate=74.6,font=\footnotesize,anchor=west,inner sep=0pt] at (125.8,272.4) {$\Sd\Sd_1\cdot(\Sd\Su_2)^2\cdot\Su\Sd_1\cdot\Su\Su_1\cdot\exp(4i\omega\eta_2\mathit{Th}_2)$};
+  \node[rotate=-53,font=\footnotesize,anchor=west,inner sep=0pt] at (43.6,321.6) {$\Sd\Sd_1\cdot\Sd\Sd_2\cdot\exp(i\omega\eta_2\mathit{Th}_2)$};
+  \node[rotate=-53,font=\footnotesize,anchor=west,inner sep=0pt] at (87,321.6) {$\Sd\Sd_1\cdot\Sd\Su_2\cdot\Su\Sd_1\cdot\exp(3i\omega\eta_2\mathit{Th}_2)$};
+  \node at (12.8,389.4) {\textbf{(b)}};
+\end{tikzpicture}%

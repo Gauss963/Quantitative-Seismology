@@ -1,0 +1,22 @@
+% Fig. 10.10: slip function for constant shear stress. The curves start on the line rho = vt and end on the broken line.
+% scan: 517 70 72 300 180
+\begin{tikzpicture}[scan,line width=.95pt,ar/.style={-{Latex[length=2.8mm,width=1.6mm]}}]
+  \coordinate (O) at (49.4,59.1); \coordinate (E) at (188,67.8);
+  \foreach \i/\x in {1/67.5,2/86.5,3/105.3,4/125,5/145} {\pgfmathsetmacro\p{(\x-49.4)/138.6}\path ($(O)!\p!(E)$) coordinate (b\i);}
+  \coordinate (t0) at (87,25.5); \coordinate (t1) at (98.8,29.4); \coordinate (t2) at (110.6,34.2); \coordinate (t3) at (123.3,40.7); \coordinate (t4) at (136,51);
+  \draw (O) -- (t0) -- (146.6,6.8);
+  \draw plot[smooth,tension=.55] coordinates {(b1) (71.7,54) (80.4,44.3) (90.1,35.7) (t1)} -- (160.7,9.9);
+  \draw plot[smooth,tension=.55] coordinates {(b2) (90.1,53.9) (95.7,46.3) (102.5,39.7) (t2)} -- (173.8,14.3);
+  \draw plot[smooth,tension=.55] coordinates {(b3) (107.8,55.8) (111.3,50.4) (116.6,44.8) (t3)} -- (187.2,20.4);
+  \draw plot[smooth,tension=.55] coordinates {(b4) (126.4,59.6) (128.9,55.8) (t4)} -- (200.7,30.8);
+  \draw[line width=.85pt,dash pattern=on 4.6pt off 2.4pt,line cap=butt] plot[smooth,tension=.55] coordinates {(t0) (t1) (t2) (t3) (t4) (141.3,57.5) (b5)};
+  \draw (O) -- (10.3,71.6) (b1) -- (17.3,76.5) (b2) -- (24.4,81.2) (b3) -- (31.5,86.2) (b4) -- (38.8,91.4) (b5) -- (46.5,96.4);
+  \draw[ar] (b5) -- (212.3,43.7);
+  \draw[ar] (O) -- (E);
+  \draw[ar] (O) -- (49.4,20);
+  \draw[ar] (O) -- (122.7,94.5);
+  \node at (49,13) {$\Delta u(\rho,t)$};
+  \node at (216.5,42) {$t$};
+  \node at (127.7,95) {$\rho$};
+  \node[anchor=west] at (189.2,67.8) {$\rho=vt$};
+\end{tikzpicture}%

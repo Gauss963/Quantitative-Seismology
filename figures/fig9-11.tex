@@ -1,0 +1,12 @@
+% Fig. 9.11: a ray with a turning point within an inhomogeneous layer.
+% scan: 418 65 78 245 175
+\begin{tikzpicture}[scan]
+  \draw[line width=1pt] (8,45.9) -- (171.4,45.9);
+  \draw[line width=.9pt] (62.6,45.9) -- (62.6,91.6);
+  \draw[line width=1.9pt] (8.2,7.2) -- (35.3,45.9)
+    plot[smooth,tension=.55] coordinates {(35.3,45.9) (46.1,51.5) (53.4,54.5) (62.6,57.3) (74.2,60.1) (82.4,60.9) (90.6,60.8) (97.4,60.2) (109.1,58.1) (123.1,54.3) (137.7,48.3) (142.8,45.9)};
+  \draw[line width=1.9pt,-{Latex[length=4mm,width=2.8mm]}] (142.8,45.9) -- (171.6,6.1);
+  \draw[line width=.8pt] (74.2,60.6) -- (99.6,69.5);
+  \draw[line width=.8pt,-{Latex[length=2.2mm,width=1.4mm]}] plot[smooth] coordinates {(62.6,69.9) (65.4,69.6) (68.6,68.1) (71.6,65.3) (74.2,61.4)};
+  \node at (71.3,73.9) {$i$};
+\end{tikzpicture}%

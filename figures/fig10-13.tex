@@ -1,0 +1,32 @@
+% Fig. 10.13: the omega-cube model. Curves computed from equation (10.36) with S(0) proportional to omega_0^{-3} (10.37), so that all have the
+% same high-frequency asymptote; the levels S(0) are measured on the scan. One decade: 40.4 (frequency), 38.4 (moment).
+% scan: 525 65 75 270 405
+\begin{tikzpicture}[scan,line width=1.4pt,tk/.style={line width=.8pt},
+    declare function={fx(\f)=175.9+40.4*log10(\f); as(\y)=95.7+(\y-29.4)*40.4/115.2; lg(\a)=max(\a,0)+log10(1+10^(-min(abs(\a),4))); sp(\x,\y)=\y+57.6*lg((\x-as(\y))/20.2);}]
+  \draw[line width=1pt] (26.9,29.4) rectangle (197.8,298.8);
+  \foreach \f in {.0005,.001,.002,.005,.01,.02,.05,.1,.2,.5,1,2} \draw[tk] ({fx(\f)-.7},29.4) -- ++(0,7.2) ({fx(\f)},298.8) -- ++(0,-7.2);
+  \foreach \e [count=\i from 0] in {29,28,27,26,25,24} {
+    \draw[tk] (26.9,{67.8+38.4*\i}) -- ++(7,0) (197.8,{67.8+38.4*\i}) -- ++(-7,0);
+    \node[anchor=east] at (24.3,{67.8+38.4*\i}) {$10^{\e}$};}
+  \begin{scope}
+    \clip (26.9,29.4) rectangle (197.8,298.8);
+    \foreach \y in {94.9,128.5,153.6,175.1,195.5,214.4,234.2,253.3,273,292.5}
+      \draw plot[domain=26.9:195,samples=90,variable=\x] (\x,{sp(\x,\y)});
+    \draw ({as(29.4)},29.4) -- ({as(300)},300);
+    \draw[line width=.9pt,dash pattern=on 6pt off 2.4pt,line cap=butt] ({as(62.4)},79.8) -- ({as(292.5)},309.9);
+    \foreach \y in {94.9,128.5,153.6,175.1,195.5,214.4,234.2,253.3,273} \fill ({as(\y)},{\y+17.34}) circle[radius=1.6pt];
+  \end{scope}
+  \foreach \y/\t in {94.9/8.0,128.5/7.5,153.6/7.0,175.1/6.5,195.5/6.0,214.4/5.5,234.2/5.0,253.3/4.5,273/4.0,292.5/3.5}
+    \node[fill=white,inner xsep=1.2pt,inner ysep=.4pt] at (49,\y) {\t};
+  \draw[line width=.7pt] ({as(50.2)},50.2) -- (86.8,48.5);
+  \node[anchor=east] at (87.8,48.5) {$M_{\mathrm s}=8\frac14$};
+  \node at (141.8,49.7) {$\omega$-cube model};
+  \node[anchor=west] at (117.8,78.8) {$M_{\mathrm s}$ defined};
+  \draw[line width=.9pt,-{Latex[length=2mm,width=1.3mm]}] (123,84.4) -- (123,100.7);
+  \node at (112.5,8.3) {Period (s)};
+  \foreach \x/\t in {27.2/5000,50.8/1000,67.2/500,82.2/200,95.3/100,107.7/50,122.8/20,134.8/10,147.2/5,162.9/2,175.3/1,187.4/0.5} \node[font=\footnotesize] at (\x,21) {\t};
+  \foreach \x/\t in {43.4/0.0005,82.9/0.005,107/0.02,136.3/0.1,164.3/0.5,188.9/2.0} \node[font=\footnotesize] at (\x,307) {\t};
+  \foreach \x/\t in {67.6/0.002,95.7/0.01,123.8/0.05,147.4/0.2} \node[font=\footnotesize] at (\x,285.6) {\t};
+  \node[font=\footnotesize,fill=white,inner sep=.4pt] at (175.4,285.6) {1.0};
+  \node at (103.7,320) {Frequency (Hz)};
+\end{tikzpicture}%

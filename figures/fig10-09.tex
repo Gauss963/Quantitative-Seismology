@@ -1,0 +1,30 @@
+% Fig. 10.9: the geometry of the growth of Delta phi'. The locus (heavy) and the circle rho = rho_0 are traced and pass exactly through
+% their two common points A and B, the ends of the broken chord; rho_0 and rho_1 end in B.
+% scan: 516 180 205 390 430
+\begin{tikzpicture}[scan,line width=.85pt,ar/.style={line width=.8pt,-{Latex[length=2.1mm,width=1.2mm]}}]
+  \coordinate (O) at (43.8,220); \coordinate (Q) at (121.2,16.7); \coordinate (A) at (68.4,42.6); \coordinate (B) at (143,72.3);
+  \draw plot[smooth,tension=.55] coordinates {(12.1,47.2) (29.6,43.6) (42.1,42.2) (55,41.9) (A) (77.1,43.8) (89.9,46.3) (106.8,51.6) (114.1,54.5) (125.1,59.8) (B) (154.8,80.6) (170.3,95.9) (177.1,104.6) (182.4,112.6)};
+  \draw[line width=1.9pt,line cap=butt] plot[smooth,tension=.55] coordinates {(47.7,57.4) (52.2,52.8) (59.4,47.2) (A) (78.4,39) (88.6,37.4) (95.1,37.4) (100.6,38.1) (112,41.2) (122.3,47.1) (131.7,54.8) (138.1,62.7) (B) (146.2,80.3) (148.9,93.4) (149.3,99.7)};
+  \draw[line width=.75pt,dash pattern=on 6pt off 2pt,line cap=butt] (A) -- (B);
+  \draw[-{Latex[length=2.8mm,width=1.6mm]}] (O) -- (Q);
+  \draw (O) -- ($(O)!.49!(B)$) ($(O)!.555!(B)$) -- (B);
+  \coordinate (c) at ($(O)!.652!(Q)$);
+  \draw (c) -- ($(c)!.38!(B)$) ($(c)!.53!(B)$) -- (B);
+  % Delta phi'
+  \draw let \p1=($(Q)-(O)$),\p2=($(B)-(O)$),\n1={atan2(-\y1,\x1)},\n2={atan2(-\y2,\x2)} in (O) ++(\n1:52.7) arc[start angle=\n1,end angle=\n2,radius=52.7];
+  % arrows of Delta rho_0 and Delta rho_1
+  \draw[ar] (119.2,34.2) -- (116.2,42.9);
+  \draw[ar] (108.8,42.8) -- (105.7,50.9);
+  \draw[ar] (99.9,65.9) -- (103.3,56.7);
+  \draw[ar] (105.4,67.6) -- (109,58.8);
+  \draw[line width=.7pt] (91.3,59.2) -- (107.4,52.5);
+  \draw[line width=.7pt] (138.1,62.2) -- (148.6,55.4) (169.9,95.5) -- (176.7,91.3);
+  \node at (122.5,10.7) {$\phi'=\phi$};
+  \node[inner sep=0pt] at (117.4,49.7) {\footnotesize$\Delta\rho_1$};
+  \node at (83.3,60.3) {$\Delta\rho_0$};
+  \node at (117,80.2) {$\rho_1$};
+  \node at (95.7,143) {$\rho_0$};
+  \node[inner sep=0pt] at (72.6,166.8) {$\Delta\phi'$};
+  \node[anchor=west] at (147.3,54.3) {$\rho=\dfrac v{q_{\mathrm c}}\Bigl(t-\dfrac{r_0}c\Bigr)$};
+  \node[anchor=west] at (175.3,89) {$\rho=\rho_0$};
+\end{tikzpicture}%

@@ -1,0 +1,58 @@
+% Fig. 9.14: T, Delta and tau for a velocity decrease with depth. The Earth's surface and the two boundaries of the low-velocity
+% zone are concentric circles, on which the rays begin, end and are refracted.
+% scan: 423 155 50 350 535
+\begin{tikzpicture}[scan,ax/.style={line width=.8pt,line join=miter},cu/.style={line width=1.7pt},every plot/.style={smooth,tension=.8}]
+  % (a)
+  \fill[black!48] (40.59,77.07) arc[start angle=204.0,end angle=336.0,radius=63.5] -- (143.73,82.81) arc[start angle=336.0,end angle=204.0,radius=49.4] -- cycle;
+  \draw[line width=.7pt] (40.59,77.07) arc[start angle=204.0,end angle=336.0,radius=63.5] (53.47,82.81) arc[start angle=204.0,end angle=336.0,radius=49.4];
+  \draw[line width=.8pt] (16.20,66.70) arc[start angle=-156.28,end angle=-24.03,radius=90.00];
+  \draw[line width=.7pt] (153.20,31.35) -- (150.83,34.45);
+  \draw[cu] plot coordinates {(30.00,44.64) (35.00,43.60) (43.50,42.10) (51.90,38.50) (60.50,32.30) (67.60,23.80) (71.60,17.05)};
+  \draw[cu] plot coordinates {(30.00,44.64) (41.00,47.10) (53.00,48.50) (63.00,47.40) (69.80,46.31) (78.00,41.00) (88.20,30.90) (95.20,20.80) (99.20,12.90)};
+  \draw[cu] plot coordinates {(69.80,46.31) (78.00,46.90) (85.00,49.50) (91.30,54.04)} plot coordinates {(91.30,54.04) (96.00,56.30) (102.00,57.60) (108.50,57.80) (114.80,56.23)} plot coordinates {(114.80,56.23) (122.00,52.80) (130.50,50.80) (138.60,53.58)} plot coordinates {(138.60,53.58) (148.00,55.60) (161.00,57.90) (177.20,59.06)};
+  \draw[cu] plot coordinates {(30.00,44.64) (40.50,48.60) (49.50,51.90) (58.60,53.58)} plot coordinates {(58.60,53.58) (63.50,55.60) (67.50,57.80) (71.80,61.40)} plot coordinates {(71.80,61.40) (80.00,63.00) (90.00,63.60) (100.00,63.00) (110.00,61.00) (118.60,57.73)} plot coordinates {(118.60,57.73) (121.50,54.60) (125.00,51.90) (131.20,48.41)} plot coordinates {(131.20,48.41) (144.00,45.30) (153.50,40.00) (159.00,36.18)};
+  \draw[cu] plot coordinates {(30.00,44.64) (40.00,49.30) (49.00,53.40) (56.10,55.72)} plot coordinates {(56.10,55.72) (61.00,58.00) (65.20,61.00) (68.40,63.81)} plot coordinates {(68.40,63.81) (77.00,65.90) (87.00,66.80) (97.00,66.40) (110.00,64.20) (122.70,59.78)} plot coordinates {(122.70,59.78) (125.20,56.30) (128.70,53.40) (133.40,49.78)} plot coordinates {(133.40,49.78) (145.00,45.60) (153.80,40.60) (159.00,36.18)};
+  \draw[cu] plot coordinates {(30.00,44.64) (40.00,51.20) (47.00,56.20) (52.80,58.92)} plot coordinates {(52.80,58.92) (58.00,63.50) (62.60,69.07)} plot coordinates {(62.60,69.07) (71.00,72.30) (80.00,75.00) (90.00,77.20) (100.00,78.50) (110.00,79.00) (120.00,78.50) (130.00,77.30) (139.50,75.20)} plot coordinates {(139.50,75.20) (145.30,72.00) (152.30,69.01)} plot coordinates {(152.30,69.01) (161.00,66.60) (170.00,62.50) (177.20,59.06)};
+  \node at (98.4,7.6) {$E$};
+  \node[rotate=-15] at (127,11.6) {Shadow};
+  \node at (157,25.6) {$\Delta_1$};
+  \node at (183.4,57) {$F$};
+  \node[anchor=east,inner sep=0pt] at (27.4,41.4) {Source};
+  \node at (10.6,102.2) {(\textbf{a})};
+  % (b)
+  \begin{scope}[shift={(0,115)}]
+    \draw[ax] (42.5,13.4) -- (42.5,103.4) -- (172.3,103.4);
+    \draw[ax] (120.1,103.4) -- (120.1,99.5);
+    \draw[cu] plot coordinates {(42.5,103.4) (46.8,98.1) (54.6,90.1) (61.6,83.8) (68.1,78.4) (77.6,71.5) (84.1,67.1) (89.7,63.9)};
+    \draw[cu] plot coordinates {(142.2,19.6) (134.7,23.8) (128,27.3) (120.4,30.7)};
+    \draw[cu] plot coordinates {(120.4,30.7) (128.2,28) (135.4,25.7) (142.8,23.8) (154.9,21.6) (164.1,20.7) (172.1,20.5)};
+    \node at (147,15.5) {$F$};
+    \node at (95.2,62) {$E$};
+    \node at (35.8,40.8) {$T$};
+    \node at (121.4,111.4) {$\Delta_1$};
+    \node at (162.2,110.8) {$\Delta$};
+    \node at (10.6,119.5) {(\textbf{b})};
+  \end{scope}
+  % (c)
+  \begin{scope}[shift={(0,115)}]
+    \draw[ax] (42.5,145.7) -- (42.5,216.4) -- (172.3,216.4);
+    \draw[cu] plot coordinates {(59.2,150.8) (63.4,164.9) (66.3,172.4) (71.2,180.2) (75.4,184.1) (79.6,186.4) (83.6,187.1) (87.6,186.4) (92.4,183.3) (95.1,180.3) (97.2,177)};
+    \draw[cu,line cap=butt] plot coordinates {(98.2,197) (101.8,201.2) (106.2,207.8) (111,216.4)};
+    \node at (103,174.8) {$F$};
+    \node at (93.7,197) {$E$};
+    \node at (36.2,156) {$\Delta$};
+    \node at (162,224.5) {$p$};
+    \node at (10.2,232.3) {(\textbf{c})};
+  \end{scope}
+  % (d)
+  \begin{scope}[shift={(0,115)}]
+    \draw[ax] (42.5,258.6) -- (42.5,343.8) -- (172.3,343.8);
+    \draw[cu] plot coordinates {(42.5,267.3) (47.6,268) (51.7,270) (55.2,272.9) (61.6,280.7) (65.5,284.3) (70.1,287.2) (79.1,291.2) (84.1,293.6) (88.8,296.8) (93.9,301.6) (98.1,307.7)};
+    \draw[cu] plot coordinates {(99.2,322.9) (108.3,330.1) (117,335.6)};
+    \node at (103,308.7) {$F$};
+    \node at (93.7,324) {$E$};
+    \node at (36.2,266) {$\tau$};
+    \node at (162,352) {$p$};
+    \node at (10.6,359.6) {(\textbf{d})};
+  \end{scope}
+\end{tikzpicture}%

@@ -1,0 +1,39 @@
+% Fig. 9.7: the reflectivity method. The rays bend exactly on the interfaces.
+% scan: 405 100 70 405 285
+\begin{tikzpicture}[scan,line cap=butt,ray/.style={line width=1.7pt},lay/.style={line width=.7pt},
+  ar/.style={line width=.6pt,{Latex[length=2.2mm,width=1.1mm]}-{Latex[length=2.2mm,width=1.1mm]}},
+  arr/.style={ray,-{Latex[length=3.6mm,width=2.2mm]}}]
+  \foreach \y in {32.1,43.9,60.7,75.9,83.8,94.7,100.9,122.4,128.9,134.1,137.7,149.2,164.4} \draw[lay] (58.3,\y) -- (232.3,\y);
+  \draw[line width=.7pt] (76.1,8.6) -- (76.1,65.8) (218.4,8.6) -- (218.4,32.1);
+  \draw[ar] (76.1,14.1) -- (218.4,14.1);
+  \node[fill=white,inner sep=2pt] at (147.2,13.7) {$r$};
+  \coordinate (S) at (76.3,66); \coordinate (R) at (218.3,32.1);
+  \fill (S) circle[radius=1.6pt] (R) circle[radius=1.6pt];
+  \draw[ray] plot[smooth,tension=.55] coordinates {(S) (78.8,75.9) (81.9,83.8) (87.2,94.7) (90.7,100.9) (96.7,110.4) (105.6,122.4) (110.8,128.9) (120.1,137.7)}
+    -- (132.2,149.2) -- (158.9,149.2) -- (171.6,137.7);
+  \draw[ray] plot[smooth,tension=.55] coordinates {(R) (216.7,43.9) (214.1,60.7) (210.3,75.9) (208,83.8) (203.6,94.7) (200,100.9) (195.6,108.1) (184.8,122.4) (180,128.9) (171.6,137.7)};
+  \draw[ray] (120.1,137.7) -- (132.5,122.4) -- (145.6,137.7) -- (158.9,122.4) -- (171.6,137.7);
+  \draw[ray] (132.2,149.2) -- (139.4,164.4) -- (145.6,149.2) -- (153.6,164.4) -- (158.9,149.2);
+  \draw[arr] (139.4,164.4) -- (164.8,210); \draw[arr] (153.6,164.4) -- (179,210);
+  \draw[lay] (219.6,30.8) -- (231.4,19.2);
+  % braces
+  \begin{scope}[line width=.8pt,line cap=round]
+    \draw (80,32.3) .. controls (82.6,32.5) and (83.4,34) .. (83.4,37) -- (83.4,44.5) .. controls (83.4,47.4) and (84.2,48.6) .. (86.6,49)
+      .. controls (84.2,49.4) and (83.4,50.6) .. (83.4,53.4) -- (83.4,61) .. controls (83.4,64.2) and (82.6,65.7) .. (80,65.9);
+    \draw (246.6,38.3) .. controls (249.6,38.6) and (250.6,40.6) .. (250.6,43.8) -- (250.6,66) .. controls (250.6,69.2) and (251.2,70.6) .. (253.4,71.1)
+      .. controls (251.2,71.6) and (250.6,73) .. (250.6,76) -- (250.6,98) .. controls (250.6,101.4) and (249.6,103.4) .. (246.6,103.7);
+    \draw (246.6,116.5) .. controls (249.6,116.8) and (250.6,118.6) .. (250.6,121.6) -- (250.6,138.4) .. controls (250.6,141.6) and (251.2,142.9) .. (253.4,143.4)
+      .. controls (251.2,143.9) and (250.6,145.2) .. (250.6,148.2) -- (250.6,165) .. controls (250.6,168) and (249.6,169.8) .. (246.6,170.1);
+  \end{scope}
+  \foreach \y/\t in {32/0,76/s,122.4/m,164.4/n} \node at (48.8,\y) {$z_{\t}$};
+  \foreach \y/\t in {44/1,76/s,122.4/m,164.4/n} \node[anchor=west] at (235.6,\y) {$z_{\t}$};
+  \node[anchor=west] at (235.6,31.6) {$z_0=0$};
+  \foreach \y/\t in {37.4/1,68/s,110.8/m,157.4/n,181/{n+1}} \node at (30.6,\y) {$\t$};
+  \node[rotate=90] at (11.6,113.5) {Layer number};
+  \node[anchor=west] at (86.8,49) {$h$};
+  \node[anchor=north west,fill=white,inner sep=.8pt] at (81.8,65.6) {Source};
+  \node at (147,24.4) {Free surface};
+  \node[anchor=west] at (229.6,18.6) {Receiver};
+  \node[anchor=west,align=left] at (254,71.2) {Transmitting\\interfaces};
+  \node[anchor=west,align=left] at (254,143) {Reflecting\\and\\transmitting\\interfaces};
+\end{tikzpicture}%

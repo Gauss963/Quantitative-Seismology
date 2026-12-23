@@ -1,0 +1,41 @@
+% Fig. 10.6: rupture spreading from the origin. The outline of the fault is traced; the element at (rho, phi'), the
+% foot of P and the ends of the arcs lie exactly on their lines.
+% scan: 514 230 75 435 280
+\begin{tikzpicture}[scan,line width=.95pt,ar/.style={-{Latex[length=3mm,width=1.8mm]}},ah/.style={line width=.8pt,-{Latex[length=2.1mm,width=1.2mm]}},
+    da/.style={line width=.85pt,dash pattern=on 5.6pt off 2pt,line cap=butt}]
+  \coordinate (O) at (96.9,119.8); \coordinate (P) at (143.6,45.5); \coordinate (F) at (143.6,196.7);
+  \coordinate (x1) at (13.4,161.8); \coordinate (x2) at (191.3,152.6);
+  \draw[line width=1.6pt] plot[smooth cycle,tension=.55] coordinates {(96.6,105.2) (86.8,108.6) (70.1,115.5) (62.4,119.4) (58.3,122.1) (54.8,126.1) (54,129.6)
+    (56.2,133.2) (61.4,137.5) (64.5,140.4) (70.3,142.7) (78.9,143.8) (86.9,143) (94.9,140.9) (108.1,138.4) (117.1,135.5) (126.1,129.9) (131.1,122.9) (133.3,116.5)
+    (132.9,111.6) (130.4,107.6) (124.9,104.2) (117.4,102.5) (108.4,102.4)};
+  \draw[ar] (O) -- (96.9,12.5);
+  \draw[ar] (O) -- (x1);
+  \draw[ar] (O) -- (x2);
+  \draw (O) -- ($(O)!.405!(P)$) ($(O)!.505!(P)$) -- (P);
+  \draw[da] (O) -- (F);
+  \draw[da] (P) -- (F);
+  \fill (P) circle[radius=2pt] (F) circle[radius=2pt];
+  % theta
+  \draw[ah,-] (96.9,54.4) to[bend left=9] (111,60.2);
+  \draw[ah] (115.8,64.4) to[bend left=9] ($(O)!.593!(P)$);
+  % phi
+  \coordinate (s) at ($(O)!.602!(x1)$); \coordinate (e) at ($(O)!.482!(F)$);
+  \draw[ah,-] (s) to[bend right=9] (76.3,157.2);
+  \draw[ah] (83.8,158.6) to[bend right=9] (e);
+  % rho, phi' and the element
+  \draw[line width=.8pt] (90.3,134.9) rectangle (94.7,138.4);
+  \draw[ah] ($(O)!.168!(x1)$) to[bend right=12] (93.9,130.3);
+  \draw[line width=.8pt] (94,128.6) -- (92.8,134.9);
+  \draw[line width=.7pt] (117.1,135.5) -- (126.8,147);
+  \node[fill=white,inner sep=.3pt] at (95.2,125.2) {$\rho$};
+  \node at (97.1,5.7) {$x_3$};
+  \node at (150,40.3) {$P$};
+  \node at (113.3,61.8) {$\theta$};
+  \node at (117.4,86.2) {$r_0$};
+  \node at (66,124.8) {$\Sigma$};
+  \node at (83.6,134) {$\phi'$};
+  \node at (80,157.8) {$\phi$};
+  \node at (13.5,167.8) {$x_1,\,\xi_1$};
+  \node at (192.5,160) {$x_2,\,\xi_2$};
+  \node[fill=white,inner sep=.8pt] at (143.8,150.3) {$\rho=\rho_{\mathrm b}(\phi')$};
+\end{tikzpicture}%

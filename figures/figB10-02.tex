@@ -1,0 +1,15 @@
+% Box 10.2: the point xi and the origin O on the fault, and the ray that leaves O in the direction gamma.
+% scan: 524 155 275 365 350
+\begin{tikzpicture}[scan,line width=1pt]
+  \coordinate (S) at (15.3,63.2); \coordinate (E) at (78,21.5);
+  \draw (S) -- (E);
+  \coordinate (O) at ($(S)!.42!(E)$); \coordinate (X) at ($(S)!.8!(E)$);
+  \draw plot[smooth,tension=.55] coordinates {(O) (63.4,48.4) (79.9,49.1) (93.9,48.9) (109.4,47.9) (125.4,46) (142.9,42.5) (158.1,38.3) (173.6,31.9) (185.8,24.6) (194.5,17.2)};
+  \draw[-{Latex[length=2.5mm,width=1.6mm]}] (60,48) -- (67.6,48.75);
+  \fill (O) circle[radius=2pt] (X) circle[radius=2pt] (194.5,17.2) circle[radius=2pt];
+  \node at (35.5,41.5) {$O$};
+  \node at (60.5,23.3) {$\bm\xi$};
+  \node at (198.5,10.8) {$\mathbf x$};
+  \node at (59.5,57.2) {$\bm\gamma$};
+  \node at (9.3,66) {$\Sigma$};
+\end{tikzpicture}%

@@ -22,7 +22,7 @@
 \usepackage{caption}
 \usepackage{array,booktabs}
 \usepackage{enumitem}
-\usepackage{needspace}
+\usepackage{needspace,multicol}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
 \usepackage[hidelinks,hypertexnames=false]{hyperref} % unique anchors for \tag-ged equations
@@ -214,6 +214,8 @@
 \newenvironment{reading}{\begin{list}{}{\leftmargin=1.5em\itemindent=-1.5em\labelwidth=0pt\labelsep=0pt
   \itemsep=.35ex\parsep=0pt\topsep=.6ex}}{\end{list}}
 \newcommand{\book}[1]{\item[]\hspace*{0pt}#1}
+% \samebook{Title ...}: in the bibliography, a further work of the author(s) named in the entry before it.
+\newcommand{\samebook}[1]{\item[]\rule[.5ex]{3em}{.5pt}. #1}
 % An address that does not fit on the line goes to the next one, unbroken.
 \newcommand{\webaddress}[2]{\item[]\raggedright\interlinepenalty=10000 \textit{#1}, \begingroup\let\nolinkurlorig\nolinkurl
   \renewcommand{\nolinkurl}[1]{\mbox{\nolinkurlorig{##1}}}#2\par\endgroup}
@@ -342,8 +344,8 @@
 \input{appendix1} % Glossary of Waves
 \input{appendix2} % Definition of Magnitudes
 \backmatter
-% \input{bibliography}
-% \input{index}
+\input{bibliography}
+\input{index}
 \input{keyformulas} % the endpapers of the printed book
 
 \end{document}

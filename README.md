@@ -30,11 +30,13 @@ The whole book compiles without a warning. `\XeTeXtracingfonts=0`, right after `
 | `chapter12.tex` | Chapter 12: Principles of Seismometry (book pp. 595–645, original PDF pp. 605–655) |
 | `appendix1.tex` | Appendix 1: Glossary of Waves (book pp. 647–654, original PDF pp. 658–665) |
 | `appendix2.tex` | Appendix 2: Definition of Magnitudes (book pp. 655–656, original PDF pp. 666–667) |
+| `bibliography.tex` | Bibliography, 532 entries (book pp. 657–685, original PDF pp. 668–696) |
+| `index.tex` | Index (from book p. 687 on, original PDF pp. 697–742) |
 | `keyformulas.tex` | Key Formulas, from the endpapers of the book (no page numbers, original PDF pp. 656–657) |
 | `figures/figC-NN.tex` | Every figure redrawn in TikZ; each file holds only one `tikzpicture`. `figBC-N….tex` are the drawings in boxes, `figPC-NN.tex` those in problems, `skC-N.tex` small sketches without a number. |
 | `cover/` | Front cover, included as a full page |
 
-Not transcribed yet: the bibliography (book pp. 657–685) and the index (from p. 687 on). Citations in the text are therefore plain text, not links.
+The whole book is transcribed. The page numbers in the index are links to the text; citations in the text are plain text, not links to the bibliography.
 
 ## Conventions
 
@@ -52,6 +54,8 @@ Not transcribed yet: the bibliography (book pp. 657–685) and the index (from p
 - **Problems:** `\problems` opens the list, then `\problem{2.1}` for each problem.
 - **Small headings:** `\smallhead{…}`, the small capitals below the subsections of Section 11.2.
 - **Appendices:** `\appendices` starts them. The glossary uses the environment `wavelist` with `\gloss{P-waves}`; the Key Formulas use `keyformulas`, with `\eqnkey{…}` for the equation numbers.
+- **Bibliography:** `\book{…}` for an entry, `\samebook{…}` for a further work of the same author(s), which the book marks with a rule.
+- **Index:** `\entry{level}{…}`, with `\iref{57}{57--58}` for a page number that links to the anchor of that page. The numbers are those of the printed book.
 - **Transcription notes:** footnotes marked †.
 
 Boxes and figures sit near the text that mentions them, so their place on the page can differ from the book.
@@ -243,7 +247,11 @@ Smaller slips are kept as printed without a note:
 - Box 12.4, "db", and panels A–D called (a)–(d) in places
 - p. 635, "the the signal"
 - Appendix 1, "Inhomogenous"
+- Bibliography: "Vocanology" (Aki, Fehler, and Das), "Ben-Menahmen" (Anderson and others, 1965), "Discontinious", "2nd. ed.", pages "5699–6704" (Beavan and Bilham), "23–247" (Chapman, 1972), and "579–695" (Luh and Dziewonski), "Seismology: Body, Waves and Sources", "Schraufenversetzung", "Geophysical Review Letters", "Russakof"; Pancha and others (2000) without a title; Su and Dorman twice, the first time without a year
+- Index: "Carson, J. R." twice; page numbers out of order under Backus, Cagniard, Rayleigh, and Wiggins; "Sign conventions, 25–126"; "Keith, C., 188", a blank page (the citation is on p. 180, and this number is not a link); "Jordon's Lemma", "White, J., E."
 
 Records, scatter plots, and similar drawings were traced from the scan. Where lines or symbols merge there, single ones are a best estimate: the dense clusters of Fig. 4.19, the crowded modes of Fig. 8.8 and records of Fig. 8.9, the overlapping pulses of Figs. 9.8c, 9.9, 9.44, 9.45, and 9.47, the crosses of Fig. 9.25, and the ray bundles of Figs. 9.12 and 9.37d. The same holds for the last branches of stations 3 and 4 in Fig. 11.9, the dashed curves of Fig. 11.14 where they run inside the solid ones, about a dozen weak digits of Figs. 11.23 and 11.24, the dense parts of the records in Fig. 12.1, the finest jitter of Fig. 12.19, and the four lower curves at the left end of the drawing in Box 12.3. The amplitude curves of Fig. 12.3 are computed from (12.4). In Box 11.3 two denominators and the arrowhead of the *t*-axis are missing on the scan; the two denominators β − *v* follow from what is left of them and from the geometry, and the arrowhead of the *t*-axis is added. In Fig. 8.10 only the envelopes were measured; the oscillation between them is a sinusoid with the printed period of 53.8 min.
+
+The index of the source PDF is not a scan but a version reformatted by its distributor, with one number column after another and without the folios of its pages. Here it is set in two columns again; its headings repeated as "(Cont.)" at page breaks are merged with their entries, and the page anchors end at p. 685.
 
 The knovel stamps on the scan and a previous reader's grey highlighting are not part of the book and are left out, and so is the line "Continued on rear endpaper" in the Key Formulas.

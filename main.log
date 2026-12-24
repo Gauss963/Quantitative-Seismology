@@ -929,60 +929,60 @@ language=dflt;-ss05;+tnum;+lnum;+smcp;+pcap;mapping=tex-text;"
 ;language=dflt;-ss05;+tnum;+lnum;+smcp;+pcap;mapping=tex-text;"
 
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 10.95pt on input line 282.
+(Font)              scaled to size 10.95pt on input line 283.
  (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 282.
+LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 283.
 LaTeX Font Info:    Trying to load font information for OML+ntxmi on input line
- 282.
+ 283.
  (omlntxmi.fd
 File: omlntxmi.fd 2015/08/25 Fontinst v1.933 font definitions for OML/ntxmi.
 )
-LaTeX Font Info:    ... okay on input line 282.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 282.
-LaTeX Font Info:    ... okay on input line 282.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 282.
-LaTeX Font Info:    ... okay on input line 282.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 282.
-LaTeX Font Info:    ... okay on input line 282.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 282.
+LaTeX Font Info:    ... okay on input line 283.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 283.
+LaTeX Font Info:    ... okay on input line 283.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 283.
+LaTeX Font Info:    ... okay on input line 283.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 283.
+LaTeX Font Info:    ... okay on input line 283.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 283.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 2
-82.
+83.
 
 (ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 282.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 282.
-LaTeX Font Info:    ... okay on input line 282.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 282.
-LaTeX Font Info:    ... okay on input line 282.
-LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 282.
+LaTeX Font Info:    ... okay on input line 283.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 283.
+LaTeX Font Info:    ... okay on input line 283.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 283.
+LaTeX Font Info:    ... okay on input line 283.
+LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 283.
 LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 
-282.
+283.
  (untxexa.fd
 File: untxexa.fd 2012/04/16 Fontinst v1.933 font definitions for U/ntxexa.
 )
-LaTeX Font Info:    ... okay on input line 282.
-LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 282.
+LaTeX Font Info:    ... okay on input line 283.
+LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 283.
 LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line
- 282.
+ 283.
  (lmsntxsy.fd
 File: lmsntxsy.fd 2016/07/02 Fontinst v1.933 font definitions for LMS/ntxsy.
 )
-LaTeX Font Info:    ... okay on input line 282.
-LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 282.
+LaTeX Font Info:    ... okay on input line 283.
+LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 283.
 LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input lin
-e 282.
+e 283.
  (lmxntxexx.fd
 File: lmxntxexx.fd 2016/07/03 Fontinst v1.933 font definitions for LMX/ntxexx.
 )
-LaTeX Font Info:    ... okay on input line 282.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 282.
-LaTeX Font Info:    ... okay on input line 282.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 282.
-LaTeX Font Info:    ... okay on input line 282.
+LaTeX Font Info:    ... okay on input line 283.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 283.
+LaTeX Font Info:    ... okay on input line 283.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 283.
+LaTeX Font Info:    ... okay on input line 283.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -1018,11 +1018,11 @@ LaTeX Font Info:    ... okay on input line 282.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \microtypecontext on input line 282.
-Package microtype Info: Applying patch `item' on input line 282.
-Package microtype Info: Applying patch `toc' on input line 282.
-Package microtype Info: Applying patch `eqnum' on input line 282.
-Package microtype Info: Applying patch `footnote' on input line 282.
+LaTeX Info: Redefining \microtypecontext on input line 283.
+Package microtype Info: Applying patch `item' on input line 283.
+Package microtype Info: Applying patch `toc' on input line 283.
+Package microtype Info: Applying patch `eqnum' on input line 283.
+Package microtype Info: Applying patch `footnote' on input line 283.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: No adjustment of tracking.
@@ -1035,7 +1035,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 282.
+Package hyperref Info: Link coloring OFF on input line 283.
 (nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (refcount.sty
@@ -1045,10 +1045,10 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count352
 )
-LaTeX Info: Redefining \ref on input line 282.
-LaTeX Info: Redefining \pageref on input line 282.
-LaTeX Info: Redefining \nameref on input line 282.
-Package hyperref Info: Option `pageanchor' set `false' on input line 288.
+LaTeX Info: Redefining \ref on input line 283.
+LaTeX Info: Redefining \pageref on input line 283.
+LaTeX Info: Redefining \nameref on input line 283.
+Package hyperref Info: Option `pageanchor' set `false' on input line 289.
 File: cover/quantitative-seismology-cover.pdf Graphic file (type pdf)
 <use cover/quantitative-seismology-cover.pdf>
  [1
@@ -1057,27 +1057,27 @@ File: cover/quantitative-seismology-cover.pdf Graphic file (type pdf)
 ] [2
 
 ]
-Package hyperref Info: Option `pageanchor' set `true' on input line 298.
+Package hyperref Info: Option `pageanchor' set `true' on input line 299.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
-(Font)              scaled to size 10.95pt on input line 300.
+(Font)              scaled to size 10.95pt on input line 301.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `texgyreheros' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
-(Font)              scaled to size 38.0pt on input line 304.
+(Font)              scaled to size 38.0pt on input line 305.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
-(Font)              scaled to size 14.4pt on input line 306.
+(Font)              scaled to size 14.4pt on input line 307.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
-(Font)              scaled to size 17.28pt on input line 308.
+(Font)              scaled to size 17.28pt on input line 309.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 310.
+(Font)              scaled to size 10.0pt on input line 311.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 319.
+(Font)              scaled to size 9.0pt on input line 320.
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 319.
+(Font)              scaled to size 9.0pt on input line 320.
 LaTeX Font Info:    Trying to load font information for OT1+minntx on input lin
-e 319.
+e 320.
  (ot1minntx.fd
 File: ot1minntx.fd 2022/01/20 v1.0 font definition file for OT1/minntx
 )
@@ -1086,31 +1086,31 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 
-319.
+320.
 
 (untxmia.fd
 File: untxmia.fd 2018/04/14 Fontinst v1.933 font definitions for U/ntxmia.
 )
 LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 
-319.
+320.
  (untxsym.fd
 File: untxsym.fd 2015/03/20 Fontinst v1.933 font definitions for U/ntxsym.
 )
 LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 
-319.
+320.
  (untxsyc.fd
 File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
 )
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
-(Font)              scaled to size 7.3pt on input line 319.
+(Font)              scaled to size 7.3pt on input line 320.
  [1
 
 
 ]
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/m/n' will be
-(Font)              scaled to size 25.0pt on input line 323.
+(Font)              scaled to size 25.0pt on input line 324.
 LaTeX Font Info:    Font shape `TU/texgyreheros(0)/b/n' will be
-(Font)              scaled to size 25.0pt on input line 323.
+(Font)              scaled to size 25.0pt on input line 324.
  (main.toc
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/b/n' will be
 (Font)              scaled to size 10.95pt on input line 1.
@@ -1487,4 +1487,4 @@ Appendix 2.
 
 
 ]) (main.aux) )
-Output written on main.xdv (547 pages, 25452092 bytes).
+Output written on main.xdv (547 pages, 25452132 bytes).

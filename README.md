@@ -26,17 +26,22 @@ The whole book compiles without a warning. `\XeTeXtracingfonts=0`, right after `
 | `chapter8.tex` | Chapter 8: Free Oscillations of the Earth (book pp. 331–383, original PDF pp. 343–395) |
 | `chapter9.tex` | Chapter 9: Body Waves in Media with Depth-Dependent Properties (book pp. 385–489, original PDF pp. 396–500) |
 | `chapter10.tex` | Chapter 10: The Seismic Source: Kinematics (book pp. 491–536, original PDF pp. 501–546) |
+| `chapter11.tex` | Chapter 11: The Seismic Source: Dynamics (book pp. 537–594, original PDF pp. 547–604) |
+| `chapter12.tex` | Chapter 12: Principles of Seismometry (book pp. 595–645, original PDF pp. 605–655) |
+| `appendix1.tex` | Appendix 1: Glossary of Waves (book pp. 647–654, original PDF pp. 658–665) |
+| `appendix2.tex` | Appendix 2: Definition of Magnitudes (book pp. 655–656, original PDF pp. 666–667) |
+| `keyformulas.tex` | Key Formulas, from the endpapers of the book (no page numbers, original PDF pp. 656–657) |
 | `figures/figC-NN.tex` | Every figure redrawn in TikZ; each file holds only one `tikzpicture`. `figBC-N….tex` are the drawings in boxes, `figPC-NN.tex` those in problems, `skC-N.tex` small sketches without a number. |
 | `cover/` | Front cover, included as a full page |
 
-Not transcribed yet: everything from Chapter 11 on. References to those chapters are printed as plain text and become links once the chapter exists.
+Not transcribed yet: the bibliography (book pp. 657–685) and the index (from p. 687 on). Citations in the text are therefore plain text, not links.
 
 ## Conventions
 
-- **Page anchors:** `\origpage{n}` marks where page *n* of the original begins. The comment `% Source PDF NN` beside it gives the page number in the scanned PDF (book page + 14 up to Chapter 4, + 13 in Chapter 5, + 12 in Chapters 6 to 8, + 11 in Chapter 9, + 10 in Chapter 10: the blank pages 118, 188, 384, and 490 are not in the scan).
+- **Page anchors:** `\origpage{n}` marks where page *n* of the original begins. The comment `% Source PDF NN` beside it gives the page number in the scanned PDF (book page + 14 up to Chapter 4, + 13 in Chapter 5, + 12 in Chapters 6 to 8, + 11 in Chapter 9, + 10 in Chapters 10 to 12, + 11 in the appendices: the blank pages 118, 188, 384, and 490 are not in the scan, and the two pages of Key Formulas stand before Appendix 1 in it).
 - **Equation numbers:** `\eqn{2.41}` sets the book's own number; `\er{2.41}` refers to it. `\eqnagain{5.81}` is for an equation printed a second time, "(5.81 again)".
-- **Other references:** `\fr` figure, `\sr` section, `\br` box, `\tr` table, `\pr` problem, `\chr` chapter.
-- **Boxes:** `\begin{seisbox}{2.6}{Title} … \end{seisbox}`. They break across pages with "(continued)", as in the book. Numbered equations inside a box use `\beqn{2.6}{3}` and `\ber{2.6}{3}`.
+- **Other references:** `\fr` figure, `\sr` section, `\br` box, `\tr` table, `\pr` problem, `\chr` chapter, `\apr` appendix.
+- **Boxes:** `\begin{seisbox}{2.6}{Title} … \end{seisbox}`. They break across pages with "(continued)", as in the book; an optional first argument passes extra `tcolorbox` keys. Numbered equations inside a box use `\beqn{2.6}{3}` and `\ber{2.6}{3}`.
 - **Vectors and tensors:** `\vect{u}` (bold), `\bg{\xi}` (bold Greek), `\uv{x}` (unit vector), `\scr{W}` (script).
 - **Figures:** `\figcaption{2.1}{…}`. The `scan` TikZ style uses coordinates measured on the scan in printer's points, with *y* downward.
 - **Tables:** `\tabcaption{5.1}{…}` above the table, `\tabrule` for the heavy rules.
@@ -45,6 +50,8 @@ Not transcribed yet: everything from Chapter 11 on. References to those chapters
 - **Titles:** `\wave{SV}` keeps the name of a wave italic in a title, `\titlemath{…}` does the same for a formula. `\boxfig{…}` keeps a drawing in a box on the page of its caption.
 - **Line breaks:** `\looseline{6pt}` ends a line early, with a little extra space, where a formula that cannot be broken would run into the margin.
 - **Problems:** `\problems` opens the list, then `\problem{2.1}` for each problem.
+- **Small headings:** `\smallhead{…}`, the small capitals below the subsections of Section 11.2.
+- **Appendices:** `\appendices` starts them. The glossary uses the environment `wavelist` with `\gloss{P-waves}`; the Key Formulas use `keyformulas`, with `\eqnkey{…}` for the equation numbers.
 - **Transcription notes:** footnotes marked †.
 
 Boxes and figures sit near the text that mentions them, so their place on the page can differ from the book.
@@ -142,6 +149,42 @@ The text keeps the book's printed readings. Each of these has a † note on the 
 | p. 530, τ_xx and τ_xy before (10.65) | (v²/α² − v²/2β²); (1 − v²/β²)² | (v²/α² − v²/2β² − 1); (1 − v²/2β²)² |
 | p. 530 | Problem 14.2 | Problem 10.2 |
 | p. 531, integrals after (10.67) | Δu/2π | Δu/2πs |
+| p. 540, after (11.3) | slip velocity Δẇ | Δu̇, as in (11.4) |
+| p. 540; caption of Fig. 11.2 | g(x) = 1/√x; f(ξ) = H(−ξ)√−ξ | −1/√x; H(−ξ)/√−ξ |
+| p. 541, K′ | 1 − v²β² under the last root | 1 − v²/β² |
+| p. 544, g(x′, 0) | sign and constant factor of the integral | +π/(2√x′) for f = 1/x′; the minus sign belongs to f = −1/x′ |
+| p. 546, Eq. (11.14), last line | u̇_{i,j} | u_{i,j} |
+| p. 548 | "From equations (11.9) and (11.12)" | (11.9) and (11.10) |
+| p. 548, Eq. (11.17) | tan⁻¹(ε/δγ) | tan⁻¹(δ/εγ), with ε → 0 taken first |
+| p. 549, Box 11.2 | (11.34) | (11.56) |
+| p. 554, step (i) | f(k₁, k₂, k₃, s) | f(k₁, k₂, x₃, s) |
+| p. 555, Eq. (11.32), last term | arguments (q_uv, w, θ) on the line | They belong to the exponent |
+| p. 556, acceleration of S | (1 − Dα² sin²θ/β²)² in the denominator | A factor β is missing |
+| p. 559, Eq. (11.36) | 4 in the denominator | 2 |
+| p. 566, before (11.40) | τ_yx | τ_yz |
+| p. 572, before (11.57) | η₂(ξ), twice | η₂(ξ₁) |
+| p. 576, Eq. (11.61) and the later equation for ẋ₂ | no factor β | The factor β of (11.60) is missing |
+| p. 578 | (ξ_n, η_n) | (ξ_n, η_m) |
+| p. 579, before (11.67) | x₂(t) = 0 | ẋ₂(t) = 0 |
+| p. 582, Eq. (11.70) | x_t(t) | x₁(t) |
+| p. 583, Eq. (11.74) | signs of the three lines | The opposite sign, with the definitions given before (11.73) |
+| p. 584 | "stress component (11.72)" | τ_xy; (11.72) is the condition on u |
+| p. 584, Eq. (11.76), left side | ξ_i | ξ_j |
+| p. 586 | σ²_yz | σ⁰_yz |
+| p. 600, after (12.4) | "faithfully at low frequencies" | high frequencies |
+| p. 605, d²**r**/dt² | sin θ, cos θ | sin ϑ, cos ϑ |
+| p. 614 | 1 mm/s | 0.1 mm/s |
+| p. 618 | 25 to 60 mHz | 2.5 to 6 mHz |
+| p. 623, Eq. (12.32); p. 624, Eq. (12.35) | plus sign | A minus sign is missing |
+| p. 624, Eq. (12.35) | 4εkT | 2εkT |
+| p. 625, before (12.41) | 10⁻¹⁷ and 10⁻¹⁹ (m/s)²/Hz | Interchanged; the unit is (m/s²)²/Hz |
+| p. 631, σ² | μ₁μ₁ | μ₁μ₂ |
+| p. 640 | ε = D/M; ω_s a "free period" | D/(2M); the natural frequency |
+| p. 640, before (12.66) | ẍ_f = rAβV | βV |
+| p. 644, Problem 12.3a | (5.60), (5.65), (5.54) | (5.62), (5.69), (5.56) |
+| p. 644, Problem 12.3b | i in the first exponent of u_x; factor cP/(ωρβ²) | i in the second exponent; cP/(2ωρβ²) |
+| p. 645, Problem 12.7 | sin(ω + Δωt) | sin(ω + Δω)t |
+| Key Formulas | (8.39) | (8.38) |
 
 Smaller slips are kept as printed without a note:
 
@@ -179,7 +222,28 @@ Smaller slips are kept as printed without a note:
 - p. 519, "synthesized for the solutions"
 - p. 521, "Burger's vector", and p. 523, "Liebfried"
 - Problem 10.7(a), F(γ, ω) with a light γ
+- p. 537, "that we all we need to know"
+- p. 538, "section that outline" and "Sleep, 1987, Marone"
+- p. 540, "these two function share"
+- Box 11.1, "both ends of the crack *x* = *a*"
+- Box 11.2, "It practice" and "In equation (11.15) and (11.16)"
+- p. 552, "(see Figure 11.7))"
+- p. 574, "crack tip *t* > 0"
+- p. 577, τ₀ = 10 bar, where the symbol elsewhere is p₀
+- Fig. 11.21, σ_xy in the caption for an anti-plane crack
+- p. 586, "from 0.5 to 5 … varies from 2.10 to 2.53", in reversed order
+- p. 588, "Andrew's result", and p. 589, "a finite stress, Thus"
+- p. 591, "homogenous", and p. 592, "individual earthquake occur"
+- Fig. 12.3, ω₀ on the axes for ω_s
+- p. 612, "superceded"
+- p. 617, "Hasselman"
+- p. 618, "relative motion typical amounting"
+- p. 622, "the smoothest curve correspond"
+- Fig. 12.17, "Hagiwara, 1968" in the caption, 1958 in the text
+- Box 12.4, "db", and panels A–D called (a)–(d) in places
+- p. 635, "the the signal"
+- Appendix 1, "Inhomogenous"
 
-Records, scatter plots, and similar drawings were traced from the scan. Where lines or symbols merge there, single ones are a best estimate: the dense clusters of Fig. 4.19, the crowded modes of Fig. 8.8 and records of Fig. 8.9, the overlapping pulses of Figs. 9.8c, 9.9, 9.44, 9.45, and 9.47, the crosses of Fig. 9.25, and the ray bundles of Figs. 9.12 and 9.37d. In Fig. 8.10 only the envelopes were measured; the oscillation between them is a sinusoid with the printed period of 53.8 min.
+Records, scatter plots, and similar drawings were traced from the scan. Where lines or symbols merge there, single ones are a best estimate: the dense clusters of Fig. 4.19, the crowded modes of Fig. 8.8 and records of Fig. 8.9, the overlapping pulses of Figs. 9.8c, 9.9, 9.44, 9.45, and 9.47, the crosses of Fig. 9.25, and the ray bundles of Figs. 9.12 and 9.37d. The same holds for the last branches of stations 3 and 4 in Fig. 11.9, the dashed curves of Fig. 11.14 where they run inside the solid ones, about a dozen weak digits of Figs. 11.23 and 11.24, the dense parts of the records in Fig. 12.1, the finest jitter of Fig. 12.19, and the four lower curves at the left end of the drawing in Box 12.3. The amplitude curves of Fig. 12.3 are computed from (12.4). In Box 11.3 two denominators and the arrowhead of the *t*-axis are missing on the scan; the two denominators β − *v* follow from what is left of them and from the geometry, and the arrowhead of the *t*-axis is added. In Fig. 8.10 only the envelopes were measured; the oscillation between them is a sinusoid with the printed period of 53.8 min.
 
-The knovel stamps on the scan and a previous reader's grey highlighting are not part of the book and are left out.
+The knovel stamps on the scan and a previous reader's grey highlighting are not part of the book and are left out, and so is the line "Continued on rear endpaper" in the Key Formulas.
